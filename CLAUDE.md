@@ -25,7 +25,7 @@ dotnet test EnigmaWinTest/EnigmaWinTest.csproj --filter "FullyQualifiedName~Clas
 ## Architecture
 
 ### Frameworks & Libraries
-- **WPF** — Windows-only XAML desktop UI (views are `.xaml` files), targeting `net8.0-windows`
+- **WPF** — Windows-only XAML desktop UI (views are `.xaml` files), targeting `net10.0-windows` (x64)
 - **CommunityToolkit.MVVM** — MVVM with source generators (`[ObservableProperty]`, `[RelayCommand]`)
 - **Microsoft.Extensions.DependencyInjection** — DI container, wired in `App.xaml.cs`
 - **Swiss Ephemeris** — native DLL (`swedll64.dll`) wrapped via P/Invoke in `SEWrapper`

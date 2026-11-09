@@ -26,22 +26,8 @@ public class UserConfigurationRepositoryTests : IDisposable
     public void SetUp()
     {
         _factory = new InMemoryDbConnectionFactory();
-        using var conn = _factory.Create();
-        conn.Execute("""
-            CREATE TABLE IF NOT EXISTS UserConfiguration (
-                Id                    TEXT PRIMARY KEY,
-                Name                  TEXT NOT NULL,
-                IsActive              INTEGER NOT NULL DEFAULT 0,
-                Language              TEXT NOT NULL DEFAULT '',
-                CalculationConfigJson TEXT NOT NULL,
-                DisplayConfigJson     TEXT NOT NULL,
-                GlyphsConfigJson      TEXT NOT NULL,
-                FactorConfigJson      TEXT NOT NULL,
-                AspectConfigJson      TEXT NOT NULL,
-                OrbConfigJson         TEXT NOT NULL,
-                ProgressionsConfigJson TEXT NOT NULL
-            )
-            """);
+        // Use the production schema and migrations so the tests never drift from the real database.
+        new DatabaseInitializer(_factory).Initialize();
         _repo = new UserConfigurationRepository(_factory);
     }
 
