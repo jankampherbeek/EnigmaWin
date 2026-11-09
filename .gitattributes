@@ -1,0 +1,19 @@
+# Line endings: opslaan in de repository als LF, uitchecken als CRLF (Windows-project).
+# Git bepaalt zelf welke bestanden tekst zijn.
+* text=auto eol=crlf
+
+# Binaire bestanden: nooit converteren of diffen.
+*.dll  binary
+*.exe  binary
+*.se1  binary
+*.eph  binary
+*.pdf  binary
+*.ttf  binary
+*.otf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.db   binary
+*.sqlite binary

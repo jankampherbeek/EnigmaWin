@@ -5,3 +5,7 @@ riderModule.iml
 /_ReSharper.Caches/
 .dotnet/
 artifacts/
+
+# macOS metadata
+._*
+.DS_Store

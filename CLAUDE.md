@@ -71,7 +71,7 @@ The `se/` directory (ephemeris data files) must be present relative to the execu
 
 ## Apple Reference Project
 
-EnigmaWin is a port of an Apple project currently in development. The Apple source is located at the disk extSSD`\dev\EnigmaAp` and can be consulted as a reference for domain logic, calculations, and feature design.
+EnigmaWin is a port of an Apple project currently in development. The Apple source is located at `../EnigmaApl` (sibling folder of this repository) and can be consulted as a reference for domain logic, calculations, and feature design.
 
 **Key UI difference:** The Apple project uses SwiftUI with a ViewModel (VM) pattern, while EnigmaWin uses WPF with full MVVM. When porting logic, translate SwiftUI views/VMs to WPF XAML views + MVVM ViewModels accordingly.
 
