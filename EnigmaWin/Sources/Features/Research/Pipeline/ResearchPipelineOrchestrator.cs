@@ -129,6 +129,9 @@ internal sealed class SeChannel : IDisposable
         var r     = w.Input;
         var buf   = w.Buffer;
 
+        // The Swiss Ephemeris may keep the ayanamsha per thread, so set it on this (SE) thread.
+        if (w.IsSidereal) SEWrapper.SetAyanamsha(w.CalcConfig.Ayanamsha.SeId());
+
         // ── Prefix: recordId (int64 LE) + isData + 7 pad ─────────────────────
         Array.Clear(buf, 0, 16);
         BinaryPrimitives.WriteInt64LittleEndian(buf.AsSpan(0), r.Id);
@@ -153,8 +156,8 @@ internal sealed class SeChannel : IDisposable
             {
                 case CalculationTypes.CommonSe:
                 {
-                    // North/South node: honour LunarNodeType via enum variant
-                    var seId = layout.Factor.SeId();
+                    // North Node: honour the configured LunarNodeType
+                    var seId = layout.Factor.SeId(w.CalcConfig.LunarNodeType);
                     if (layout.HasEcliptical)
                     {
                         var pos = SEWrapper.CalculateFactorPosition(julDay, seId, w.EclFlags);
@@ -187,13 +190,22 @@ internal sealed class SeChannel : IDisposable
                         703 => 3,
                         _   => -1
                     };
+                    // The ecliptic block uses the zodiac of the configuration (sidereal or tropical);
+                    // the equatorial block is always converted from the tropical longitude.
                     double? lon = null;
+                    double? tropicalLon = null;
                     if (ascmcIndex >= 0)
                     {
                         try
                         {
                             var result = seWrapper.CalculateHouses(julDay, 0, r.GeoLat, r.GeoLon, w.HouseSystemChar);
-                            if (result[1].Length > ascmcIndex) lon = result[1][ascmcIndex];
+                            if (result[1].Length > ascmcIndex) tropicalLon = result[1][ascmcIndex];
+                            lon = tropicalLon;
+                            if (w.IsSidereal && tropicalLon.HasValue)
+                            {
+                                var sidereal = seWrapper.CalculateHouses(julDay, SEWrapper.SeFlagSidereal, r.GeoLat, r.GeoLon, w.HouseSystemChar);
+                                lon = sidereal[1].Length > ascmcIndex ? sidereal[1][ascmcIndex] : null;
+                            }
                         }
                         catch { /* leave lon null */ }
                     }
@@ -205,11 +217,11 @@ internal sealed class SeChannel : IDisposable
                     }
                     if (layout.HasEquatorial)
                     {
-                        if (lon.HasValue)
+                        if (tropicalLon.HasValue)
                         {
                             var oblPos  = SEWrapper.CalculateFactorPosition(julDay, -1, 2);
                             var obl     = oblPos?.MainPos ?? 23.4393;
-                            var (ra, dec) = seWrapper.EclipticToEquatorial([lon.Value, 0.0], obl);
+                            var (ra, dec) = seWrapper.EclipticToEquatorial([tropicalLon.Value, 0.0], obl);
                             offset = ResultsBinaryFile.WriteCoordBytes(ra, dec, 0, 0, 0, buf, offset);
                         }
                         else offset += 40;

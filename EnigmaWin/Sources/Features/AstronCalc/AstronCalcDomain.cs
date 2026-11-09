@@ -65,12 +65,22 @@ public record FullFactorPosition(
 /// <param name="Midheaven">The midheaven position</param>
 /// <param name="Eastpoint">The eastpoint position</param>
 /// <param name="Vertex">The vertex position</param>
+/// <param name="PorphyryFallback">True when the requested house system cannot be calculated for this latitude
+/// (polar regions) and the cusps were calculated with Porphyry instead.</param>
 public record HousePositions(
     FullCuspPosition[] Cusps,
     FullCuspPosition Ascendant,
     FullCuspPosition Midheaven,
     FullCuspPosition Eastpoint,
-    FullCuspPosition Vertex);
+    FullCuspPosition Vertex,
+    bool PorphyryFallback = false);
+
+/// <summary>Result of a house calculation by the Swiss Ephemeris.</summary>
+/// <param name="Cusps">Cusps, using index 1..12 (1..36 for Gauquelin); index 0 is not used.</param>
+/// <param name="Ascmc">Ascendant, MC, ARMC, Vertex, equatorial ascendant etc., see SEWrapper.CalculateHouses.</param>
+/// <param name="HouseSystemUsed">Swiss Ephemeris id of the house system that was actually used.</param>
+/// <param name="PorphyryFallback">True when the requested house system could not be calculated (polar regions) and Porphyry was used.</param>
+public record HouseCalculationResult(double[] Cusps, double[] Ascmc, char HouseSystemUsed, bool PorphyryFallback);
 
 
 /// <summary>Orbital elements of a celestial body.</summary>

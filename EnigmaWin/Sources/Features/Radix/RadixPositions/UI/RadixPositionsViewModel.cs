@@ -64,6 +64,10 @@ public sealed class RadixPositionsViewModel : INotifyPropertyChanged
     public string LabelCusp           => _rosetta.GetText(RbFile.RadixPositions, "positions.header.cusp");
     public string LabelEmpty          => _rosetta.GetText(RbFile.RadixPositions, "positions.empty");
     public string TooltipHelp         => _rosetta.GetText(RbFile.RadixPositions, "positions.help.tooltip");
+    public string LabelPorphyryFallback => _rosetta.GetText(RbFile.RadixPositions, "positions.warning.porphyryfallback");
+
+    /// <summary>True when the houses were calculated with Porphyry because the house system fails at this latitude.</summary>
+    public bool HasPorphyryFallback { get; private set; }
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -71,6 +75,8 @@ public sealed class RadixPositionsViewModel : INotifyPropertyChanged
     {
         PlanetRows.Clear();
         CuspRows.Clear();
+        HasPorphyryFallback = chart?.HousePositions.PorphyryFallback == true;
+        OnPropertyChanged(nameof(HasPorphyryFallback));
 
         if (chart == null)
         {

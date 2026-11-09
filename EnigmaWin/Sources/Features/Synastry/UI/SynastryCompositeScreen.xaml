@@ -46,15 +46,19 @@
         <Grid Grid.Row="2" Visibility="{Binding HasResult, Converter={StaticResource BoolToVisibility}}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
+            <TextBlock Grid.Row="1" Text="{Binding LabelPorphyryFallback}" Foreground="DarkOrange" TextWrapping="Wrap"
+                       Margin="0,0,0,8"
+                       Visibility="{Binding HasPorphyryFallback, Converter={StaticResource BoolToVisibility}}"/>
             <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8"
                         DataContext="{Binding ChartViewModel}">
                 <Button Content="{Binding LabelBlackWhite}" Command="{Binding ToggleBlackWhiteCommand}" Margin="0,0,4,0"/>
                 <Button Content="{Binding LabelAspects}" Command="{Binding ToggleAspectsCommand}" Margin="0,0,4,0"/>
                 <Button Content="{Binding LabelExport}" Click="OnExportClicked"/>
             </StackPanel>
-            <chartUi:ChartWheelCanvas Grid.Row="1"
+            <chartUi:ChartWheelCanvas Grid.Row="2"
                 DataContext="{Binding ChartViewModel}"
                 DrawingType="{Binding DrawingType}"
                 PlotData="{Binding PlotData}"

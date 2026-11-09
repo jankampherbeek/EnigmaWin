@@ -42,8 +42,7 @@ public enum Factors
     Uranus = 8,
     Neptune = 9,
     Pluto = 10,
-    NorthNodeMean = 11,
-    NorthNodeTrue = 12,
+    NorthNode = 11,
     Chiron = 13,
     PersephoneRam = 14,
     HermesRam = 15,
@@ -83,8 +82,7 @@ public enum Factors
     PriapusKoch = 51,
     Dragon = 52,
     Beast = 53,
-    SouthNodeMean = 54,
-    SouthNodeTrue = 55,
+    SouthNode = 54,
     BlackSun = 56,
     Diamond = 57,
     ApogeeDuval = 58,
@@ -113,7 +111,7 @@ public static class FactorsExtensions
         {
             Factors.Sun or Factors.Moon or Factors.Mercury or Factors.Venus or Factors.Earth or Factors.Mars or
             Factors.Jupiter or Factors.Saturn or Factors.Uranus or Factors.Neptune or Factors.Pluto or
-            Factors.NorthNodeMean or Factors.NorthNodeTrue or Factors.ApogeeMean or Factors.ApogeeKoch or
+            Factors.NorthNode or Factors.ApogeeMean or Factors.ApogeeKoch or
             Factors.Chiron or Factors.Pholus or Factors.Ceres or Factors.Pallas or Factors.Juno or Factors.Vesta or
             Factors.ApogeeInterpolated or Factors.CupidoUra or Factors.HadesUra or
             Factors.ZeusUra or Factors.KronosUra or Factors.ApollonUra or Factors.AdmetosUra or
@@ -124,7 +122,7 @@ public static class FactorsExtensions
             Factors.PersephoneCarteret or Factors.VulcanusCarteret or Factors.ApogeeDuval => CalculationTypes.CommonFormulaLongitude,
             Factors.Priapus or Factors.PriapusKoch or Factors.PriapusDuval or Factors.PriapusInterpolated or
             Factors.Dragon or Factors.Beast or
-            Factors.SouthNodeMean or Factors.SouthNodeTrue => CalculationTypes.CommonFormulaFull,
+            Factors.SouthNode => CalculationTypes.CommonFormulaFull,
             Factors.Mc or Factors.Ascendant or Factors.EastPoint or Factors.Vertex => CalculationTypes.Mundane,
             Factors.ZeroAries => CalculationTypes.ZodiacFixed,
             Factors.FortunaSect or Factors.FortunaNoSect => CalculationTypes.Lots,
@@ -134,6 +132,18 @@ public static class FactorsExtensions
             _ => CalculationTypes.Unknown
         };
     }
+
+    /// <summary>
+    /// Swiss Ephemeris index for this point, honouring the configured lunar node type:
+    /// for the North Node this returns 11 (true node) or 10 (mean node).
+    /// </summary>
+    /// <param name="factor">The factor.</param>
+    /// <param name="lunarNodeType">The configured lunar node type.</param>
+    /// <returns>The Swiss Ephemeris index.</returns>
+    public static int SeId(this Factors factor, LunarNodeTypes lunarNodeType) =>
+        factor == Factors.NorthNode && lunarNodeType == LunarNodeTypes.TrueNode
+            ? 11
+            : factor.SeId();
 
     /// <summary>Swiss Ephemeris index for this point.</summary>
     /// <param name="factor">The factor.</param>
@@ -152,8 +162,7 @@ public static class FactorsExtensions
             Factors.Uranus => 7,
             Factors.Neptune => 8,
             Factors.Pluto => 9,
-            Factors.NorthNodeMean => 10,
-            Factors.NorthNodeTrue => 11,
+            Factors.NorthNode => 10,
             Factors.ApogeeMean => 12,
             Factors.ApogeeKoch => 13,
             Factors.Earth => 14,
@@ -196,8 +205,7 @@ public static class FactorsExtensions
             Factors.PriapusInterpolated => 502,
             Factors.Dragon => 503,
             Factors.Beast => 504,
-            Factors.SouthNodeMean => 505,
-            Factors.SouthNodeTrue => 506, // TODO check
+            Factors.SouthNode => 505,
             Factors.BlackSun => 601,
             Factors.Diamond => 602,
             Factors.ApogeeDuval => 603,
@@ -230,8 +238,7 @@ public static class FactorsExtensions
             Factors.Uranus => "enum.factor.uranus",
             Factors.Neptune => "enum.factor.neptune",
             Factors.Pluto => "enum.factor.pluto",
-            Factors.NorthNodeMean => "enum.factor.northnode",
-            Factors.NorthNodeTrue => "enum.factor.truenode",
+            Factors.NorthNode => "enum.factor.northnode",
             Factors.Chiron => "enum.factor.chiron",
             Factors.PersephoneRam => "enum.factor.persephoneram",
             Factors.HermesRam => "enum.factor.hermesram",
@@ -273,8 +280,7 @@ public static class FactorsExtensions
             Factors.PriapusInterpolated => "enum.factor.priapusinterpolated",
             Factors.Dragon => "enum.factor.dragon",
             Factors.Beast => "enum.factor.beast",
-            Factors.SouthNodeMean => "enum.factor.southnodemean",
-            Factors.SouthNodeTrue => "enum.factor.southnodetrue",
+            Factors.SouthNode => "enum.factor.southnode",
             Factors.BlackSun => "enum.factor.blacksun",
             Factors.Diamond => "enum.factor.diamond",
             Factors.ApogeeDuval => "enum.factor.apogeeduval",

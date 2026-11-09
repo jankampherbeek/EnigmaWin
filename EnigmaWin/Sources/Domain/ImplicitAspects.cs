@@ -23,8 +23,8 @@ public static class ImplicitAspects
     }
 
     private static bool IsNodeRelated(Factors factor) => factor is
-        Factors.NorthNodeMean or Factors.NorthNodeTrue or
-        Factors.SouthNodeMean or Factors.SouthNodeTrue or
+        Factors.NorthNode or
+        Factors.SouthNode or
         Factors.Dragon or Factors.Beast;
 
     private static bool IsPair(Factors f1, Factors f2, Factors a, Factors b) =>

@@ -35,7 +35,7 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
     private bool _neptuneSelected = true;
     private bool _plutoSelected = true;
     private bool _chironSelected = true;
-    private bool _northNodeTrueSelected = true;
+    private bool _northNodeSelected = true;
     private bool _apogeeMeanSelected = true;
 
     // Options
@@ -74,7 +74,7 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
     public bool NeptuneSelected       { get => _neptuneSelected;       set { if (_neptuneSelected       == value) return; _neptuneSelected       = value; OnPropertyChanged(); Recalculate(); } }
     public bool PlutoSelected         { get => _plutoSelected;         set { if (_plutoSelected         == value) return; _plutoSelected         = value; OnPropertyChanged(); Recalculate(); } }
     public bool ChironSelected        { get => _chironSelected;        set { if (_chironSelected        == value) return; _chironSelected        = value; OnPropertyChanged(); Recalculate(); } }
-    public bool NorthNodeTrueSelected { get => _northNodeTrueSelected; set { if (_northNodeTrueSelected == value) return; _northNodeTrueSelected = value; OnPropertyChanged(); Recalculate(); } }
+    public bool NorthNodeSelected     { get => _northNodeSelected;     set { if (_northNodeSelected == value) return; _northNodeSelected = value; OnPropertyChanged(); Recalculate(); } }
     public bool ApogeeMeanSelected    { get => _apogeeMeanSelected;    set { if (_apogeeMeanSelected    == value) return; _apogeeMeanSelected    = value; OnPropertyChanged(); Recalculate(); } }
 
     public bool IncludeHouses   { get => _includeHouses;   set { if (_includeHouses   == value) return; _includeHouses   = value; OnPropertyChanged(); Recalculate(); } }
@@ -223,7 +223,7 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
         if (_neptuneSelected)       list.Add(Factors.Neptune);
         if (_plutoSelected)         list.Add(Factors.Pluto);
         if (_chironSelected)        list.Add(Factors.Chiron);
-        if (_northNodeTrueSelected) list.Add(Factors.NorthNodeTrue);
+        if (_northNodeSelected)     list.Add(Factors.NorthNode);
         if (_apogeeMeanSelected)    list.Add(Factors.ApogeeMean);
         return list;
     }
@@ -305,7 +305,7 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
     public string LabelNeptune       => _rosetta.GetText(RbFile.Localizable, "enum.factor.neptune");
     public string LabelPluto         => _rosetta.GetText(RbFile.Localizable, "enum.factor.pluto");
     public string LabelChiron        => _rosetta.GetText(RbFile.Localizable, "enum.factor.chiron");
-    public string LabelNorthNodeTrue => _rosetta.GetText(RbFile.Localizable, "enum.factor.truenode");
+    public string LabelNorthNode     => _rosetta.GetText(RbFile.Localizable, "enum.factor.northnode");
     public string LabelApogeeMean    => _rosetta.GetText(RbFile.Localizable, "enum.factor.apogeemean");
 
     public event PropertyChangedEventHandler? PropertyChanged;

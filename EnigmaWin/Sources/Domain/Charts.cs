@@ -14,11 +14,14 @@ namespace EnigmaWin.Sources.Domain;
 /// <param name="JulianDay">Julian day number</param>
 /// <param name="Obliquity">Obliquity of the ecliptic in degrees</param>
 /// <param name="OmittedFactors">Factors that SE could not calculate (e.g. date out of ephemeris range)</param>
+/// <param name="SkippedFactors">Factors that were requested but have no meaning for the observer position,
+/// e.g. Sun, Moon and lunar nodes in a heliocentric chart. They are not calculated. Only filled for heliocentric charts.</param>
 public record FullChart(
     Dictionary<Factors, FullFactorPosition> Coordinates,
     HousePositions HousePositions,
     double SiderealTime,
     double JulianDay,
     double Obliquity,
-    List<Factors>? OmittedFactors = null);
+    List<Factors>? OmittedFactors = null,
+    List<Factors>? SkippedFactors = null);
 

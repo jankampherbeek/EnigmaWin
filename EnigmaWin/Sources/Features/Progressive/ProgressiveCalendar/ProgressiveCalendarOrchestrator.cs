@@ -56,6 +56,8 @@ public sealed class ProgressiveCalendarOrchestrator
 {
     private readonly double _natalJD;
     private readonly FullChart _radixChart;
+    /// <summary>Lunar node type from the calculation configuration; determines mean or true North Node.</summary>
+    private readonly LunarNodeTypes _lunarNodeType;
 
     private const double TropicalYearInDays = 365.242199074;
     private const double ZeroCrossingTolerance = 1e-6;
@@ -72,10 +74,12 @@ public sealed class ProgressiveCalendarOrchestrator
     private const int SeFlagsEquatorial = 2048;
     private const int SeEclNut = -1;
 
-    public ProgressiveCalendarOrchestrator(double natalJD, FullChart radixChart)
+    public ProgressiveCalendarOrchestrator(double natalJD, FullChart radixChart,
+        LunarNodeTypes lunarNodeType = LunarNodeTypes.MeanNode)
     {
         _natalJD = natalJD;
         _radixChart = radixChart;
+        _lunarNodeType = lunarNodeType;
     }
 
     // MARK: - Public API
@@ -540,17 +544,17 @@ public sealed class ProgressiveCalendarOrchestrator
 
     // MARK: - Low-level ephemeris helpers
 
-    private static double CalcLongitude(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(), SeFlagsSwieph)?.MainPos ?? 0.0;
+    private double CalcLongitude(Factors factor, double jd) =>
+        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph)?.MainPos ?? 0.0;
 
-    private static double CalcLongitudeSpeed(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(), SeFlagsSwieph + SeFlagsSpeed)?.MainPosSpeed ?? 0.0;
+    private double CalcLongitudeSpeed(Factors factor, double jd) =>
+        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed)?.MainPosSpeed ?? 0.0;
 
-    private static double CalcDeclination(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(), SeFlagsSwieph + SeFlagsEquatorial)?.Deviation ?? 0.0;
+    private double CalcDeclination(Factors factor, double jd) =>
+        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsEquatorial)?.Deviation ?? 0.0;
 
-    private static double CalcDeclinationSpeed(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(), SeFlagsSwieph + SeFlagsSpeed + SeFlagsEquatorial)?.DeviationSpeed ?? 0.0;
+    private double CalcDeclinationSpeed(Factors factor, double jd) =>
+        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed + SeFlagsEquatorial)?.DeviationSpeed ?? 0.0;
 
     private double Obliquity(double jd) =>
         SEWrapper.CalculateFactorPosition(jd, SeEclNut, SeFlagsSwieph)?.MainPos ?? _radixChart.Obliquity;

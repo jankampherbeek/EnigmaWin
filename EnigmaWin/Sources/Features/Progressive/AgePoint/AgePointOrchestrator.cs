@@ -79,14 +79,22 @@ public sealed class AgePointOrchestrator
     /// Calculates 12 house-cusp ecliptic longitudes for the given chart using the specified house system.
     /// Returns null if the calculation fails (e.g. no geographic coordinates available).
     /// </summary>
-    public double[]? CalculateCusps(FullChart chart, Horoscope horoscope, HouseSystems houseSystem)
+    public double[]? CalculateCusps(FullChart chart, Horoscope horoscope, HouseSystems houseSystem,
+        Ayanamshas ayanamsha = Ayanamshas.Tropical)
     {
         if (horoscope.Latitude is null || horoscope.Longitude is null) return null;
         try
         {
             var seWrapper = new SEWrapper();
             var houseChar = houseSystem.SeId();
-            var result    = seWrapper.CalculateHouses(chart.JulianDay, 0,
+            // Sidereal charts need sidereal cusps, in the same zodiac as the Ascendant and the planets.
+            var flags = 0;
+            if (ayanamsha != Ayanamshas.Tropical)
+            {
+                SEWrapper.SetAyanamsha(ayanamsha.SeId());
+                flags = SEWrapper.SeFlagSidereal;
+            }
+            var result    = seWrapper.CalculateHouses(chart.JulianDay, flags,
                 horoscope.Latitude.Value, horoscope.Longitude.Value, houseChar);
             var houseCusps = result[0];
             if (houseCusps.Length < 13) return null;

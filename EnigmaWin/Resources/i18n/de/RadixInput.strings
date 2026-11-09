@@ -69,3 +69,5 @@
 "view.radixinputscreen.warning.omittedfactors.confirm" = "Fortfahren";
 "view.radixinputscreen.warning.omittedfactors.cancel" = "Abbrechen";
 "view.radixinputscreen.warning.dstuncertain" = "Warnung: Vor 1967 war die Sommerzeit in den USA nicht bundesweit vorgeschrieben. Überprüfen Sie Ihre Quelle und deaktivieren Sie die Sommerzeit, wenn die erfasste Zeit die Standardzeit ist.";
+"view.radixinputscreen.warning.skippedfactors.helio" = "Die folgenden Faktoren haben in einem heliozentrischen Horoskop keine Bedeutung und wurden übersprungen: {0}";
+"view.radixinputscreen.warning.porphyryfallback" = "Das gewählte Häusersystem kann auf dieser Breite (innerhalb des Polarkreises) nicht berechnet werden. Die Häuser wurden stattdessen nach Porphyrius berechnet.";

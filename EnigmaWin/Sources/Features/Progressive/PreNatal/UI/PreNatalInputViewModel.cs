@@ -27,6 +27,7 @@ public partial class PreNatalInputViewModel : ObservableObject
     private readonly IRosetta            _rosetta;
     private readonly EventsOrchestrator  _eventsOrchestrator;
     private readonly IHoroscopeRepository _horoscopeRepository;
+    private readonly IConfigContext      _configContext;
 
     // Chart selection
     [ObservableProperty][NotifyPropertyChangedFor(nameof(HasCharts))]
@@ -119,9 +120,11 @@ public partial class PreNatalInputViewModel : ObservableObject
         IChartSession        chartSession,
         IRosetta             rosetta,
         EventsOrchestrator   eventsOrchestrator,
-        IHoroscopeRepository horoscopeRepository)
+        IHoroscopeRepository horoscopeRepository,
+        IConfigContext       configContext)
     {
         _outer               = outer;
+        _configContext       = configContext;
         _chartSession        = chartSession;
         _rosetta             = rosetta;
         _eventsOrchestrator  = eventsOrchestrator;
@@ -197,7 +200,8 @@ public partial class PreNatalInputViewModel : ObservableObject
             var moments = PreNatalOrchestrator.Calculate(
                 natalJD, _baseConceptionJD,
                 _selectedFactors, _selectedAspects,
-                UseAspects, UseEclipses, UseIngresses, UseRetroDirect);
+                UseAspects, UseEclipses, UseIngresses, UseRetroDirect,
+                LunarNodeType);
 
             _outer.SetResults(moments);
         }
@@ -206,6 +210,9 @@ public partial class PreNatalInputViewModel : ObservableObject
             _outer.SetError(ex.Message);
         }
     }
+
+    /// <summary>Lunar node type (mean or true) from the active calculation configuration.</summary>
+    private LunarNodeTypes LunarNodeType => _configContext.ActiveConfig.CalculationConfig.LunarNodeType;
 
     private bool CanCalculate() => HasCharts && SelectedChart is not null;
 
@@ -240,7 +247,8 @@ public partial class PreNatalInputViewModel : ObservableObject
             var moments = PreNatalOrchestrator.Calculate(
                 natalJD, correctedConJD,
                 _selectedFactors, _selectedAspects,
-                UseAspects, UseEclipses, UseIngresses, UseRetroDirect);
+                UseAspects, UseEclipses, UseIngresses, UseRetroDirect,
+                LunarNodeType);
             _outer.SetResults(moments);
         }
 
@@ -259,7 +267,8 @@ public partial class PreNatalInputViewModel : ObservableObject
             var moments = PreNatalOrchestrator.Calculate(
                 natalJD, _baseConceptionJD,
                 _selectedFactors, _selectedAspects,
-                UseAspects, UseEclipses, UseIngresses, UseRetroDirect);
+                UseAspects, UseEclipses, UseIngresses, UseRetroDirect,
+                LunarNodeType);
             _outer.SetResults(moments);
         }
     }

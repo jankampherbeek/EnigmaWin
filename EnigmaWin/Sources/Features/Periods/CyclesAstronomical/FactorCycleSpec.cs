@@ -26,7 +26,7 @@ public static class FactorCycleSpecExtensions
             new FactorCycleSpec(5, 200_000),
         Factors.Uranus or Factors.Neptune or Factors.Pluto =>
             new FactorCycleSpec(10, 750_000),
-        Factors.NorthNodeMean or Factors.SouthNodeMean or Factors.Chiron
+        Factors.NorthNode or Factors.SouthNode or Factors.Chiron
             or Factors.Pholus or Factors.Nessus or Factors.Huya =>
             new FactorCycleSpec(10, 200_000),
         Factors.Priapus or Factors.PriapusKoch or Factors.PriapusDuval or Factors.PriapusInterpolated or Factors.Dragon or Factors.Beast

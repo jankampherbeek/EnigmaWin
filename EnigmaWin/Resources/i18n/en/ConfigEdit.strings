@@ -71,7 +71,7 @@
 "view.configedit.calc.homelocation.minutes"  = "'";
 "view.configedit.calc.homelocation.seconds"  = "\"";
 "view.configedit.calc.homelocation.direction"= "Dir";
-"view.configedit.calc.homelocation.footer"   = "Used for the startup chart.";
+"view.configedit.calc.homelocation.footer"   = "Used for the startup chart when the current location is not available.";
 
 // Help
 "view.configedit.help.title"   = "Help";

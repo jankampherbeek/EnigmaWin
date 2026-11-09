@@ -75,7 +75,7 @@ public class HarmonicExactAspectsOrchestratorTests
     public void TestImplicitPairsAreSkipped()
     {
         // Mean north and south node are always in opposition; this pair should never be reported.
-        var positions = new List<(Factors, double)> { (Factors.NorthNodeMean, 10.0), (Factors.SouthNodeMean, 190.0) };
+        var positions = new List<(Factors, double)> { (Factors.NorthNode, 10.0), (Factors.SouthNode, 190.0) };
         var result = HarmonicExactAspectsOrchestrator.Find(positions, HarmonicExactAspectsOrchestrator.MajorAspects, 12);
         Assert.That(result, Is.Empty);
     }

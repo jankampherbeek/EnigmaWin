@@ -71,7 +71,7 @@
 "view.configedit.calc.homelocation.minutes"  = "'";
 "view.configedit.calc.homelocation.seconds"  = "\"";
 "view.configedit.calc.homelocation.direction"= "Dir";
-"view.configedit.calc.homelocation.footer"   = "Gebruikt voor de starthoroscoop.";
+"view.configedit.calc.homelocation.footer"   = "Gebruikt voor de starthoroscoop als de huidige locatie niet beschikbaar is.";
 
 // Help
 "view.configedit.help.title"   = "Help";

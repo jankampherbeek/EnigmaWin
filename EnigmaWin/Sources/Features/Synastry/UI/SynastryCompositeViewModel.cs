@@ -40,6 +40,7 @@ public sealed class SynastryCompositeViewModel : INotifyPropertyChanged
 
     public bool HasTwoOrMore => _synastryModel.HasTwoOrMore;
     public bool HasResult    => _resultChart is not null;
+    public bool HasPorphyryFallback => _resultChart?.HousePositions.PorphyryFallback == true;
 
     public bool UseReferenceLocation
     {
@@ -62,6 +63,7 @@ public sealed class SynastryCompositeViewModel : INotifyPropertyChanged
     public string LabelShowChart      => T("view.synastry.composite.showchart");
     public string LabelHelp           => T("view.synastry.help.composite");
     public string LabelFactsheet      => T("view.synastry.composite.factsheet");
+    public string LabelPorphyryFallback => T("view.synastry.composite.porphyryfallback");
 
     private void ShowChart()
     {
@@ -76,10 +78,11 @@ public sealed class SynastryCompositeViewModel : INotifyPropertyChanged
             ? new CompositeHouseMethod.ReferenceLocation(LocationPicker.Latitude, LocationPicker.Longitude)
             : new CompositeHouseMethod.MidpointsOnly();
 
-        _resultChart = CompositeOrchestrator.Calculate(charts, houseSystem, method);
+        _resultChart = CompositeOrchestrator.Calculate(charts, houseSystem, method, config.CalculationConfig.Ayanamsha);
         ChartViewModel.SetChart(_resultChart);
 
         OnPropertyChanged(nameof(HasResult));
+        OnPropertyChanged(nameof(HasPorphyryFallback));
     }
 
     private string T(string key) => _rosetta.GetText(RbFile.Synastry, key);

@@ -46,9 +46,9 @@ public static class FormulaFullCalc
         {
             switch (factor)
             {
-                case Factors.SouthNodeMean or Factors.SouthNodeTrue:
+                case Factors.SouthNode:
                 {
-                    // Calculate South Node from North Node (mean or true)
+                    // Calculate South Node from North Node (mean or true, per configured lunar node type)
                     var nodeSeId = calcRequest.ConfigData.LunarNodeType == LunarNodeTypes.TrueNode ? 11 : 10;
 
                     var nodePos = CalculateFullPositionForSePointWithId(

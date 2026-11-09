@@ -410,12 +410,12 @@ public class AspectsOrchestratorTests
     public void TestImplicitAspectsOmitted()
     {
         // North/South Node opposition and Black Moon/Priapus opposition are implicit; Sun–Moon is not.
-        var chart = MakeChart([(Factors.NorthNodeMean, 10.0), (Factors.SouthNodeMean, 190.0),
+        var chart = MakeChart([(Factors.NorthNode, 10.0), (Factors.SouthNode, 190.0),
                                (Factors.ApogeeMean, 50.0), (Factors.Priapus, 230.0),
                                (Factors.Sun, 100.0), (Factors.Moon, 280.0)]);
         var result = AspectsOrchestrator.Calculate(
             chart,
-            FactorConf([Factors.NorthNodeMean, Factors.SouthNodeMean, Factors.ApogeeMean, Factors.Priapus,
+            FactorConf([Factors.NorthNode, Factors.SouthNode, Factors.ApogeeMean, Factors.Priapus,
                         Factors.Sun, Factors.Moon]),
             AspectConf([Aspects.Opposition]),
             OrbConf());

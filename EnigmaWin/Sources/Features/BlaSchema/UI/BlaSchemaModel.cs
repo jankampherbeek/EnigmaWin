@@ -72,12 +72,17 @@ public sealed class BlaSchemaModel
         bool useCeres,
         bool useDecanates)
     {
-        var northNode = useTrueNode ? Factors.NorthNodeTrue : Factors.NorthNodeMean;
-        var southNode = useTrueNode ? Factors.SouthNodeTrue : Factors.SouthNodeMean;
+        var northNode = Factors.NorthNode;
+        var southNode = Factors.SouthNode;
 
         var requestedFactors = BlaSchemaDomain.BuildRequestedFactors(useTrueNode, useChiron, useCeres, correctionType);
         var baseCalcConfig = configContext.ActiveConfig.CalculationConfig;
-        var calcConfig = baseCalcConfig with { HouseSystem = houseSystem };
+        var calcConfig = baseCalcConfig with
+        {
+            HouseSystem = houseSystem,
+            // The schema's own node choice (mean/true) overrides the configured lunar node type.
+            LunarNodeType = useTrueNode ? LunarNodeTypes.TrueNode : LunarNodeTypes.MeanNode
+        };
 
         var calcRequest = new CalcRequest(
             julianDay: namedChart.Chart.JulianDay,

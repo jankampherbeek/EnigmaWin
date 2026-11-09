@@ -6,6 +6,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Shared.Conversion;
+using Serilog;
 
 namespace EnigmaWin.Sources.Features.AstronCalc;
 
@@ -28,7 +30,7 @@ public static class SECalculation
 
         foreach (var factor in request.FactorsToUse)
         {
-            var factorId = factor.SeId();
+            var factorId = factor.SeId(request.ConfigData.LunarNodeType);
 
             MainAstronomicalPosition? eclipticalPos = null;
             try
@@ -105,31 +107,38 @@ public static class SECalculation
         var ascendant = 0.0;
         var vertex = 0.0;
         var eastpoint = 0.0;
-        
+        var porphyryFallback = false;
+        // Difference tropical - sidereal for this calculation, used to convert sidereal longitudes back to
+        // tropical before calculating equatorial and horizontal positions. Taken from the house calculation
+        // itself, because Swiss Ephemeris excludes nutation for sidereal houses.
+        var siderealToTropical = 0.0;
+        var sidereal = request.ConfigData.Ayanamsha != Ayanamshas.Tropical;
+
         try
         {
             var seWrapper = new SEWrapper();
             // Convert house system int to char (71 = 'G' for Gauquelin in ASCII)
             var houseSystemChar = (char)request.HouseSystem;
-            const int flags = 0;  // Tropical zodiac
-            var houseResult = seWrapper.CalculateHouses(julianDay, flags, request.Latitude, request.Longitude, houseSystemChar);
-            
-            var houseCusps = houseResult[0];
-            var ascmc = houseResult[1];
-            
-            // Determine number of houses (cusps array includes index 0, so actual houses start at index 1)
-            const int gauquelinIndex = 71;
-            var nrOfHouses = request.HouseSystem == gauquelinIndex ? 36 : 12;
-            
-            // Convert cusps array to dictionary with cusp numbers as keys (indices 1-12 or 1-36)
-            for (var index = 1; index <= nrOfHouses; index++)
+            var tropical = seWrapper.CalculateHouseResult(julianDay, 0, request.Latitude, request.Longitude, houseSystemChar);
+            var result = tropical;
+            if (sidereal)
             {
-                if (index < houseCusps.Length)
-                {
-                    cusps[index] = houseCusps[index];
-                }
+                SEWrapper.SetAyanamsha(request.ConfigData.Ayanamsha.SeId());
+                result = seWrapper.CalculateHouseResult(julianDay, SEWrapper.SeFlagSidereal, request.Latitude, request.Longitude, houseSystemChar);
+                siderealToTropical = RangeUtil.ValueToRange(tropical.Ascmc[0] - result.Ascmc[0], 0.0, 360.0);
             }
-            
+            porphyryFallback = result.PorphyryFallback;
+
+            var houseCusps = result.Cusps;
+            var ascmc = result.Ascmc;
+
+            // Cusps array includes index 0, so actual houses start at index 1 (12 cusps, or 36 for Gauquelin;
+            // after a Porphyry fallback always 12).
+            for (var index = 1; index < houseCusps.Length; index++)
+            {
+                cusps[index] = houseCusps[index];
+            }
+
             // Extract ascendant, midheaven, vertex, and eastpoint from ascmc array
             if (ascmc.Length > 0) ascendant = ascmc[0];
             if (ascmc.Length > 1) mc = ascmc[1];
@@ -139,7 +148,7 @@ public static class SECalculation
         catch (Exception ex)
         {
             // If house calculation fails, use default values (already set above)
-            Console.WriteLine($"Warning: House calculation failed: {ex.Message}");
+            Log.Warning(ex, "House calculation failed");
         }
 
         // Create FullCuspPosition for all cusps
@@ -165,14 +174,16 @@ public static class SECalculation
             fullAscendant,
             fullMidheaven,
             fullEastpoint,
-            fullVertex
+            fullVertex,
+            porphyryFallback
         );
 
         // Convert longitude of houses to full housepositions
         FullCuspPosition CreateFullCuspPosition(double eclipticLongitude)
         {
-            // Latitude for houses is always zero
-            var eclipticCoords = new[] { eclipticLongitude, 0.0 };
+            // Latitude for houses is always zero; equatorial coordinates are based on the tropical longitude.
+            var tropicalLongitude = RangeUtil.ValueToRange(eclipticLongitude + siderealToTropical, 0.0, 360.0);
+            var eclipticCoords = new[] { tropicalLongitude, 0.0 };
             var seWrapper = new SEWrapper();
             var (ra, dec) = seWrapper.EclipticToEquatorial(eclipticCoords, obliquity);
             

@@ -274,6 +274,14 @@ public partial class MainWindowViewModel : ViewModelBase
     private void NavigateRadixSelection(string selectionRoute) =>
         Navigate(selectionRoute, AppRoutes.RadixChart);
 
+    /// <summary>Called when the startup chart arrives after the window is shown (the location lookup is asynchronous).
+    /// Opens chart and positions, unless the user already left the starting screen.</summary>
+    public void OnStartupChartAdded()
+    {
+        if (ActiveMode == AppMode.Radix && _currentSection == NavSection.RadixOverview)
+            OpenSection(NavSection.RadixPositions);
+    }
+
     public void ShowRadixPositionsFromCalculation(string name, FullChart chart, double latitude = 0.0, double longitude = 0.0, double height = 0.0)
     {
         _chartSession.Add(name, chart, latitude, longitude, height);

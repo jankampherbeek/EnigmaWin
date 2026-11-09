@@ -324,6 +324,7 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
 
         var natalJD = SelectedChart.Chart.JulianDay;
         var radixChart = SelectedChart.Chart;
+        var lunarNodeType = _configContext.ActiveConfig.CalculationConfig.LunarNodeType;
         var radixFactors = RadixFactors;
         var aspects = Aspects;
         var aspectOrb = AspectOrb;
@@ -345,7 +346,7 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
         {
             var result = await Task.Run(() =>
             {
-                var orchestrator = new ProgressiveCalendarOrchestrator(natalJD, radixChart);
+                var orchestrator = new ProgressiveCalendarOrchestrator(natalJD, radixChart, lunarNodeType);
                 return orchestrator.FindEvents(
                     startJD, endJD, selections, radixFactors, aspects,
                     aspectOrb, parallelOrb, cuspOrb, toggles);

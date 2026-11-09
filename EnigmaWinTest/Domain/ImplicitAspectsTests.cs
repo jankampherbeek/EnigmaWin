@@ -15,7 +15,7 @@ public class ImplicitAspectsTests
     {
         Factors[] group =
         [
-            Factors.NorthNodeMean, Factors.NorthNodeTrue, Factors.SouthNodeMean, Factors.SouthNodeTrue,
+            Factors.NorthNode, Factors.SouthNode,
             Factors.Dragon, Factors.Beast
         ];
         foreach (var f1 in group)
@@ -53,10 +53,10 @@ public class ImplicitAspectsTests
     public void TestNotImplicit()
     {
         Assert.That(ImplicitAspects.IsImplicit(Factors.Sun, Factors.Moon), Is.False);
-        Assert.That(ImplicitAspects.IsImplicit(Factors.NorthNodeMean, Factors.Moon), Is.False);
+        Assert.That(ImplicitAspects.IsImplicit(Factors.NorthNode, Factors.Moon), Is.False);
         Assert.That(ImplicitAspects.IsImplicit(Factors.ApogeeMean, Factors.PriapusKoch), Is.False);
         Assert.That(ImplicitAspects.IsImplicit(Factors.ApogeeKoch, Factors.Priapus), Is.False);
         Assert.That(ImplicitAspects.IsImplicit(Factors.BlackSun, Factors.ApogeeMean), Is.False);
-        Assert.That(ImplicitAspects.IsImplicit(Factors.NorthNodeMean, Factors.NorthNodeMean), Is.False);
+        Assert.That(ImplicitAspects.IsImplicit(Factors.NorthNode, Factors.NorthNode), Is.False);
     }
 }

@@ -171,13 +171,15 @@ public partial class RadixInputViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasDateTimeSectionError))]
     private string _dateTimeSectionError = string.Empty;
 
+    /// <summary>Warnings about the calculated chart: omitted factors, factors skipped for a heliocentric chart
+    /// and houses calculated with Porphyry because the house system fails in the polar regions.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasOmittedFactorsWarning))]
-    private string _omittedFactorsWarning = string.Empty;
+    [NotifyPropertyChangedFor(nameof(HasChartWarnings))]
+    private string _chartWarnings = string.Empty;
 
     public bool HasAboutSectionError => !string.IsNullOrWhiteSpace(AboutSectionError);
     public bool HasDateTimeSectionError => !string.IsNullOrWhiteSpace(DateTimeSectionError);
-    public bool HasOmittedFactorsWarning => !string.IsNullOrWhiteSpace(OmittedFactorsWarning);
+    public bool HasChartWarnings => !string.IsNullOrWhiteSpace(ChartWarnings);
     public bool CanCalculate => IsAboutSectionValid(out _) && IsDateTimeSectionValid(out _);
 
     /// <summary>True when DST for the selected city and year cannot be determined reliably (US before 1967).</summary>
@@ -384,12 +386,12 @@ public partial class RadixInputViewModel : ObservableObject
         return (deg, min, sec, negative);
     }
 
-    // Returns true when there are omitted factors — caller must show a warning dialog before calling NavigateToResult.
+    // Returns true when there are warnings about the chart — caller must show a warning dialog before calling NavigateToResult.
     internal async Task<bool> CalculateAsync()
     {
         if (!CanCalculate || !int.TryParse(Year, out var enteredYear))
             return false;
-        OmittedFactorsWarning = string.Empty;
+        ChartWarnings = string.Empty;
 
         var inputData = new RadixInputModel.InputData(
             ChartName: ChartName,
@@ -444,10 +446,10 @@ public partial class RadixInputViewModel : ObservableObject
         await _horoscopeRepository.AddAsync(horoscope);
         await _horoscopeRepository.AddDateTimeAsync(horoscope.Id, dateTime);
 
-        OmittedFactorsWarning = BuildOmittedFactorsWarning(chart);
+        ChartWarnings = BuildChartWarnings(chart);
         _chartSession.Add(ChartName, chart, request.Latitude, request.Longitude, request.Height);
 
-        return HasOmittedFactorsWarning;
+        return HasChartWarnings;
     }
 
     internal void NavigateToResult()
@@ -460,15 +462,22 @@ public partial class RadixInputViewModel : ObservableObject
     public string LabelOmittedWarningConfirm => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.omittedfactors.confirm");
     public string LabelOmittedWarningCancel  => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.omittedfactors.cancel");
 
-    private string BuildOmittedFactorsWarning(FullChart chart)
+    private string BuildChartWarnings(FullChart chart)
     {
-        if (chart.OmittedFactors is null || chart.OmittedFactors.Count == 0)
-            return string.Empty;
-        var names = string.Join(", ", chart.OmittedFactors.Select(f =>
-            _rosetta.GetText(RbFile.Localizable, f.LocalizedName())));
-        var template = _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.omittedfactors");
-        return string.Format(template, names);
+        var warnings = new List<string>();
+        if (chart.OmittedFactors is { Count: > 0 } omitted)
+            warnings.Add(string.Format(
+                _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.omittedfactors"), FactorNames(omitted)));
+        if (chart.SkippedFactors is { Count: > 0 } skipped)
+            warnings.Add(string.Format(
+                _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.skippedfactors.helio"), FactorNames(skipped)));
+        if (chart.HousePositions.PorphyryFallback)
+            warnings.Add(_rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.porphyryfallback"));
+        return string.Join(Environment.NewLine + Environment.NewLine, warnings);
     }
+
+    private string FactorNames(IEnumerable<Factors> factors) =>
+        string.Join(", ", factors.Select(f => _rosetta.GetText(RbFile.Localizable, f.LocalizedName())));
 
     private static string BuildOffsetString(UTOffsetDirection direction, int hours, int minutes, int seconds)
     {
@@ -514,7 +523,7 @@ public partial class RadixInputViewModel : ObservableObject
         OffsetSecond = 0;
         AboutSectionError = string.Empty;
         DateTimeSectionError = string.Empty;
-        OmittedFactorsWarning = string.Empty;
+        ChartWarnings = string.Empty;
         SetDefaults();
     }
 

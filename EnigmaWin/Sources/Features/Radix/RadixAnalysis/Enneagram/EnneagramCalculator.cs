@@ -30,9 +30,9 @@ public static class EnneagramCalculator
             var longitude = GetLongitude(chart, factor);
             if (longitude < 0) continue;
             var sign = LongitudeToSign(longitude);
-            AddFactors(signsData, (int)factor, sign, factorLists);
+            AddFactors(signsData, PointId(factor), sign, factorLists);
             if (countPlutoTwice && factor == Factors.Pluto)
-                AddFactors(signsData, (int)factor, sign, factorLists);
+                AddFactors(signsData, PointId(factor), sign, factorLists);
         }
 
         if (includeHouses)
@@ -45,9 +45,9 @@ public static class EnneagramCalculator
                 var longitude = GetLongitude(chart, factor);
                 if (longitude < 0) continue;
                 var house = LongitudeToHouse(longitude, cusps);
-                AddFactors(housesData, (int)factor, house, factorLists);
+                AddFactors(housesData, PointId(factor), house, factorLists);
                 if (countPlutoTwice && factor == Factors.Pluto)
-                    AddFactors(housesData, (int)factor, house, factorLists);
+                    AddFactors(housesData, PointId(factor), house, factorLists);
             }
 
             // Ascendant and MC in signs and houses
@@ -89,7 +89,7 @@ public static class EnneagramCalculator
             var longitude = GetLongitude(chart, factor);
             if (longitude < 0) continue;
             var sign = LongitudeToSign(longitude);
-            var f = FindFactors(signsData, (int)factor, sign);
+            var f = FindFactors(signsData, PointId(factor), sign);
             if (f != null)
             {
                 result.Add(new EnneagramDetailsLine(factor, sign, true, f));
@@ -116,7 +116,7 @@ public static class EnneagramCalculator
                 var longitude = GetLongitude(chart, factor);
                 if (longitude < 0) continue;
                 var house = LongitudeToHouse(longitude, cusps);
-                var f = FindFactors(housesData, (int)factor, house);
+                var f = FindFactors(housesData, PointId(factor), house);
                 if (f != null)
                 {
                     result.Add(new EnneagramDetailsLine(factor, house, false, f));
@@ -134,6 +134,10 @@ public static class EnneagramCalculator
 
         return result;
     }
+
+    // Point ID used in the enneagram CSV data. The data uses id 12 for the North Node; the other
+    // supported factors use their enum value.
+    private static int PointId(Factors factor) => factor == Factors.NorthNode ? 12 : (int)factor;
 
     private static double GetLongitude(FullChart chart, Factors factor)
     {

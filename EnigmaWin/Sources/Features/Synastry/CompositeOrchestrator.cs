@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Synastry;
 
@@ -28,7 +29,10 @@ public abstract record CompositeHouseMethod
 /// </summary>
 public static class CompositeOrchestrator
 {
-    public static FullChart Calculate(IReadOnlyList<FullChart> charts, int houseSystem, CompositeHouseMethod method)
+    /// <param name="ayanamsha">The zodiac of the charts. For a sidereal zodiac the longitudes are converted back
+    /// to tropical before deriving right ascension, declination and ARMC.</param>
+    public static FullChart Calculate(IReadOnlyList<FullChart> charts, int houseSystem, CompositeHouseMethod method,
+        Ayanamshas ayanamsha = Ayanamshas.Tropical)
     {
         if (charts.Count < 2)
             throw new ArgumentException("Composite chart needs at least two charts.", nameof(charts));
@@ -37,8 +41,21 @@ public static class CompositeOrchestrator
         var obliquity = charts.Average(c => c.Obliquity);
         var julianDay = charts.Average(c => c.JulianDay);
 
-        var (coordinates, omittedFactors) = CompositeCoordinates(charts, obliquity, count);
-        var housePositions = CompositeHousePositions(charts, obliquity, julianDay, houseSystem, method);
+        // tropical longitude = sidereal longitude + ayanamshaOffset. The ayanamsha changes almost linearly
+        // with time, so its value at the mean Julian day equals the mean of the values for the charts.
+        var ayanamshaOffset = 0.0;
+        if (ayanamsha != Ayanamshas.Tropical)
+        {
+            SEWrapper.SetAyanamsha(ayanamsha.SeId());
+            ayanamshaOffset = SEWrapper.GetAyanamshaOffset(julianDay);
+        }
+
+        var (coordinates, omittedFactors) = CompositeCoordinates(charts, obliquity, count, ayanamshaOffset);
+        var housePositions = CompositeHousePositions(charts, obliquity, julianDay, houseSystem, method, ayanamshaOffset);
+        var skippedFactors = charts
+            .SelectMany(c => c.SkippedFactors ?? [])
+            .Distinct()
+            .ToList();
 
         return new FullChart(
             Coordinates: coordinates,
@@ -46,13 +63,20 @@ public static class CompositeOrchestrator
             SiderealTime: housePositions.Midheaven.RightAscension / 15.0,
             JulianDay: julianDay,
             Obliquity: obliquity,
-            OmittedFactors: omittedFactors);
+            OmittedFactors: omittedFactors,
+            SkippedFactors: skippedFactors.Count > 0 ? skippedFactors : null);
     }
+
+    private static double Tropical(double longitude, double ayanamshaOffset) =>
+        RangeUtil.ValueToRange(longitude + ayanamshaOffset, 0.0, 360.0);
+
+    private static double Zodiacal(double tropicalLongitude, double ayanamshaOffset) =>
+        RangeUtil.ValueToRange(tropicalLongitude - ayanamshaOffset, 0.0, 360.0);
 
     // ── Coordinates (planets, nodes, lots, asteroids, …) ────────────────────────
 
     private static (Dictionary<Factors, FullFactorPosition> Coordinates, List<Factors> Omitted) CompositeCoordinates(
-        IReadOnlyList<FullChart> charts, double obliquity, int count)
+        IReadOnlyList<FullChart> charts, double obliquity, int count, double ayanamshaOffset)
     {
         var coordinates = new Dictionary<Factors, FullFactorPosition>();
         var omitted = new List<Factors>();
@@ -86,7 +110,7 @@ public static class CompositeOrchestrator
             var distSpeed = positions.Average(p => p.DistanceSpeed);
 
             var ecliptical = new MainAstronomicalPosition(longitude, latitude, distance, mainSpeed, devSpeed, distSpeed);
-            var (ra, dec) = seWrapper.EclipticToEquatorial([longitude, latitude], obliquity);
+            var (ra, dec) = seWrapper.EclipticToEquatorial([Tropical(longitude, ayanamshaOffset), latitude], obliquity);
             var equatorial = new MainAstronomicalPosition(ra, dec, distance);
 
             coordinates[factor] = new FullFactorPosition(
@@ -101,13 +125,15 @@ public static class CompositeOrchestrator
     // ── House positions ──────────────────────────────────────────────────────
 
     private static HousePositions CompositeHousePositions(
-        IReadOnlyList<FullChart> charts, double obliquity, double julianDay, int houseSystem, CompositeHouseMethod method)
+        IReadOnlyList<FullChart> charts, double obliquity, double julianDay, int houseSystem, CompositeHouseMethod method,
+        double ayanamshaOffset)
     {
         var seWrapper = new SEWrapper();
 
+        // longitude: in the zodiac of the charts (tropical or sidereal).
         FullCuspPosition CuspPosition(double longitude, (double Latitude, double Longitude)? geo)
         {
-            var (ra, dec) = seWrapper.EclipticToEquatorial([longitude, 0.0], obliquity);
+            var (ra, dec) = seWrapper.EclipticToEquatorial([Tropical(longitude, ayanamshaOffset), 0.0], obliquity);
             if (geo is null)
                 return new FullCuspPosition(longitude, ra, dec, new HorizontalPosition(0.0, 0.0));
 
@@ -120,7 +146,8 @@ public static class CompositeOrchestrator
 
         HousePositions MidpointsOnlyHousePositions()
         {
-            var cuspCount = charts[0].HousePositions.Cusps.Length;
+            // Charts can differ in cusp count, e.g. Gauquelin (36) and a Porphyry fallback (12).
+            var cuspCount = charts.Min(c => c.HousePositions.Cusps.Length);
             var cusps = Enumerable.Range(0, cuspCount)
                 .Select(i => MeanCusp(charts.Select(c => c.HousePositions.Cusps[i].Longitude)))
                 .ToArray();
@@ -129,7 +156,8 @@ public static class CompositeOrchestrator
                 Ascendant:  MeanCusp(charts.Select(c => c.HousePositions.Ascendant.Longitude)),
                 Midheaven:  MeanCusp(charts.Select(c => c.HousePositions.Midheaven.Longitude)),
                 Eastpoint:  MeanCusp(charts.Select(c => c.HousePositions.Eastpoint.Longitude)),
-                Vertex:     MeanCusp(charts.Select(c => c.HousePositions.Vertex.Longitude)));
+                Vertex:     MeanCusp(charts.Select(c => c.HousePositions.Vertex.Longitude)),
+                PorphyryFallback: charts.Any(c => c.HousePositions.PorphyryFallback));
         }
 
         switch (method)
@@ -140,24 +168,29 @@ public static class CompositeOrchestrator
             case CompositeHouseMethod.ReferenceLocation refLoc:
             {
                 var mcLongitude = CircularMeanCalculator.Calculate(charts.Select(c => c.HousePositions.Midheaven.Longitude));
-                var (armc, _) = seWrapper.EclipticToEquatorial([mcLongitude, 0.0], obliquity);
+                var (armc, _) = seWrapper.EclipticToEquatorial([Tropical(mcLongitude, ayanamshaOffset), 0.0], obliquity);
                 var geo = (refLoc.Latitude, refLoc.Longitude);
 
                 try
                 {
-                    var houseResult = seWrapper.CalculateHousesArmc(armc, refLoc.Latitude, obliquity, (char)houseSystem);
-                    var rawCusps = houseResult[0];
-                    var ascmc    = houseResult[1];
+                    var houseResult = seWrapper.CalculateHouseResultArmc(armc, refLoc.Latitude, obliquity, (char)houseSystem);
+                    var rawCusps = houseResult.Cusps;
+                    var ascmc    = houseResult.Ascmc;
                     if (rawCusps.Length < 13 || ascmc.Length < 5)
                         return MidpointsOnlyHousePositions();
 
-                    var cusps = Enumerable.Range(1, 12).Select(i => CuspPosition(rawCusps[i], geo)).ToArray();
+                    // swe_houses_armc returns tropical longitudes; convert them to the zodiac of the charts.
+                    FullCuspPosition Position(double tropicalLongitude) =>
+                        CuspPosition(Zodiacal(tropicalLongitude, ayanamshaOffset), geo);
+
+                    var cusps = Enumerable.Range(1, rawCusps.Length - 1).Select(i => Position(rawCusps[i])).ToArray();
                     return new HousePositions(
                         Cusps:      cusps,
-                        Ascendant:  CuspPosition(ascmc[0], geo),
-                        Midheaven:  CuspPosition(ascmc[1], geo),
-                        Eastpoint:  CuspPosition(ascmc[4], geo),
-                        Vertex:     CuspPosition(ascmc[3], geo));
+                        Ascendant:  Position(ascmc[0]),
+                        Midheaven:  Position(ascmc[1]),
+                        Eastpoint:  Position(ascmc[4]),
+                        Vertex:     Position(ascmc[3]),
+                        PorphyryFallback: houseResult.PorphyryFallback);
                 }
                 catch (Exception)
                 {

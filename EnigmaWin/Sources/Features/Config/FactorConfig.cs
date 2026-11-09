@@ -48,7 +48,7 @@ public readonly record struct FactorConfig(IReadOnlyList<FactorSettings> Setting
             Factors.Mercury or Factors.Venus or Factors.Mars or Factors.Jupiter =>
                 new FactorSettings(f, IsUsed: true,  IsDrawn: true,  OrbPercentage: 85),
             Factors.Saturn or Factors.Uranus or Factors.Neptune or Factors.Pluto
-                or Factors.NorthNodeMean or Factors.Chiron =>
+                or Factors.NorthNode or Factors.Chiron =>
                 new FactorSettings(f, IsUsed: true,  IsDrawn: true,  OrbPercentage: 75),
             _ =>
                 new FactorSettings(f, IsUsed: false, IsDrawn: false, OrbPercentage: 50)

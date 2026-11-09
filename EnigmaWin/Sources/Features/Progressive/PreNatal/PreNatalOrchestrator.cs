@@ -44,7 +44,7 @@ public static class PreNatalOrchestrator
     [
         Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus, Factors.Mars,
         Factors.Jupiter, Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto,
-        Factors.NorthNodeMean, Factors.Chiron, Factors.Pholus, Factors.Ceres, Factors.Pallas,
+        Factors.NorthNode, Factors.Chiron, Factors.Pholus, Factors.Ceres, Factors.Pallas,
         Factors.Juno, Factors.Vesta,
         Factors.ApogeeMean, Factors.ApogeeKoch, Factors.ApogeeDuval, Factors.ApogeeInterpolated,
         Factors.CupidoUra, Factors.HadesUra, Factors.ZeusUra, Factors.KronosUra,
@@ -57,7 +57,8 @@ public static class PreNatalOrchestrator
     public static List<PreNatalMoment> Calculate(
         double natalJD, double conceptionJD,
         Factors[] selectedFactors, Aspects[] selectedAspects,
-        bool useAspects, bool useEclipses, bool useIngresses, bool useRetroDirect)
+        bool useAspects, bool useEclipses, bool useIngresses, bool useRetroDirect,
+        LunarNodeTypes nodeType)
     {
         var startJD = conceptionJD - MarginBeforeConception;
         var baseConceptionJD = natalJD - ConceptionPeriod;
@@ -66,20 +67,20 @@ public static class PreNatalOrchestrator
         var moments = new List<PreNatalMoment>();
 
         if (useEclipses)
-            moments.AddRange(FindEclipses(startJD, endJD, conceptionJD, natalJD));
+            moments.AddRange(FindEclipses(startJD, endJD, conceptionJD, natalJD, nodeType));
         if (useIngresses)
-            moments.AddRange(FindIngresses(selectedFactors, startJD, endJD, conceptionJD, natalJD));
+            moments.AddRange(FindIngresses(selectedFactors, startJD, endJD, conceptionJD, natalJD, nodeType));
         if (useRetroDirect)
-            moments.AddRange(FindRetroDirectMoments(selectedFactors, startJD, endJD, conceptionJD, natalJD));
+            moments.AddRange(FindRetroDirectMoments(selectedFactors, startJD, endJD, conceptionJD, natalJD, nodeType));
         if (useAspects)
-            moments.AddRange(FindAspects(selectedFactors, selectedAspects, startJD, endJD, conceptionJD, natalJD));
+            moments.AddRange(FindAspects(selectedFactors, selectedAspects, startJD, endJD, conceptionJD, natalJD, nodeType));
 
         moments.Sort((a, b) => a.PrenatalJD.CompareTo(b.PrenatalJD));
         return moments;
     }
 
     private static List<PreNatalMoment> FindEclipses(
-        double startJD, double endJD, double conceptionJD, double natalJD)
+        double startJD, double endJD, double conceptionJD, double natalJD, LunarNodeTypes nodeType)
     {
         var result = new List<PreNatalMoment>();
 
@@ -88,7 +89,7 @@ public static class PreNatalOrchestrator
         {
             var eclJD = SEWrapper.NextSolarEclipse(runJD);
             if (eclJD is null || eclJD.Value > endJD) break;
-            var lon = CalcLon(Factors.Sun, eclJD.Value);
+            var lon = CalcLon(Factors.Sun, eclJD.Value, nodeType);
             result.Add(Make(eclJD.Value, conceptionJD, natalJD, new SolarEclipseKind(), lon, null));
             runJD = eclJD.Value + 1.0;
         }
@@ -98,7 +99,7 @@ public static class PreNatalOrchestrator
         {
             var eclJD = SEWrapper.NextLunarEclipse(runJD);
             if (eclJD is null || eclJD.Value > endJD) break;
-            var lon = CalcLon(Factors.Sun, eclJD.Value);
+            var lon = CalcLon(Factors.Sun, eclJD.Value, nodeType);
             result.Add(Make(eclJD.Value, conceptionJD, natalJD, new LunarEclipseKind(), lon, null));
             runJD = eclJD.Value + 1.0;
         }
@@ -107,16 +108,16 @@ public static class PreNatalOrchestrator
     }
 
     private static List<PreNatalMoment> FindIngresses(
-        Factors[] factors, double startJD, double endJD, double conceptionJD, double natalJD)
+        Factors[] factors, double startJD, double endJD, double conceptionJD, double natalJD, LunarNodeTypes nodeType)
     {
         var result = new List<PreNatalMoment>();
         foreach (var factor in factors)
-            result.AddRange(FindIngressesFor(factor, startJD, endJD, conceptionJD, natalJD));
+            result.AddRange(FindIngressesFor(factor, startJD, endJD, conceptionJD, natalJD, nodeType));
         return result;
     }
 
     private static List<PreNatalMoment> FindIngressesFor(
-        Factors factor, double startJD, double endJD, double conceptionJD, double natalJD)
+        Factors factor, double startJD, double endJD, double conceptionJD, double natalJD, LunarNodeTypes nodeType)
     {
         const double margin = 1e-6;
         var result = new List<PreNatalMoment>();
@@ -136,7 +137,7 @@ public static class PreNatalOrchestrator
             while (curJD < jdB)
             {
                 var nxtJD  = Math.Min(curJD + fineStep, jdB);
-                var nxtLon = CalcLon(factor, nxtJD);
+                var nxtLon = CalcLon(factor, nxtJD, nodeType);
                 if ((int)(curLon / 30.0) != (int)(nxtLon / 30.0))
                     Search(curJD, nxtJD, curLon, nxtLon, fineStep);
                 curJD  = nxtJD;
@@ -145,11 +146,11 @@ public static class PreNatalOrchestrator
         }
 
         var curJD  = startJD;
-        var curLon = CalcLon(factor, curJD);
+        var curLon = CalcLon(factor, curJD, nodeType);
         while (curJD < endJD)
         {
             var nxtJD  = Math.Min(curJD + 1.0, endJD);
-            var nxtLon = CalcLon(factor, nxtJD);
+            var nxtLon = CalcLon(factor, nxtJD, nodeType);
             if ((int)(curLon / 30.0) != (int)(nxtLon / 30.0))
                 Search(curJD, nxtJD, curLon, nxtLon, 1.0);
             curJD  = nxtJD;
@@ -159,26 +160,26 @@ public static class PreNatalOrchestrator
     }
 
     private static List<PreNatalMoment> FindRetroDirectMoments(
-        Factors[] factors, double startJD, double endJD, double conceptionJD, double natalJD)
+        Factors[] factors, double startJD, double endJD, double conceptionJD, double natalJD, LunarNodeTypes nodeType)
     {
         var result = new List<PreNatalMoment>();
         foreach (var factor in factors.Where(f => f != Factors.Sun && f != Factors.Moon))
-            result.AddRange(FindRetroDirectFor(factor, startJD, endJD, conceptionJD, natalJD));
+            result.AddRange(FindRetroDirectFor(factor, startJD, endJD, conceptionJD, natalJD, nodeType));
         return result;
     }
 
     private static List<PreNatalMoment> FindRetroDirectFor(
-        Factors factor, double startJD, double endJD, double conceptionJD, double natalJD)
+        Factors factor, double startJD, double endJD, double conceptionJD, double natalJD, LunarNodeTypes nodeType)
     {
         const double tolerance = 1e-7;
         var result   = new List<PreNatalMoment>();
         var curJD    = startJD;
-        var curSpeed = CalcSpeed(factor, curJD);
+        var curSpeed = CalcSpeed(factor, curJD, nodeType);
 
         while (curJD < endJD)
         {
             var nxtJD    = Math.Min(curJD + 1.0, endJD);
-            var nxtSpeed = CalcSpeed(factor, nxtJD);
+            var nxtSpeed = CalcSpeed(factor, nxtJD, nodeType);
 
             if (curSpeed * nxtSpeed < 0)
             {
@@ -187,12 +188,12 @@ public static class PreNatalOrchestrator
                 while (hi - lo > tolerance)
                 {
                     var mid      = (lo + hi) / 2.0;
-                    var midSpeed = CalcSpeed(factor, mid);
+                    var midSpeed = CalcSpeed(factor, mid, nodeType);
                     if (loSpeed * midSpeed <= 0) { hi = mid; }
                     else { lo = mid; loSpeed = midSpeed; }
                 }
                 var exactJD = (lo + hi) / 2.0;
-                var lon     = CalcLon(factor, exactJD);
+                var lon     = CalcLon(factor, exactJD, nodeType);
                 PreNatalMomentKind kind = curSpeed > 0
                     ? new RetrogradeKind(factor)
                     : new DirectKind(factor);
@@ -207,30 +208,30 @@ public static class PreNatalOrchestrator
 
     private static List<PreNatalMoment> FindAspects(
         Factors[] factors, Aspects[] aspects,
-        double startJD, double endJD, double conceptionJD, double natalJD)
+        double startJD, double endJD, double conceptionJD, double natalJD, LunarNodeTypes nodeType)
     {
         var result = new List<PreNatalMoment>();
         for (var i = 0; i < factors.Length; i++)
         for (var j = i + 1; j < factors.Length; j++)
-            result.AddRange(FindAspectsForPair(factors[i], factors[j], aspects, startJD, endJD, conceptionJD, natalJD));
+            result.AddRange(FindAspectsForPair(factors[i], factors[j], aspects, startJD, endJD, conceptionJD, natalJD, nodeType));
         return result;
     }
 
     private static List<PreNatalMoment> FindAspectsForPair(
         Factors f1, Factors f2, Aspects[] aspects,
-        double startJD, double endJD, double conceptionJD, double natalJD)
+        double startJD, double endJD, double conceptionJD, double natalJD, LunarNodeTypes nodeType)
     {
         var step   = StepSize(f1, f2);
         var result = new List<PreNatalMoment>();
         var curJD  = startJD;
-        var lon1   = CalcLon(f1, curJD);
-        var lon2   = CalcLon(f2, curJD);
+        var lon1   = CalcLon(f1, curJD, nodeType);
+        var lon2   = CalcLon(f2, curJD, nodeType);
 
         while (curJD < endJD)
         {
             var nxtJD  = Math.Min(curJD + step, endJD);
-            var nLon1  = CalcLon(f1, nxtJD);
-            var nLon2  = CalcLon(f2, nxtJD);
+            var nLon1  = CalcLon(f1, nxtJD, nodeType);
+            var nLon2  = CalcLon(f2, nxtJD, nodeType);
 
             foreach (var aspect in aspects)
             {
@@ -238,7 +239,7 @@ public static class PreNatalOrchestrator
                 var dNxt = Dist(nLon1, nLon2, aspect);
                 if (dCur * dNxt < 0 && (Math.Abs(dCur) + Math.Abs(dNxt)) < 90.0)
                     result.AddRange(RefineAspect(f1, f2, aspect, curJD, nxtJD,
-                        lon1, lon2, nLon1, nLon2, conceptionJD, natalJD));
+                        lon1, lon2, nLon1, nLon2, conceptionJD, natalJD, nodeType));
             }
 
             curJD = nxtJD; lon1 = nLon1; lon2 = nLon2;
@@ -250,28 +251,28 @@ public static class PreNatalOrchestrator
         Factors f1, Factors f2, Aspects aspect,
         double jdA, double jdB,
         double lon1A, double lon2A, double lon1B, double lon2B,
-        double conceptionJD, double natalJD)
+        double conceptionJD, double natalJD, LunarNodeTypes nodeType)
     {
         if (jdB - jdA < 1e-7)
             return [Make((jdA + jdB) / 2.0, conceptionJD, natalJD,
                 new AspectKind(aspect, f1, f2), lon1A, lon2A)];
 
         var mid   = (jdA + jdB) / 2.0;
-        var lon1M = CalcLon(f1, mid);
-        var lon2M = CalcLon(f2, mid);
+        var lon1M = CalcLon(f1, mid, nodeType);
+        var lon2M = CalcLon(f2, mid, nodeType);
         var dA    = Dist(lon1A, lon2A, aspect);
         var dM    = Dist(lon1M, lon2M, aspect);
 
         return dA * dM <= 0
-            ? RefineAspect(f1, f2, aspect, jdA, mid, lon1A, lon2A, lon1M, lon2M, conceptionJD, natalJD)
-            : RefineAspect(f1, f2, aspect, mid, jdB, lon1M, lon2M, lon1B, lon2B, conceptionJD, natalJD);
+            ? RefineAspect(f1, f2, aspect, jdA, mid, lon1A, lon2A, lon1M, lon2M, conceptionJD, natalJD, nodeType)
+            : RefineAspect(f1, f2, aspect, mid, jdB, lon1M, lon2M, lon1B, lon2B, conceptionJD, natalJD, nodeType);
     }
 
-    private static double CalcLon(Factors factor, double jd)
-        => SEWrapper.CalculateFactorPosition(jd, factor.SeId(), 2)?.MainPos ?? 0.0;
+    private static double CalcLon(Factors factor, double jd, LunarNodeTypes nodeType)
+        => SEWrapper.CalculateFactorPosition(jd, factor.SeId(nodeType), 2)?.MainPos ?? 0.0;
 
-    private static double CalcSpeed(Factors factor, double jd)
-        => SEWrapper.CalculateFactorPosition(jd, factor.SeId(), 258)?.MainPosSpeed ?? 0.0;
+    private static double CalcSpeed(Factors factor, double jd, LunarNodeTypes nodeType)
+        => SEWrapper.CalculateFactorPosition(jd, factor.SeId(nodeType), 258)?.MainPosSpeed ?? 0.0;
 
     private static double Dist(double lon1, double lon2, Aspects aspect)
     {

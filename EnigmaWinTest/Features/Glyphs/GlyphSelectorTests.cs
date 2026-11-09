@@ -48,10 +48,8 @@ public class GlyphSelectorTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(GlyphSelector.GetGlyphForFactor(Factors.NorthNodeMean), Is.EqualTo("\uE520"));
-            Assert.That(GlyphSelector.GetGlyphForFactor(Factors.NorthNodeTrue), Is.EqualTo("\uE520"));
-            Assert.That(GlyphSelector.GetGlyphForFactor(Factors.SouthNodeMean), Is.EqualTo("\uE521"));
-            Assert.That(GlyphSelector.GetGlyphForFactor(Factors.SouthNodeTrue), Is.EqualTo("\uE521"));
+            Assert.That(GlyphSelector.GetGlyphForFactor(Factors.NorthNode), Is.EqualTo("\uE520"));
+            Assert.That(GlyphSelector.GetGlyphForFactor(Factors.SouthNode), Is.EqualTo("\uE521"));
         }
     }
 

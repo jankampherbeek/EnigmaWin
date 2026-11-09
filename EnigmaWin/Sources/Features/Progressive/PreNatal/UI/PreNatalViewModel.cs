@@ -51,10 +51,12 @@ public partial class PreNatalViewModel : ObservableObject
     public string LabelSelectMoment    => _rosetta.GetText(RbFile.PreNatal, "view.prenatal.results.selectmoment");
 
     public PreNatalViewModel(IChartSession chartSession, IRosetta rosetta,
-        EventsOrchestrator eventsOrchestrator, IHoroscopeRepository horoscopeRepository)
+        EventsOrchestrator eventsOrchestrator, IHoroscopeRepository horoscopeRepository,
+        IConfigContext configContext)
     {
         _rosetta = rosetta;
-        Inner    = new PreNatalInputViewModel(this, chartSession, rosetta, eventsOrchestrator, horoscopeRepository);
+        Inner    = new PreNatalInputViewModel(this, chartSession, rosetta, eventsOrchestrator, horoscopeRepository,
+                                              configContext);
     }
 
     internal void ClearResults()

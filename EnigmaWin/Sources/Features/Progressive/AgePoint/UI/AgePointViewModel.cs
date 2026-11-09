@@ -265,7 +265,8 @@ public partial class AgePointViewModel : ObservableObject
             // Get cusps — try recalculating for the selected house system if possible
             double[] cusps;
             if (_radixHoroscope is not null)
-                cusps = _apOrchestrator.CalculateCusps(_radixChart, _radixHoroscope, SelectedHouseSystem)
+                cusps = _apOrchestrator.CalculateCusps(_radixChart, _radixHoroscope, SelectedHouseSystem,
+                            _configContext.ActiveConfig.CalculationConfig.Ayanamsha)
                         ?? AgePointOrchestrator.CuspsFromChart(_radixChart);
             else
                 cusps = AgePointOrchestrator.CuspsFromChart(_radixChart);

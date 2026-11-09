@@ -125,7 +125,6 @@
 "enum.factor.neptune" = "Neptunus";
 "enum.factor.pluto" = "Pluto";
 "enum.factor.northnode" = "Noordelijke Maanknoop";
-"enum.factor.truenode" = "Ware Noordelijke Maanknoop";
 "enum.factor.chiron" = "Chiron";
 "enum.factor.persephoneram" = "Persephone (Ram)";
 "enum.factor.hermesram" = "Hermes (Ram)";
@@ -169,8 +168,6 @@
 "enum.factor.dragon" = "Draak";
 "enum.factor.beast" = "Beest";
 "enum.factor.southnode" = "Zuidelijke Maanknoop";
-"enum.factor.southnodemean" = "Zuidelijke Maanknoop (gemiddeld)";
-"enum.factor.southnodetrue" = "Zuidelijke Maanknoop (waar)";
 "enum.factor.blacksun" = "Zwarte Zon";
 "enum.factor.diamond" = "Diamant";
 "enum.factor.ascendant" = "Ascendant";

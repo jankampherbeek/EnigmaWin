@@ -155,7 +155,7 @@ public class SpeedOrchestratorTests
     [Test]
     public void TestNoAverageSpeedPositiveReturnsDirect()
     {
-        var result = SpeedOrchestrator.Determine(0.05, Factors.NorthNodeMean, Config());
+        var result = SpeedOrchestrator.Determine(0.05, Factors.NorthNode, Config());
         Assert.That(result, Is.EqualTo(SpeedType.Direct));
     }
 
@@ -163,7 +163,7 @@ public class SpeedOrchestratorTests
     [Test]
     public void TestNoAverageSpeedNegativeReturnsRetrograde()
     {
-        var result = SpeedOrchestrator.Determine(-0.05, Factors.NorthNodeMean, Config());
+        var result = SpeedOrchestrator.Determine(-0.05, Factors.NorthNode, Config());
         Assert.That(result, Is.EqualTo(SpeedType.Retrograde));
     }
 
@@ -171,7 +171,7 @@ public class SpeedOrchestratorTests
     [Test]
     public void TestNoAverageSpeedZeroReturnsDirect()
     {
-        var result = SpeedOrchestrator.Determine(0.0, Factors.NorthNodeMean, Config());
+        var result = SpeedOrchestrator.Determine(0.0, Factors.NorthNode, Config());
         Assert.That(result, Is.EqualTo(SpeedType.Direct));
     }
 

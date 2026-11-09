@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
@@ -93,16 +94,33 @@ public partial class App : Application
         var rosetta = Services.GetRequiredService<IRosetta>();
         rosetta.SetLanguage(language);
 
-        var chartSession = Services.GetRequiredService<IChartSession>();
-        StartupChartBuilder.Build(chartSession, configContext, rosetta);
-
         Exit += (_, _) => SEWrapper.CloseEphemeris();
 
+        var mainWindowViewModel = Services.GetRequiredService<MainWindowViewModel>();
         var mainWindow = new MainWindow
         {
-            DataContext = Services.GetRequiredService<MainWindowViewModel>()
+            DataContext = mainWindowViewModel
         };
         mainWindow.Show();
+
+        // The location lookup can take a while (up to the timeout in LocationService), so the startup chart
+        // is added after the window is shown instead of blocking startup.
+        _ = AddStartupChartAsync(mainWindowViewModel, configContext, rosetta);
+    }
+
+    private async Task AddStartupChartAsync(MainWindowViewModel mainWindowViewModel, IConfigContext configContext, IRosetta rosetta)
+    {
+        try
+        {
+            var builder = Services.GetRequiredService<StartupChartBuilder>();
+            var chartSession = Services.GetRequiredService<IChartSession>();
+            if (await builder.AddIfNeededAsync(chartSession, configContext, rosetta))
+                mainWindowViewModel.OnStartupChartAdded();
+        }
+        catch (Exception ex)
+        {
+            Serilog.Log.Error(ex, "Startup chart: could not calculate the chart for the current moment");
+        }
     }
 
     private static readonly HashSet<string> SupportedLanguages = ["en", "nl", "de", "fr"];
@@ -148,6 +166,8 @@ public partial class App : Application
         services.AddSingleton<IChartSession, ChartSession>();
         services.AddSingleton<IConfigContext, ConfigContext>();
         services.AddSingleton<MainWindowViewModel>();
+        services.AddSingleton<ILocationProvider, LocationService>();
+        services.AddSingleton<StartupChartBuilder>(sp => new StartupChartBuilder(sp.GetRequiredService<ILocationProvider>()));
 
         services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
         services.AddSingleton<DatabaseInitializer>();

@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Dapper;
 using EnigmaWin.Sources.Data.Db;
+using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.FixStars;
 
@@ -166,11 +167,27 @@ public sealed class UserConfigurationRepository(IDbConnectionFactory factory) : 
     /// was introduced — otherwise the deserialized <see cref="Features.Config.ProgressiveCalendarConfig"/>
     /// would have null factor/aspect lists (missing JSON properties fall back to default(T) for a
     /// record's constructor parameters), which would throw once the UI reads them.
+    /// Factors that no longer exist (such as the former separate true lunar nodes) are removed.
     /// </summary>
     private static Features.Config.ProgressionsConfig MergeProgressionsConfig(Features.Config.ProgressionsConfig saved)
     {
-        if (saved.ProgressiveCalendar.TransitFactors is not null) return saved;
-        return saved with { ProgressiveCalendar = Features.Config.ProgressiveCalendarConfig.Default };
+        if (saved.ProgressiveCalendar.TransitFactors is null)
+            return saved with { ProgressiveCalendar = Features.Config.ProgressiveCalendarConfig.Default };
+
+        static IReadOnlyList<Factors> Known(IReadOnlyList<Factors>? factors) =>
+            (factors ?? []).Where(Enum.IsDefined).ToList();
+
+        var cal = saved.ProgressiveCalendar;
+        return saved with
+        {
+            ProgressiveCalendar = cal with
+            {
+                TransitFactors            = Known(cal.TransitFactors),
+                SecondaryDirectionFactors = Known(cal.SecondaryDirectionFactors),
+                SymbolicDirectionFactors  = Known(cal.SymbolicDirectionFactors),
+                RadixFactors              = Known(cal.RadixFactors)
+            }
+        };
     }
 
     /// <summary>

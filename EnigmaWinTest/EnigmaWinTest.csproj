@@ -36,6 +36,10 @@
         <Content Include="..\EnigmaWin\Resources\enigma.db">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
+        <!-- Reference charts, shared with the Apple project (EnigmaAplTests/Fixtures) -->
+        <Content Include="Fixtures\ReferenceCharts.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
     </ItemGroup>
 
 </Project>

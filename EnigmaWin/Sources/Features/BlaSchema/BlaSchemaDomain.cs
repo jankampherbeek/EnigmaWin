@@ -127,8 +127,8 @@ public static class BlaSchemaDomain
         {
             Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus, Factors.Mars,
             Factors.Jupiter, Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto,
-            useTrueNode ? Factors.NorthNodeTrue : Factors.NorthNodeMean,
-            useTrueNode ? Factors.SouthNodeTrue : Factors.SouthNodeMean,
+            Factors.NorthNode,
+            Factors.SouthNode,
             Factors.PersephoneCarteret, Factors.VulcanusCarteret,
             Factors.ApogeeMean, correctionType.ApogeeFactor(),
             Factors.BlackSun, Factors.Diamond,

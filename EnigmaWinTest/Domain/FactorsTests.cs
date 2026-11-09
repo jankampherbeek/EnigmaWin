@@ -47,8 +47,7 @@ public class FactorsTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(Factors.NorthNodeMean.CalculationType(), Is.EqualTo(CalculationTypes.CommonSe));
-            Assert.That(Factors.NorthNodeTrue.CalculationType(), Is.EqualTo(CalculationTypes.CommonSe));
+            Assert.That(Factors.NorthNode.CalculationType(), Is.EqualTo(CalculationTypes.CommonSe));
             Assert.That(Factors.ApogeeMean.CalculationType(), Is.EqualTo(CalculationTypes.CommonSe));
             Assert.That(Factors.ApogeeKoch.CalculationType(), Is.EqualTo(CalculationTypes.CommonSe));
             Assert.That(Factors.ApogeeDuval.CalculationType(), Is.EqualTo(CalculationTypes.CommonFormulaLongitude));
@@ -139,8 +138,7 @@ public class FactorsTests
             Assert.That(Factors.PriapusInterpolated.CalculationType(), Is.EqualTo(CalculationTypes.CommonFormulaFull));
             Assert.That(Factors.Dragon.CalculationType(), Is.EqualTo(CalculationTypes.CommonFormulaFull));
             Assert.That(Factors.Beast.CalculationType(), Is.EqualTo(CalculationTypes.CommonFormulaFull));
-            Assert.That(Factors.SouthNodeMean.CalculationType(), Is.EqualTo(CalculationTypes.CommonFormulaFull));
-            Assert.That(Factors.SouthNodeTrue.CalculationType(), Is.EqualTo(CalculationTypes.CommonFormulaFull));
+            Assert.That(Factors.SouthNode.CalculationType(), Is.EqualTo(CalculationTypes.CommonFormulaFull));
         }
     }
 
@@ -205,8 +203,7 @@ public class FactorsTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(Factors.NorthNodeMean.SeId(), Is.EqualTo(10));
-            Assert.That(Factors.NorthNodeTrue.SeId(), Is.EqualTo(11));
+            Assert.That(Factors.NorthNode.SeId(), Is.EqualTo(10));
             Assert.That(Factors.ApogeeMean.SeId(), Is.EqualTo(12));
             Assert.That(Factors.ApogeeKoch.SeId(), Is.EqualTo(13));
             Assert.That(Factors.ApogeeDuval.SeId(), Is.EqualTo(603));
@@ -297,8 +294,7 @@ public class FactorsTests
             Assert.That(Factors.PriapusDuval.SeId(), Is.EqualTo(605));
             Assert.That(Factors.Dragon.SeId(), Is.EqualTo(503));
             Assert.That(Factors.Beast.SeId(), Is.EqualTo(504));
-            Assert.That(Factors.SouthNodeMean.SeId(), Is.EqualTo(505));
-            Assert.That(Factors.SouthNodeTrue.SeId(), Is.EqualTo(506));
+            Assert.That(Factors.SouthNode.SeId(), Is.EqualTo(505));
         }
     }
 
@@ -361,10 +357,8 @@ public class FactorsTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(Factors.NorthNodeMean.LocalizedName(), Is.EqualTo("enum.factor.northnode"));
-            Assert.That(Factors.NorthNodeTrue.LocalizedName(), Is.EqualTo("enum.factor.truenode"));
-            Assert.That(Factors.SouthNodeMean.LocalizedName(), Is.EqualTo("enum.factor.southnodemean"));
-            Assert.That(Factors.SouthNodeTrue.LocalizedName(), Is.EqualTo("enum.factor.southnodetrue"));
+            Assert.That(Factors.NorthNode.LocalizedName(), Is.EqualTo("enum.factor.northnode"));
+            Assert.That(Factors.SouthNode.LocalizedName(), Is.EqualTo("enum.factor.southnode"));
         }
     }
 
@@ -544,7 +538,7 @@ public class FactorsTests
         {
             Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus, Factors.Earth, Factors.Mars,
             Factors.Jupiter, Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto,
-            Factors.NorthNodeMean, Factors.NorthNodeTrue, Factors.ApogeeMean, Factors.ApogeeKoch,
+            Factors.NorthNode, Factors.ApogeeMean, Factors.ApogeeKoch,
             Factors.Chiron, Factors.Pholus, Factors.Ceres, Factors.Pallas, Factors.Juno, Factors.Vesta,
             Factors.ApogeeInterpolated, Factors.CupidoUra, Factors.HadesUra,
             Factors.ZeusUra, Factors.KronosUra, Factors.ApollonUra, Factors.AdmetosUra,

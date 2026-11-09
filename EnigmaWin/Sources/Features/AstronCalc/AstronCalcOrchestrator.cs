@@ -18,7 +18,7 @@ public static class AstronCalcOrchestrator
     public static readonly IReadOnlySet<Factors> GeocentricOnlyFactors = new HashSet<Factors>
     {
         Factors.Sun, Factors.Moon,
-        Factors.NorthNodeMean, Factors.NorthNodeTrue, Factors.SouthNodeMean, Factors.SouthNodeTrue,
+        Factors.NorthNode, Factors.SouthNode,
         Factors.ApogeeMean, Factors.ApogeeKoch, Factors.ApogeeInterpolated, Factors.ApogeeDuval,
         Factors.PersephoneCarteret, Factors.VulcanusCarteret,
         Factors.Priapus, Factors.PriapusKoch, Factors.PriapusDuval, Factors.PriapusInterpolated,
@@ -84,6 +84,11 @@ public static class AstronCalcOrchestrator
 
         // Skip factors that have no meaningful position for the observer position
         var notApplicable = NotApplicableFactors(request.ConfigData.ObserverPosition);
+        // Reported to the user for heliocentric charts only: Earth is skipped in every geocentric chart
+        // where it is selected, which is expected and needs no message.
+        List<Factors> skippedFactors = request.ConfigData.ObserverPosition == ObserverPositions.Heliocentric
+            ? request.FactorsToUse.Where(notApplicable.Contains).Distinct().ToList()
+            : [];
 
         // Group factors by calculation type
         var factorsByType = request.FactorsToUse
@@ -434,7 +439,8 @@ public static class AstronCalcOrchestrator
             siderealTime,
             julianDay,
             obliquity,
-            omittedFactors.Count > 0 ? omittedFactors : null
+            omittedFactors.Count > 0 ? omittedFactors : null,
+            skippedFactors.Count > 0 ? skippedFactors : null
         );
     }
 
@@ -490,7 +496,7 @@ public static class AstronCalcOrchestrator
                     ? CoordinateSystems.Equatorial
                     : CoordinateSystems.Ecliptical;
                 var flags = SEFlags.DefineFlags(request.ConfigData, coordSystem);
-                var pos = SEWrapper.CalculateFactorPosition(julianDay, factor.SeId(), flags);
+                var pos = SEWrapper.CalculateFactorPosition(julianDay, factor.SeId(request.ConfigData.LunarNodeType), flags);
                 return pos is null
                     ? (julianDay, 0.0)
                     : (julianDay, ExtractCoordinate(coordinate, pos));

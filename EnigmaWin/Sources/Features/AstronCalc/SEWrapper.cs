@@ -230,11 +230,19 @@ public class SEWrapper
     
     
     
+    /// <summary>SEFLG_SIDEREAL.</summary>
+    public const int SeFlagSidereal = 64 * 1024;
+
+    /// <summary>Swiss Ephemeris id of Porphyry, used when the requested house system cannot be calculated.</summary>
+    public const char PorphyryId = 'O';
+
     /// <summary>
     /// Retrieve positions for house cusps and other mundane points.
+    /// Some house systems (Placidus, Koch, Gauquelin, Sunshine) cannot be calculated within the polar circles;
+    /// Porphyry is then used instead. Use <see cref="CalculateHouseResult"/> to find out whether that happened.
     /// </summary>
     /// <param name="jdUt">Julian Day for UT.</param>
-    /// <param name="flags">0 for tropical, 0 or SEFLG_SIDEREAL for sidereal (logical or).</param>
+    /// <param name="flags">0 for tropical, SEFLG_SIDEREAL for sidereal; for sidereal the ayanamsha must have been set with SetAyanamsha.</param>
     /// <param name="geoLat">Geographic latitude.</param>
     /// <param name="geoLon">Geographic longitude.</param>
     /// <param name="houseSystem">Indication for the house system within the Swiss Ephemeris.</param>
@@ -246,21 +254,41 @@ public class SEWrapper
     /// </returns>
     public double[][] CalculateHouses(double jdUt, int flags, double geoLat, double geoLon, char houseSystem)
     {
-        var nrOfCusps = houseSystem == 'G' ? 37 : 13;
-        var cusps = new double[nrOfCusps];
-        var mundanePoints = new double[10];
+        var result = CalculateHouseResult(jdUt, flags, geoLat, geoLon, houseSystem);
+        return [result.Cusps, result.Ascmc];
+    }
 
-        var result = ext_swe_houses_ex(jdUt, flags, geoLat, geoLon, houseSystem, cusps, mundanePoints);
-        if (result < 0)
+    /// <summary>
+    /// Same as <see cref="CalculateHouses"/>, but also tells which house system was actually used.
+    /// When the requested system cannot be calculated for this latitude, Porphyry is used and
+    /// <see cref="HouseCalculationResult.PorphyryFallback"/> is true. Ascendant and MC are always calculated.
+    /// </summary>
+    /// <exception cref="Exception">When even Porphyry cannot be calculated.</exception>
+    public HouseCalculationResult CalculateHouseResult(double jdUt, int flags, double geoLat, double geoLon, char houseSystem)
+    {
+        var (code, cusps, ascmc) = HousesEx(jdUt, flags, geoLat, geoLon, houseSystem);
+        if (code >= 0)
+            return new HouseCalculationResult(cusps, ascmc, houseSystem, false);
+
+        if (houseSystem != PorphyryId)
         {
-            // TODO create correct exception
-            var paramsSummary =
-                $"jdUt: {jdUt}, flags: {flags}, geoLat: {geoLat}, geoLon: {geoLon}, houseSystem: {houseSystem}.";
-            Serilog.Log.Error("CalculateHouses in SEWrapper returned a negative result {Result} with parameters {Params}", result, paramsSummary);
-            throw new Exception($"{result}/SePosHousesFacade.PosHousesFromSe/{paramsSummary}");
+            Log.Information("House system {HouseSystem} cannot be calculated for latitude {Latitude}, using Porphyry", houseSystem, geoLat);
+            var (fallbackCode, fallbackCusps, fallbackAscmc) = HousesEx(jdUt, flags, geoLat, geoLon, PorphyryId);
+            if (fallbackCode >= 0)
+                return new HouseCalculationResult(fallbackCusps, fallbackAscmc, PorphyryId, true);
+            code = fallbackCode;
         }
-        double[][] positions = [cusps, mundanePoints];
-        return positions;
+        var paramsSummary = $"jdUt: {jdUt}, flags: {flags}, geoLat: {geoLat}, geoLon: {geoLon}, houseSystem: {houseSystem}.";
+        Log.Error("CalculateHouses in SEWrapper returned a negative result {Result} with parameters {Params}", code, paramsSummary);
+        throw new Exception($"{code}/SEWrapper.CalculateHouses/{paramsSummary}");
+    }
+
+    private static (int Code, double[] Cusps, double[] Ascmc) HousesEx(double jdUt, int flags, double geoLat, double geoLon, char houseSystem)
+    {
+        var cusps = new double[houseSystem == 'G' ? 37 : 13];
+        var mundanePoints = new double[10];
+        var code = ext_swe_houses_ex(jdUt, flags, geoLat, geoLon, houseSystem, cusps, mundanePoints);
+        return (code, cusps, mundanePoints);
     }
     
     [DllImport("swedll64.dll", CharSet = CharSet.Ansi, EntryPoint = "swe_houses_ex")]
@@ -279,20 +307,37 @@ public class SEWrapper
     /// <returns>Same layout as <see cref="CalculateHouses"/>.</returns>
     public double[][] CalculateHousesArmc(double armc, double geoLat, double obliquity, char houseSystem)
     {
-        var nrOfCusps = houseSystem == 'G' ? 37 : 13;
-        var cusps = new double[nrOfCusps];
-        var mundanePoints = new double[10];
+        var result = CalculateHouseResultArmc(armc, geoLat, obliquity, houseSystem);
+        return [result.Cusps, result.Ascmc];
+    }
 
-        var result = ext_swe_houses_armc(armc, geoLat, obliquity, houseSystem, cusps, mundanePoints);
-        if (result < 0)
+    /// <summary>Same as <see cref="CalculateHousesArmc"/>, but also tells whether Porphyry was used because the
+    /// requested house system cannot be calculated for this latitude (polar regions). Longitudes are tropical.</summary>
+    public HouseCalculationResult CalculateHouseResultArmc(double armc, double geoLat, double obliquity, char houseSystem)
+    {
+        var (code, cusps, ascmc) = HousesArmc(armc, geoLat, obliquity, houseSystem);
+        if (code >= 0)
+            return new HouseCalculationResult(cusps, ascmc, houseSystem, false);
+
+        if (houseSystem != PorphyryId)
         {
-            var paramsSummary =
-                $"armc: {armc}, geoLat: {geoLat}, obliquity: {obliquity}, houseSystem: {houseSystem}.";
-            Serilog.Log.Error("CalculateHousesArmc in SEWrapper returned a negative result {Result} with parameters {Params}", result, paramsSummary);
-            throw new Exception($"{result}/SEWrapper.CalculateHousesArmc/{paramsSummary}");
+            Log.Information("House system {HouseSystem} cannot be calculated from ARMC for latitude {Latitude}, using Porphyry", houseSystem, geoLat);
+            var (fallbackCode, fallbackCusps, fallbackAscmc) = HousesArmc(armc, geoLat, obliquity, PorphyryId);
+            if (fallbackCode >= 0)
+                return new HouseCalculationResult(fallbackCusps, fallbackAscmc, PorphyryId, true);
+            code = fallbackCode;
         }
-        double[][] positions = [cusps, mundanePoints];
-        return positions;
+        var paramsSummary = $"armc: {armc}, geoLat: {geoLat}, obliquity: {obliquity}, houseSystem: {houseSystem}.";
+        Log.Error("CalculateHousesArmc in SEWrapper returned a negative result {Result} with parameters {Params}", code, paramsSummary);
+        throw new Exception($"{code}/SEWrapper.CalculateHousesArmc/{paramsSummary}");
+    }
+
+    private static (int Code, double[] Cusps, double[] Ascmc) HousesArmc(double armc, double geoLat, double obliquity, char houseSystem)
+    {
+        var cusps = new double[houseSystem == 'G' ? 37 : 13];
+        var mundanePoints = new double[10];
+        var code = ext_swe_houses_armc(armc, geoLat, obliquity, houseSystem, cusps, mundanePoints);
+        return (code, cusps, mundanePoints);
     }
 
     [DllImport("swedll64.dll", CharSet = CharSet.Ansi, EntryPoint = "swe_houses_armc")]

@@ -71,7 +71,7 @@
 "view.configedit.calc.homelocation.minutes"  = "'";
 "view.configedit.calc.homelocation.seconds"  = "\"";
 "view.configedit.calc.homelocation.direction"= "Dir";
-"view.configedit.calc.homelocation.footer"   = "Utilisé pour le thème de démarrage.";
+"view.configedit.calc.homelocation.footer"   = "Utilisé pour le thème de démarrage lorsque la position actuelle n'est pas disponible.";
 
 // Aide
 "view.configedit.help.title"   = "Aide";

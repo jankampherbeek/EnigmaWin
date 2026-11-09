@@ -114,9 +114,9 @@ public partial class RadixInputScreen : UserControl
     {
         if (_vm is null) return;
 
-        var hasOmissions = await _vm.CalculateAsync();
+        var hasWarnings = await _vm.CalculateAsync();
 
-        if (!hasOmissions)
+        if (!hasWarnings)
         {
             _vm.NavigateToResult();
             return;
@@ -124,7 +124,7 @@ public partial class RadixInputScreen : UserControl
 
         var result = MessageBox.Show(
             Window.GetWindow(this),
-            _vm.OmittedFactorsWarning,
+            _vm.ChartWarnings,
             _vm.LabelOmittedWarningTitle,
             MessageBoxButton.OKCancel,
             MessageBoxImage.Warning);

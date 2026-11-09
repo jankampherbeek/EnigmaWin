@@ -17,6 +17,6 @@ public readonly record struct TransitsConfig(IReadOnlyList<Factors> Factors, dou
         Domain.Factors.Sun, Domain.Factors.Moon, Domain.Factors.Mercury, Domain.Factors.Venus,
         Domain.Factors.Mars, Domain.Factors.Jupiter, Domain.Factors.Saturn,
         Domain.Factors.Uranus, Domain.Factors.Neptune, Domain.Factors.Pluto,
-        Domain.Factors.Chiron, Domain.Factors.NorthNodeMean
+        Domain.Factors.Chiron, Domain.Factors.NorthNode
     ];
 }

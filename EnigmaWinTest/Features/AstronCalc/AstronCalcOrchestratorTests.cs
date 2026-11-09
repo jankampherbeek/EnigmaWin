@@ -18,10 +18,11 @@ public class AstronCalcOrchestratorTests
     private const double JulianDay = 2455197.5;
     private const double GeoLat    = 52.21805555555556;
     private const double GeoLon    = 6.895555555555555;
-    private const int    HouseSystemId = 82;   // Regiomontanus
+    // The configuration and the request use the same house system: 'R' (82) is the Swiss Ephemeris id of Regiomontanus.
+    private static readonly int HouseSystemId = HouseSystems.Regiomontanus.SeId();
 
     private static CalculationConfig TestConfig => new(
-        HouseSystems.NoHouses,
+        HouseSystems.Regiomontanus,
         Ayanamshas.Tropical,
         ObserverPositions.Geocentric,
         ProjectionTypes.TwoDimensional,
@@ -241,12 +242,12 @@ public class AstronCalcOrchestratorTests
     {
         if (!SeAvailable()) Assert.Ignore("Swiss Ephemeris DLL not available.");
 
-        var request = MakeRequest([Factors.SouthNodeMean]);
+        var request = MakeRequest([Factors.SouthNode]);
         var (_, longitude) = AstronCalcOrchestrator.PerformSingleCoordinateCalculation(
             request, Coordinates.Longitude);
 
         var full = AstronCalcOrchestrator.PerformCalculation(request);
-        var expected = full.Coordinates.TryGetValue(Factors.SouthNodeMean, out var pos) &&
+        var expected = full.Coordinates.TryGetValue(Factors.SouthNode, out var pos) &&
                        pos.Ecliptical.Length > 0
             ? pos.Ecliptical[0].MainPos
             : 0.0;
@@ -260,12 +261,12 @@ public class AstronCalcOrchestratorTests
     {
         if (!SeAvailable()) Assert.Ignore("Swiss Ephemeris DLL not available.");
 
-        var request = MakeRequest([Factors.SouthNodeMean]);
+        var request = MakeRequest([Factors.SouthNode]);
         var (_, ra) = AstronCalcOrchestrator.PerformSingleCoordinateCalculation(
             request, Coordinates.RightAscension);
 
         var full = AstronCalcOrchestrator.PerformCalculation(request);
-        var expected = full.Coordinates.TryGetValue(Factors.SouthNodeMean, out var pos) &&
+        var expected = full.Coordinates.TryGetValue(Factors.SouthNode, out var pos) &&
                        pos.Equatorial.Length > 0
             ? pos.Equatorial[0].MainPos
             : 0.0;
@@ -371,8 +372,8 @@ public class AstronCalcOrchestratorTests
     {
         if (!SeAvailable()) Assert.Ignore("Swiss Ephemeris DLL not available.");
 
-        var chart = AstronCalcOrchestrator.PerformCalculation(MakeRequest([Factors.NorthNodeMean, Factors.BlackSun]));
-        Assert.That(chart.Coordinates.ContainsKey(Factors.NorthNodeMean), Is.True);
+        var chart = AstronCalcOrchestrator.PerformCalculation(MakeRequest([Factors.NorthNode, Factors.BlackSun]));
+        Assert.That(chart.Coordinates.ContainsKey(Factors.NorthNode), Is.True);
         Assert.That(chart.Coordinates.ContainsKey(Factors.BlackSun), Is.True);
     }
 
@@ -414,7 +415,7 @@ public class AstronCalcOrchestratorTests
     {
         if (!SeAvailable()) Assert.Ignore("Swiss Ephemeris DLL not available.");
 
-        foreach (var factor in new[] { Factors.NorthNodeMean, Factors.Sun, Factors.Moon })
+        foreach (var factor in new[] { Factors.NorthNode, Factors.Sun, Factors.Moon })
         {
             var (_, position) = AstronCalcOrchestrator.PerformSingleCoordinateCalculation(
                 MakeHelioRequest([factor]), Coordinates.Longitude);

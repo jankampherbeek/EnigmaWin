@@ -125,7 +125,6 @@
 "enum.factor.neptune" = "Neptune";
 "enum.factor.pluto" = "Pluto";
 "enum.factor.northnode" = "Nœud Nord Lunaire";
-"enum.factor.truenode" = "Nœud Nord Lunaire vrai";
 "enum.factor.chiron" = "Chiron";
 "enum.factor.persephoneram" = "Perséphone (Ram)";
 "enum.factor.hermesram" = "Hermès (Ram)";
@@ -169,8 +168,6 @@
 "enum.factor.dragon" = "Dragon";
 "enum.factor.beast" = "Bête";
 "enum.factor.southnode" = "Nœud Sud Lunaire";
-"enum.factor.southnodemean" = "Nœud Sud Lunaire (moyen)";
-"enum.factor.southnodetrue" = "Nœud Sud Lunaire (vrai)";
 "enum.factor.blacksun" = "Soleil Noir";
 "enum.factor.diamond" = "Diamant";
 "enum.factor.ascendant" = "Ascendant";

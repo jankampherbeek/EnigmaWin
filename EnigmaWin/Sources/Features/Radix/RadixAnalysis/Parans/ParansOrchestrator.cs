@@ -32,11 +32,13 @@ public static class ParansOrchestrator
         var activeStars   = ActiveStarsFromConfig(fixStarConfig);
 
         var factorTimes = activeFactors
-            .Select(f => CalcParanTimes(ParanBodyKind.Factor, f, null, searchFrom, geoLon, geoLat, height))
+            .Select(f => CalcParanTimes(ParanBodyKind.Factor, f, null, searchFrom, geoLon, geoLat, height,
+                                        calculationConfig.LunarNodeType))
             .ToList();
 
         var starTimes = activeStars
-            .Select(s => CalcParanTimes(ParanBodyKind.Star, null, s, searchFrom, geoLon, geoLat, height))
+            .Select(s => CalcParanTimes(ParanBodyKind.Star, null, s, searchFrom, geoLon, geoLat, height,
+                                        calculationConfig.LunarNodeType))
             .ToList();
 
         var allTimes = factorTimes.Concat(starTimes).ToList();
@@ -76,9 +78,9 @@ public static class ParansOrchestrator
 
     private static ParanTimesForBody CalcParanTimes(
         ParanBodyKind kind, Factors? factor, StarDefinitions? star,
-        double searchFrom, double geoLon, double geoLat, double height)
+        double searchFrom, double geoLon, double geoLat, double height, LunarNodeTypes lunarNodeType)
     {
-        int    ipl      = kind == ParanBodyKind.Factor ? (factor?.SeId() ?? 0) : 0;
+        int    ipl      = kind == ParanBodyKind.Factor ? (factor?.SeId(lunarNodeType) ?? 0) : 0;
         string starName = kind == ParanBodyKind.Star && star != null
             ? "," + star.AstronomicalName
             : string.Empty;

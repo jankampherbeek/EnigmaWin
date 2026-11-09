@@ -15,6 +15,6 @@ public readonly record struct SecondaryDirectionsConfig(IReadOnlyList<Factors> F
     public static IReadOnlyList<Factors> DefaultFactors =>
     [
         Domain.Factors.Sun, Domain.Factors.Moon, Domain.Factors.Mercury, Domain.Factors.Venus,
-        Domain.Factors.Mars, Domain.Factors.Jupiter, Domain.Factors.Saturn, Domain.Factors.NorthNodeMean
+        Domain.Factors.Mars, Domain.Factors.Jupiter, Domain.Factors.Saturn, Domain.Factors.NorthNode
     ];
 }
