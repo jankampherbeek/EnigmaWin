@@ -119,9 +119,7 @@
 "view.configedit.prog.solar.location" = "Ort";
 
 // Orb-Editor
-"view.configedit.orb.section.system"  = "Orb-System";
 "view.configedit.orb.section.values"  = "Orb-Werte";
-"view.configedit.orb.system"          = "System";
 "view.configedit.orb.aspectbase"      = "Basis-Orb Aspekte";
 "view.configedit.orb.midpoint360"     = "Orb Midpunkte 360°";
 "view.configedit.orb.midpoint90"      = "Orb Midpunkte 90°";
@@ -171,7 +169,6 @@
 
 "view.configedit.orb.help.tooltip"    = "Hilfe zu Orben";
 "view.configedit.orb.help.groupbox"   = "Orben";
-"view.configedit.orb.help.line1"      = "Wähle das Orb-System für die Berechnung effektiver Orben.";
 "view.configedit.orb.help.line2"      = "Der Basis-Orb für Aspekte ist der Ausgangspunkt für die Berechnung.";
 "view.configedit.orb.help.line3"      = "Die Orb-Werte für Midpunkte, Harmoniken und Parallelen gelten als feste Werte.";
 

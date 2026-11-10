@@ -263,9 +263,6 @@
 "enum.drawingtype.dial90"     = "Middelpunten schijf 90°";
 "enum.drawingtype.dial45"     = "Middelpunten schijf 45°";
 // Orb systems
-"enum.orbsystem.procentual"   = "Proportioneel";
-"enum.orbsystem.fixed"        = "Vast";
-"enum.orbsystem.harmonicbased"= "Harmonisch";
 // Primaire directies methoden
 "enum.primarymethod.placidus"      = "Placidus";
 "enum.primarymethod.regiomontanus" = "Regiomontanus";

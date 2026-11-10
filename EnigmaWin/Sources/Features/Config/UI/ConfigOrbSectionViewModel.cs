@@ -22,11 +22,6 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
     private readonly IConfigContext               _configContext;
     private readonly IRosetta                     _rosetta;
 
-    // ── Picker ───────────────────────────────────────────────────────────────
-
-    public IReadOnlyList<string> OrbSystemNames { get; }
-
-    private int _origOrbSystemIndex;
     private int _origAspectDeg,              _origAspectMin;
     private int _origMidpoint360Deg,         _origMidpoint360Min;
     private int _origMidpoint90Deg,          _origMidpoint90Min;
@@ -34,9 +29,6 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
     private int _origHarmonicDeg,            _origHarmonicMin;
     private int _origParallelDeg,            _origParallelMin;
     private int _origDeclinationMidpointDeg, _origDeclinationMidpointMin;
-
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private int _selectedOrbSystemIndex;
 
     // decimal? so NumericUpDown compiled binding works
     [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
@@ -75,7 +67,6 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
     private decimal? _declinationMidpointMin;
 
     public bool IsDirty =>
-        SelectedOrbSystemIndex       != _origOrbSystemIndex          ||
         (int)(AspectBaseDeg  ?? 0)   != _origAspectDeg               ||
         (int)(AspectBaseMin  ?? 0)   != _origAspectMin               ||
         (int)(Midpoint360Deg ?? 0)   != _origMidpoint360Deg          ||
@@ -97,9 +88,7 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
     public string LabelBackToOverview   => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.backtoverview");
     public string LabelSave             => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.save");
     public string LabelCancel           => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
-    public string LabelSectionSystem    => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.section.system");
     public string LabelSectionValues    => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.section.values");
-    public string LabelOrbSystem        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.system");
     public string LabelAspectBase       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.aspectbase");
     public string LabelMidpoint360      => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.midpoint360");
     public string LabelMidpoint90       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.midpoint90");
@@ -110,7 +99,6 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
     public string LabelHelpTooltip      => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.help.tooltip");
     public string LabelHelpTitle        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.help.groupbox");
     public string LabelHelpClose        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.help.close");
-    public string LabelHelpLine1        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.help.line1");
     public string LabelHelpLine2        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.help.line2");
     public string LabelHelpLine3        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.help.line3");
 
@@ -127,13 +115,7 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
         _configContext = configContext;
         _rosetta       = rosetta;
 
-        OrbSystemNames = Enum.GetValues<OrbSystems>()
-            .Select(s => rosetta.GetText(RbFile.Localizable, s.LocalizedName()))
-            .ToList();
-
         var orb     = configContext.EditingConfig?.OrbConfig ?? OrbConfig.Default;
-        var orbVals = Enum.GetValues<OrbSystems>();
-        _selectedOrbSystemIndex = Math.Max(0, Array.IndexOf(orbVals, orb.OrbSystem));
 
         var (ad,   am)  = ToSexagesimal(orb.AspectBaseOrb);
         var (m3d,  m3m) = ToSexagesimal(orb.Midpoint360DialOrb);
@@ -167,7 +149,6 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
         if (config is null) return;
 
         config.OrbConfig = new OrbConfig(
-            Enum.GetValues<OrbSystems>()[SelectedOrbSystemIndex],
             FromSexagesimal(AspectBaseDeg,           AspectBaseMin),
             FromSexagesimal(Midpoint360Deg,          Midpoint360Min),
             FromSexagesimal(Midpoint90Deg,           Midpoint90Min),
@@ -185,7 +166,6 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
 
     internal void Revert()
     {
-        SelectedOrbSystemIndex = _origOrbSystemIndex;
         AspectBaseDeg  = _origAspectDeg;      AspectBaseMin  = _origAspectMin;
         Midpoint360Deg = _origMidpoint360Deg; Midpoint360Min = _origMidpoint360Min;
         Midpoint90Deg  = _origMidpoint90Deg;  Midpoint90Min  = _origMidpoint90Min;
@@ -207,7 +187,6 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
 
     private void SaveOriginals()
     {
-        _origOrbSystemIndex  = SelectedOrbSystemIndex;
         _origAspectDeg       = (int)(AspectBaseDeg  ?? 0); _origAspectMin       = (int)(AspectBaseMin  ?? 0);
         _origMidpoint360Deg  = (int)(Midpoint360Deg ?? 0); _origMidpoint360Min  = (int)(Midpoint360Min ?? 0);
         _origMidpoint90Deg   = (int)(Midpoint90Deg  ?? 0); _origMidpoint90Min   = (int)(Midpoint90Min  ?? 0);

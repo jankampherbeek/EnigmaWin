@@ -88,6 +88,21 @@ public partial class App : Application
 
         configContext.ActiveConfig = activeConfig;
 
+        // Like the Apple version: recalculate the open charts when the calculation settings or factors change.
+        var sessionCharts = Services.GetRequiredService<IChartSession>();
+        configContext.CalculationSettingsChanged += (_, _) =>
+        {
+            try
+            {
+                var active = configContext.ActiveConfig;
+                sessionCharts.RecalculateAll(ConfigContext.UsedFactors(active), active.CalculationConfig);
+            }
+            catch (Exception ex)
+            {
+                Serilog.Log.Error(ex, "Could not recalculate the session charts after a configuration change");
+            }
+        };
+
         var language = string.IsNullOrEmpty(activeConfig.Language)
             ? DetectSystemLanguage()
             : activeConfig.Language;

@@ -119,9 +119,7 @@
 "view.configedit.prog.solar.location" = "Lieu";
 
 // Éditeur d'orbes
-"view.configedit.orb.section.system"  = "Système d'orbes";
 "view.configedit.orb.section.values"  = "Valeurs d'orbes";
-"view.configedit.orb.system"          = "Système";
 "view.configedit.orb.aspectbase"      = "Orbe de base aspects";
 "view.configedit.orb.midpoint360"     = "Orbe points médians 360°";
 "view.configedit.orb.midpoint90"      = "Orbe points médians 90°";
@@ -171,7 +169,6 @@
 
 "view.configedit.orb.help.tooltip"    = "Aide pour les orbes";
 "view.configedit.orb.help.groupbox"   = "Orbes";
-"view.configedit.orb.help.line1"      = "Choisissez le système d'orbes pour le calcul des orbes effectifs.";
 "view.configedit.orb.help.line2"      = "L'orbe de base pour les aspects est le point de départ du calcul.";
 "view.configedit.orb.help.line3"      = "Les valeurs d'orbes pour les points médians, harmoniques et parallèles sont utilisées comme valeurs fixes.";
 

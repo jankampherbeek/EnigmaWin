@@ -263,9 +263,6 @@
 "enum.drawingtype.dial90"     = "Cadran des mi-points 90°";
 "enum.drawingtype.dial45"     = "Cadran des mi-points 45°";
 // Orb systems
-"enum.orbsystem.procentual"   = "Proportionnel";
-"enum.orbsystem.fixed"        = "Fixe";
-"enum.orbsystem.harmonicbased"= "Basé sur les harmoniques";
 // Méthodes de directions primaires
 "enum.primarymethod.placidus"      = "Placidus";
 "enum.primarymethod.regiomontanus" = "Regiomontanus";

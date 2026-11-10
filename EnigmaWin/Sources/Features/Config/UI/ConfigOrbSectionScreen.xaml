@@ -33,24 +33,6 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel>
 
-                <!-- Orb system -->
-                <Border BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
-                    <StackPanel>
-                        <TextBlock Text="{Binding LabelSectionSystem}" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,8"/>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="160"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="{Binding LabelOrbSystem}" VerticalAlignment="Center"/>
-                            <ComboBox Grid.Column="1" Margin="8,0,0,0"
-                                      ItemsSource="{Binding OrbSystemNames}"
-                                      SelectedIndex="{Binding SelectedOrbSystemIndex, Mode=TwoWay}"
-                                      HorizontalAlignment="Stretch"/>
-                        </Grid>
-                    </StackPanel>
-                </Border>
-
                 <!-- Orb values -->
                 <Border BorderThickness="1" CornerRadius="8" Padding="12">
                     <StackPanel>

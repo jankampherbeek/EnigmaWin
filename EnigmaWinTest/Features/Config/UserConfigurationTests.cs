@@ -203,7 +203,6 @@ public class OrbConfigTests
         var o = OrbConfig.Default;
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(o.OrbSystem,          Is.EqualTo(OrbSystems.Procentual));
             Assert.That(o.AspectBaseOrb,      Is.EqualTo(10.0));
             Assert.That(o.Midpoint360DialOrb, Is.EqualTo(1.5));
             Assert.That(o.Midpoint90DialOrb,  Is.EqualTo(1.0));

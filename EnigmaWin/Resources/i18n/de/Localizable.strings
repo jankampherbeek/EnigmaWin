@@ -261,9 +261,6 @@
 "enum.drawingtype.dial90"     = "Midpunkte Scheibe 90°";
 "enum.drawingtype.dial45"     = "Midpunkte Scheibe 45°";
 // Orb systems
-"enum.orbsystem.procentual"   = "Proportional";
-"enum.orbsystem.fixed"        = "Fest";
-"enum.orbsystem.harmonicbased"= "Harmonisch";
 // Primäre Direktionen Methoden
 "enum.primarymethod.placidus"      = "Placidus";
 "enum.primarymethod.regiomontanus" = "Regiomontanus";

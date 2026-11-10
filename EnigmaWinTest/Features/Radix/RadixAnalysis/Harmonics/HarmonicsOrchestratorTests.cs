@@ -336,8 +336,7 @@ public class HarmonicsOrchestratorTests
         };
 
     private static OrbConfig OrbConf(double harmonicOrb) =>
-        new(OrbSystems.Procentual,
-            AspectBaseOrb:      10.0,
+        new(AspectBaseOrb:      10.0,
             Midpoint360DialOrb: 1.5,
             Midpoint90DialOrb:  1.0,
             Midpoint45DialOrb:  0.5,

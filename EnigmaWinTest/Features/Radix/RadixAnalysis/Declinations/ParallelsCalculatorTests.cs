@@ -49,7 +49,7 @@ public class ParallelsCalculatorTests
         new(factors.Select(f => new FactorSettings(f, IsUsed: true, IsDrawn: true)).ToList());
 
     private static OrbConfig MakeOrb(double orb) =>
-        new(OrbSystems.Procentual, AspectBaseOrb: 10.0, Midpoint360DialOrb: 1.5,
+        new(AspectBaseOrb: 10.0, Midpoint360DialOrb: 1.5,
             Midpoint90DialOrb: 1.0, Midpoint45DialOrb: 0.5, HarmonicOrb: 2.0, ParallelOrb: orb,
             DeclinationMidpointOrb: 0.75);
 
