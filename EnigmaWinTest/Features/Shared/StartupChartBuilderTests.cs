@@ -152,5 +152,6 @@ public class StartupChartBuilderTests
         public void Remove(NamedChart namedChart) => _charts.Remove(namedChart);
         public void RemoveByName(string name) => _charts.RemoveAll(c => c.Name == name);
         public void Clear() => _charts.Clear();
+        public void RecalculateAll(IReadOnlyList<Factors> factorsToUse, CalculationConfig calculationConfig) { }
     }
 }

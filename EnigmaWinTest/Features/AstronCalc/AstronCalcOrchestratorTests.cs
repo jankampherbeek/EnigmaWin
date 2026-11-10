@@ -434,4 +434,21 @@ public class AstronCalcOrchestratorTests
         Assert.That(position, Is.EqualTo(0.0),
             $"Empty factors should return 0.0, got {position}");
     }
+
+    [TestCase(LunarNodeTypes.MeanNode, 10)]
+    [TestCase(LunarNodeTypes.TrueNode, 11)]
+    public void LunarNodes_FollowConfiguredNodeType(LunarNodeTypes nodeType, int expectedSeId)
+    {
+        if (!SeAvailable()) Assert.Ignore("Swiss Ephemeris DLL not available.");
+
+        var request = new CalcRequest(JulianDay, [Factors.NorthNode, Factors.SouthNode], HouseSystemId, 2,
+            GeoLat, GeoLon, 0.0, TestConfig with { LunarNodeType = nodeType });
+        var chart = AstronCalcOrchestrator.PerformCalculation(request);
+
+        var expected = SEWrapper.CalculateFactorPosition(JulianDay, expectedSeId, 2)!.MainPos;
+        var north = chart.Coordinates[Factors.NorthNode].Ecliptical[0].MainPos;
+        var south = chart.Coordinates[Factors.SouthNode].Ecliptical[0].MainPos;
+        Assert.That(north, Is.EqualTo(expected).Within(1e-6), $"North node for {nodeType}");
+        Assert.That(south, Is.EqualTo((expected + 180.0) % 360.0).Within(1e-6), $"South node for {nodeType}");
+    }
 }

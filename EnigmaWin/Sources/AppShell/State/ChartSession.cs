@@ -8,6 +8,8 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.AstronCalc;
+using EnigmaWin.Sources.Features.Config;
 
 namespace EnigmaWin.Sources.AppShell.State;
 
@@ -76,6 +78,28 @@ public sealed partial class ChartSession : ObservableObject, IChartSession
         _charts.Clear();
         OnPropertyChanged(nameof(Charts));
         Selected = null;
+    }
+
+    public void RecalculateAll(IReadOnlyList<Factors> factorsToUse, CalculationConfig calculationConfig)
+    {
+        if (_charts.Count == 0) return;
+        var selectedId = Selected?.Id;
+        for (var i = 0; i < _charts.Count; i++)
+        {
+            var named = _charts[i];
+            var request = new CalcRequest(
+                julianDay:    named.Chart.JulianDay,
+                factorsToUse: factorsToUse.ToList(),
+                houseSystem:  calculationConfig.HouseSystem.SeId(),
+                seFlags:      258,
+                latitude:     named.Latitude,
+                longitude:    named.Longitude,
+                height:       named.Height,
+                configData:   calculationConfig);
+            _charts[i] = named with { Chart = AstronCalcOrchestrator.PerformCalculation(request) };
+        }
+        OnPropertyChanged(nameof(Charts));
+        Selected = selectedId is null ? null : _charts.FirstOrDefault(c => c.Id == selectedId);
     }
 
     partial void OnSelectedChanged(NamedChart? value)

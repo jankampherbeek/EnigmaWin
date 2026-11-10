@@ -28,12 +28,7 @@ public class ReferenceChartTests
     /// Factors where the shared (Apple) baseline is known to be wrong, so Windows cannot match it.
     /// They are reported as a warning instead of a failure; remove an entry once the baseline is corrected.
     /// </summary>
-    private static readonly Dictionary<(string CaseId, string Factor), string> KnownBaselineErrors = new()
-    {
-        [("buenos-aires-1986-regiomontanus", "northNode")] =
-            "The Apple app calculates the mean node for northNode even when lunarNodeType is trueNode " +
-            "(Factors.swift: seId 10), so the baseline contains the mean node. EnigmaWin calculates the true node."
-    };
+    private static readonly Dictionary<(string CaseId, string Factor), string> KnownBaselineErrors = new();
 
     [SetUp]
     public void SetUp() => SeTestSetup.Initialize();

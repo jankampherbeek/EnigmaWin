@@ -5,6 +5,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Config;
 
 namespace EnigmaWin.Sources.AppShell.State;
 
@@ -22,4 +23,10 @@ public interface IChartSession : INotifyPropertyChanged
     void Remove(NamedChart namedChart);
     void RemoveByName(string name);
     void Clear();
+
+    /// <summary>
+    /// Recalculates all charts in the session with the given factors and calculation settings,
+    /// keeping each chart's identity, name and location. Used after the active configuration changes.
+    /// </summary>
+    void RecalculateAll(IReadOnlyList<Factors> factorsToUse, CalculationConfig calculationConfig);
 }
