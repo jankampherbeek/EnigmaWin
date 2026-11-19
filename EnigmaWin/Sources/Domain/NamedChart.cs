@@ -6,4 +6,5 @@ using System;
 
 namespace EnigmaWin.Sources.Domain;
 
-public sealed record NamedChart(Guid Id, string Name, FullChart Chart, double Latitude, double Longitude, double Height);
+/// <param name="HoroscopeId">Id of the stored horoscope this chart was calculated from, if known.</param>
+public sealed record NamedChart(Guid Id, string Name, FullChart Chart, double Latitude, double Longitude, double Height, Guid? HoroscopeId = null);

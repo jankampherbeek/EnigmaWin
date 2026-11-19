@@ -10,7 +10,12 @@
 "view.radixoverviewscreen.column.julianday" = "Julianischer Tag";
 "view.radixoverviewscreen.select" = "Auswählen";
 "view.radixoverviewscreen.edit" = "Bearbeiten";
+"view.radixoverviewscreen.delete" = "Löschen";
+"view.radixoverviewscreen.delete.title" = "Horoskop löschen";
+"view.radixoverviewscreen.delete.message" = "Möchten Sie '%s' wirklich löschen? Dies kann nicht rückgängig gemacht werden.";
+"view.radixoverviewscreen.delete.failed" = "Das Horoskop konnte nicht gelöscht werden.";
+"view.radixoverviewscreen.notfound" = "Das Horoskop '%s' wurde in der Datenbank nicht gefunden.";
 "view.radixoverviewscreen.help.title" = "Hilfe";
 "view.radixoverviewscreen.help.close" = "Schließen";
 "view.radixoverviewscreen.help.tooltip" = "Hilfe für diesen Bildschirm öffnen.";
-"view.radixoverviewscreen.help.text" = "Dieser Bildschirm zeigt eine Übersicht der aktuell in der Sitzung vorhandenen Horoskope. Verwenden Sie 'Neues Horoskop', um ein neues Horoskop zu berechnen, oder 'Horoskop suchen', um ein gespeichertes Horoskop zu finden. Klicken Sie auf 'Auswählen', um die Positionen eines Horoskops anzuzeigen.";
+"view.radixoverviewscreen.help.text" = "Dieser Bildschirm zeigt eine Übersicht der aktuell in der Sitzung vorhandenen Horoskope. Verwenden Sie 'Neues Horoskop', um ein neues Horoskop zu berechnen, oder 'Horoskop suchen', um ein gespeichertes Horoskop zu finden. Klicken Sie auf 'Auswählen', um die Positionen eines Horoskops anzuzeigen. Mit 'Bearbeiten' ändern Sie die Daten eines gespeicherten Horoskops; mit 'Löschen' entfernen Sie das Horoskop endgültig aus der Datenbank und der Sitzung. Sie werden vorher um Bestätigung gebeten.";

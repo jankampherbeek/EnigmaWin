@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using EnigmaWin.Sources.Domain;
@@ -17,9 +18,18 @@ public interface IChartSession : INotifyPropertyChanged
     Horoscope? EditingHoroscope { get; set; }
     NamedChart? EditingNamedChart { get; set; }
 
-    void Add(string name, FullChart chart, double latitude, double longitude, double height);
+    void Add(string name, FullChart chart, double latitude, double longitude, double height, Guid? horoscopeId = null);
     void Select(NamedChart namedChart);
-    void Replace(NamedChart old, string newName, FullChart newChart);
+    /// <summary>
+    /// Replaces a session chart with recalculated content (e.g. after editing), keeping its identity.
+    /// The location is updated too, so later recalculations use the edited location.
+    /// </summary>
+    void Replace(NamedChart old, string newName, FullChart newChart, double latitude, double longitude, double height,
+                 Guid? horoscopeId = null);
+    /// <summary>
+    /// Removes the chart from the session, together with any other session charts
+    /// that were calculated from the same stored horoscope.
+    /// </summary>
     void Remove(NamedChart namedChart);
     void RemoveByName(string name);
     void Clear();

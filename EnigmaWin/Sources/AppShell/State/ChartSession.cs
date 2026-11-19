@@ -30,9 +30,9 @@ public sealed partial class ChartSession : ObservableObject, IChartSession
 
     public FullChart? SelectedChart => Selected?.Chart;
 
-    public void Add(string name, FullChart chart, double latitude, double longitude, double height)
+    public void Add(string name, FullChart chart, double latitude, double longitude, double height, Guid? horoscopeId = null)
     {
-        var named = new NamedChart(Guid.NewGuid(), name, chart, latitude, longitude, height);
+        var named = new NamedChart(Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId);
         _charts.Add(named);
         OnPropertyChanged(nameof(Charts));
         Selected = named;
@@ -43,12 +43,21 @@ public sealed partial class ChartSession : ObservableObject, IChartSession
         Selected = namedChart;
     }
 
-    public void Replace(NamedChart old, string newName, FullChart newChart)
+    public void Replace(NamedChart old, string newName, FullChart newChart, double latitude, double longitude, double height,
+                        Guid? horoscopeId = null)
     {
         var index = _charts.IndexOf(old);
         if (index < 0) return;
 
-        var updated = new NamedChart(old.Id, newName, newChart, old.Latitude, old.Longitude, old.Height);
+        var updated = old with
+        {
+            Name        = newName,
+            Chart       = newChart,
+            Latitude    = latitude,
+            Longitude   = longitude,
+            Height      = height,
+            HoroscopeId = horoscopeId ?? old.HoroscopeId
+        };
         _charts[index] = updated;
         OnPropertyChanged(nameof(Charts));
         if (Selected == old)
@@ -57,9 +66,14 @@ public sealed partial class ChartSession : ObservableObject, IChartSession
 
     public void Remove(NamedChart namedChart)
     {
-        _charts.Remove(namedChart);
+        var toRemove = _charts
+            .Where(c => c.Id == namedChart.Id
+                        || (namedChart.HoroscopeId is not null && c.HoroscopeId == namedChart.HoroscopeId))
+            .ToList();
+        foreach (var chart in toRemove)
+            _charts.Remove(chart);
         OnPropertyChanged(nameof(Charts));
-        if (Selected == namedChart)
+        if (Selected is not null && !_charts.Contains(Selected))
             Selected = _charts.LastOrDefault();
     }
 

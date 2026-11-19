@@ -10,7 +10,12 @@
 "view.radixoverviewscreen.column.julianday" = "Jour julien";
 "view.radixoverviewscreen.select" = "Sélectionner";
 "view.radixoverviewscreen.edit" = "Modifier";
+"view.radixoverviewscreen.delete" = "Supprimer";
+"view.radixoverviewscreen.delete.title" = "Supprimer l'horoscope";
+"view.radixoverviewscreen.delete.message" = "Voulez-vous vraiment supprimer '%s' ? Cette action est irréversible.";
+"view.radixoverviewscreen.delete.failed" = "L'horoscope n'a pas pu être supprimé.";
+"view.radixoverviewscreen.notfound" = "L'horoscope '%s' n'a pas été trouvé dans la base de données.";
 "view.radixoverviewscreen.help.title" = "Aide";
 "view.radixoverviewscreen.help.close" = "Fermer";
 "view.radixoverviewscreen.help.tooltip" = "Ouvrir l'aide pour cet écran.";
-"view.radixoverviewscreen.help.text" = "Cet écran affiche un aperçu des thèmes natals actuellement en session. Utilisez 'Nouveau thème natal' pour calculer un nouveau thème, ou 'Rechercher un thème natal' pour trouver un horoscope enregistré. Cliquez sur 'Sélectionner' pour afficher les positions d'un thème natal.";
+"view.radixoverviewscreen.help.text" = "Cet écran affiche un aperçu des thèmes natals actuellement en session. Utilisez 'Nouveau thème natal' pour calculer un nouveau thème, ou 'Rechercher un thème natal' pour trouver un horoscope enregistré. Cliquez sur 'Sélectionner' pour afficher les positions d'un thème natal. Utilisez 'Modifier' pour changer les données d'un horoscope enregistré ; utilisez 'Supprimer' pour retirer définitivement l'horoscope de la base de données et de la session. Une confirmation vous sera d'abord demandée.";

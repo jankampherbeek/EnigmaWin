@@ -67,6 +67,7 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
         var (chart, request) = new RadixInputModel().CalculateWithRequest(inputData, _configContext.ActiveConfig.FactorConfig, _configContext.ActiveConfig.CalculationConfig);
 
         var editingHoroscope = _chartSession.EditingHoroscope;
+        var horoscopeId = editingHoroscope?.Id;
         if (editingHoroscope is not null)
         {
             var updatedHoroscope = editingHoroscope with
@@ -103,7 +104,8 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
         var editingNamedChart = _chartSession.EditingNamedChart;
         if (editingNamedChart is not null)
         {
-            _chartSession.Replace(editingNamedChart, ChartName, chart);
+            _chartSession.Replace(editingNamedChart, ChartName, chart,
+                request.Latitude, request.Longitude, request.Height, horoscopeId);
             _chartSession.EditingNamedChart = null;
         }
 

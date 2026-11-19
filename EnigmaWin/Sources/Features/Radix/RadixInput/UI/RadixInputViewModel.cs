@@ -447,7 +447,7 @@ public partial class RadixInputViewModel : ObservableObject
         await _horoscopeRepository.AddDateTimeAsync(horoscope.Id, dateTime);
 
         ChartWarnings = BuildChartWarnings(chart);
-        _chartSession.Add(ChartName, chart, request.Latitude, request.Longitude, request.Height);
+        _chartSession.Add(ChartName, chart, request.Latitude, request.Longitude, request.Height, horoscope.Id);
 
         return HasChartWarnings;
     }

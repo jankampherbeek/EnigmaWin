@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -36,7 +37,16 @@ public sealed partial class RadixOverviewViewModel : ObservableObject
     public string LabelColJulianDay => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.column.julianday");
     public string LabelSelect       => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.select");
     public string LabelEdit         => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.edit");
+    public string LabelDelete       => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.delete");
+    public string LabelDeleteTitle  => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.delete.title");
+    public string LabelDeleteMessage => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.delete.message");
     public string TooltipHelp       => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.help.tooltip");
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasErrorMessage))]
+    private string? _errorMessage;
+
+    public bool HasErrorMessage => !string.IsNullOrEmpty(ErrorMessage);
 
     public RadixOverviewViewModel(
         IChartSession        chartSession,
@@ -83,19 +93,49 @@ public sealed partial class RadixOverviewViewModel : ObservableObject
 
     internal async Task EditAsync(SessionChartRow row)
     {
-        var all = await _horoscopeRepository.FetchAllAsync();
-        var horoscope = all.FirstOrDefault(h => h.Name == row.Name);
-
-        if (horoscope is not null)
+        ErrorMessage = null;
+        var horoscope = await RadixOverviewModel.FindStoredHoroscopeAsync(row.NamedChart, _horoscopeRepository);
+        if (horoscope is null)
         {
-            var withDateTimes = await _horoscopeRepository.FetchAsync(horoscope.Id);
-            _chartSession.EditingHoroscope = withDateTimes;
+            ErrorMessage = NotFoundMessage(row);
+            return;
         }
 
+        _chartSession.EditingHoroscope = horoscope;
         _chartSession.EditingNamedChart = row.NamedChart;
         NavigateMainToChart();
         _navigationService.NavigateDetail(AppRoutes.RadixEdit);
     }
+
+    /// <summary>
+    /// Looks up the stored horoscope for the row, so the screen can ask for confirmation.
+    /// Sets an error message and returns null when it cannot be found.
+    /// </summary>
+    internal async Task<Domain.Horoscope?> PrepareDeleteAsync(SessionChartRow row)
+    {
+        ErrorMessage = null;
+        var horoscope = await RadixOverviewModel.FindStoredHoroscopeAsync(row.NamedChart, _horoscopeRepository);
+        if (horoscope is null)
+            ErrorMessage = NotFoundMessage(row);
+        return horoscope;
+    }
+
+    /// <summary>Deletes the stored horoscope and removes the chart from the session.</summary>
+    internal async Task DeleteAsync(SessionChartRow row, Domain.Horoscope horoscope)
+    {
+        try
+        {
+            await _horoscopeRepository.DeleteAsync(horoscope.Id);
+            _chartSession.Remove(row.NamedChart);
+        }
+        catch (Exception)
+        {
+            ErrorMessage = _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.delete.failed");
+        }
+    }
+
+    private string NotFoundMessage(SessionChartRow row) =>
+        string.Format(_rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.notfound").Replace("%s", "{0}"), row.Name);
 
     private void OnSessionPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -107,10 +147,11 @@ public sealed partial class RadixOverviewViewModel : ObservableObject
     {
         var labelSelect  = LabelSelect;
         var labelEdit    = LabelEdit;
+        var labelDelete  = LabelDelete;
         var selectedId   = _chartSession.Selected?.Id;
         SessionRows.Clear();
         foreach (var namedChart in _chartSession.Charts)
-            SessionRows.Add(new SessionChartRow(namedChart, labelSelect, labelEdit, namedChart.Id == selectedId));
+            SessionRows.Add(new SessionChartRow(namedChart, labelSelect, labelEdit, labelDelete, namedChart.Id == selectedId));
 
         OnPropertyChanged(nameof(HasRows));
         OnPropertyChanged(nameof(HasNoRows));

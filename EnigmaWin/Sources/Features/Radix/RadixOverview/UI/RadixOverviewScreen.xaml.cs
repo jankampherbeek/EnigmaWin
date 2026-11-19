@@ -44,14 +44,29 @@ public partial class RadixOverviewScreen : UserControl
 
     private void OnRowClicked(object sender, MouseButtonEventArgs e)
     {
-        if (_vm is not null && sender is Grid { DataContext: SessionChartRow row })
+        if (_vm is not null && sender is FrameworkElement { DataContext: SessionChartRow row })
             _vm.Select(row);
     }
 
-    private async void OnEditMenuClicked(object sender, RoutedEventArgs e)
+    private async void OnEditClicked(object sender, RoutedEventArgs e)
     {
-        if (_vm is not null && sender is MenuItem { Tag: SessionChartRow row })
+        if (_vm is not null && sender is FrameworkElement { Tag: SessionChartRow row })
             await _vm.EditAsync(row);
+    }
+
+    private async void OnDeleteClicked(object sender, RoutedEventArgs e)
+    {
+        if (_vm is null || sender is not FrameworkElement { Tag: SessionChartRow row }) return;
+
+        var horoscope = await _vm.PrepareDeleteAsync(row);
+        if (horoscope is null) return;
+
+        var msg = string.Format(_vm.LabelDeleteMessage.Replace("%s", "{0}"), horoscope.Name);
+        var result = MessageBox.Show(Window.GetWindow(this), msg, _vm.LabelDeleteTitle,
+            MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+        if (result == MessageBoxResult.Yes)
+            await _vm.DeleteAsync(row, horoscope);
     }
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)

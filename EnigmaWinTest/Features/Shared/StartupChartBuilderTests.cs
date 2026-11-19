@@ -144,11 +144,12 @@ public class StartupChartBuilderTests
         public void AddExistingChart() =>
             _charts.Add(new NamedChart(System.Guid.NewGuid(), "User chart", null!, 0.0, 0.0, 0.0));
 
-        public void Add(string name, FullChart chart, double latitude, double longitude, double height) =>
-            _charts.Add(new NamedChart(System.Guid.NewGuid(), name, chart, latitude, longitude, height));
+        public void Add(string name, FullChart chart, double latitude, double longitude, double height, System.Guid? horoscopeId = null) =>
+            _charts.Add(new NamedChart(System.Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId));
 
         public void Select(NamedChart namedChart) { }
-        public void Replace(NamedChart old, string newName, FullChart newChart) { }
+        public void Replace(NamedChart old, string newName, FullChart newChart, double latitude, double longitude, double height,
+                            System.Guid? horoscopeId = null) { }
         public void Remove(NamedChart namedChart) => _charts.Remove(namedChart);
         public void RemoveByName(string name) => _charts.RemoveAll(c => c.Name == name);
         public void Clear() => _charts.Clear();

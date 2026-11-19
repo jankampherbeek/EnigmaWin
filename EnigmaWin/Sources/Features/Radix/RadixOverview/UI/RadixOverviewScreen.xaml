@@ -1,7 +1,8 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixOverview.UI.RadixOverviewScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixOverview.UI">
+             xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixOverview.UI"
+             xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout">
 
     <Grid Margin="8">
         <Grid.RowDefinitions>
@@ -20,10 +21,14 @@
             <Button Grid.Column="1" Content="?" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
         </Grid>
 
-        <!-- Action buttons -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
-            <Button Content="{Binding LabelNewChart}"    Click="OnNewChartClicked"    Margin="0,0,8,0"/>
-            <Button Content="{Binding LabelSearchChart}" Click="OnSearchChartClicked"/>
+        <!-- Action buttons and error message -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="{Binding LabelNewChart}"    Click="OnNewChartClicked"    Margin="0,0,8,0"/>
+                <Button Content="{Binding LabelSearchChart}" Click="OnSearchChartClicked"/>
+            </StackPanel>
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" Margin="0,6,0,0"
+                       Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVisibility}}"/>
         </StackPanel>
 
         <!-- Session charts group -->
@@ -41,44 +46,65 @@
                                Opacity="0.7"
                                Visibility="{Binding HasNoRows, Converter={StaticResource BoolToVisibility}}"/>
 
+                    <!-- No horizontal scrolling. Each row docks its buttons to the right, so they always stay visible;
+                         the chart information gets the remaining width and wraps (the Julian Day moves below the name
+                         when there is not enough room). -->
                     <ScrollViewer Visibility="{Binding HasRows, Converter={StaticResource BoolToVisibility}}"
-                                  VerticalScrollBarVisibility="Auto">
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
                         <StackPanel>
-                            <Border BorderThickness="0,0,0,1" Padding="4,0,4,6">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="240"/>
-                                        <ColumnDefinition Width="120"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{Binding LabelColName}"      FontWeight="SemiBold"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding LabelColJulianDay}" FontWeight="SemiBold"/>
-                                </Grid>
+                            <Border BorderThickness="0,0,0,1" Padding="0,0,0,6">
+                                <DockPanel LastChildFill="True">
+                                    <!-- Invisible copy of the row buttons, so the header columns line up with the rows. -->
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,4,0" Visibility="Hidden">
+                                        <Button Content="{Binding LabelEdit}"   Padding="8,2" Margin="0,0,6,0" Focusable="False"/>
+                                        <Button Content="{Binding LabelDelete}" Padding="8,2" Focusable="False"/>
+                                    </StackPanel>
+                                    <layout:WrappingRowPanel FirstMinWidth="120" SecondWidth="110">
+                                        <TextBlock Text="{Binding LabelColName}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="4,0"/>
+                                        <TextBlock Text="{Binding LabelColJulianDay}" FontWeight="SemiBold" TextWrapping="Wrap"
+                                                   TextAlignment="Right" Margin="4,0"/>
+                                    </layout:WrappingRowPanel>
+                                </DockPanel>
                             </Border>
 
                             <ItemsControl ItemsSource="{Binding SessionRows}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate DataType="{x:Type ui:SessionChartRow}">
-                                        <Grid Margin="0,2" Cursor="Hand" Background="Transparent"
-                                              MouseLeftButtonUp="OnRowClicked">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="240"/>
-                                                <ColumnDefinition Width="120"/>
-                                            </Grid.ColumnDefinitions>
-                                            <Grid.ContextMenu>
+                                        <DockPanel Margin="0,2" LastChildFill="True">
+                                            <DockPanel.ContextMenu>
                                                 <ContextMenu>
                                                     <MenuItem Header="{Binding LabelEdit}"
                                                               Tag="{Binding}"
-                                                              Click="OnEditMenuClicked"/>
+                                                              Click="OnEditClicked"/>
+                                                    <MenuItem Header="{Binding LabelDelete}"
+                                                              Tag="{Binding}"
+                                                              Click="OnDeleteClicked"/>
                                                 </ContextMenu>
-                                            </Grid.ContextMenu>
-                                            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="4,4,4,4">
-                                                <TextBlock Text="✓ " Foreground="CornflowerBlue"
-                                                           Visibility="{Binding IsSelected, Converter={StaticResource BoolToVisibility}}"/>
-                                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                            </DockPanel.ContextMenu>
+
+                                            <!-- Row buttons: docked first, so they always get their full width -->
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,4,0">
+                                                <Button Content="{Binding LabelEdit}" Tag="{Binding}" Click="OnEditClicked"
+                                                        Padding="8,2" Margin="0,0,6,0"/>
+                                                <Button Content="{Binding LabelDelete}" Tag="{Binding}" Click="OnDeleteClicked"
+                                                        Padding="8,2"/>
                                             </StackPanel>
-                                            <TextBlock Grid.Column="1" Text="{Binding DisplayJulianDay}"
-                                                       VerticalAlignment="Center" Margin="4,4"/>
-                                        </Grid>
+
+                                            <!-- Chart information: clicking it selects the chart -->
+                                            <layout:WrappingRowPanel FirstMinWidth="120" SecondWidth="110"
+                                                                     Cursor="Hand" Background="Transparent"
+                                                                     VerticalAlignment="Center"
+                                                                     MouseLeftButtonUp="OnRowClicked">
+                                                <DockPanel Margin="4">
+                                                    <TextBlock DockPanel.Dock="Left" Text="✓ " Foreground="CornflowerBlue"
+                                                               Visibility="{Binding IsSelected, Converter={StaticResource BoolToVisibility}}"/>
+                                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                </DockPanel>
+                                                <TextBlock Text="{Binding DisplayJulianDay}" Opacity="0.8"
+                                                           TextAlignment="Right" VerticalAlignment="Center" Margin="4"/>
+                                            </layout:WrappingRowPanel>
+                                        </DockPanel>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

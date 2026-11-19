@@ -10,7 +10,12 @@
 "view.radixoverviewscreen.column.julianday" = "Juliaanse dag";
 "view.radixoverviewscreen.select" = "Selecteer";
 "view.radixoverviewscreen.edit" = "Wijzig";
+"view.radixoverviewscreen.delete" = "Verwijder";
+"view.radixoverviewscreen.delete.title" = "Horoscoop verwijderen";
+"view.radixoverviewscreen.delete.message" = "Weet u zeker dat u '%s' wilt verwijderen? Dit kan niet ongedaan worden gemaakt.";
+"view.radixoverviewscreen.delete.failed" = "De horoscoop kon niet worden verwijderd.";
+"view.radixoverviewscreen.notfound" = "De horoscoop '%s' is niet gevonden in de database.";
 "view.radixoverviewscreen.help.title" = "Help";
 "view.radixoverviewscreen.help.close" = "Sluiten";
 "view.radixoverviewscreen.help.tooltip" = "Open help voor dit scherm.";
-"view.radixoverviewscreen.help.text" = "Dit scherm toont een overzicht van de horoscopen die momenteel in de sessie staan. Gebruik 'Nieuwe horoscoop' om een nieuwe horoscoop te berekenen, of 'Horoscoop zoeken' om een opgeslagen horoscoop te vinden. Klik op 'Selecteer' om de posities van een horoscoop te bekijken.";
+"view.radixoverviewscreen.help.text" = "Dit scherm toont een overzicht van de horoscopen die momenteel in de sessie staan. Gebruik 'Nieuwe horoscoop' om een nieuwe horoscoop te berekenen, of 'Horoscoop zoeken' om een opgeslagen horoscoop te vinden. Klik op 'Selecteer' om de posities van een horoscoop te bekijken. Met 'Wijzig' past u de gegevens van een opgeslagen horoscoop aan; met 'Verwijder' verwijdert u de horoscoop definitief uit de database en uit de sessie. U wordt eerst om bevestiging gevraagd.";

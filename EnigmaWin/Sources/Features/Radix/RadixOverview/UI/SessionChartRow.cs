@@ -14,10 +14,11 @@ public sealed class SessionChartRow
     public string     DisplayJulianDay { get; }
     public string     LabelSelect      { get; }
     public string     LabelEdit        { get; }
+    public string     LabelDelete      { get; }
     public NamedChart NamedChart       { get; }
     public bool       IsSelected       { get; }
 
-    public SessionChartRow(NamedChart namedChart, string labelSelect, string labelEdit, bool isSelected)
+    public SessionChartRow(NamedChart namedChart, string labelSelect, string labelEdit, string labelDelete, bool isSelected)
     {
         NamedChart       = namedChart;
         Id               = namedChart.Id;
@@ -25,6 +26,7 @@ public sealed class SessionChartRow
         DisplayJulianDay = RadixOverviewModel.FormattedJulianDay(namedChart.Chart.JulianDay);
         LabelSelect      = labelSelect;
         LabelEdit        = labelEdit;
+        LabelDelete      = labelDelete;
         IsSelected       = isSelected;
     }
 }
