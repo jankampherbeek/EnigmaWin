@@ -75,9 +75,9 @@
                 <StackPanel>
                     <TextBlock Text="{Binding LabelSectionOrb}" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <TextBlock Opacity="0.6" Margin="0,0,0,4">
-                        <Run Text="{Binding LabelOrbFromConfig}"/>
+                        <Run Text="{Binding LabelOrbFromConfig, Mode=OneWay}"/>
                         <Run Text=": "/>
-                        <Run Text="{Binding OrbFromConfigAspect}"/>
+                        <Run Text="{Binding OrbFromConfigAspect, Mode=OneWay}"/>
                     </TextBlock>
                     <CheckBox Content="{Binding LabelOrbOverride}"
                               IsChecked="{Binding OverrideAspectOrb}" Margin="0,0,0,4"/>
@@ -140,9 +140,9 @@
                 <StackPanel>
                     <TextBlock Text="{Binding LabelSectionOrb}" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <TextBlock Opacity="0.6" Margin="0,0,0,4">
-                        <Run Text="{Binding LabelOrbFromConfig}"/>
+                        <Run Text="{Binding LabelOrbFromConfig, Mode=OneWay}"/>
                         <Run Text=": "/>
-                        <Run Text="{Binding OrbFromConfigUnaspect}"/>
+                        <Run Text="{Binding OrbFromConfigUnaspect, Mode=OneWay}"/>
                     </TextBlock>
                     <CheckBox Content="{Binding LabelOrbOverride}"
                               IsChecked="{Binding OverrideUnaspectOrb}" Margin="0,0,0,4"/>
@@ -293,9 +293,9 @@
                         </TextBlock.Style>
                     </TextBlock>
                     <TextBlock Opacity="0.6" Margin="0,0,0,4">
-                        <Run Text="{Binding LabelOrbFromConfig}"/>
+                        <Run Text="{Binding LabelOrbFromConfig, Mode=OneWay}"/>
                         <Run Text=": "/>
-                        <Run Text="{Binding OrbFromConfigHarmonic}"/>
+                        <Run Text="{Binding OrbFromConfigHarmonic, Mode=OneWay}"/>
                     </TextBlock>
                     <CheckBox Content="{Binding LabelOrbOverride}"
                               IsChecked="{Binding OverrideHarmonicOrb}" Margin="0,0,0,4"/>
@@ -333,9 +333,9 @@
                 <StackPanel>
                     <TextBlock Text="{Binding LabelSectionOrb}" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <TextBlock Opacity="0.6" Margin="0,0,0,4">
-                        <Run Text="{Binding LabelOrbFromConfig}"/>
+                        <Run Text="{Binding LabelOrbFromConfig, Mode=OneWay}"/>
                         <Run Text=": "/>
-                        <Run Text="{Binding OrbFromConfigParallel}"/>
+                        <Run Text="{Binding OrbFromConfigParallel, Mode=OneWay}"/>
                     </TextBlock>
                     <CheckBox Content="{Binding LabelOrbOverride}"
                               IsChecked="{Binding OverrideParallelOrb}" Margin="0,0,0,4"/>
@@ -373,9 +373,9 @@
                 <StackPanel>
                     <TextBlock Text="{Binding LabelSectionOrb}" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <TextBlock Opacity="0.6" Margin="0,0,0,4">
-                        <Run Text="{Binding LabelOrbFromConfig}"/>
+                        <Run Text="{Binding LabelOrbFromConfig, Mode=OneWay}"/>
                         <Run Text=": "/>
-                        <Run Text="{Binding OrbFromConfigDeclMid}"/>
+                        <Run Text="{Binding OrbFromConfigDeclMid, Mode=OneWay}"/>
                     </TextBlock>
                     <CheckBox Content="{Binding LabelOrbOverride}"
                               IsChecked="{Binding OverrideDeclMidpointOrb}" Margin="0,0,0,4"/>

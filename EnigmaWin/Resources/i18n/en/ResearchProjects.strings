@@ -128,6 +128,26 @@
 "view.researchresultscreen.export.failed"     = "Export failed: {0}";
 "view.researchresultscreen.help.tooltip"      = "Results show data count and normalised control-group count. Use the toggle button to switch between totals and mean values for the control group.";
 
+"view.researchresultscreen.csv.data"      = "Data";
+"view.researchresultscreen.csv.control"   = "Control group";
+"view.researchresultscreen.csv.total"     = "Total";
+"view.researchresultscreen.csv.factor"    = "Factor";
+"view.researchresultscreen.csv.factor1"   = "Factor 1";
+"view.researchresultscreen.csv.factor2"   = "Factor 2";
+"view.researchresultscreen.csv.factora"   = "Factor A";
+"view.researchresultscreen.csv.factorb"   = "Factor B";
+"view.researchresultscreen.csv.occupant"  = "Occupant";
+"view.researchresultscreen.csv.dialsize"  = "Dial size";
+"view.researchresultscreen.csv.count"     = "Count";
+"view.researchresultscreen.csv.house"     = "House {0}";
+"view.researchresultscreen.csv.harmonicfactor" = "Harmonic factor";
+"view.researchresultscreen.csv.radixfactor" = "Radix factor";
+"view.researchresultscreen.csv.parallel"  = "Parallel";
+"view.researchresultscreen.csv.contraparallel" = "Contra-parallel";
+"view.researchresultscreen.csv.harmonicnumber" = "Harmonic number";
+"view.researchresultscreen.csv.obliquity" = "Obliquity threshold";
+"view.researchresultscreen.csv.skipped"   = "Skipped records";
+
 "enum.datafiletype.standardenigma"                  = "Standard Enigma";
 "enum.datafiletype.gauquelin"                       = "Gauquelin";
 "enum.datafiletype.quickchart"                      = "QuickChart";

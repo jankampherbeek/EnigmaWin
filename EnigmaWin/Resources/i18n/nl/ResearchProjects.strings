@@ -105,6 +105,26 @@
 "view.researchresultscreen.export.ok"         = "Geëxporteerd naar: {0}";
 "view.researchresultscreen.export.failed"     = "Export mislukt: {0}";
 "view.researchresultscreen.help.tooltip"      = "Resultaten tonen data-aantallen en genormaliseerde controlegroep. Gebruik de wisselknop om te schakelen tussen totalen en gemiddelden voor de controlegroep.";
+
+"view.researchresultscreen.csv.data"      = "Data";
+"view.researchresultscreen.csv.control"   = "Controlegroep";
+"view.researchresultscreen.csv.total"     = "Totaal";
+"view.researchresultscreen.csv.factor"    = "Factor";
+"view.researchresultscreen.csv.factor1"   = "Factor 1";
+"view.researchresultscreen.csv.factor2"   = "Factor 2";
+"view.researchresultscreen.csv.factora"   = "Factor A";
+"view.researchresultscreen.csv.factorb"   = "Factor B";
+"view.researchresultscreen.csv.occupant"  = "Bezetter";
+"view.researchresultscreen.csv.dialsize"  = "Wijzerplaat";
+"view.researchresultscreen.csv.count"     = "Aantal";
+"view.researchresultscreen.csv.house"     = "Huis {0}";
+"view.researchresultscreen.csv.harmonicfactor" = "Harmonische factor";
+"view.researchresultscreen.csv.radixfactor" = "Radixfactor";
+"view.researchresultscreen.csv.parallel"  = "Parallel";
+"view.researchresultscreen.csv.contraparallel" = "Contraparallel";
+"view.researchresultscreen.csv.harmonicnumber" = "Harmonisch getal";
+"view.researchresultscreen.csv.obliquity" = "Obliquiteitsdrempel";
+"view.researchresultscreen.csv.skipped"   = "Overgeslagen records";
 "enum.datafiletype.standardenigma"                  = "Standaard Enigma";
 "enum.datafiletype.gauquelin"                       = "Gauquelin";
 "enum.datafiletype.quickchart"                      = "QuickChart";

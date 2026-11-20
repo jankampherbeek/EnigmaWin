@@ -211,7 +211,7 @@ public sealed partial class ResearchResultViewModel : ObservableObject
 
     public void ExportTo(string destinationPath)
     {
-        var exporter = new ResultsExporter();
+        var exporter = new ResultsExporter(_rosetta);
         exporter.Export(_result, destinationPath, Divisor);
     }
 

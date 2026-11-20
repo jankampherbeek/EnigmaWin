@@ -105,6 +105,26 @@
 "view.researchresultscreen.export.ok"         = "Exportiert nach: {0}";
 "view.researchresultscreen.export.failed"     = "Export fehlgeschlagen: {0}";
 "view.researchresultscreen.help.tooltip"      = "Ergebnisse zeigen Datenanzahl und normalisierte Kontrollgruppe. Verwenden Sie die Umschalttaste, um zwischen Summen und Mittelwerten für die Kontrollgruppe zu wechseln.";
+
+"view.researchresultscreen.csv.data"      = "Daten";
+"view.researchresultscreen.csv.control"   = "Kontrollgruppe";
+"view.researchresultscreen.csv.total"     = "Gesamt";
+"view.researchresultscreen.csv.factor"    = "Faktor";
+"view.researchresultscreen.csv.factor1"   = "Faktor 1";
+"view.researchresultscreen.csv.factor2"   = "Faktor 2";
+"view.researchresultscreen.csv.factora"   = "Faktor A";
+"view.researchresultscreen.csv.factorb"   = "Faktor B";
+"view.researchresultscreen.csv.occupant"  = "Belegter Faktor";
+"view.researchresultscreen.csv.dialsize"  = "Zifferblatt";
+"view.researchresultscreen.csv.count"     = "Anzahl";
+"view.researchresultscreen.csv.house"     = "Haus {0}";
+"view.researchresultscreen.csv.harmonicfactor" = "Harmonischer Faktor";
+"view.researchresultscreen.csv.radixfactor" = "Radix-Faktor";
+"view.researchresultscreen.csv.parallel"  = "Parallel";
+"view.researchresultscreen.csv.contraparallel" = "Gegenparallel";
+"view.researchresultscreen.csv.harmonicnumber" = "Harmonische Zahl";
+"view.researchresultscreen.csv.obliquity" = "Obliquitätsschwelle";
+"view.researchresultscreen.csv.skipped"   = "Übersprungene Datensätze";
 "enum.datafiletype.standardenigma"                  = "Standard Enigma";
 "enum.datafiletype.gauquelin"                       = "Gauquelin";
 "enum.datafiletype.quickchart"                      = "QuickChart";

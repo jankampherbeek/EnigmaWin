@@ -242,7 +242,7 @@
 "enum.yearcount.bce" = "v.Chr.";
 "enum.yearcount.ce" = "n.Chr.";
 // Signs
-"enum.sign.aries"       = "Aries";
+"enum.sign.aries"       = "Ram";
 "enum.sign.taurus"      = "Stier";
 "enum.sign.gemini"      = "Tweelingen";
 "enum.sign.cancer"      = "Kreeft";

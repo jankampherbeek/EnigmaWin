@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Research.Analysis;
 
@@ -22,8 +23,9 @@ public sealed class ResultsExporterException(ResultsExporterError error, string 
 
 /// <summary>Exports analysis results to a semicolon-delimited CSV file.
 /// Each AnalysisResult case produces its own column layout.
-/// When divisor > 1, control-group counts are divided by divisor and formatted to one decimal place.</summary>
-public sealed class ResultsExporter
+/// When divisor > 1, control-group counts are divided by divisor and formatted to one decimal place.
+/// All texts (headers, factor and sign names) are localized in the language of the user interface.</summary>
+public sealed class ResultsExporter(IRosetta rosetta)
 {
     /// <summary>Exports result to a CSV file at destinationPath.</summary>
     /// <param name="result">The analysis result to export.</param>
@@ -50,17 +52,35 @@ public sealed class ResultsExporter
 
     // ── Helpers ───────────────────────────────────────────────────────────────
 
+    private const string CsvKeyPrefix = "view.researchresultscreen.csv.";
+
+    /// <summary>Localized text for a CSV export key (without the common prefix).</summary>
+    private string T(string key) => rosetta.GetText(RbFile.ResearchProjects, CsvKeyPrefix + key);
+
+    /// <summary>Localized display name of a factor.</summary>
+    private string Name(Factors factor) => rosetta.GetText(RbFile.Localizable, factor.LocalizedName());
+
+    /// <summary>Localized display name of a sign.</summary>
+    private string Name(Signs sign) => rosetta.GetText(RbFile.Localizable, sign.LocalizedName());
+
+    private string LblData    => T("data");
+    private string LblControl => T("control");
+    private string LblTotal   => T("total");
+
+    /// <summary>Comment line with the number of skipped records.</summary>
+    private string SkippedLine(int count) => $"# {T("skipped")}: {count}";
+
     private static string Ctrl(int count, int divisor) =>
         divisor > 1 ? string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0:F1}", (double)count / divisor)
                     : count.ToString();
 
     // ── Factors in Signs ──────────────────────────────────────────────────────
 
-    private static string BuildFactorsInSignsCsv(FactorsInSignsResult result, int divisor)
+    private string BuildFactorsInSignsCsv(FactorsInSignsResult result, int divisor)
     {
         var lines = new List<string>();
-        var signHeaders = string.Join(";", Enum.GetValues<Signs>());
-        var colHeader   = $"Factor;{signHeaders};Total";
+        var signHeaders = string.Join(";", Enum.GetValues<Signs>().Select(Name));
+        var colHeader   = $"{T("factor")};{signHeaders};{LblTotal}";
 
         var dataSignTotals = Enumerable.Range(0, 12)
             .Select(si => result.Distributions.Sum(d => d.SignCounts[si].DataCount)).ToList();
@@ -69,36 +89,36 @@ public sealed class ResultsExporter
         var dataGrandTotal = dataSignTotals.Sum();
         var ctrlGrandTotal = ctrlSignTotals.Sum();
 
-        lines.Add("Data");
+        lines.Add(LblData);
         lines.Add(colHeader);
         foreach (var dist in result.Distributions)
         {
             var dataCells = string.Join(";", dist.SignCounts.Select(c => c.DataCount));
-            lines.Add($"{dist.Factor};{dataCells};{dist.TotalData}");
+            lines.Add($"{Name(dist.Factor)};{dataCells};{dist.TotalData}");
         }
-        lines.Add($"Total;{string.Join(";", dataSignTotals)};{dataGrandTotal}");
+        lines.Add($"{LblTotal};{string.Join(";", dataSignTotals)};{dataGrandTotal}");
 
         lines.Add("");
-        lines.Add("Control group");
+        lines.Add(LblControl);
         lines.Add(colHeader);
         foreach (var dist in result.Distributions)
         {
             var ctrlCells = string.Join(";", dist.SignCounts.Select(c => Ctrl(c.ControlCount, divisor)));
-            lines.Add($"{dist.Factor};{ctrlCells};{Ctrl(dist.TotalControl, divisor)}");
+            lines.Add($"{Name(dist.Factor)};{ctrlCells};{Ctrl(dist.TotalControl, divisor)}");
         }
-        lines.Add($"Total;{string.Join(";", ctrlSignTotals.Select(t => Ctrl(t, divisor)))};{Ctrl(ctrlGrandTotal, divisor)}");
+        lines.Add($"{LblTotal};{string.Join(";", ctrlSignTotals.Select(t => Ctrl(t, divisor)))};{Ctrl(ctrlGrandTotal, divisor)}");
 
-        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add($"# Skipped records: {result.SkippedRecords}"); }
+        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
     }
 
     // ── Factors in Houses ─────────────────────────────────────────────────────
 
-    private static string BuildFactorsInHousesCsv(FactorsInHousesResult result, int divisor)
+    private string BuildFactorsInHousesCsv(FactorsInHousesResult result, int divisor)
     {
         var lines = new List<string>();
-        var houseHeaders = string.Join(";", Enumerable.Range(1, result.NrOfHouses).Select(h => $"House {h}"));
-        var colHeader    = $"Factor;{houseHeaders};Total";
+        var houseHeaders = string.Join(";", Enumerable.Range(1, result.NrOfHouses).Select(h => string.Format(T("house"), h)));
+        var colHeader    = $"{T("factor")};{houseHeaders};{LblTotal}";
 
         var dataHouseTotals = Enumerable.Range(0, result.NrOfHouses)
             .Select(hi => result.Distributions.Sum(d => d.HouseCounts[hi].DataCount)).ToList();
@@ -107,32 +127,32 @@ public sealed class ResultsExporter
         var dataGrandTotal = dataHouseTotals.Sum();
         var ctrlGrandTotal = ctrlHouseTotals.Sum();
 
-        lines.Add("Data");
+        lines.Add(LblData);
         lines.Add(colHeader);
         foreach (var dist in result.Distributions)
         {
             var dataCells = string.Join(";", dist.HouseCounts.Select(c => c.DataCount));
-            lines.Add($"{dist.Factor};{dataCells};{dist.TotalData}");
+            lines.Add($"{Name(dist.Factor)};{dataCells};{dist.TotalData}");
         }
-        lines.Add($"Total;{string.Join(";", dataHouseTotals)};{dataGrandTotal}");
+        lines.Add($"{LblTotal};{string.Join(";", dataHouseTotals)};{dataGrandTotal}");
 
         lines.Add("");
-        lines.Add("Control group");
+        lines.Add(LblControl);
         lines.Add(colHeader);
         foreach (var dist in result.Distributions)
         {
             var ctrlCells = string.Join(";", dist.HouseCounts.Select(c => Ctrl(c.ControlCount, divisor)));
-            lines.Add($"{dist.Factor};{ctrlCells};{Ctrl(dist.TotalControl, divisor)}");
+            lines.Add($"{Name(dist.Factor)};{ctrlCells};{Ctrl(dist.TotalControl, divisor)}");
         }
-        lines.Add($"Total;{string.Join(";", ctrlHouseTotals.Select(t => Ctrl(t, divisor)))};{Ctrl(ctrlGrandTotal, divisor)}");
+        lines.Add($"{LblTotal};{string.Join(";", ctrlHouseTotals.Select(t => Ctrl(t, divisor)))};{Ctrl(ctrlGrandTotal, divisor)}");
 
-        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add($"# Skipped records: {result.SkippedRecords}"); }
+        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
     }
 
     // ── Aspects ───────────────────────────────────────────────────────────────
 
-    private static string BuildAspectsCsv(AspectsResult result, int divisor)
+    private string BuildAspectsCsv(AspectsResult result, int divisor)
     {
         var lines  = new List<string>();
         var angles = result.Counts.Select(c => c.AspectAngle).Distinct().OrderBy(a => a).ToList();
@@ -152,9 +172,9 @@ public sealed class ResultsExporter
         }
 
         var angleHeaders = string.Join(";", angles.Select(a => FormatAngle(a) + "°"));
-        var colHeader    = $"Factor 1;Factor 2;{angleHeaders};Total";
+        var colHeader    = $"{T("factor1")};{T("factor2")};{angleHeaders};{LblTotal}";
 
-        foreach (var (sectionLabel, isData) in new[] { ("Data", true), ("Control group", false) })
+        foreach (var (sectionLabel, isData) in new[] { (LblData, true), (LblControl, false) })
         {
             var angleTotals = angles.Select(angle =>
                 result.Counts.Where(c => c.AspectAngle == angle)
@@ -169,91 +189,91 @@ public sealed class ResultsExporter
                 var rowTotal = row.Sum();
                 var cells    = string.Join(";", row.Select(v => isData ? v.ToString() : Ctrl(v, divisor)));
                 var rowTotalStr = isData ? rowTotal.ToString() : Ctrl(rowTotal, divisor);
-                lines.Add($"{f1};{f2};{cells};{rowTotalStr}");
+                lines.Add($"{Name(f1)};{Name(f2)};{cells};{rowTotalStr}");
             }
             var totCells    = string.Join(";", angleTotals.Select(t => isData ? t.ToString() : Ctrl(t, divisor)));
             var grandTotalStr = isData ? grandTotal.ToString() : Ctrl(grandTotal, divisor);
-            lines.Add($"Total;;{totCells};{grandTotalStr}");
+            lines.Add($"{LblTotal};;{totCells};{grandTotalStr}");
             lines.Add("");
         }
 
-        if (result.SkippedRecords > 0) lines.Add($"# Skipped records: {result.SkippedRecords}");
+        if (result.SkippedRecords > 0) lines.Add(SkippedLine(result.SkippedRecords));
         return string.Join("\n", lines);
     }
 
     // ── Unaspect ──────────────────────────────────────────────────────────────
 
-    private static string BuildUnaspectCsv(UnaspectResult result, int divisor)
+    private string BuildUnaspectCsv(UnaspectResult result, int divisor)
     {
         var lines     = new List<string>();
-        var colHeader = "Factor;Count";
+        var colHeader = $"{T("factor")};{T("count")}";
 
-        lines.Add("Data");
+        lines.Add(LblData);
         lines.Add(colHeader);
-        foreach (var c in result.Counts) lines.Add($"{c.Factor};{c.DataCount}");
-        lines.Add($"Total;{result.Counts.Sum(c => c.DataCount)}");
+        foreach (var c in result.Counts) lines.Add($"{Name(c.Factor)};{c.DataCount}");
+        lines.Add($"{LblTotal};{result.Counts.Sum(c => c.DataCount)}");
 
         lines.Add("");
-        lines.Add("Control group");
+        lines.Add(LblControl);
         lines.Add(colHeader);
-        foreach (var c in result.Counts) lines.Add($"{c.Factor};{Ctrl(c.ControlCount, divisor)}");
-        lines.Add($"Total;{Ctrl(result.Counts.Sum(c => c.ControlCount), divisor)}");
+        foreach (var c in result.Counts) lines.Add($"{Name(c.Factor)};{Ctrl(c.ControlCount, divisor)}");
+        lines.Add($"{LblTotal};{Ctrl(result.Counts.Sum(c => c.ControlCount), divisor)}");
 
-        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add($"# Skipped records: {result.SkippedRecords}"); }
+        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
     }
 
     // ── Midpoints ─────────────────────────────────────────────────────────────
 
-    private static string BuildMidpointsCsv(MidpointsResult result, int divisor)
+    private string BuildMidpointsCsv(MidpointsResult result, int divisor)
     {
         var lines     = new List<string>();
-        var colHeader = "Factor A;Factor B;Occupant;Dial size;Count";
+        var colHeader = $"{T("factora")};{T("factorb")};{T("occupant")};{T("dialsize")};{T("count")}";
 
-        lines.Add("Data");
+        lines.Add(LblData);
         lines.Add(colHeader);
         foreach (var c in result.Counts)
-            lines.Add($"{c.FactorA};{c.FactorB};{c.Occupant};{c.DialSize};{c.DataCount}");
+            lines.Add($"{Name(c.FactorA)};{Name(c.FactorB)};{Name(c.Occupant)};{c.DialSize};{c.DataCount}");
 
         lines.Add("");
-        lines.Add("Control group");
+        lines.Add(LblControl);
         lines.Add(colHeader);
         foreach (var c in result.Counts)
-            lines.Add($"{c.FactorA};{c.FactorB};{c.Occupant};{c.DialSize};{Ctrl(c.ControlCount, divisor)}");
+            lines.Add($"{Name(c.FactorA)};{Name(c.FactorB)};{Name(c.Occupant)};{c.DialSize};{Ctrl(c.ControlCount, divisor)}");
 
-        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add($"# Skipped records: {result.SkippedRecords}"); }
+        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
     }
 
     // ── Harmonics ─────────────────────────────────────────────────────────────
 
-    private static string BuildHarmonicsCsv(HarmonicsResult result, int divisor)
+    private string BuildHarmonicsCsv(HarmonicsResult result, int divisor)
     {
         var lines     = new List<string>();
-        var colHeader = "Harmonic factor;Radix factor;Count";
+        var colHeader = $"{T("harmonicfactor")};{T("radixfactor")};{T("count")}";
 
-        lines.Add($"Harmonic number;{result.HarmonicNumber}");
+        lines.Add($"{T("harmonicnumber")};{result.HarmonicNumber}");
         lines.Add("");
 
-        lines.Add("Data");
+        lines.Add(LblData);
         lines.Add(colHeader);
-        foreach (var c in result.Counts) lines.Add($"{c.HarmonicFactor};{c.RadixFactor};{c.DataCount}");
+        foreach (var c in result.Counts) lines.Add($"{Name(c.HarmonicFactor)};{Name(c.RadixFactor)};{c.DataCount}");
 
         lines.Add("");
-        lines.Add("Control group");
+        lines.Add(LblControl);
         lines.Add(colHeader);
-        foreach (var c in result.Counts) lines.Add($"{c.HarmonicFactor};{c.RadixFactor};{Ctrl(c.ControlCount, divisor)}");
+        foreach (var c in result.Counts) lines.Add($"{Name(c.HarmonicFactor)};{Name(c.RadixFactor)};{Ctrl(c.ControlCount, divisor)}");
 
-        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add($"# Skipped records: {result.SkippedRecords}"); }
+        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
     }
 
     // ── Parallels ─────────────────────────────────────────────────────────────
 
-    private static string BuildParallelsCsv(ParallelsResult result, int divisor)
+    private string BuildParallelsCsv(ParallelsResult result, int divisor)
     {
         var lines     = new List<string>();
-        var colHeader = "Factor 1;Factor 2;Parallel;Contra-parallel;Total";
+        var colHeader = $"{T("factor1")};{T("factor2")};{T("parallel")};{T("contraparallel")};{LblTotal}";
 
         var seen  = new HashSet<string>();
         var pairs = new List<(Factors, Factors)>();
@@ -274,7 +294,7 @@ public sealed class ResultsExporter
             return (match?.DataCount ?? 0, match?.ControlCount ?? 0);
         }
 
-        foreach (var (sectionLabel, isData) in new[] { ("Data", true), ("Control group", false) })
+        foreach (var (sectionLabel, isData) in new[] { (LblData, true), (LblControl, false) })
         {
             lines.Add(sectionLabel);
             lines.Add(colHeader);
@@ -288,61 +308,61 @@ public sealed class ResultsExporter
                 var pOut = isData ? pRaw.ToString() : Ctrl(pRaw, divisor);
                 var cOut = isData ? cRaw.ToString() : Ctrl(cRaw, divisor);
                 var sOut = isData ? (pRaw + cRaw).ToString() : Ctrl(pRaw + cRaw, divisor);
-                lines.Add($"{f1};{f2};{pOut};{cOut};{sOut}");
+                lines.Add($"{Name(f1)};{Name(f2)};{pOut};{cOut};{sOut}");
                 totalP += pRaw; totalC += cRaw;
             }
             var tpOut = isData ? totalP.ToString() : Ctrl(totalP, divisor);
             var tcOut = isData ? totalC.ToString() : Ctrl(totalC, divisor);
             var tsOut = isData ? (totalP + totalC).ToString() : Ctrl(totalP + totalC, divisor);
-            lines.Add($"Total;{tpOut};{tcOut};{tsOut}");
+            lines.Add($"{LblTotal};;{tpOut};{tcOut};{tsOut}");
             lines.Add("");
         }
 
-        if (result.SkippedRecords > 0) lines.Add($"# Skipped records: {result.SkippedRecords}");
+        if (result.SkippedRecords > 0) lines.Add(SkippedLine(result.SkippedRecords));
         return string.Join("\n", lines);
     }
 
     // ── Declination Midpoints ─────────────────────────────────────────────────
 
-    private static string BuildDeclMidpointsCsv(DeclMidpointsResult result, int divisor)
+    private string BuildDeclMidpointsCsv(DeclMidpointsResult result, int divisor)
     {
         var lines     = new List<string>();
-        var colHeader = "Factor A;Factor B;Occupant;Count";
+        var colHeader = $"{T("factora")};{T("factorb")};{T("occupant")};{T("count")}";
 
-        lines.Add("Data");
+        lines.Add(LblData);
         lines.Add(colHeader);
-        foreach (var c in result.Counts) lines.Add($"{c.FactorA};{c.FactorB};{c.Occupant};{c.DataCount}");
+        foreach (var c in result.Counts) lines.Add($"{Name(c.FactorA)};{Name(c.FactorB)};{Name(c.Occupant)};{c.DataCount}");
 
         lines.Add("");
-        lines.Add("Control group");
+        lines.Add(LblControl);
         lines.Add(colHeader);
-        foreach (var c in result.Counts) lines.Add($"{c.FactorA};{c.FactorB};{c.Occupant};{Ctrl(c.ControlCount, divisor)}");
+        foreach (var c in result.Counts) lines.Add($"{Name(c.FactorA)};{Name(c.FactorB)};{Name(c.Occupant)};{Ctrl(c.ControlCount, divisor)}");
 
-        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add($"# Skipped records: {result.SkippedRecords}"); }
+        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
     }
 
     // ── Out of Bounds ─────────────────────────────────────────────────────────
 
-    private static string BuildOobCsv(OobResult result, int divisor)
+    private string BuildOobCsv(OobResult result, int divisor)
     {
         var lines     = new List<string>();
-        var colHeader = "Factor;Count";
+        var colHeader = $"{T("factor")};{T("count")}";
 
         lines.Add(string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                                "Obliquity threshold;{0}", result.Obliquity));
+                                "{0};{1}", T("obliquity"), result.Obliquity));
         lines.Add("");
 
-        lines.Add("Data");
+        lines.Add(LblData);
         lines.Add(colHeader);
-        foreach (var c in result.Counts) lines.Add($"{c.Factor};{c.DataCount}");
+        foreach (var c in result.Counts) lines.Add($"{Name(c.Factor)};{c.DataCount}");
 
         lines.Add("");
-        lines.Add("Control group");
+        lines.Add(LblControl);
         lines.Add(colHeader);
-        foreach (var c in result.Counts) lines.Add($"{c.Factor};{Ctrl(c.ControlCount, divisor)}");
+        foreach (var c in result.Counts) lines.Add($"{Name(c.Factor)};{Ctrl(c.ControlCount, divisor)}");
 
-        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add($"# Skipped records: {result.SkippedRecords}"); }
+        if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
     }
 
