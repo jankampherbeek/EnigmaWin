@@ -16,7 +16,6 @@ public enum AppMode
     Progressive,
     Cycles,
     Research,
-    Calculators,
     Config,
     ImportExport
 }
@@ -48,9 +47,6 @@ public enum NavSection
 
     ResearchProjects,
 
-    CalculatorsJulianDay,
-    CalculatorsObliquity,
-
     ImportExportEnigma,
     ImportExportQuickChart,
     ImportExportAaf
@@ -80,7 +76,6 @@ public static class AppNavigation
             NavSection.CyclesLongTimeEphemeris, NavSection.CyclesEclipses
         ],
         [AppMode.Research]    = [NavSection.ResearchProjects],
-        [AppMode.Calculators] = [NavSection.CalculatorsJulianDay, NavSection.CalculatorsObliquity],
         [AppMode.Config]      = [],
         [AppMode.ImportExport] =
         [
@@ -106,7 +101,6 @@ public static class AppNavigation
         AppMode.Progressive  => "menu.progressive",
         AppMode.Cycles       => "menu.periods",
         AppMode.Research     => "menu.research",
-        AppMode.Calculators  => "menu.calculators",
         AppMode.Config       => "menu.config",
         AppMode.ImportExport => "menu.importexport",
         _                    => ""
@@ -135,8 +129,6 @@ public static class AppNavigation
         NavSection.CyclesLongTimeEphemeris => "menu.cycles.longtimeephemeris",
         NavSection.CyclesEclipses          => "menu.cycles.eclipses",
         NavSection.ResearchProjects        => "menu.research.projects",
-        NavSection.CalculatorsJulianDay    => "menu.calculators.julianday",
-        NavSection.CalculatorsObliquity    => "menu.calculators.obliquity",
         NavSection.ImportExportEnigma      => "menu.importexport.enigma",
         NavSection.ImportExportQuickChart  => "menu.importexport.quickchart",
         NavSection.ImportExportAaf         => "menu.importexport.aaf",
@@ -151,7 +143,6 @@ public static class AppNavigation
         AppMode.Progressive  => "",   // forward
         AppMode.Cycles       => "",   // wave line
         AppMode.Research     => "",   // library
-        AppMode.Calculators  => "",   // calculator
         AppMode.Config       => "",   // gear
         AppMode.ImportExport => "",   // arrows up/down
         _                    => ""

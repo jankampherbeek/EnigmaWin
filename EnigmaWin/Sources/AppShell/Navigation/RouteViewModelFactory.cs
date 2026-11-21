@@ -38,7 +38,6 @@ using EnigmaWin.Sources.Features.Progressive.TransitSecDir.UI;
 using EnigmaWin.Sources.Features.Research.ResearchProjects.Persistency;
 using EnigmaWin.Sources.Features.Research.UI;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
-using EnigmaWin.Sources.Features.Calculators.UI;
 using EnigmaWin.Sources.Data.Event;
 using EnigmaWin.Sources.Features.ImportExport.UI;
 using EnigmaWin.ViewModels.Routes;
@@ -122,7 +121,6 @@ public sealed class RouteViewModelFactory : IRouteViewModelFactory
                 return null;
             },
             [AppRoutes.MainCyclesHome]         = _ => new CyclesWorkspaceRouteViewModel(rosetta),
-            [AppRoutes.MainCalculatorsHome]   = _ => new CalculatorsWorkspaceRouteViewModel(rosetta),
             [AppRoutes.MainImportExportHome]  = _ => new ImportExportWorkspaceRouteViewModel(rosetta),
             [AppRoutes.MainProgressiveHome]   = _ => new ProgressiveWorkspaceRouteViewModel(rosetta),
             [AppRoutes.ProgressiveTransitInput]      = _ => new TransitInputViewModel(_services.GetRequiredService<TransitViewModel>()),
@@ -218,8 +216,6 @@ public sealed class RouteViewModelFactory : IRouteViewModelFactory
             [AppRoutes.SynastryCombine]              = _ => new SynastryCombineViewModel(rosetta, synastryModel, configContext, new SynastryDerivedChartViewModel(rosetta, configContext)),
             [AppRoutes.SynastryMidpointComparison]   = _ => new SynastryMidpointComparisonViewModel(rosetta, synastryModel, configContext),
             [AppRoutes.SynastryDeclinationComparison] = _ => new SynastryDeclinationComparisonViewModel(rosetta, synastryModel, configContext),
-            [AppRoutes.CalculatorsJulianDay]        = _ => new JulianDayRouteViewModel(rosetta),
-            [AppRoutes.CalculatorsObliquity]        = _ => new ObliquityRouteViewModel(rosetta),
             [AppRoutes.ImportExportEnigma]          = _ => CreateImportExport(ImportExportFormat.Enigma),
             [AppRoutes.ImportExportQuickChart]      = _ => CreateImportExport(ImportExportFormat.QuickChart),
             [AppRoutes.ImportExportAaf]             = _ => CreateImportExport(ImportExportFormat.Aaf97),

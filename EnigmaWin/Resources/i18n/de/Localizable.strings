@@ -389,6 +389,12 @@
 "enum.symbolicmethod.truesun"   = "Wahrer Sonnenbogen";
 "enum.symbolicmethod.meansun"   = "Mittlerer Sonnenbogen";
 "enum.symbolicmethod.onedegree" = "Ein Grad";
+
+// Sekundäre Häuserspitzenmethoden
+"enum.secondarycuspmethod.none"           = "Keine Häuserspitzen";
+"enum.secondarycuspmethod.naibod"         = "Naibod";
+"enum.secondarycuspmethod.solararc"       = "Sonnenbogen";
+"enum.secondarycuspmethod.quotidian"      = "Quotidian";
 // Startup chart
 "startup.chart.name" = "Aktueller Moment";
 
@@ -421,10 +427,6 @@
 "menu.research.projects"          = "Projekte";
 "menu.periods"                    = "Perioden";
 "menu.cycles.eclipses"            = "Finsternisse";
-"menu.calculators"                = "Rechner";
-"menu.calculators.julianday"      = "Julianischer Tag";
-"menu.calculators.obliquity"      = "Obliquität";
-"menu.calculators.siderealtime"   = "Sternzeit";
 "menu.progressive"                = "Progressiv";
 "menu.progressive.events"         = "Ereignisse";
 "menu.progressive.transit"        = "Transite";

@@ -30,7 +30,6 @@ public enum RbFile
     Secondary,
     Symbolic,
     About,
-    Calculators,
     LogTimeScale,
     AgePoint,
     RadixZodiacDivisions,

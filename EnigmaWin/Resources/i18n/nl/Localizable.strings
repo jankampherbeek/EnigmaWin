@@ -391,6 +391,12 @@
 "enum.symbolicmethod.truesun"   = "Ware Zonneboog";
 "enum.symbolicmethod.meansun"   = "Gemiddelde Zonneboog";
 "enum.symbolicmethod.onedegree" = "Één Graad";
+
+// Secundaire cuspmethoden
+"enum.secondarycuspmethod.none"           = "Geen cuspen";
+"enum.secondarycuspmethod.naibod"         = "Naibod";
+"enum.secondarycuspmethod.solararc"       = "Zonneboog";
+"enum.secondarycuspmethod.quotidian"      = "Quotidian";
 // Startup chart
 "startup.chart.name" = "Huidig moment";
 
@@ -423,10 +429,6 @@
 "menu.research.projects"          = "Projecten";
 "menu.periods"                    = "Perioden";
 "menu.cycles.eclipses"            = "Eclipsen";
-"menu.calculators"                = "Calculators";
-"menu.calculators.julianday"      = "Juliaanse Dag";
-"menu.calculators.obliquity"      = "Obliquiteit";
-"menu.calculators.siderealtime"   = "Sterrentijd";
 "menu.progressive"                = "Progressief";
 "menu.progressive.events"         = "Gebeurtenissen";
 "menu.progressive.transit"        = "Transits";

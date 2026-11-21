@@ -44,7 +44,6 @@
              xmlns:progressivePreNatalUi="clr-namespace:EnigmaWin.Sources.Features.Progressive.PreNatal.UI"
              xmlns:progressiveCalendarUi="clr-namespace:EnigmaWin.Sources.Features.Progressive.ProgressiveCalendar.UI"
              xmlns:midpoints="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.Midpoints"
-             xmlns:calculatorsUi="clr-namespace:EnigmaWin.Sources.Features.Calculators.UI"
              xmlns:importExportUi="clr-namespace:EnigmaWin.Sources.Features.ImportExport.UI"
 >
 
@@ -87,9 +86,6 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type routeVm:CyclesWorkspaceRouteViewModel}">
                 <shellUi:CyclesWorkspaceScreen/>
-            </DataTemplate>
-            <DataTemplate DataType="{x:Type routeVm:CalculatorsWorkspaceRouteViewModel}">
-                <shellUi:CalculatorsWorkspaceScreen/>
             </DataTemplate>
             <DataTemplate DataType="{x:Type routeVm:ImportExportWorkspaceRouteViewModel}">
                 <shellUi:ImportExportWorkspaceScreen/>
@@ -375,12 +371,6 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type progressiveCalendarUi:ProgressiveCalendarInputViewModel}">
                 <progressiveCalendarUi:ProgressiveCalendarInputScreen/>
-            </DataTemplate>
-            <DataTemplate DataType="{x:Type routeVm:JulianDayRouteViewModel}">
-                <calculatorsUi:JulianDayView/>
-            </DataTemplate>
-            <DataTemplate DataType="{x:Type routeVm:ObliquityRouteViewModel}">
-                <calculatorsUi:ObliquityView/>
             </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>

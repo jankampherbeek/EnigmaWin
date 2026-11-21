@@ -225,11 +225,6 @@ public partial class MainWindowViewModel : ViewModelBase
             case NavSection.ResearchProjects:
                 Navigate(AppRoutes.ResearchProjects, AppRoutes.None); break;
 
-            case NavSection.CalculatorsJulianDay:
-                Navigate(AppRoutes.MainCalculatorsHome, AppRoutes.CalculatorsJulianDay); break;
-            case NavSection.CalculatorsObliquity:
-                Navigate(AppRoutes.MainCalculatorsHome, AppRoutes.CalculatorsObliquity); break;
-
             case NavSection.ImportExportEnigma:
                 Navigate(AppRoutes.MainImportExportHome, AppRoutes.ImportExportEnigma); break;
             case NavSection.ImportExportQuickChart:

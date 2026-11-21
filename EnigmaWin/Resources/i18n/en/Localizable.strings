@@ -391,6 +391,12 @@
 "enum.symbolicmethod.truesun"   = "True Sun Arc";
 "enum.symbolicmethod.meansun"   = "Mean Sun Arc";
 "enum.symbolicmethod.onedegree" = "One Degree";
+
+// Secondary cusp methods
+"enum.secondarycuspmethod.none"           = "No cusps";
+"enum.secondarycuspmethod.naibod"         = "Naibod";
+"enum.secondarycuspmethod.solararc"       = "Solar arc";
+"enum.secondarycuspmethod.quotidian"      = "Quotidian";
 // Startup chart
 "startup.chart.name" = "Current moment";
 
@@ -423,10 +429,6 @@
 "menu.research.projects"          = "Projects";
 "menu.periods"                    = "Periods";
 "menu.cycles.eclipses"            = "Eclipses";
-"menu.calculators"                = "Calculators";
-"menu.calculators.julianday"      = "Julian Day";
-"menu.calculators.obliquity"      = "Obliquity";
-"menu.calculators.siderealtime"   = "Sidereal Time";
 "menu.progressive"                = "Progressive";
 "menu.progressive.events"         = "Events";
 "menu.progressive.transit"        = "Transit";

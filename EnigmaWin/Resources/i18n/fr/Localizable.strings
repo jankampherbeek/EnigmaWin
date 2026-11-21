@@ -391,6 +391,12 @@
 "enum.symbolicmethod.truesun"   = "Arc du Soleil Vrai";
 "enum.symbolicmethod.meansun"   = "Arc du Soleil Moyen";
 "enum.symbolicmethod.onedegree" = "Un Degré";
+
+// Méthodes de cuspides secondaires
+"enum.secondarycuspmethod.none"           = "Pas de cuspides";
+"enum.secondarycuspmethod.naibod"         = "Naibod";
+"enum.secondarycuspmethod.solararc"       = "Arc solaire";
+"enum.secondarycuspmethod.quotidian"      = "Quotidien";
 // Startup chart
 "startup.chart.name" = "Moment présent";
 
@@ -423,10 +429,6 @@
 "menu.research.projects"          = "Projets";
 "menu.periods"                    = "Périodes";
 "menu.cycles.eclipses"            = "Éclipses";
-"menu.calculators"                = "Calculateurs";
-"menu.calculators.julianday"      = "Jour Julien";
-"menu.calculators.obliquity"      = "Obliquité";
-"menu.calculators.siderealtime"   = "Temps sidéral";
 "menu.progressive"                = "Progressif";
 "menu.progressive.events"         = "Événements";
 "menu.progressive.transit"        = "Transits";
