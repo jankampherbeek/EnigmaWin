@@ -7,15 +7,33 @@ using System.Collections.Generic;
 using System.Linq;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
+using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Progressive.TransitSecDir;
 
 namespace EnigmaWin.Sources.Features.Progressive.ProgressiveCalendar;
 
 /// <summary>One technique to include in a Progressive Calendar scan, with its own factor list.</summary>
 /// <param name="SymbolicKey">Required, and only meaningful, for <see cref="ProgressiveCalendarTechnique.SymbolicDirection"/>.</param>
+/// <param name="CuspMethod">Method for secondary cusps; only meaningful for
+/// <see cref="ProgressiveCalendarTechnique.SecondaryDirection"/>. When not None, the secondary Ascendant
+/// and MC are added as progressive factors for aspects, parallels and cusp conjunctions (not for
+/// stations or declination events), like in Secondary Directions.</param>
 public sealed record ProgressiveCalendarSelection(
     ProgressiveCalendarTechnique Technique,
     IReadOnlyList<Factors> Factors,
-    SymbolicKeys? SymbolicKey = null);
+    SymbolicKeys? SymbolicKey = null,
+    SecondaryCuspMethods CuspMethod = SecondaryCuspMethods.None)
+{
+    /// <summary>The cusp method that actually applies: None for techniques other than secondary directions.</summary>
+    public SecondaryCuspMethods EffectiveCuspMethod =>
+        Technique == ProgressiveCalendarTechnique.SecondaryDirection ? CuspMethod : SecondaryCuspMethods.None;
+}
+
+/// <summary>Location and calculation configuration of the radix; required for secondary cusps.</summary>
+public sealed record ProgressiveCalendarRadixLocation(
+    double GeoLatitude,
+    double GeoLongitude,
+    CalculationConfig CalculationConfig);
 
 /// <summary>Which event and episode kinds to include in a Progressive Calendar scan.</summary>
 public sealed class ProgressiveCalendarEventKindToggles
@@ -58,6 +76,18 @@ public sealed class ProgressiveCalendarOrchestrator
     private readonly FullChart _radixChart;
     /// <summary>Lunar node type from the calculation configuration; determines mean or true North Node.</summary>
     private readonly LunarNodeTypes _lunarNodeType;
+    /// <summary>Location and configuration of the radix; without it no secondary Ascendant/MC are calculated.
+    /// Its ayanamsha also determines the zodiac of all progressive longitudes; without it the tropical
+    /// zodiac is used.</summary>
+    private readonly ProgressiveCalendarRadixLocation? _radixLocation;
+    /// <summary>Zodiac of the radix. Progressive longitudes use the same zodiac, so they can be compared
+    /// with the radix positions and cusps.</summary>
+    private readonly Ayanamshas _ayanamsha;
+    /// <summary>Swiss Ephemeris flag for sidereal longitudes, 0 for the tropical zodiac.</summary>
+    private readonly int _siderealFlag;
+
+    /// <summary>Secondary Ascendant and MC are used as extra progressive factors when a cusp method is selected.</summary>
+    public static readonly IReadOnlyList<Factors> SecondaryAngles = [Factors.Ascendant, Factors.Mc];
 
     private const double TropicalYearInDays = ProgressiveConstants.TropicalYear;
     private const double ZeroCrossingTolerance = 1e-6;
@@ -72,14 +102,19 @@ public sealed class ProgressiveCalendarOrchestrator
     private const int SeFlagsSwieph = 2;
     private const int SeFlagsSpeed = 256;
     private const int SeFlagsEquatorial = 2048;
+    private const int SeFlagsSidereal = 64 * 1024;
     private const int SeEclNut = -1;
 
     public ProgressiveCalendarOrchestrator(double natalJD, FullChart radixChart,
-        LunarNodeTypes lunarNodeType = LunarNodeTypes.MeanNode)
+        LunarNodeTypes lunarNodeType = LunarNodeTypes.MeanNode,
+        ProgressiveCalendarRadixLocation? radixLocation = null)
     {
         _natalJD = natalJD;
         _radixChart = radixChart;
         _lunarNodeType = lunarNodeType;
+        _radixLocation = radixLocation;
+        _ayanamsha = radixLocation?.CalculationConfig.Ayanamsha ?? Ayanamshas.Tropical;
+        _siderealFlag = _ayanamsha == Ayanamshas.Tropical ? 0 : SeFlagsSidereal;
     }
 
     // MARK: - Public API
@@ -103,10 +138,16 @@ public sealed class ProgressiveCalendarOrchestrator
         var events = new List<ProgressiveCalendarEvent>();
         var episodes = new List<ProgressiveOrbEpisode>();
 
+        if (_ayanamsha != Ayanamshas.Tropical)
+            SEWrapper.SetAyanamsha(_ayanamsha.SeId());
+
         foreach (var selection in selections)
         {
             var provider = TechniqueProviderFor(selection);
-            var step = StepSizeInDays(selection.Technique, selection.Factors);
+            var step = StepSizeInDays(selection.Technique, selection.Factors, selection.EffectiveCuspMethod);
+            // Factors plus secondary angles: only for longitude/declination comparisons.
+            IReadOnlyList<Factors> positionFactors =
+                selection.Factors.Concat(provider.AngleFactors.Where(f => !selection.Factors.Contains(f))).ToList();
 
             if (toggles.RetrogradeDirectStations && provider.SupportsSpeed)
                 events.AddRange(FindStations(selection.Technique, selection.Factors, startJD, endJD, step, provider));
@@ -120,23 +161,23 @@ public sealed class ProgressiveCalendarOrchestrator
                 events.AddRange(FindOobTransitions(selection.Technique, selection.Factors, startJD, endJD, step, provider));
 
             if (toggles.CuspConjunctions)
-                events.AddRange(FindCuspConjunctions(selection.Technique, selection.Factors, startJD, endJD, step, provider));
+                events.AddRange(FindCuspConjunctions(selection.Technique, positionFactors, startJD, endJD, step, provider));
 
             if (toggles.AspectsToRadix)
                 episodes.AddRange(FindAspectEpisodesToRadix(
-                    selection.Technique, selection.Factors, radixFactors, aspects, startJD, endJD, step, provider, aspectOrb));
+                    selection.Technique, positionFactors, radixFactors, aspects, startJD, endJD, step, provider, aspectOrb));
 
             if (toggles.ParallelsToRadix && provider.SupportsDeclination)
                 episodes.AddRange(FindParallelEpisodesToRadix(
-                    selection.Technique, selection.Factors, radixFactors, startJD, endJD, step, provider, parallelOrb));
+                    selection.Technique, positionFactors, radixFactors, startJD, endJD, step, provider, parallelOrb));
 
             if (toggles.AspectsProgToProg)
                 episodes.AddRange(FindAspectEpisodesProgToProg(
-                    selection.Technique, selection.Factors, aspects, startJD, endJD, step, provider, aspectOrb));
+                    selection.Technique, positionFactors, aspects, startJD, endJD, step, provider, aspectOrb));
 
             if (toggles.ParallelsProgToProg && provider.SupportsDeclination)
                 episodes.AddRange(FindParallelEpisodesProgToProg(
-                    selection.Technique, selection.Factors, startJD, endJD, step, provider, parallelOrb));
+                    selection.Technique, positionFactors, startJD, endJD, step, provider, parallelOrb));
         }
 
         events.Sort((a, b) => a.JulianDay.CompareTo(b.JulianDay));
@@ -155,18 +196,71 @@ public sealed class ProgressiveCalendarOrchestrator
         Func<Factors, double, double> Longitude,
         Func<Factors, double, double> LongitudeSpeed,
         Func<Factors, double, double> Declination,
-        Func<Factors, double, double> DeclinationSpeed);
-
-    private TechniqueProvider TechniqueProviderFor(ProgressiveCalendarSelection selection) => selection.Technique switch
+        Func<Factors, double, double> DeclinationSpeed)
     {
-        ProgressiveCalendarTechnique.Transit =>
-            EphemerisProvider(realJD => realJD),
-        ProgressiveCalendarTechnique.SecondaryDirection =>
-            EphemerisProvider(realJD => _natalJD + (realJD - _natalJD) / TropicalYearInDays),
-        ProgressiveCalendarTechnique.SymbolicDirection =>
-            SymbolicProvider(selection.SymbolicKey ?? SymbolicKeys.OneDegree),
-        _ => EphemerisProvider(realJD => realJD)
-    };
+        /// <summary>Progressed angles (Ascendant, MC) this provider supports besides the selected factors.
+        /// They support longitude and declination only, so they are never used for stations or
+        /// declination events.</summary>
+        public IReadOnlyList<Factors> AngleFactors { get; init; } = [];
+    }
+
+    private TechniqueProvider TechniqueProviderFor(ProgressiveCalendarSelection selection)
+    {
+        switch (selection.Technique)
+        {
+            case ProgressiveCalendarTechnique.Transit:
+                return EphemerisProvider(realJD => realJD);
+            case ProgressiveCalendarTechnique.SecondaryDirection:
+            {
+                var provider = EphemerisProvider(realJD => _natalJD + (realJD - _natalJD) / TropicalYearInDays);
+                var cuspMethod = selection.EffectiveCuspMethod;
+                if (cuspMethod == SecondaryCuspMethods.None || _radixLocation is null) return provider;
+                return WithSecondaryAngles(provider, cuspMethod, _radixLocation);
+            }
+            case ProgressiveCalendarTechnique.SymbolicDirection:
+                return SymbolicProvider(selection.SymbolicKey ?? SymbolicKeys.OneDegree);
+            default:
+                return EphemerisProvider(realJD => realJD);
+        }
+    }
+
+    /// <summary>Extends the secondary provider with the secondary Ascendant and MC, calculated with
+    /// <see cref="SecondaryCuspsCalculator"/> (same method, house system and zodiac as Secondary Directions).
+    /// Results are memoized per real-world Julian Day: the scans for different radix factors and
+    /// aspects evaluate the same grid of moments many times.</summary>
+    private TechniqueProvider WithSecondaryAngles(TechniqueProvider baseProvider, SecondaryCuspMethods cuspMethod,
+        ProgressiveCalendarRadixLocation location)
+    {
+        var cache = new Dictionary<double, SecondaryCuspPositions?>();
+
+        ProgressivePosition? Angle(Factors factor, double realJD)
+        {
+            if (!cache.TryGetValue(realJD, out var positions))
+            {
+                positions = SecondaryCuspsCalculator.Calculate(cuspMethod, _radixChart,
+                    location.GeoLatitude, location.GeoLongitude, location.CalculationConfig, _natalJD, realJD);
+                cache[realJD] = positions;
+            }
+            if (positions is null) return null;
+            return factor switch
+            {
+                Factors.Ascendant => positions.Ascendant,
+                Factors.Mc => positions.Mc,
+                _ => null
+            };
+        }
+
+        return baseProvider with
+        {
+            Longitude = (factor, realJD) => SecondaryAngles.Contains(factor)
+                ? Angle(factor, realJD)?.Longitude ?? 0.0
+                : baseProvider.Longitude(factor, realJD),
+            Declination = (factor, realJD) => SecondaryAngles.Contains(factor)
+                ? Angle(factor, realJD)?.Declination ?? 0.0
+                : baseProvider.Declination(factor, realJD),
+            AngleFactors = SecondaryAngles
+        };
+    }
 
     /// <summary>Shared provider for transits and secondary directions: both reduce to evaluating
     /// the real ephemeris at some internal Julian Day derived from the real-world Julian Day.</summary>
@@ -386,6 +480,8 @@ public sealed class ProgressiveCalendarOrchestrator
         for (var j = i + 1; j < factors.Count; j++)
         {
             var f1 = factors[i]; var f2 = factors[j];
+            // Secondary Ascendant and MC are not compared with each other.
+            if (SecondaryAngles.Contains(f1) && SecondaryAngles.Contains(f2)) continue;
             foreach (var aspect in aspects)
             {
                 double Deviation(double jd) => SignedAspectDeviation(provider.Longitude(f1, jd), provider.Longitude(f2, jd), aspect.Angle());
@@ -407,6 +503,8 @@ public sealed class ProgressiveCalendarOrchestrator
         for (var j = i + 1; j < factors.Count; j++)
         {
             var f1 = factors[i]; var f2 = factors[j];
+            // Secondary Ascendant and MC are not compared with each other.
+            if (SecondaryAngles.Contains(f1) && SecondaryAngles.Contains(f2)) continue;
             double Deviation(double jd) => Math.Abs(provider.Declination(f1, jd)) - Math.Abs(provider.Declination(f2, jd));
             var raw = FindOrbEpisodes(
                 technique, f1, f2, new ParallelProgToProgKind(), Deviation, startJD, endJD, stepSize, maxOrb);
@@ -524,8 +622,13 @@ public sealed class ProgressiveCalendarOrchestrator
     /// in a particular scan. These are initial heuristics — the Moon is fast even in transits, and
     /// secondary/symbolic directions compress a lifetime into roughly a hundred days, so their
     /// internal positions barely move per real-world day.</summary>
-    private static double StepSizeInDays(ProgressiveCalendarTechnique technique, IReadOnlyList<Factors> factors)
+    /// <remarks>Quotidian secondary cusps move about one degree per real-world day (and the Ascendant
+    /// considerably faster at times), so they need a much smaller step.</remarks>
+    private static double StepSizeInDays(ProgressiveCalendarTechnique technique, IReadOnlyList<Factors> factors,
+        SecondaryCuspMethods cuspMethod = SecondaryCuspMethods.None)
     {
+        if (technique == ProgressiveCalendarTechnique.SecondaryDirection && cuspMethod == SecondaryCuspMethods.Quotidian)
+            return 0.25;
         switch (technique)
         {
             case ProgressiveCalendarTechnique.Transit:
@@ -544,11 +647,13 @@ public sealed class ProgressiveCalendarOrchestrator
 
     // MARK: - Low-level ephemeris helpers
 
+    /// <summary>Longitude in the zodiac of the radix (tropical or sidereal).</summary>
     private double CalcLongitude(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph)?.MainPos ?? 0.0;
+        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + _siderealFlag)?.MainPos ?? 0.0;
 
+    /// <summary>Speed in longitude in the zodiac of the radix (tropical or sidereal).</summary>
     private double CalcLongitudeSpeed(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed)?.MainPosSpeed ?? 0.0;
+        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed + _siderealFlag)?.MainPosSpeed ?? 0.0;
 
     private double CalcDeclination(Factors factor, double jd) =>
         SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsEquatorial)?.Deviation ?? 0.0;

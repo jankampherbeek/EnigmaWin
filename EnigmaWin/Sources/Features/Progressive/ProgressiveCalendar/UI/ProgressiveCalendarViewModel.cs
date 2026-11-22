@@ -53,6 +53,10 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
 
     [ObservableProperty] private int _selectedSymbolicKeyIndex = (int)SymbolicKeys.OneDegree;
 
+    /// <summary>Method for secondary cusps. Like in Secondary Directions this is not part of the saved
+    /// configuration; the default is None.</summary>
+    [ObservableProperty] private SecondaryCuspMethods _secondaryCuspMethod = SecondaryCuspMethods.None;
+
     [ObservableProperty] private double _aspectOrb = 1.0;
     [ObservableProperty] private double _parallelOrb = 1.0;
     [ObservableProperty] private double _cuspOrb = 1.0;
@@ -99,6 +103,8 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
 
     private double? _lastStartJD;
     private double? _lastEndJD;
+    /// <summary>Secondary cusp method used by the most recent calculation, shown with the results.</summary>
+    private SecondaryCuspMethods _lastSecondaryCuspMethod = SecondaryCuspMethods.None;
 
     // MARK: - Labels — input screen
 
@@ -111,6 +117,11 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
     public string LabelUseSecondaryDirectionsText => _rosetta.GetText(RbFile.ProgressiveCalendar, "view.progressivecalendar.techniques.secondarydirections");
     public string LabelUseSymbolicDirectionsText => _rosetta.GetText(RbFile.ProgressiveCalendar, "view.progressivecalendar.techniques.symbolicdirections");
     public string LabelSymbolicKey => _rosetta.GetText(RbFile.ProgressiveCalendar, "view.progressivecalendar.symbolickey");
+    public string LabelSecondaryCuspMethod => _rosetta.GetText(RbFile.ProgressiveCalendar, "view.progressivecalendar.secondarycuspmethod");
+    public string LabelCuspNone      => _rosetta.GetText(RbFile.Localizable, SecondaryCuspMethods.None.LocalizedName());
+    public string LabelCuspNaibod    => _rosetta.GetText(RbFile.Localizable, SecondaryCuspMethods.Naibod.LocalizedName());
+    public string LabelCuspSolarArc  => _rosetta.GetText(RbFile.Localizable, SecondaryCuspMethods.SolarArc.LocalizedName());
+    public string LabelCuspQuotidian => _rosetta.GetText(RbFile.Localizable, SecondaryCuspMethods.Quotidian.LocalizedName());
     public string LabelTransitFactorsButton => _rosetta.GetText(RbFile.ProgressiveCalendar, "view.progressivecalendar.button.transitfactors");
     public string LabelSecondaryFactorsButton => _rosetta.GetText(RbFile.ProgressiveCalendar, "view.progressivecalendar.button.secondaryfactors");
     public string LabelSymbolicFactorsButton => _rosetta.GetText(RbFile.ProgressiveCalendar, "view.progressivecalendar.button.symbolicfactors");
@@ -214,6 +225,7 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
     partial void OnTransitFactorsChanged(IReadOnlyList<Factors> value) => OnPropertyChanged(nameof(LabelMaxRangeNote));
     partial void OnSecondaryDirectionFactorsChanged(IReadOnlyList<Factors> value) => OnPropertyChanged(nameof(LabelMaxRangeNote));
     partial void OnSymbolicDirectionFactorsChanged(IReadOnlyList<Factors> value) => OnPropertyChanged(nameof(LabelMaxRangeNote));
+    partial void OnSecondaryCuspMethodChanged(SecondaryCuspMethods value) => OnPropertyChanged(nameof(LabelMaxRangeNote));
 
     private void BuildNameLists()
     {
@@ -255,8 +267,9 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
         var result = new List<ProgressiveCalendarSelection>();
         if (UseTransits && TransitFactors.Count > 0)
             result.Add(new ProgressiveCalendarSelection(ProgressiveCalendarTechnique.Transit, TransitFactors));
-        if (UseSecondaryDirections && SecondaryDirectionFactors.Count > 0)
-            result.Add(new ProgressiveCalendarSelection(ProgressiveCalendarTechnique.SecondaryDirection, SecondaryDirectionFactors));
+        if (UseSecondaryDirections && (SecondaryDirectionFactors.Count > 0 || SecondaryCuspMethod != SecondaryCuspMethods.None))
+            result.Add(new ProgressiveCalendarSelection(ProgressiveCalendarTechnique.SecondaryDirection,
+                SecondaryDirectionFactors, CuspMethod: SecondaryCuspMethod));
         if (UseSymbolicDirections && SymbolicDirectionFactors.Count > 0)
             result.Add(new ProgressiveCalendarSelection(
                 ProgressiveCalendarTechnique.SymbolicDirection, SymbolicDirectionFactors, CurrentSymbolicKey));
@@ -321,7 +334,12 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
         TechniqueSections = [];
         _lastStartJD = startJD;
         _lastEndJD = endJD;
+        _lastSecondaryCuspMethod = selections
+            .FirstOrDefault(s => s.Technique == ProgressiveCalendarTechnique.SecondaryDirection)?.CuspMethod
+            ?? SecondaryCuspMethods.None;
 
+        var radixLocation = new ProgressiveCalendarRadixLocation(
+            SelectedChart.Latitude, SelectedChart.Longitude, _configContext.ActiveConfig.CalculationConfig);
         var natalJD = SelectedChart.Chart.JulianDay;
         var radixChart = SelectedChart.Chart;
         var lunarNodeType = _configContext.ActiveConfig.CalculationConfig.LunarNodeType;
@@ -346,7 +364,7 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
         {
             var result = await Task.Run(() =>
             {
-                var orchestrator = new ProgressiveCalendarOrchestrator(natalJD, radixChart, lunarNodeType);
+                var orchestrator = new ProgressiveCalendarOrchestrator(natalJD, radixChart, lunarNodeType, radixLocation);
                 return orchestrator.FindEvents(
                     startJD, endJD, selections, radixFactors, aspects,
                     aspectOrb, parallelOrb, cuspOrb, toggles);
@@ -410,7 +428,10 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
     private string TechniqueTitle(ProgressiveCalendarTechnique technique) => technique switch
     {
         ProgressiveCalendarTechnique.Transit => LabelUseTransitsText,
-        ProgressiveCalendarTechnique.SecondaryDirection => LabelUseSecondaryDirectionsText,
+        ProgressiveCalendarTechnique.SecondaryDirection => _lastSecondaryCuspMethod == SecondaryCuspMethods.None
+            ? LabelUseSecondaryDirectionsText
+            : $"{LabelUseSecondaryDirectionsText} – {LabelSecondaryCuspMethod}: " +
+              _rosetta.GetText(RbFile.Localizable, _lastSecondaryCuspMethod.LocalizedName()),
         ProgressiveCalendarTechnique.SymbolicDirection => LabelUseSymbolicDirectionsText,
         _ => string.Empty
     };
@@ -431,6 +452,7 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
         ResultsSummaryText = string.Empty;
         _lastStartJD = null;
         _lastEndJD = null;
+        _lastSecondaryCuspMethod = SecondaryCuspMethods.None;
     }
 
     private static bool TryParseDate(string text, out double jd)

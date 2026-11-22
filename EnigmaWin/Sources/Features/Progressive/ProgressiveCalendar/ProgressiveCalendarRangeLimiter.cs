@@ -50,6 +50,9 @@ public static class ProgressiveCalendarRangeLimiter
                 case ProgressiveCalendarTechnique.SecondaryDirection:
                     if (selection.Factors.Contains(Factors.Moon))
                         limits.Add(60.0 * TropicalYearInDays);
+                    // Quotidian cusps move more than 360 degrees per year.
+                    if (selection.CuspMethod == SecondaryCuspMethods.Quotidian)
+                        limits.Add(TropicalYearInDays);
                     break;
                 case ProgressiveCalendarTechnique.SymbolicDirection:
                     break;
