@@ -142,6 +142,50 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+
+                        <!-- Progressed Ascendant, MC and house cusps -->
+                        <StackPanel Visibility="{Binding HasCuspRows, Converter={StaticResource BoolToVisibility}}">
+                            <Border BorderThickness="0,1,0,0" BorderBrush="LightGray" Padding="4,4,4,4" Margin="0,4,0,0">
+                                <TextBlock Text="{Binding LabelCuspsHeader}" FontWeight="SemiBold" FontSize="11" Opacity="0.65"/>
+                            </Border>
+                            <ItemsControl ItemsSource="{Binding CuspRows}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type ui:TransitPositionRow}">
+                                        <Grid Margin="0,1"
+                                              Background="{Binding IsOddRow, Converter={StaticResource BoolToRowBgConverter}}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="36"/>
+                                                <ColumnDefinition Width="100"/>
+                                                <ColumnDefinition Width="24"/>
+                                                <ColumnDefinition Width="100"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding FactorGlyph}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsGlyph}" Value="True">
+                                                                <Setter Property="FontFamily" Value="{StaticResource GlyphFont}"/>
+                                                                <Setter Property="FontSize" Value="18"/>
+                                                                <Setter Property="FontWeight" Value="Normal"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock Grid.Column="1" Text="{Binding LongitudeText}"
+                                                       HorizontalAlignment="Right" VerticalAlignment="Center" Margin="4"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding SignGlyph}"
+                                                       FontFamily="{StaticResource GlyphFont}" FontSize="14"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2,4"/>
+                                            <TextBlock Grid.Column="3" Text="{Binding DeclinationText}"
+                                                       HorizontalAlignment="Right" VerticalAlignment="Center" Margin="4" Opacity="0.7"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
                     </StackPanel>
                 </GroupBox>
             </ScrollViewer>
@@ -444,6 +488,7 @@
                 DrawingType="{Binding DrawingType}"
                 RadixData="{Binding RadixPlotData}"
                 TransitItems="{Binding TransitPlotItems}"
+                RingCuspLongitudes="{Binding SecondaryCuspLongitudes}"
                 Theme="{Binding Theme}"
                 ShowAspects="{Binding ShowAspects}">
                 <progressive:DualWheelCanvas.Style>

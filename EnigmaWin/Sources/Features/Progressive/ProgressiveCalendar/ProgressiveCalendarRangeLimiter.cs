@@ -21,7 +21,7 @@ namespace EnigmaWin.Sources.Features.Progressive.ProgressiveCalendar;
 /// </remarks>
 public static class ProgressiveCalendarRangeLimiter
 {
-    private const double TropicalYearInDays = 365.242199074;
+    private const double TropicalYearInDays = ProgressiveConstants.TropicalYear;
 
     /// <summary>Applies when no rule below matches the current selection.</summary>
     public const double DefaultLimitInDays = 125.0 * TropicalYearInDays;

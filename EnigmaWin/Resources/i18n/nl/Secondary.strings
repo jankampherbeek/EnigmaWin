@@ -1,7 +1,7 @@
 // Secondary.strings - Nederlands
 
 // SecondaryScreen (invoer)
-"view.secondaryscreen.help"               = "Enigma berekent secundaire directies voor de horoscoop die je het laatst hebt geselecteerd. Als meerdere horoscopen actief zijn kun je een andere keuze maken.\n\nOm een secundaire directie te berekenen moet je een gebeurtenis selecteren. Zo nodig kun je een gebeurtenis opnieuw aanmaken.\n\nKlik op de knop 'Bereken' en je ziet de secundaire directies in het middelste schermdeel. Om secundaire directies voor een andere gebeurtenis te berekenen kies je een andere gebeurtenis en klik je opnieuw op 'Bereken'.";
+"view.secondaryscreen.help"               = "Enigma berekent secundaire directies voor de horoscoop die je het laatst hebt geselecteerd. Als meerdere horoscopen actief zijn kun je een andere keuze maken.\n\nOm een secundaire directie te berekenen moet je een gebeurtenis selecteren. Zo nodig kun je een gebeurtenis opnieuw aanmaken.\n\nKlik op de knop 'Bereken' en je ziet de secundaire directies in het middelste schermdeel. Om secundaire directies voor een andere gebeurtenis te berekenen kies je een andere gebeurtenis en klik je opnieuw op 'Bereken'.\n\nOnder de gebeurtenissen kies je of en hoe Enigma secundaire cuspen berekent:\n\n- Geen cuspen: er worden geen secundaire cuspen berekend. Dit is de standaardinstelling.\n- Naibod: de rechte klimming van het MC (RAMC) wordt per levensjaar verschoven met de Naibod-sleutel (0°59'08\" per jaar, de gemiddelde dagelijkse beweging van de Zon). Voor de gevonden RAMC worden de cuspen berekend voor de geografische breedte van de geboorteplaats.\n- Zonneboog: het verschil tussen de lengte van de secundaire Zon en de lengte van de radix-Zon wordt opgeteld bij de lengte van het MC. Voor dit voortgeschoven MC worden de cuspen berekend voor de geografische breedte van de geboorteplaats.\n- Quotidian: de cuspen worden berekend voor het secundaire moment (één dag na de geboorte per levensjaar) en de geboorteplaats. De cuspen bewegen daardoor ruim 360 graden per jaar.\n\nEnigma gebruikt het huizensysteem en de dierenriem van de radix. Kies je een andere methode, klik dan opnieuw op 'Bereken'.";
 "view.secondaryscreen.title"              = "Secundaire Directies";
 "view.secondaryscreen.nochart"            = "Bereken of selecteer eerst een horoscoop.";
 "view.secondaryscreen.nosession"          = "Bereken of selecteer eerst een horoscoop.";
@@ -18,9 +18,10 @@
 "view.secondaryscreen.error.calcfailed"   = "Berekening mislukt. Probeer opnieuw.";
 "view.secondaryscreen.error.nonataldate"  = "Geen voorkeursgeboortedatum gevonden voor deze horoscoop.";
 "view.secondaryscreen.error.nonatal"      = "Geen voorkeursgeboortedatum gevonden voor deze horoscoop.";
+"view.secondaryscreen.cuspmethod"          = "Cuspen";
 
 // SecondaryResults (resultaten)
-"view.secondaryresults.help"                     = "De informatie die je in dit scherm ziet is afhankelijk van je configuratie. Dat gaat zowel om de keuze voor factoren in de radix als om factoren die je secundair wilt gebruiken.\n\nJe ziet vier tabs.\n\nDe tab 'Posities' toont een overzicht van de secundaire standen, zowel in lengte als in declinatie.\n\nDe tab 'Middelpunten' geeft een overzicht van zowel de directie planeet t.o.v. middelpunten in de radix, als een overzicht van gedirigeerde gevormd middelpunten waar een radix planeet staat.\n\nDe tab 'Aspecten' laat zien welke secundaire directies een aspect vormen met een punt in de radix. Je ziet ook de orb en de nauwkeurigheid van het aspect.\n\nDe tab 'Dubbel Wiel' toont de horoscoop met de secundaire posities in een extra ring.";
+"view.secondaryresults.help"                     = "De informatie die je in dit scherm ziet is afhankelijk van je configuratie. Dat gaat zowel om de keuze voor factoren in de radix als om factoren die je secundair wilt gebruiken.\n\nJe ziet vier tabs.\n\nDe tab 'Posities' toont een overzicht van de secundaire standen, zowel in lengte als in declinatie.\n\nDe tab 'Middelpunten' geeft een overzicht van zowel de directie planeet t.o.v. middelpunten in de radix, als een overzicht van gedirigeerde gevormd middelpunten waar een radix planeet staat.\n\nDe tab 'Aspecten' laat zien welke secundaire directies een aspect vormen met een punt in de radix. Je ziet ook de orb en de nauwkeurigheid van het aspect.\n\nDe tab 'Dubbel Wiel' toont de horoscoop met de secundaire posities in een extra ring.\n\nAls je een methode voor secundaire cuspen hebt gekozen, zie je in de tab 'Posities' onder de factoren ook de secundaire Ascendant, het MC en de huiscuspen. In het dubbel wiel staan de Ascendant en het MC met hun symbool in de ring en de overige cuspen met hun nummer. Bij de aspecten met de radix worden van de cuspen alleen de Ascendant en het MC gebruikt.";
 "view.secondaryresults.title"                    = "Secundaire Directies";
 "view.secondaryresults.noresults"                = "Selecteer een gebeurtenis en druk op Bereken om posities te zien.";
 "view.secondaryresults.tab.positions"            = "Posities";
@@ -33,6 +34,7 @@
 "view.secondaryresults.col.factor"               = "Factor";
 "view.secondaryresults.col.longitude"            = "Lengte";
 "view.secondaryresults.col.declination"          = "Declinatie";
+"view.secondaryresults.cuspsheader"              = "Secundaire cuspen";
 "view.secondaryresults.matches.nomatches"        = "Geen aspecten gevonden tussen secundaire directies en radixposities.";
 "view.secondaryresults.matches.col.orb"          = "Orb";
 "view.secondaryresults.matches.col.exactness"    = "Nauwkeurigheid";

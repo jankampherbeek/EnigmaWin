@@ -41,6 +41,10 @@ public partial class SecondaryViewModel : ObservableObject
     [ObservableProperty][NotifyPropertyChangedFor(nameof(HasResults))]
     private ObservableCollection<TransitPositionRow> _positionRows = [];
 
+    /// <summary>Progressed Ascendant, MC and house cusps; empty when no cusp method is selected.</summary>
+    [ObservableProperty][NotifyPropertyChangedFor(nameof(HasCuspRows))]
+    private ObservableCollection<TransitPositionRow> _cuspRows = [];
+
     [ObservableProperty]
     private ObservableCollection<TransitMatchRow> _matchRows = [];
 
@@ -68,13 +72,21 @@ public partial class SecondaryViewModel : ObservableObject
     public DrawingTypes DrawingType => _configContext.ActiveConfig.DisplayConfig.DrawingType;
     [ObservableProperty] private WheelPlotItem[] _transitPlotItems = [];
 
+    /// <summary>Progressed house cusps (index 0 = cusp 1), shown in the ring of the dual wheel.</summary>
+    [ObservableProperty] private double[] _secondaryCuspLongitudes = [];
+
+    /// <summary>Method for progressed cusps. Changing it clears the results.</summary>
+    [ObservableProperty] private SecondaryCuspMethods _cuspMethod = SecondaryCuspMethods.None;
+
     private List<ChartEvent>                         _rawEvents  = [];
     private Dictionary<Factors, ProgressivePosition> _results    = [];
     private FullChart?                               _radixChart;
+    private SecondaryCuspPositions?                  _cuspPositions;
     private double?                                  _natalJulianDay;
 
     public bool HasEvents  => EventRows.Count > 0;
     public bool HasResults => PositionRows.Count > 0;
+    public bool HasCuspRows => CuspRows.Count > 0;
     public bool HasCharts  => _chartSession.Charts.Count > 0;
     public IReadOnlyList<NamedChart> Charts => _chartSession.Charts;
 
@@ -94,6 +106,11 @@ public partial class SecondaryViewModel : ObservableObject
     public string LabelSelect       => _rosetta.GetText(RbFile.Secondary, "view.secondaryscreen.select");
     public string LabelErrorNoNatal => _rosetta.GetText(RbFile.Secondary, "view.secondaryscreen.error.nonatal");
     public string LabelHelp         => _rosetta.GetText(RbFile.Secondary, "view.secondaryscreen.help");
+    public string LabelCuspMethod   => _rosetta.GetText(RbFile.Secondary, "view.secondaryscreen.cuspmethod");
+    public string LabelCuspNone      => _rosetta.GetText(RbFile.Localizable, SecondaryCuspMethods.None.LocalizedName());
+    public string LabelCuspNaibod    => _rosetta.GetText(RbFile.Localizable, SecondaryCuspMethods.Naibod.LocalizedName());
+    public string LabelCuspSolarArc  => _rosetta.GetText(RbFile.Localizable, SecondaryCuspMethods.SolarArc.LocalizedName());
+    public string LabelCuspQuotidian => _rosetta.GetText(RbFile.Localizable, SecondaryCuspMethods.Quotidian.LocalizedName());
     public string LabelResultsHelp  => _rosetta.GetText(RbFile.Secondary, "view.secondaryresults.help");
 
     // Labels — dual wheel toolbar
@@ -123,6 +140,9 @@ public partial class SecondaryViewModel : ObservableObject
     public string LabelColFactor      => _rosetta.GetText(RbFile.Secondary, "view.secondaryresults.col.factor");
     public string LabelColLongitude   => _rosetta.GetText(RbFile.Secondary, "view.secondaryresults.col.longitude");
     public string LabelColDeclination => _rosetta.GetText(RbFile.Secondary, "view.secondaryresults.col.declination");
+    public string LabelCuspsHeader    => _cuspPositions is null
+        ? string.Empty
+        : $"{_rosetta.GetText(RbFile.Secondary, "view.secondaryresults.cuspsheader")} – {_rosetta.GetText(RbFile.Localizable, _cuspPositions.Method.LocalizedName())}";
     public string LabelMatchColOrb    => _rosetta.GetText(RbFile.Secondary, "view.secondaryresults.matches.col.orb");
     public string LabelMatchColExactness => _rosetta.GetText(RbFile.Secondary, "view.secondaryresults.matches.col.exactness");
     public string LabelNoMatches      => _rosetta.GetText(RbFile.Secondary, "view.secondaryresults.matches.nomatches");
@@ -240,6 +260,16 @@ public partial class SecondaryViewModel : ObservableObject
                 NatalJulianDay: _natalJulianDay);
 
             _results = _orchestrator.ProgressivePositions(request);
+            _cuspPositions = SelectedChart is null
+                ? null
+                : SecondaryCuspsCalculator.Calculate(
+                    CuspMethod,
+                    SelectedChart.Chart,
+                    SelectedChart.Latitude,
+                    SelectedChart.Longitude,
+                    _configContext.ActiveConfig.CalculationConfig,
+                    _natalJulianDay.Value,
+                    SelectedEvent.JulianDate);
             BuildPositionRows();
             BuildMatchRows();
             BuildMidpointRows();
@@ -258,6 +288,8 @@ public partial class SecondaryViewModel : ObservableObject
     {
         CalculateCommand.NotifyCanExecuteChanged();
     }
+
+    partial void OnCuspMethodChanged(SecondaryCuspMethods value) => ClearResults();
 
     [RelayCommand]
     private void ToggleBlackWhite()
@@ -287,8 +319,12 @@ public partial class SecondaryViewModel : ObservableObject
 
     private void ClearResults()
     {
-        _results = [];
+        _results       = [];
+        _cuspPositions = null;
         PositionRows.Clear();
+        CuspRows = [];
+        OnPropertyChanged(nameof(LabelCuspsHeader));
+        SecondaryCuspLongitudes = [];
         MatchRows.Clear();
         RadixMidpointRows.Clear();
         ProgressiveMidpointRows.Clear();
@@ -315,6 +351,30 @@ public partial class SecondaryViewModel : ObservableObject
             .Select((kvp, i) => new TransitPositionRow(kvp.Key, kvp.Value, i))
             .ToList();
         PositionRows = new ObservableCollection<TransitPositionRow>(rows);
+
+        var cuspRows = new List<TransitPositionRow>();
+        if (_cuspPositions is not null)
+        {
+            cuspRows.Add(new TransitPositionRow(Factors.Ascendant, _cuspPositions.Ascendant, 0));
+            cuspRows.Add(new TransitPositionRow(Factors.Mc, _cuspPositions.Mc, 1));
+            cuspRows.AddRange(_cuspPositions.Cusps.Select((position, i) =>
+                new TransitPositionRow((i + 1).ToString(), false, position, i + 2)));
+        }
+        CuspRows = new ObservableCollection<TransitPositionRow>(cuspRows);
+        OnPropertyChanged(nameof(LabelCuspsHeader));
+    }
+
+    /// <summary>Secondary positions used for aspects with the radix and for the dual wheel: the factors plus
+    /// the progressed Ascendant and MC. The other progressed cusps are not used for aspects.</summary>
+    private Dictionary<Factors, ProgressivePosition> AspectPositions()
+    {
+        var positions = new Dictionary<Factors, ProgressivePosition>(_results);
+        if (_cuspPositions is not null)
+        {
+            positions[Factors.Ascendant] = _cuspPositions.Ascendant;
+            positions[Factors.Mc]        = _cuspPositions.Mc;
+        }
+        return positions;
     }
 
     private void BuildWheelData()
@@ -324,7 +384,7 @@ public partial class SecondaryViewModel : ObservableObject
         RadixPlotData = WheelPlotDataBuilder.Build(_radixChart, config);
 
         var ascLong = _radixChart.HousePositions.Ascendant.Longitude;
-        TransitPlotItems = _results
+        TransitPlotItems = AspectPositions()
             .Select(kvp => new WheelPlotItem(
                 Factor:            kvp.Key,
                 Glyph:             GlyphSelector.GetGlyphForFactor(kvp.Key),
@@ -334,6 +394,7 @@ public partial class SecondaryViewModel : ObservableObject
                 PositionText:      $"{(int)(kvp.Value.Longitude % 30)}°{(int)(kvp.Value.Longitude % 30 * 60) % 60:D2}'",
                 SpeedType:         SpeedType.Direct))
             .ToArray();
+        SecondaryCuspLongitudes = _cuspPositions?.Cusps.Select(c => c.Longitude).ToArray() ?? [];
     }
 
     private void BuildMatchRows()
@@ -348,10 +409,11 @@ public partial class SecondaryViewModel : ObservableObject
         var baseOrb     = config.ProgressionsConfig.SecondaryDirections.Orb;
         var parallelOrb = config.OrbConfig.ParallelOrb;
 
+        var aspectPositions = AspectPositions();
         var aspects   = TransitAspectsOrchestrator.Calculate(
-            _results, _radixChart, config.FactorConfig, config.AspectConfig, baseOrb);
+            aspectPositions, _radixChart, config.FactorConfig, config.AspectConfig, baseOrb);
         var parallels = TransitParallelsOrchestrator.Calculate(
-            _results, _radixChart, config.FactorConfig, parallelOrb);
+            aspectPositions, _radixChart, config.FactorConfig, parallelOrb);
 
         var rows = new List<(double Orb, TransitMatchRow Row)>();
 

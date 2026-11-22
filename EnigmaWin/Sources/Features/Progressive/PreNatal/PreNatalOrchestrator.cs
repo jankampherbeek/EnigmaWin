@@ -26,7 +26,7 @@ public sealed record PreNatalMoment(
 
 public static class PreNatalOrchestrator
 {
-    private const double TropicalYear          = 365.242199074;
+    private const double TropicalYear          = ProgressiveConstants.TropicalYear;
     private const double ConceptionPeriod      = 273.217;
     private const double ConversionFactor      = TropicalYear * (70.0 / ConceptionPeriod);
     private const double MarginBeforeConception = 30.0;

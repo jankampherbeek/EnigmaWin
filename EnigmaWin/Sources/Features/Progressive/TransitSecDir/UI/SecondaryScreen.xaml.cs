@@ -40,8 +40,8 @@ public partial class SecondaryScreen : UserControl
         var isPdf    = filePath.EndsWith(".pdf", System.StringComparison.OrdinalIgnoreCase);
 
         if (isPdf)
-            WheelExportService.ExportDualWheelToPdfAsync(vm.RadixPlotData, vm.TransitPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType);
+            WheelExportService.ExportDualWheelToPdfAsync(vm.RadixPlotData, vm.TransitPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType, ringCuspLongitudes: vm.SecondaryCuspLongitudes);
         else
-            WheelExportService.ExportDualWheelToPngAsync(vm.RadixPlotData, vm.TransitPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType);
+            WheelExportService.ExportDualWheelToPngAsync(vm.RadixPlotData, vm.TransitPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType, ringCuspLongitudes: vm.SecondaryCuspLongitudes);
     }
 }

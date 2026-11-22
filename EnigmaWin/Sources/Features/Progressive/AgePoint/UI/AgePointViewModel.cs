@@ -29,7 +29,7 @@ public enum AgePointMode { Overview = 0, PositionsForEvent = 1 }
 
 public partial class AgePointViewModel : ObservableObject
 {
-    private const double TropicalYear = 365.242199074;
+    private const double TropicalYear = ProgressiveConstants.TropicalYear;
 
     private readonly AgePointOrchestrator  _apOrchestrator;
     private readonly IConfigContext        _configContext;

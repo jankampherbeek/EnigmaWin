@@ -18,7 +18,7 @@ namespace EnigmaWin.Sources.Features.Progressive.Solar;
 /// </summary>
 public static class SolarReturnOrchestrator
 {
-    private const double TropicalYearInDays = 365.242199074;
+    private const double TropicalYearInDays = ProgressiveConstants.TropicalYear;
     private const int    SeSun             = 0;
     private const int    SeFlagsTropical   = 2 + 256;           // SEFLG_SWIEPH | SEFLG_SPEED
     private const int    SeFlagsSidereal   = 2 + 256 + 65536;   // + SEFLG_SIDEREAL

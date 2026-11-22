@@ -3,7 +3,20 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Progressive.TransitSecDir.UI"
              xmlns:eventsUi="clr-namespace:EnigmaWin.Sources.Features.Progressive.Events.UI"
+             xmlns:domain="clr-namespace:EnigmaWin.Sources.Domain"
+             xmlns:converters="clr-namespace:EnigmaWin.Sources.Features.Shared.Converters"
              DataContext="{Binding Inner}">
+
+    <UserControl.Resources>
+        <converters:EnumEqualsConverter x:Key="EnumEqualsCuspNone"
+                                        TargetValue="{x:Static domain:SecondaryCuspMethods.None}"/>
+        <converters:EnumEqualsConverter x:Key="EnumEqualsCuspNaibod"
+                                        TargetValue="{x:Static domain:SecondaryCuspMethods.Naibod}"/>
+        <converters:EnumEqualsConverter x:Key="EnumEqualsCuspSolarArc"
+                                        TargetValue="{x:Static domain:SecondaryCuspMethods.SolarArc}"/>
+        <converters:EnumEqualsConverter x:Key="EnumEqualsCuspQuotidian"
+                                        TargetValue="{x:Static domain:SecondaryCuspMethods.Quotidian}"/>
+    </UserControl.Resources>
 
     <Border Padding="20">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -114,6 +127,19 @@
                         </StackPanel>
                     </ScrollViewer>
                 </GroupBox>
+
+                <!-- Cusp method -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <TextBlock Text="{Binding LabelCuspMethod}" VerticalAlignment="Center" Margin="0,0,12,0" FontWeight="Medium"/>
+                    <RadioButton GroupName="SecondaryCuspMethod" Content="{Binding LabelCuspNone}" Margin="0,0,12,0" VerticalAlignment="Center"
+                                 IsChecked="{Binding CuspMethod, Converter={StaticResource EnumEqualsCuspNone}, Mode=TwoWay}"/>
+                    <RadioButton GroupName="SecondaryCuspMethod" Content="{Binding LabelCuspNaibod}" Margin="0,0,12,0" VerticalAlignment="Center"
+                                 IsChecked="{Binding CuspMethod, Converter={StaticResource EnumEqualsCuspNaibod}, Mode=TwoWay}"/>
+                    <RadioButton GroupName="SecondaryCuspMethod" Content="{Binding LabelCuspSolarArc}" Margin="0,0,12,0" VerticalAlignment="Center"
+                                 IsChecked="{Binding CuspMethod, Converter={StaticResource EnumEqualsCuspSolarArc}, Mode=TwoWay}"/>
+                    <RadioButton GroupName="SecondaryCuspMethod" Content="{Binding LabelCuspQuotidian}" VerticalAlignment="Center"
+                                 IsChecked="{Binding CuspMethod, Converter={StaticResource EnumEqualsCuspQuotidian}, Mode=TwoWay}"/>
+                </StackPanel>
 
                 <!-- Calculate button -->
                 <Button Content="{Binding LabelCalculate}"

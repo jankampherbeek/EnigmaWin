@@ -23,8 +23,8 @@ public sealed record PrimDirHit(
 
 public static class PrimDirOrchestrator
 {
-    private const double TropicalYear = 365.242199074;
-    private const double Naibod       = 0.985647358006;
+    private const double TropicalYear = ProgressiveConstants.TropicalYear;
+    private const double Naibod       = ProgressiveConstants.Naibod;
 
     // SE flags
     private const int SeFlagsSwieph     = 2;

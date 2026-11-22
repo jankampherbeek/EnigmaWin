@@ -236,7 +236,7 @@ public partial class PreNatalInputViewModel : ObservableObject
             return;
         }
 
-        const double conversionFactor = 365.242199074 * (70.0 / 273.217);
+        const double conversionFactor = ProgressiveConstants.TropicalYear * (70.0 / 273.217);
         var momentJD       = _outer.SelectedMomentRow.ActualJD;
         var correctedConJD = _baseConceptionJD + (momentJD - eventJD) / conversionFactor;
         UpdateConceptionDateTexts(_baseConceptionJD, correctedConJD);

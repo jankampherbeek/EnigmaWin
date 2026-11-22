@@ -30,7 +30,7 @@ public enum LtsMode { Overview = 0, PositionsForEvent = 1 }
 public partial class LogTimeScaleViewModel : ObservableObject
 {
     private const double Z            = 0.0766835;
-    private const double TropicalYear = 365.242199074;
+    private const double TropicalYear = ProgressiveConstants.TropicalYear;
 
     private readonly LogTimeScaleOrchestrator  _ltsOrchestrator;
     private readonly IConfigContext            _configContext;

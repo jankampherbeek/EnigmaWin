@@ -12,14 +12,26 @@ namespace EnigmaWin.Sources.Features.Progressive.TransitSecDir.UI;
 public sealed class TransitPositionRow
 {
     public string FactorGlyph   { get; }
+    /// <summary>True if FactorGlyph is a glyph; false for a plain label such as a house cusp number.</summary>
+    public bool   IsGlyph       { get; }
     public string LongitudeText { get; }
     public string SignGlyph     { get; }
     public string DeclinationText { get; }
     public bool   IsOddRow      { get; }
 
     public TransitPositionRow(Factors factor, ProgressivePosition position, int index)
+        : this(GlyphSelector.GetGlyphForFactor(factor), true, position, index)
     {
-        FactorGlyph = GlyphSelector.GetGlyphForFactor(factor);
+    }
+
+    /// <param name="label">Glyph of a factor, or the number of a house cusp.</param>
+    /// <param name="isGlyph">True if <paramref name="label"/> is a glyph (shown in the astrological font).</param>
+    /// <param name="position">The position.</param>
+    /// <param name="index">Row index, used for alternating backgrounds.</param>
+    public TransitPositionRow(string label, bool isGlyph, ProgressivePosition position, int index)
+    {
+        FactorGlyph = label;
+        IsGlyph     = isGlyph;
         IsOddRow    = index % 2 != 0;
 
         var (dms, sign, ok) = PositionInDegreesConversion.DoubleToDmsSign(position.Longitude);

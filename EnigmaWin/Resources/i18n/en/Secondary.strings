@@ -1,7 +1,7 @@
 // Secondary.strings - English
 
 // SecondaryScreen (input)
-"view.secondaryscreen.help"               = "Enigma calculates secondary directions for the most recently selected horoscope. If multiple horoscopes are active, you can make a different choice.\n\nTo calculate a secondary direction, you must select an event. If needed, you can create a new event.\n\nClick the 'Calculate' button and you will see the secondary directions in the middle part of the screen. To calculate secondary directions for a different event, choose a different event and click 'Calculate' again.";
+"view.secondaryscreen.help"               = "Enigma calculates secondary directions for the most recently selected horoscope. If multiple horoscopes are active, you can make a different choice.\n\nTo calculate a secondary direction, you must select an event. If needed, you can create a new event.\n\nClick the 'Calculate' button and you will see the secondary directions in the middle part of the screen. To calculate secondary directions for a different event, choose a different event and click 'Calculate' again.\n\nBelow the events you choose whether and how Enigma calculates secondary cusps:\n\n- No cusps: no secondary cusps are calculated. This is the default.\n- Naibod: the right ascension of the MC (RAMC) is moved for each year of life with the Naibod key (0°59'08\" per year, the mean daily motion of the Sun). For the resulting RAMC the cusps are calculated for the geographic latitude of the birth place.\n- Solar arc: the difference between the longitude of the secondary Sun and the longitude of the radix Sun is added to the longitude of the MC. For this progressed MC the cusps are calculated for the geographic latitude of the birth place.\n- Quotidian: the cusps are calculated for the secondary moment (one day after birth for each year of life) and the birth place. As a result the cusps move somewhat more than 360 degrees per year.\n\nEnigma uses the house system and the zodiac of the radix. If you choose another method, click 'Calculate' again.";
 "view.secondaryscreen.title"              = "Secondary Directions";
 "view.secondaryscreen.nochart"            = "Calculate or select a chart first.";
 "view.secondaryscreen.nosession"          = "Calculate or select a chart first.";
@@ -18,9 +18,10 @@
 "view.secondaryscreen.error.calcfailed"   = "Calculation failed. Please try again.";
 "view.secondaryscreen.error.nonataldate"  = "No preferred birth date found for this chart.";
 "view.secondaryscreen.error.nonatal"      = "No preferred birth date found for this chart.";
+"view.secondaryscreen.cuspmethod"          = "Cusps";
 
 // SecondaryResults (results screen)
-"view.secondaryresults.help"                     = "The information shown in this screen depends on your configuration. This includes both the choice of factors in the radix and the factors you want to use for secondary directions.\n\nYou see four tabs.\n\nThe 'Positions' tab shows an overview of the secondary positions, both in longitude and declination.\n\nThe 'Midpoints' tab shows an overview of both the directed planet relative to midpoints in the radix, and an overview of directed midpoints where a radix planet is located.\n\nThe 'Aspects' tab shows which secondary directions form an aspect with a point in the radix. You also see the orb and the exactness of the aspect.\n\nThe 'Dual Wheel' tab shows the horoscope with the secondary positions in an extra ring.";
+"view.secondaryresults.help"                     = "The information shown in this screen depends on your configuration. This includes both the choice of factors in the radix and the factors you want to use for secondary directions.\n\nYou see four tabs.\n\nThe 'Positions' tab shows an overview of the secondary positions, both in longitude and declination.\n\nThe 'Midpoints' tab shows an overview of both the directed planet relative to midpoints in the radix, and an overview of directed midpoints where a radix planet is located.\n\nThe 'Aspects' tab shows which secondary directions form an aspect with a point in the radix. You also see the orb and the exactness of the aspect.\n\nThe 'Dual Wheel' tab shows the horoscope with the secondary positions in an extra ring.\n\nIf you selected a method for secondary cusps, the 'Positions' tab also shows the secondary Ascendant, MC and house cusps below the factors. In the dual wheel the Ascendant and MC are shown with their glyph in the ring, the other cusps with their number. For aspects with the radix, only the Ascendant and the MC are used from the cusps.";
 "view.secondaryresults.title"                    = "Secondary Direction Positions";
 "view.secondaryresults.noresults"                = "Select an event and press Calculate to see positions.";
 "view.secondaryresults.tab.positions"            = "Positions";
@@ -33,6 +34,7 @@
 "view.secondaryresults.col.factor"               = "Factor";
 "view.secondaryresults.col.longitude"            = "Longitude";
 "view.secondaryresults.col.declination"          = "Declination";
+"view.secondaryresults.cuspsheader"              = "Secondary cusps";
 "view.secondaryresults.matches.nomatches"        = "No aspects found between secondary direction and radix positions.";
 "view.secondaryresults.matches.col.orb"          = "Orb";
 "view.secondaryresults.matches.col.exactness"    = "Exactness";

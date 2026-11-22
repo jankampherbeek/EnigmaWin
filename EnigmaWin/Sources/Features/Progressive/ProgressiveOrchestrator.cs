@@ -21,7 +21,7 @@ public class ProgressiveOrchestratorException : Exception
 /// </summary>
 public sealed class ProgressiveOrchestrator
 {
-    private const double TropicalYearInDays = 365.242199074;
+    private const double TropicalYearInDays = ProgressiveConstants.TropicalYear;
 
     private readonly IConfigContext _configContext;
 

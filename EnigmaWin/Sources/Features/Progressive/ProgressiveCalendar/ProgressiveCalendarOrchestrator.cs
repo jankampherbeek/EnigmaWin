@@ -59,7 +59,7 @@ public sealed class ProgressiveCalendarOrchestrator
     /// <summary>Lunar node type from the calculation configuration; determines mean or true North Node.</summary>
     private readonly LunarNodeTypes _lunarNodeType;
 
-    private const double TropicalYearInDays = 365.242199074;
+    private const double TropicalYearInDays = ProgressiveConstants.TropicalYear;
     private const double ZeroCrossingTolerance = 1e-6;
     /// <summary>Small backward probe, in days, used to read the sign of a quantity just before a
     /// detected zero crossing (e.g. to classify a station as retrograde vs. direct).</summary>
