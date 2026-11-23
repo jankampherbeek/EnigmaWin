@@ -17,6 +17,7 @@ public sealed class MainWindowLabels
 {
     public string SidebarTitle { get; }
     public string SidebarModes { get; }
+    public string SidebarToggle { get; }
     public string View1        { get; }
     public string View2        { get; }
 
@@ -44,6 +45,7 @@ public sealed class MainWindowLabels
 
         SidebarTitle = Nv("view.navigation.sidebar.title");
         SidebarModes = Nv("view.navigation.sidebar.modes");
+        SidebarToggle = Nv("view.navigation.sidebar.toggle");
         View1        = T("menu.view1");
         View2        = T("menu.view2");
 

@@ -15,7 +15,7 @@
 
         <!-- Top navigation bar -->
         <Border Grid.Row="0" BorderThickness="0,0,0,1" Padding="8,6,8,6">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <WrapPanel HorizontalAlignment="Center">
 
                 <!-- Tab buttons -->
                 <Button Content="{Binding LabelBtnAllMidpoints}"
@@ -42,7 +42,7 @@
                         Command="{Binding SelectDial45Command}"
                         Visibility="{Binding ShowDialButtons, Converter={StaticResource BoolToVisibility}}"/>
 
-            </StackPanel>
+            </WrapPanel>
         </Border>
 
         <!-- Main content area -->

@@ -1,6 +1,7 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixAnalysis.ZodiacDivisions.UI.ZodiacDivisionsScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.ZodiacDivisions.UI"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -20,7 +21,7 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <WrapPanel Grid.Column="0" VerticalAlignment="Center">
                     <TextBlock Text="{Binding LabelTitle}"
                                FontSize="17" FontWeight="SemiBold"
                                VerticalAlignment="Center" Margin="0,0,14,0"/>
@@ -28,8 +29,8 @@
                             Command="{Binding ShowPositionsCommand}" Margin="0,0,6,0"/>
                     <Button Content="{Binding LabelBtnFigure}"
                             Command="{Binding ShowFigureCommand}"/>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                </WrapPanel>
+                <WrapPanel Grid.Column="1" VerticalAlignment="Center">
                     <ToggleButton IsChecked="{Binding IsBlackWhite, Mode=OneWay}"
                                   Command="{Binding ToggleBlackWhiteCommand}"
                                   ToolTip="{Binding LabelBtnBlackWhite}"
@@ -43,7 +44,7 @@
                     <Button Content="📄" ToolTip="{Binding TooltipFactsheet}"
                             Margin="0,0,4,0" Click="OnFactsheetClicked"/>
                     <Button Content="?" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
-                </StackPanel>
+                </WrapPanel>
             </Grid>
         </Border>
 
@@ -57,7 +58,7 @@
                            Visibility="{Binding HasNoData, Converter={StaticResource BoolToVisibility}}"
                            HorizontalAlignment="Center" VerticalAlignment="Center"
                            FontStyle="Italic" Opacity="0.6"/>
-                <ScrollViewer Visibility="{Binding HasData, Converter={StaticResource BoolToVisibility}}">
+                <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Visibility="{Binding HasData, Converter={StaticResource BoolToVisibility}}">
                     <Border BorderThickness="1" CornerRadius="4" Padding="10">
                         <StackPanel>
                             <Grid Margin="0,0,0,4">

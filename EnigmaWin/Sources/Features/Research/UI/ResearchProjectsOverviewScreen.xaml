@@ -23,11 +23,11 @@
         </Grid>
 
         <!-- Action buttons -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+        <WrapPanel Grid.Row="1" Margin="0,0,0,16">
             <Button Content="{Binding LabelNew}"    Click="OnNewProjectClicked"    Margin="0,0,8,0"/>
             <Button Content="{Binding LabelSearch}" Click="OnSearchProjectClicked" Margin="0,0,8,0"/>
             <Button Content="{Binding LabelAll}"    Click="OnAllProjectsClicked"/>
-        </StackPanel>
+        </WrapPanel>
 
         <!-- Placeholder -->
         <Border Grid.Row="2" BorderThickness="1" CornerRadius="4" Padding="10"/>

@@ -20,11 +20,11 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
-            <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <WrapPanel Grid.Column="1">
                 <Button Content="&#x1F4C4;" ToolTip="{Binding TooltipFactsheet}"
                         Margin="0,0,4,0" Click="OnFactsheetClicked"/>
                 <Button Content="?" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
-            </StackPanel>
+            </WrapPanel>
         </Grid>
 
         <!-- No chart message -->

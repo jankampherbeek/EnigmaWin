@@ -32,7 +32,7 @@
                 </StackPanel>
 
                 <!-- Tab buttons (centre) -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <WrapPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Button Content="{Binding LabelBtnAllHarmonics}"
                             Command="{Binding ShowAllHarmonicsCommand}"
                             Margin="0,0,8,0"/>
@@ -44,7 +44,7 @@
                             Margin="0,0,8,0"/>
                     <Button Content="{Binding LabelBtnDrawing}"
                             Command="{Binding ShowDrawingCommand}"/>
-                </StackPanel>
+                </WrapPanel>
 
             </Grid>
         </Border>

@@ -22,7 +22,7 @@
         <Border Grid.Row="0"
                 BorderThickness="0,0,0,1"
                 Padding="8,6,8,6">
-            <StackPanel Orientation="Horizontal"
+            <WrapPanel
                         HorizontalAlignment="Center">
                 <!-- Dial type switcher: visible on any dial type -->
                 <ToggleButton Content="{Binding LabelDial360}"
@@ -59,7 +59,7 @@
                 <Button Content="{Binding LabelHelp}"
                         Click="OnHelpClicked"
                         Margin="2,0"/>
-            </StackPanel>
+            </WrapPanel>
         </Border>
 
         <!-- Zodiac (sign-based) wheel -->

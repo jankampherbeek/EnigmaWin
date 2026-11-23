@@ -2,6 +2,7 @@
 
 "view.navigation.sidebar.title" = "Navigatie";
 "view.navigation.sidebar.modes" = "Werkmodi";
+"view.navigation.sidebar.toggle" = "Navigatie tonen of verbergen";
 "view.navigation.menu.activate" = "Activeer {0}";
 "view.navigation.menu.file"     = "Bestand";
 "view.navigation.menu.exit"     = "Afsluiten";

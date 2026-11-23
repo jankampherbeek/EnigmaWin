@@ -95,10 +95,10 @@
                                Opacity="0.7" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <WrapPanel HorizontalAlignment="Right">
                     <Button Content="{Binding LabelCancel}" Click="OnCancelAddClicked" Margin="0,0,8,0"/>
                     <Button Content="{Binding LabelNewCreate}" Click="OnConfirmAddClicked"/>
-                </StackPanel>
+                </WrapPanel>
             </StackPanel>
         </Border>
     </Grid>

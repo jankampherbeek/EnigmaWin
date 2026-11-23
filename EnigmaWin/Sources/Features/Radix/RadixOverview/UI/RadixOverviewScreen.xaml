@@ -23,10 +23,10 @@
 
         <!-- Action buttons and error message -->
         <StackPanel Grid.Row="1" Margin="0,0,0,8">
-            <StackPanel Orientation="Horizontal">
+            <WrapPanel>
                 <Button Content="{Binding LabelNewChart}"    Click="OnNewChartClicked"    Margin="0,0,8,0"/>
                 <Button Content="{Binding LabelSearchChart}" Click="OnSearchChartClicked"/>
-            </StackPanel>
+            </WrapPanel>
             <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" Margin="0,6,0,0"
                        Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVisibility}}"/>
         </StackPanel>
@@ -49,17 +49,16 @@
                     <!-- No horizontal scrolling. Each row docks its buttons to the right, so they always stay visible;
                          the chart information gets the remaining width and wraps (the Julian Day moves below the name
                          when there is not enough room). -->
-                    <ScrollViewer Visibility="{Binding HasRows, Converter={StaticResource BoolToVisibility}}"
-                                  VerticalScrollBarVisibility="Auto"
-                                  HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Visibility="{Binding HasRows, Converter={StaticResource BoolToVisibility}}"
+                                  VerticalScrollBarVisibility="Auto">
                         <StackPanel>
                             <Border BorderThickness="0,0,0,1" Padding="0,0,0,6">
                                 <DockPanel LastChildFill="True">
                                     <!-- Invisible copy of the row buttons, so the header columns line up with the rows. -->
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,4,0" Visibility="Hidden">
+                                    <WrapPanel DockPanel.Dock="Right" Margin="8,0,4,0" Visibility="Hidden">
                                         <Button Content="{Binding LabelEdit}"   Padding="8,2" Margin="0,0,6,0" Focusable="False"/>
                                         <Button Content="{Binding LabelDelete}" Padding="8,2" Focusable="False"/>
-                                    </StackPanel>
+                                    </WrapPanel>
                                     <layout:WrappingRowPanel FirstMinWidth="120" SecondWidth="110">
                                         <TextBlock Text="{Binding LabelColName}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="4,0"/>
                                         <TextBlock Text="{Binding LabelColJulianDay}" FontWeight="SemiBold" TextWrapping="Wrap"

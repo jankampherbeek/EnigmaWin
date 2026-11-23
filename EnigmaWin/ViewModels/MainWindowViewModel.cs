@@ -41,6 +41,7 @@ public partial class MainWindowViewModel : ViewModelBase
     public IRelayCommand<AppMode> ActivateModeCommand { get; }
     public IRelayCommand<NavSection> OpenSectionCommand { get; }
     public IRelayCommand BackToAnalysisCommand { get; }
+    public IRelayCommand ToggleSidebarCommand { get; }
 
     /// <summary>All work modes, the upper part of the sidebar.</summary>
     public IReadOnlyList<SidebarEntry> SidebarModes { get; private set; } = [];
@@ -59,6 +60,10 @@ public partial class MainWindowViewModel : ViewModelBase
 
     [ObservableProperty]
     private AppMode activeMode = AppMode.Radix;
+
+    /// <summary>Whether the navigation sidebar is shown; toggled with a button, as in the Apple version.</summary>
+    [ObservableProperty]
+    private bool isSidebarVisible = true;
 
     private NavSection? _currentSection;
 
@@ -81,6 +86,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
         ActivateModeCommand   = new RelayCommand<AppMode>(ActivateMode);
         OpenSectionCommand    = new RelayCommand<NavSection>(OpenSection);
+        ToggleSidebarCommand  = new RelayCommand(() => IsSidebarVisible = !IsSidebarVisible);
         BackToAnalysisCommand = new RelayCommand(() => OpenSection(NavSection.RadixAnalysis));
 
         _navigationService.PropertyChanged += OnNavigationServicePropertyChanged;

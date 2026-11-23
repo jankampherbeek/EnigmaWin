@@ -4,7 +4,7 @@
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Progressive.PreNatal.UI">
 
     <Border Padding="20">
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
             <StackPanel MaxWidth="600">
 
                 <!-- Title row -->
@@ -235,13 +235,13 @@
                         </Grid>
 
                         <!-- Buttons -->
-                        <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True">
+                        <WrapPanel layout:InputColumn.IsInputRow="True">
                             <Button Content="{Binding LabelCombineBtn}"
                                     Command="{Binding CombineCommand}"
                                     Margin="0,0,8,0"/>
                             <Button Content="{Binding LabelResetBtn}"
                                     Command="{Binding ResetCommand}"/>
-                        </StackPanel>
+                        </WrapPanel>
 
                     </StackPanel>
                 </GroupBox>

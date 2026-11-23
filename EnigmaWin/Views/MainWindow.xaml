@@ -202,12 +202,14 @@
         <!-- Main content area -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Navigation sidebar: all work modes, then the sub-items of the active mode. -->
-            <Border Grid.Column="0" BorderThickness="0,0,1,0" Padding="8,12"
+            <!-- Navigation sidebar: all work modes, then the sub-items of the active mode.
+                 Can be hidden and shown with the toggle button, as in the Apple version. -->
+            <Border Grid.Column="0" Width="220" BorderThickness="0,0,1,0" Padding="8,12"
+                    Visibility="{Binding IsSidebarVisible, Converter={StaticResource BoolToVisibility}}"
                     BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                     <StackPanel>
@@ -238,22 +240,33 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Drill-down from the analysis overview: back to the grouped list. -->
-                <Button Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
-                        HorizontalAlignment="Left" Margin="12,8,0,0" Padding="8,3"
-                        Command="{Binding BackToAnalysisCommand}"
-                        Visibility="{Binding ShowBackToAnalysis, Converter={StaticResource BoolToVisibility}}">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE76B;" FontFamily="Segoe MDL2 Assets" FontSize="10"
-                                   VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <TextBlock Text="{Binding Labels.Analysis}" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
+                <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal"
+                            HorizontalAlignment="Left" Margin="12,8,0,0">
+                    <!-- Shows or hides the navigation sidebar. -->
+                    <Button Padding="8,3" ToolTip="{Binding Labels.SidebarToggle}"
+                            AutomationProperties.Name="{Binding Labels.SidebarToggle}"
+                            Command="{Binding ToggleSidebarCommand}">
+                        <TextBlock Text="&#xE700;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center"/>
+                    </Button>
+
+                    <!-- Drill-down from the analysis overview: back to the grouped list. -->
+                    <Button Margin="8,0,0,0" Padding="8,3"
+                            Command="{Binding BackToAnalysisCommand}"
+                            Visibility="{Binding ShowBackToAnalysis, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE76B;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                                       VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="{Binding Labels.Analysis}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
 
                 <!-- Main view -->
                 <!-- Both panes are at least as wide as their widest input row (InputColumn), as in the Apple version. -->
+                <!-- The main (input) pane also gets the natural width of each screen that is opened in it. -->
                 <Border Grid.Row="1" Grid.Column="0"
                         layout:InputColumn.FitsInputRows="True"
+                        layout:InputColumn.MeasuresContent="True"
                         Grid.ColumnSpan="{Binding MainViewColumnSpan}"
                         Margin="12,12,6,12"
                         BorderThickness="1"

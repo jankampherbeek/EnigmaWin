@@ -18,6 +18,9 @@ namespace EnigmaWin.Sources.Features.Shared.Layout;
 /// Grid column is marked with <c>InputColumn.FitsInputRows="True"</c>; it uses the widest row as the minimum width
 /// of its column. When a screen with wider input is opened, the splitter moves automatically. People can still drag
 /// the splitter, down to that minimum. When the screen is closed the minimum is removed, but the splitter stays.</para>
+/// <para>A pane that also has <c>InputColumn.MeasuresContent="True"</c> (the input pane) measures the natural width of
+/// each screen that is opened in it, up to <see cref="MaxContentWidth"/>, so all information of an input screen is
+/// visible when it is opened.</para>
 /// </summary>
 public static class InputColumn
 {
@@ -36,6 +39,15 @@ public static class InputColumn
 
     public static bool GetFitsInputRows(DependencyObject element) => (bool)element.GetValue(FitsInputRowsProperty);
     public static void SetFitsInputRows(DependencyObject element, bool value) => element.SetValue(FitsInputRowsProperty, value);
+
+    public static readonly DependencyProperty MeasuresContentProperty = DependencyProperty.RegisterAttached(
+        "MeasuresContent", typeof(bool), typeof(InputColumn), new PropertyMetadata(false));
+
+    public static bool GetMeasuresContent(DependencyObject element) => (bool)element.GetValue(MeasuresContentProperty);
+    public static void SetMeasuresContent(DependencyObject element, bool value) => element.SetValue(MeasuresContentProperty, value);
+
+    /// <summary>Largest width a pane is widened to for the natural width of its screen (the same as the Apple version).</summary>
+    public const double MaxContentWidth = 520;
 
     // The fitter of a pane, and the fitter a row is registered with.
     private static readonly DependencyProperty FitterProperty = DependencyProperty.RegisterAttached(
@@ -103,6 +115,9 @@ public static class InputColumn
         private readonly FrameworkElement _pane;
         private readonly HashSet<FrameworkElement> _rows = [];
         private double _appliedMinimum;
+        // The screen (view model) whose natural width was measured last, and that width including the pane insets.
+        private object? _measuredContent;
+        private double _contentWidth;
         // LayoutUpdated holds its handlers weakly; keep the delegate alive as long as the fitter.
         private readonly EventHandler _onLayoutUpdated;
 
@@ -131,14 +146,58 @@ public static class InputColumn
         // Runs after every layout pass; changes only take effect when the required width changes, so this settles.
         private void OnLayoutUpdated(object? sender, EventArgs e)
         {
-            if (_rows.Count == 0 && _appliedMinimum == 0) return;
+            var measuresContent = GetMeasuresContent(_pane);
+            if (!measuresContent && _rows.Count == 0 && _appliedMinimum == 0) return;
             if (VisualTreeHelper.GetParent(_pane) is not Grid grid) return;
 
             var column = Grid.GetColumn(_pane);
             if (column >= grid.ColumnDefinitions.Count) return;
+            if (measuresContent) MeasureContentIfChanged();
             // A pane spanning several columns (no detail pane) has no splitter to move.
-            var required = Grid.GetColumnSpan(_pane) > 1 ? 0 : RequiredColumnWidth();
+            var required = Grid.GetColumnSpan(_pane) > 1 ? 0 : Math.Max(RequiredColumnWidth(), _contentWidth);
             Apply(grid, grid.ColumnDefinitions[column], required);
+        }
+
+        /// <summary>Measures the natural width of the screen in the pane, once per opened screen. The screen is
+        /// measured without a width limit, and then measured again by the next layout pass with its real width.</summary>
+        private void MeasureContentIfChanged()
+        {
+            var host = FindContentControl(_pane);
+            var content = host?.Content;
+            if (host is null || content is null)
+            {
+                _measuredContent = null;
+                _contentWidth = 0;
+                return;
+            }
+            if (ReferenceEquals(content, _measuredContent) || !host.IsLoaded) return;
+
+            double natural;
+            // Widths set for horizontal scrolling would hide the natural width.
+            using (AdaptiveScroll.SuspendWidths(host))
+            {
+                host.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                natural = host.DesiredSize.Width;
+            }
+            host.InvalidateMeasure();
+            if (natural <= 0) return;   // not built yet; try again after the next layout pass
+
+            _measuredContent = content;
+            var leading = _pane.Margin.Left + (_pane is Border b ? b.Padding.Left + b.BorderThickness.Left : 0);
+            var trailing = _pane is Border border ? border.Padding.Right + border.BorderThickness.Right : 0;
+            _contentWidth = Math.Ceiling(leading + Math.Min(natural, MaxContentWidth) + TrailingMargin + trailing
+                                         + _pane.Margin.Right);
+        }
+
+        private static ContentControl? FindContentControl(DependencyObject parent)
+        {
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+                if (child is ContentControl control) return control;
+                if (FindContentControl(child) is { } found) return found;
+            }
+            return null;
         }
 
         private double RequiredColumnWidth()

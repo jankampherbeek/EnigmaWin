@@ -13,11 +13,11 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="8,6">
+            <WrapPanel Grid.Row="0" Margin="8,6">
                 <TextBlock Text="{Binding LabelTitle}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
                 <Button ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Content="📄" Margin="0,0,6,0"/>
                 <Button ToolTip="{Binding TooltipHelp}"      Click="OnHelpClicked"      Content="?"         Margin="0,0,6,0"/>
-            </StackPanel>
+            </WrapPanel>
 
             <ListView Grid.Row="1" ItemsSource="{Binding Rows}" BorderThickness="0">
                 <ListView.View>

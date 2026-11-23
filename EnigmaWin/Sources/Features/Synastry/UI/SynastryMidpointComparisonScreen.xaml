@@ -1,6 +1,7 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Synastry.UI.SynastryMidpointComparisonScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Synastry.UI"
              xmlns:midpointsUi="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.Midpoints.UI">
 
@@ -26,14 +27,14 @@
                     <RadioButton Content="{Binding LabelDial45}" GroupName="SynastryDial" VerticalAlignment="Center"
                                  IsChecked="{Binding DialType, Converter={StaticResource EnumEqualsDialTwo}, Mode=TwoWay}"/>
                 </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <WrapPanel Grid.Column="1">
                     <Button Content="{Binding LabelExportPdf}" Click="OnExportPdfClicked" Margin="2,0"/>
                     <Button Content="?" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="2,0"/>
-                </StackPanel>
+                </WrapPanel>
             </Grid>
         </Border>
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="16">
+        <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="16">
             <StackPanel>
 
                 <!-- Chart A section -->

@@ -10,13 +10,13 @@
         </Grid.RowDefinitions>
 
         <!-- Tab buttons -->
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="8,6">
+        <WrapPanel Grid.Row="0" Margin="8,6">
             <Button Content="{Binding LabelBtnAllDeclinations}" Command="{Binding ShowAllDeclinationsCommand}" Margin="0,0,4,0"/>
             <Button Content="{Binding LabelBtnParallels}"       Command="{Binding ShowParallelsCommand}"       Margin="0,0,4,0"/>
             <Button Content="{Binding LabelBtnEquivalents}"     Command="{Binding ShowEquivalentsCommand}"     Margin="0,0,4,0"/>
             <Button Content="{Binding LabelBtnDiagram}"         Command="{Binding ShowDiagramCommand}"         Margin="0,0,4,0"/>
             <Button Content="{Binding LabelBtnMidpoints}"       Command="{Binding ShowMidpointsCommand}"       Margin="0,0,4,0"/>
-        </StackPanel>
+        </WrapPanel>
 
         <!-- Active sub-view -->
         <ContentControl Grid.Row="1" Content="{Binding ActiveViewModel}">

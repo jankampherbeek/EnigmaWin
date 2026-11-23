@@ -10,7 +10,7 @@
 
         <!-- Tab bar -->
         <Border Grid.Row="0" BorderThickness="0,0,0,1" Padding="8,6">
-            <StackPanel Orientation="Horizontal">
+            <WrapPanel>
                 <Button Content="{Binding LabelTabChart}"     Command="{Binding ShowChartCommand}" Margin="0,0,6,0"/>
                 <Button Content="{Binding LabelTabPositions}" Command="{Binding ShowTableCommand}" Margin="0,0,6,0"/>
                 <Button Content="{Binding LabelExportPng}"   Command="{Binding ExportPngCommand}" Margin="0,0,6,0">
@@ -44,7 +44,7 @@
                 <Button Content="{Binding LabelFormatToggle}" Command="{Binding ToggleDmsCommand}"
                         Visibility="{Binding ShowTable, Converter={StaticResource BoolToVisibility}}"
                         Margin="0,0,6,0"/>
-            </StackPanel>
+            </WrapPanel>
         </Border>
 
         <!-- No-results placeholder -->

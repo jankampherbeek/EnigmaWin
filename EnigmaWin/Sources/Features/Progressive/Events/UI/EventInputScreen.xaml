@@ -10,7 +10,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Grid.Row="0" VerticalScrollBarVisibility="Auto">
                 <StackPanel MaxWidth="900">
 
                     <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,16"/>
@@ -40,7 +40,7 @@
                                     <TextBox Text="{Binding CountryQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                     <Border BorderThickness="1" CornerRadius="4" MaxHeight="200" Margin="0,2,0,4"
                                             Visibility="{Binding CountryDropdownVisible, Converter={StaticResource BoolToVisibility}}">
-                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
                                             <ItemsControl ItemsSource="{Binding FilteredCountries}">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate DataType="{x:Type loc:LocationCountry}">
@@ -61,7 +61,7 @@
                                              IsEnabled="{Binding SelectedCountry, Converter={StaticResource BoolToVisibility}, ConverterParameter=notNull}"/>
                                     <Border BorderThickness="1" CornerRadius="4" MaxHeight="200" Margin="0,2,0,4"
                                             Visibility="{Binding CityDropdownVisible, Converter={StaticResource BoolToVisibility}}">
-                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
                                             <ItemsControl ItemsSource="{Binding FilteredCities}">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate DataType="{x:Type loc:LocationCity}">
@@ -154,13 +154,13 @@
             </ScrollViewer>
 
             <!-- Buttons -->
-            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,12,0,0">
                 <Button Content="?" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="0,0,8,0"/>
                 <Button Content="{Binding LabelCancel}" Click="OnCancelClicked" Margin="0,0,8,0"/>
                 <Button Content="{Binding LabelCreate}"
                         Command="{Binding CreateCommand}"
                         IsEnabled="{Binding CanCreate}"/>
-            </StackPanel>
+            </WrapPanel>
         </Grid>
     </Border>
 </UserControl>
