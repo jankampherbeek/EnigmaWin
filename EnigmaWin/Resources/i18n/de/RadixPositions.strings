@@ -23,5 +23,5 @@
 "positions.help.title"            = "Hilfe";
 "positions.help.close"            = "Schließen";
 "positions.help.tooltip"          = "Hilfe für diesen Bildschirm öffnen.";
-"positions.help"                  = "Diese Tabellen zeigen die Positionen in Länge und Deklination. Bei ausreichendem Platz werden auch Breite, Rektaszension, Deklination, Distanz, Azimut und Höhe angezeigt. Alle Werte sind in Grad, Minuten und Sekunden; nur die Distanz wird in AE (Astronomische Einheiten, der mittlere Abstand zwischen Sonne und Erde) angegeben.";
+"positions.help"                  = "Diese Tabellen zeigen die Positionen in Länge, Breite, Rektaszension, Deklination, Distanz, Azimut und Höhe. Passt eine Tabelle nicht ins Fenster, können Sie horizontal scrollen, um alle Spalten zu sehen. Alle Werte sind in Grad, Minuten und Sekunden; nur die Distanz wird in AE (Astronomische Einheiten, der mittlere Abstand zwischen Sonne und Erde) angegeben.";
 "positions.warning.porphyryfallback" = "Das gewählte Häusersystem kann auf dieser Breite (innerhalb des Polarkreises) nicht berechnet werden. Die Häuser wurden stattdessen nach Porphyrius berechnet.";

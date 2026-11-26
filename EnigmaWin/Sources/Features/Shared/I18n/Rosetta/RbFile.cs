@@ -52,5 +52,6 @@ public enum RbFile
     RadixAltZodiacStart,
     RadixHarmonicExactAspects,
     Settings,
-    Navigation
+    Navigation,
+    Manual
 }

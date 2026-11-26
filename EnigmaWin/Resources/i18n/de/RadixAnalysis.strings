@@ -4,9 +4,9 @@
 "analysis.btn.aspects"      = "Aspekte";
 "analysis.btn.blaschema"    = "BLA Schema";
 "analysis.btn.midpoints"    = "Mittelpunkte";
-"analysis.btn.harmonics"    = "Harmonische";
-"analysis.btn.harmonicorbs" = "Harmonische Orbis";
-"analysis.btn.harmonicexactaspects" = "Exakte Aspekte in Harmoniken";
+"analysis.btn.harmonics"    = "Harmonics";
+"analysis.btn.harmonicorbs" = "Harmonic-Orbis";
+"analysis.btn.harmonicexactaspects" = "Exakte Aspekte in Harmonics";
 "analysis.btn.declinations"    = "Deklinationen";
 "analysis.btn.zodiacdivisions" = "Zodiakale Einteilungen";
 "analysis.btn.altzodiacstart"  = "Alternativer Tierkreisstart";
@@ -18,7 +18,7 @@
 "analysis.btn.lots"            = "Hellenistische Lose";
 
 "analysis.group.general"   = "Allgemein";
-"analysis.group.harmonics" = "Harmoniken";
+"analysis.group.harmonics" = "Harmonics";
 "analysis.group.zodiac"    = "Tierkreis";
 "analysis.group.schemas"   = "Schemata";
 "analysis.group.stars"     = "Sterne";

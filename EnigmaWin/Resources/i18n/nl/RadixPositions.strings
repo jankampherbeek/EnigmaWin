@@ -23,5 +23,5 @@
 "positions.help.title"            = "Help";
 "positions.help.close"            = "Sluiten";
 "positions.help.tooltip"          = "Open help voor dit scherm.";
-"positions.help"                  = "Deze tabellen tonen de standen in lengte en declinatie. Als er voldoende ruimte is zie je ook de breedte, rechte klimming, declinatie, afstand, azimuth en altitude. Alle waarden zijn in graden, minuten en seconden, alleen de afstand is gegeven in AE (Astronomische Eenheden, de gemiddelde afstand tussen Zon en Aarde).";
+"positions.help"                  = "Deze tabellen tonen de standen in lengte, breedte, rechte klimming, declinatie, afstand, azimuth en altitude. Past een tabel niet in het venster, dan kun je horizontaal scrollen om alle kolommen te zien. Alle waarden zijn in graden, minuten en seconden, alleen de afstand is gegeven in AE (Astronomische Eenheden, de gemiddelde afstand tussen Zon en Aarde).";
 "positions.warning.porphyryfallback" = "Het gekozen huizensysteem kan op deze breedte (binnen de poolcirkel) niet worden berekend. De huizen zijn in plaats daarvan berekend met Porphyrius.";

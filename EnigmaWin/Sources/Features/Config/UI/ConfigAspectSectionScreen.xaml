@@ -1,6 +1,7 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Config.UI.ConfigAspectSectionScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Config.UI">
 
     <Grid Margin="8">
@@ -58,7 +59,7 @@
         </Border>
 
         <!-- Scrollable aspect list -->
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Grid.Row="2" VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding AspectRows}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="{x:Type ui:AspectRowViewModel}">

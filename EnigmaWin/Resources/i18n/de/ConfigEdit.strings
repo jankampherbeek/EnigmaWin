@@ -124,7 +124,7 @@
 "view.configedit.orb.midpoint360"     = "Orb Midpunkte 360°";
 "view.configedit.orb.midpoint90"      = "Orb Midpunkte 90°";
 "view.configedit.orb.midpoint45"      = "Orb Midpunkte 45°";
-"view.configedit.orb.harmonic"        = "Orb Harmoniken";
+"view.configedit.orb.harmonic"        = "Orb Harmonics";
 "view.configedit.orb.parallel"             = "Orb Parallelen";
 "view.configedit.orb.declinationmidpoint" = "Orb Deklinationsmittelpunkte";
 
@@ -170,7 +170,7 @@
 "view.configedit.orb.help.tooltip"    = "Hilfe zu Orben";
 "view.configedit.orb.help.groupbox"   = "Orben";
 "view.configedit.orb.help.line2"      = "Der Basis-Orb für Aspekte ist der Ausgangspunkt für die Berechnung.";
-"view.configedit.orb.help.line3"      = "Die Orb-Werte für Midpunkte, Harmoniken und Parallelen gelten als feste Werte.";
+"view.configedit.orb.help.line3"      = "Die Orb-Werte für Midpunkte, Harmonics und Parallelen gelten als feste Werte.";
 
 "view.configedit.glyphs.help.tooltip"  = "Hilfe zu Glyphen";
 "view.configedit.glyphs.help.groupbox" = "Glyphen";

@@ -14,7 +14,6 @@ namespace EnigmaWin.Sources.Features.Radix.RadixPositions.UI;
 
 public partial class RadixPositionsScreen : UserControl
 {
-    private const double CompactWidthThreshold = 700;
     private readonly RadixPositionsViewModel _viewModel;
     private IChartSession? _chartSession;
 
@@ -30,7 +29,6 @@ public partial class RadixPositionsScreen : UserControl
 
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
-        SizeChanged += OnSizeChanged;
 
         ResolveChartSession();
         if (_chartSession != null)
@@ -60,15 +58,12 @@ public partial class RadixPositionsScreen : UserControl
         Application.Current.Dispatcher.BeginInvoke(() => _viewModel.LoadChart(_chartSession.SelectedChart));
     }
 
-    private void OnSizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        _viewModel.IsWideLayout = e.NewSize.Width >= CompactWidthThreshold;
-    }
-
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
-        var msg = _viewModel.TooltipHelp;
-        MessageBox.Show(Window.GetWindow(this), msg, "Help", MessageBoxButton.OK, MessageBoxImage.Information);
+        new RadixPositionsHelpWindow(_viewModel.HelpText, _viewModel.LabelHelpTitle, _viewModel.LabelHelpClose)
+        {
+            Owner = Window.GetWindow(this)
+        }.ShowDialog();
     }
 
     private void ResolveChartSession()

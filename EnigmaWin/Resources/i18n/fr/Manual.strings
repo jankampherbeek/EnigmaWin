@@ -1,0 +1,6 @@
+// Manual.strings - Français
+
+"view.manual.menuitem"  = "Aide d’Enigma";
+"view.manual.title"     = "Aide d’Enigma";
+"view.manual.close"     = "Fermer";
+"view.manual.notfound"  = "Le manuel est introuvable.";

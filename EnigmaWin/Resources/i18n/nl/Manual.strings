@@ -1,0 +1,6 @@
+// Manual.strings - Nederlands
+
+"view.manual.menuitem"  = "Enigma-handleiding";
+"view.manual.title"     = "Enigma-handleiding";
+"view.manual.close"     = "Sluiten";
+"view.manual.notfound"  = "De handleiding is niet gevonden.";

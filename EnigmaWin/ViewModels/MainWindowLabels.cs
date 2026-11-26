@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.Features.GlyphOverView;
+using EnigmaWin.Sources.Features.Manual;
 using EnigmaWin.Sources.Features.Settings;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
@@ -26,6 +27,7 @@ public sealed class MainWindowLabels
     public string Settings          { get; }
     public string Analysis          { get; }
     public string Help              { get; }
+    public string HelpManual        { get; }
     public string HelpGlyphOverview { get; }
     public string HelpAbout         { get; }
 
@@ -54,6 +56,7 @@ public sealed class MainWindowLabels
         Settings          = rosetta.GetText(RbFile.Settings, SettingsKeys.MenuItem);
         Analysis          = T(AppNavigation.RbKey(NavSection.RadixAnalysis));
         Help              = T("menu.help");
+        HelpManual        = rosetta.GetText(RbFile.Manual, ManualKeys.MenuItem);
         HelpGlyphOverview = rosetta.GetText(RbFile.GlyphOverview, GlyphOverviewKeys.MenuItem);
         HelpAbout         = T("menu.about");
 

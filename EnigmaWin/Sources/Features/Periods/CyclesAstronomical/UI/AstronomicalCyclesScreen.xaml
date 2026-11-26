@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Periods.CyclesAstronomical.UI">
 
-    <ScrollViewer>
+    <ScrollViewer layout:AdaptiveScroll.IsEnabled="True">
         <StackPanel Margin="16">
 
             <!-- Title -->
@@ -102,7 +102,7 @@
             <!-- Single factor selector -->
             <StackPanel Visibility="{Binding IsSingleMode, Converter={StaticResource BoolToVisibility}}" Margin="0,0,0,8">
                 <TextBlock Text="{Binding SelectedCountLabel}" FontSize="12" Foreground="Gray" Margin="0,0,0,4"/>
-                <ScrollViewer Height="260" HorizontalScrollBarVisibility="Disabled">
+                <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Height="260">
                     <ItemsControl ItemsSource="{Binding FactorItems}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>

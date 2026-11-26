@@ -1,7 +1,7 @@
 /* RadixHarmonicOrbs.strings — Nederlands */
 
-"harmonicorbs.title" = "Harmonische orbs voor {0}";
-"harmonicorbs.nochart" = "Bereken of selecteer een horoscoop om harmonische orbs te bekijken.";
+"harmonicorbs.title" = "Harmonic orbs voor {0}";
+"harmonicorbs.nochart" = "Bereken of selecteer een horoscoop om harmonic orbs te bekijken.";
 "harmonicorbs.drawing.nochart" = "Geen horoscoop geselecteerd.";
 "harmonicorbs.orb.section" = "Maximale orb";
 "harmonicorbs.orb.label" = "Orb (graden / minuten)";
@@ -17,9 +17,9 @@
 "harmonicorbs.col.orb" = "Orb";
 "harmonicorbs.col.exactness" = "Nauwkeurigheid";
 "harmonicorbs.noaspectsfound" = "Geen aspecten gevonden voor de huidige orb en selectie.";
-"harmonicorbs.help.input" = "Geef een maximale orb op. Enigma berekent automatisch de werkelijke harmonische orb; het resultaat zie je in de lijst met aspecten.\n\nJe kunt aspecten (de)selecteren.\n\nAls je de orb, of de keuze voor aspecten, aanpast, berekent Enigma de resultaten automatisch opnieuw.\n\nIn het rechterscherm kun je, via de tabs 'Horoscoop' en 'Aspecten', kiezen voor het resultaat in de vorm van een horoscooptekening of als aspectentrap en een lijst met aspecten.\n\nRaadpleeg de factsheet als je meer wilt weten over harmonische orbs.";
+"harmonicorbs.help.input" = "Geef een maximale orb op. Enigma berekent automatisch de werkelijke orb voor de harmonic; het resultaat zie je in de lijst met aspecten.\n\nJe kunt aspecten (de)selecteren.\n\nAls je de orb, of de keuze voor aspecten, aanpast, berekent Enigma de resultaten automatisch opnieuw.\n\nIn het rechterscherm kun je, via de tabs 'Horoscoop' en 'Aspecten', kiezen voor het resultaat in de vorm van een horoscooptekening of als aspectentrap en een lijst met aspecten.\n\nRaadpleeg de factsheet als je meer wilt weten over harmonic orbs.";
 "harmonicorbs.factsheet.title" = "Factsheet";
-"harmonicorbs.factsheet.tooltip" = "Open het factsheet voor harmonische orbs.";
+"harmonicorbs.factsheet.tooltip" = "Open het factsheet voor harmonic orbs.";
 "harmonicorbs.help.tooltip" = "Open hulp voor dit scherm.";
 "harmonicorbs.help.close" = "Sluiten";
 "harmonicorbs.blackwhite.tooltip" = "Schakel zwart/wit.";

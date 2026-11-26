@@ -1,0 +1,6 @@
+// Manual.strings - Deutsch
+
+"view.manual.menuitem"  = "Enigma-Handbuch";
+"view.manual.title"     = "Enigma-Handbuch";
+"view.manual.close"     = "Schließen";
+"view.manual.notfound"  = "Das Handbuch wurde nicht gefunden.";

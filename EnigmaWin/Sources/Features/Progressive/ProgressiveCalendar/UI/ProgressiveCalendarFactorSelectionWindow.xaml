@@ -1,12 +1,13 @@
 <Window x:Class="EnigmaWin.Sources.Features.Progressive.ProgressiveCalendar.UI.ProgressiveCalendarFactorSelectionWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
         Width="340" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner">
     <StackPanel Margin="16">
         <TextBlock x:Name="PromptText" TextWrapping="Wrap" Margin="0,0,0,8" FontWeight="Medium"/>
         <Border BorderThickness="1" BorderBrush="LightGray" Padding="8">
-            <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" MaxHeight="420" VerticalScrollBarVisibility="Auto">
                 <ItemsControl x:Name="FactorList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>

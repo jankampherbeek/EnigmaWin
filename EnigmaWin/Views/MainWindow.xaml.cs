@@ -4,9 +4,11 @@
 
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Input;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.About.UI;
 using EnigmaWin.Sources.Features.GlyphOverView.UI;
+using EnigmaWin.Sources.Features.Manual.UI;
 using EnigmaWin.Sources.Features.Settings;
 using EnigmaWin.Sources.Features.Settings.UI;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
@@ -17,6 +19,7 @@ namespace EnigmaWin.Views;
 public partial class MainWindow : Window
 {
     private bool _closeConfirmed;
+    private ManualWindow? _manualWindow;
 
     public MainWindow()
     {
@@ -44,6 +47,20 @@ public partial class MainWindow : Window
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
         new AboutWindow(rosetta) { Owner = this }.ShowDialog();
+    }
+
+    /// <summary>Opens the user manual, or brings it to the front when it is already open.</summary>
+    private void OnManualExecuted(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (_manualWindow is { IsLoaded: true })
+        {
+            _manualWindow.Activate();
+            return;
+        }
+        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
+        _manualWindow = new ManualWindow(new ManualViewModel(rosetta), rosetta) { Owner = this };
+        _manualWindow.Closed += (_, _) => _manualWindow = null;
+        _manualWindow.Show();
     }
 
     private void OnGlyphOverviewClicked(object sender, RoutedEventArgs e)

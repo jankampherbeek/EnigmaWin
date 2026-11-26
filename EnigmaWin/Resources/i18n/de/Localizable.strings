@@ -404,7 +404,7 @@
 "enum.inquiry.aspects"          = "Aspekte";
 "enum.inquiry.unaspect"         = "Unaspektiert";
 "enum.inquiry.midpoints"        = "Midpunkte";
-"enum.inquiry.harmonics"        = "Harmonische";
+"enum.inquiry.harmonics"        = "Harmonics";
 "enum.inquiry.parallels"        = "Parallelen";
 "enum.inquiry.declmidpoints"    = "Deklinations-Midpunkte";
 "enum.inquiry.oob"              = "Außerhalb der Grenzen";

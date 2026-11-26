@@ -1,6 +1,7 @@
 <Window x:Class="EnigmaWin.Sources.Features.Progressive.PreNatal.UI.PreNatalAspectSelectionWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
         Title="Select Aspects"
         Width="300" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner">
@@ -8,7 +9,7 @@
         <TextBlock Text="Select aspects to search for in pre-natal period:"
                    TextWrapping="Wrap" Margin="0,0,0,8" FontWeight="Medium"/>
         <Border BorderThickness="1" BorderBrush="LightGray" Padding="8">
-            <ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" MaxHeight="400" VerticalScrollBarVisibility="Auto">
                 <ItemsControl x:Name="AspectList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>

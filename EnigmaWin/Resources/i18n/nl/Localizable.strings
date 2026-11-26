@@ -406,7 +406,7 @@
 "enum.inquiry.aspects"          = "Aspecten";
 "enum.inquiry.unaspect"         = "Ongeaspecteerd";
 "enum.inquiry.midpoints"        = "Middelpunten";
-"enum.inquiry.harmonics"        = "Harmonischen";
+"enum.inquiry.harmonics"        = "Harmonics";
 "enum.inquiry.parallels"        = "Parallellen";
 "enum.inquiry.declmidpoints"    = "Declinatie middelpunten";
 "enum.inquiry.oob"              = "Buiten grenzen";

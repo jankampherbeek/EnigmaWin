@@ -20,7 +20,7 @@
                         </Style.Triggers>
                     </Style>
                 </Border.Style>
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
                     <ItemsControl ItemsSource="{Binding FilteredCountries}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type loc:LocationCountry}">
@@ -61,7 +61,7 @@
                         </Style.Triggers>
                     </Style>
                 </Border.Style>
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
                     <ItemsControl ItemsSource="{Binding FilteredCities}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type loc:LocationCity}">

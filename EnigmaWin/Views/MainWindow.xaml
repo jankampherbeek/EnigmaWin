@@ -13,6 +13,11 @@
 
     <!-- Keyboard shortcuts, as in the Apple version: Ctrl+Shift+digit activates a mode (Cmd+Shift there),
          Alt+digit opens a sub-item (Cmd+Option there). -->
+    <!-- F1 opens the user manual. -->
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="OnManualExecuted"/>
+    </Window.CommandBindings>
+
     <Window.InputBindings>
         <KeyBinding Gesture="Ctrl+Shift+D1" Command="{Binding ActivateModeCommand}" CommandParameter="{x:Static nav:AppMode.Radix}"/>
         <KeyBinding Gesture="Ctrl+Shift+D2" Command="{Binding ActivateModeCommand}" CommandParameter="{x:Static nav:AppMode.Progressive}"/>
@@ -192,6 +197,9 @@
             </MenuItem>
 
             <MenuItem Header="{Binding Labels.Help}">
+                <!-- The manual comes first and opens with F1 (ApplicationCommands.Help). -->
+                <MenuItem Header="{Binding Labels.HelpManual}" Command="ApplicationCommands.Help"/>
+                <Separator/>
                 <MenuItem Header="{Binding Labels.HelpGlyphOverview}" Click="OnGlyphOverviewClicked"/>
                 <Separator/>
                 <MenuItem Header="{Binding Labels.HelpAbout}" Click="OnAboutClicked"/>

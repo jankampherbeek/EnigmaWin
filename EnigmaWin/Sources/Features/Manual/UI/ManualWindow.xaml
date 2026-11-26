@@ -1,0 +1,17 @@
+<Window x:Class="EnigmaWin.Sources.Features.Manual.UI.ManualWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="{Binding Title}"
+        Width="820" Height="680" MinWidth="400" MinHeight="300"
+        WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <wv2:WebView2 Grid.Row="0" x:Name="WebViewControl"/>
+        <Button Grid.Row="1" Content="{Binding LabelClose}" HorizontalAlignment="Right" Margin="12,8"
+                Padding="12,3" IsCancel="True" Click="OnCloseClicked"/>
+    </Grid>
+</Window>

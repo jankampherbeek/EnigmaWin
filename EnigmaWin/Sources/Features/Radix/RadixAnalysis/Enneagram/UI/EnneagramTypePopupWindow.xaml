@@ -1,6 +1,7 @@
 <Window x:Class="EnigmaWin.Sources.Features.Radix.RadixAnalysis.Enneagram.UI.EnneagramTypePopupWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
         Title="Enneagram"
         Height="420" Width="520"
         WindowStartupLocation="CenterOwner"
@@ -10,7 +11,7 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Grid.Row="0" VerticalScrollBarVisibility="Auto">
             <TextBlock x:Name="DescriptionText"
                        TextWrapping="Wrap"
                        FontSize="13"

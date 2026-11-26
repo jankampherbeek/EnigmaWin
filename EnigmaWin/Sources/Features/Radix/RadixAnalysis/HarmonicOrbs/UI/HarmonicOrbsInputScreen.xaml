@@ -7,7 +7,7 @@
              DataContext="{Binding Inner}"
              d:DesignWidth="380" d:DesignHeight="500">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="8">
+    <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto" Margin="8">
         <StackPanel>
 
             <!-- Title row with factsheet and help buttons -->

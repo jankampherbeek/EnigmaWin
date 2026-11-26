@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Periods.MonthlyEphemeris.UI">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="12">
 
             <!-- Title -->
@@ -67,7 +67,7 @@
             <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,4">
                 <StackPanel>
                     <TextBlock Text="{Binding LabelFactors}" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <ScrollViewer MaxHeight="360" HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" MaxHeight="360">
                         <ItemsControl ItemsSource="{Binding FactorItems}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>

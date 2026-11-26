@@ -19,7 +19,7 @@
     </UserControl.Resources>
 
     <Border Padding="20">
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
             <StackPanel MaxWidth="600">
 
                 <!-- Title row -->
