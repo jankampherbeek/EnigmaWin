@@ -13,8 +13,9 @@ namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Harmonics.UI;
 
 /// <summary>
 /// Renders a zodiac-based wheel for harmonics. The harmonic ASC is at the left with equal cusps from it;
-/// without a harmonic ASC, 0° Aries is at the left and no cusps are drawn. ASC and MC lines are drawn at
-/// their harmonic longitudes.
+/// without a harmonic ASC, 0° Aries is at the left and no cusps are drawn. The ASC line is drawn at the
+/// harmonic ASC; the MC line is drawn at the derived MC, 90° from the harmonic ASC (top of the wheel), not at
+/// the harmonic MC, which is shown as a regular factor.
 /// Aspect lines between the harmonic positions are drawn when ShowAspects is true.
 /// </summary>
 public sealed class HarmonicsWheelCanvas : FrameworkElement
@@ -73,9 +74,10 @@ public sealed class HarmonicsWheelCanvas : FrameworkElement
         // Harmonic ASC at the left, or 0° Aries if there is no harmonic ASC.
         var asc = data.AscendantLongitude;
 
-        // Harmonic longitudes of ASC and MC (null if not in config or hidden).
+        // Harmonic ASC (null if not in config or hidden) and the MC derived from it: 90° before the ASC,
+        // at the top of the wheel. The harmonic MC itself is drawn as a regular factor.
         var harmonicAscLong = data.PlanetItems.FirstOrDefault(p => p.Factor == Factors.Ascendant)?.EclipticLongitude;
-        var harmonicMcLong  = data.PlanetItems.FirstOrDefault(p => p.Factor == Factors.Mc)?.EclipticLongitude;
+        double? harmonicMcLong = harmonicAscLong is { } ascLong ? (ascLong + 270.0) % 360.0 : null;
 
         DrawCircles.Draw(ctx, center, outerRadius, theme);
         DrawSigns.DrawElementSectors(ctx, center, outerRadius, asc, theme);

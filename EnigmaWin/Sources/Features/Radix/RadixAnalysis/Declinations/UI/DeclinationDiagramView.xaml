@@ -36,6 +36,11 @@
 
             <!-- Table -->
             <ListView Grid.Row="2" ItemsSource="{Binding Rows}" BorderThickness="0" MaxHeight="200">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    </Style>
+                </ListView.ItemContainerStyle>
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="{Binding DataContext.LabelColFactor,      RelativeSource={RelativeSource AncestorType=ListView}}" Width="50">
@@ -50,7 +55,7 @@
                         <GridViewColumn Header="{Binding DataContext.LabelColLongitude,   RelativeSource={RelativeSource AncestorType=ListView}}" Width="100">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal"
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                                                 Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
                                         <TextBlock Text="{Binding LongitudeDms}"/>
                                         <TextBlock Text="{Binding SignGlyph}"
@@ -63,6 +68,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding DeclinationDms}"
+                                               TextAlignment="Right"
                                                Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>

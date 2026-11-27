@@ -10,47 +10,37 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- Title of the active tab, above all button rows -->
+        <TextBlock Grid.Row="0"
+                   Text="{Binding ActiveTitle}"
+                   FontSize="20"
+                   FontWeight="SemiBold"
+                   Margin="8,8,8,4"/>
+
         <!-- Top navigation bar -->
-        <Border Grid.Row="0" BorderThickness="0,0,0,1" Padding="8,6,8,6">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- Harmonic number input (left) -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding LabelHarmonicNumber}"
-                               VerticalAlignment="Center"
-                               Margin="0,0,8,0"/>
-                    <TextBox Text="{Binding HarmonicNumberText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             Width="80"
-                             VerticalAlignment="Center"/>
-                </StackPanel>
-
-                <!-- Tab buttons (centre) -->
-                <WrapPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Button Content="{Binding LabelBtnAllHarmonics}"
-                            Command="{Binding ShowAllHarmonicsCommand}"
-                            Margin="0,0,8,0"/>
-                    <Button Content="{Binding LabelBtnMatches}"
-                            Command="{Binding ShowMatchesCommand}"
-                            Margin="0,0,8,0"/>
-                    <Button Content="{Binding LabelBtnAspects}"
-                            Command="{Binding ShowAspectsCommand}"
-                            Margin="0,0,8,0"/>
-                    <Button Content="{Binding LabelBtnDrawing}"
-                            Command="{Binding ShowDrawingCommand}"/>
-                </WrapPanel>
-
-            </Grid>
+        <Border Grid.Row="1" BorderThickness="0,0,0,1" Padding="8,6,8,6">
+            <!-- Tab buttons (centre) -->
+            <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button Content="{Binding LabelBtnAllHarmonics}"
+                        Command="{Binding ShowAllHarmonicsCommand}"
+                        Margin="0,0,8,0"/>
+                <Button Content="{Binding LabelBtnMatches}"
+                        Command="{Binding ShowMatchesCommand}"
+                        Margin="0,0,8,0"/>
+                <Button Content="{Binding LabelBtnAspects}"
+                        Command="{Binding ShowAspectsCommand}"
+                        Margin="0,0,8,0"/>
+                <Button Content="{Binding LabelBtnDrawing}"
+                        Command="{Binding ShowDrawingCommand}"/>
+            </WrapPanel>
         </Border>
 
         <!-- Main content area -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="2">
 
             <ContentControl Visibility="{Binding ShowAllHarmonics, Converter={StaticResource BoolToVisibility}}"
                             Content="{Binding AllHarmonicsViewModel}">

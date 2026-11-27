@@ -41,6 +41,7 @@ public sealed class HarmonicsDrawingViewModel : INotifyPropertyChanged
             _isBlackWhite = !_isBlackWhite;
             OnPropertyChanged(nameof(Theme));
             OnPropertyChanged(nameof(IsBlackWhite));
+            OnPropertyChanged(nameof(LabelBtnBlackWhite));
         });
 
         ToggleAspectsCommand = new RelayCommand(() =>
@@ -64,7 +65,8 @@ public sealed class HarmonicsDrawingViewModel : INotifyPropertyChanged
     public string LabelTitle         => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.title.drawing");
     public string TooltipFactsheet   => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.factsheet.tooltip");
     public string TooltipHelp        => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.help.tooltip");
-    public string LabelBtnBlackWhite => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.btn.blackwhite");
+    public string LabelBtnBlackWhite => _rosetta.GetText(RbFile.ChartWheel,
+        _isBlackWhite ? ChartWheelKeys.ColorButton : ChartWheelKeys.BlackWhiteButton);
     public string LabelBtnExport     => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.btn.export");
     public string LabelBtnAspects    => _rosetta.GetText(RbFile.ChartWheel,
         _hideAspects ? ChartWheelKeys.ShowAspectsButton : ChartWheelKeys.NoAspectsButton);

@@ -10,6 +10,7 @@
     <Grid Margin="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -20,18 +21,11 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0"
-                           Text="{Binding LabelTitle}"
-                           FontSize="20"
-                           FontWeight="SemiBold"
-                           VerticalAlignment="Center"/>
                 <WrapPanel Grid.Column="1" VerticalAlignment="Center">
-                    <ToggleButton IsChecked="{Binding IsBlackWhite, Mode=OneWay}"
-                                  Command="{Binding ToggleBlackWhiteCommand}"
-                                  ToolTip="{Binding LabelBtnBlackWhite}"
-                                  Margin="0,0,4,0">
-                        <Image Source="/Resources/Assets/color.png" Width="16" Height="16"/>
-                    </ToggleButton>
+                    <Button Content="{Binding LabelBtnBlackWhite}"
+                            ToolTip="{Binding LabelBtnBlackWhite}"
+                            Command="{Binding ToggleBlackWhiteCommand}"
+                            Margin="0,0,4,0"/>
                     <Button Content="{Binding LabelBtnAspects}"
                             ToolTip="{Binding LabelBtnAspects}"
                             Command="{Binding ToggleAspectsCommand}"
@@ -53,8 +47,18 @@
             </Grid>
         </Border>
 
+        <!-- Harmonic number input (shared, stored in HarmonicsScreenViewModel) -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="{Binding DataContext.LabelHarmonicNumber, RelativeSource={RelativeSource AncestorType=ui:HarmonicsScreen}}"
+                       VerticalAlignment="Center"
+                       Margin="0,0,8,0"/>
+            <TextBox Text="{Binding DataContext.HarmonicNumberText, RelativeSource={RelativeSource AncestorType=ui:HarmonicsScreen}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Width="80"
+                     VerticalAlignment="Center"/>
+        </StackPanel>
+
         <!-- Wheel canvas -->
-        <ui:HarmonicsWheelCanvas Grid.Row="1"
+        <ui:HarmonicsWheelCanvas Grid.Row="2"
                                   PlotData="{Binding PlotData}"
                                   Theme="{Binding Theme}"
                                   ShowAspects="{Binding ShowAspects}"

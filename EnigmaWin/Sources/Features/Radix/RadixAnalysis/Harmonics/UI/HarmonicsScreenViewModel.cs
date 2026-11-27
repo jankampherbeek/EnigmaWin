@@ -58,8 +58,17 @@ public sealed class HarmonicsScreenViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(ShowMatches));
             OnPropertyChanged(nameof(ShowAspects));
             OnPropertyChanged(nameof(ShowDrawing));
+            OnPropertyChanged(nameof(ActiveTitle));
         }
     }
+
+    public string ActiveTitle => _activeTab switch
+    {
+        Tab.Matches => MatchesViewModel.LabelTitle,
+        Tab.Aspects => AspectsViewModel.LabelTitle,
+        Tab.Drawing => DrawingViewModel.LabelTitle,
+        _           => AllHarmonicsViewModel.LabelTitle
+    };
 
     public bool ShowAllHarmonics => _activeTab == Tab.AllHarmonics;
     public bool ShowMatches      => _activeTab == Tab.Matches;
