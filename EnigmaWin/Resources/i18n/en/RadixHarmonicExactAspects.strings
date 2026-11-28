@@ -3,7 +3,7 @@
 "harmonicexact.title" = "Harmonic exact aspects";
 "harmonicexact.nochart" = "No chart selected.";
 "harmonicexact.norows" = "No aspects found. At least two factors and one aspect are needed.";
-"harmonicexact.headertitle.format" = "Harmonic exact aspects for {0}";
+"harmonicexact.headertitle" = "Harmonic exact aspects";
 "harmonicexact.help.tooltip" = "Open help for this screen.";
 "harmonicexact.help.close" = "Close";
 "harmonicexact.help" = "This list shows, for each harmonic, the aspect with the smallest orb between the harmonic positions. The factors are taken from your configuration; you can include or exclude the Ascendant and MC separately.\nChoose 'Configured aspects' to use the aspects from your configuration, or 'Major aspects' for conjunction, opposition, square, trine and sextile.\nBy default the harmonics 2 to 12 are shown; you can set a lower or higher maximum harmonic (up to 1000). No maximum orb is used: the closest aspect is always shown. If several aspects have exactly the same orb, all of them are shown.";

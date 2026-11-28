@@ -2,7 +2,7 @@
 
 "countings.title" = "Tellingen";
 "countings.nochart" = "Geen horoscoop geselecteerd.";
-"countings.headertitle.format" = "Tellingen voor {0}";
+"countings.headertitle" = "Tellingen";
 "countings.help.tooltip" = "Open hulp voor dit scherm.";
 "countings.help.close" = "Sluiten";
 "countings.help" = "Hier zie je totalen, en taartdiagrammen, van elementen en kruizen, voor de factoren die je hebt geactiveerd in de huidige configuratie. De telling geeft voor elk element resp. kruis het aantal hemelpunten dat in een teken van dat element resp. kruis staat.";

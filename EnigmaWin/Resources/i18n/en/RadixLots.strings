@@ -1,7 +1,7 @@
 /* RadixLots.strings — English */
 
 "lots.navtitle" = "Hellenistic lots";
-"lots.title" = "Hermetic lots for {0}";
+"lots.title" = "Hermetic lots";
 "lots.usesect" = "Use sect";
 "lots.nochart" = "Calculate or select a horoscope to view the lots.";
 "lots.help.tooltip" = "Open help for this screen.";

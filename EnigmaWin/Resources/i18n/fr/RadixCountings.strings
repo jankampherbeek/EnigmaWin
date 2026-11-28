@@ -2,7 +2,7 @@
 
 "countings.title" = "Comptages";
 "countings.nochart" = "Aucun thème sélectionné.";
-"countings.headertitle.format" = "Comptages pour {0}";
+"countings.headertitle" = "Comptages";
 "countings.help.tooltip" = "Ouvrir l'aide pour cet écran.";
 "countings.help.close" = "Fermer";
 "countings.help" = "Vous voyez ici les totaux, ainsi que des diagrammes circulaires, des éléments et des croix, pour les facteurs que vous avez activés dans la configuration actuelle. Le comptage indique, pour chaque élément resp. croix, le nombre de points célestes situés dans un signe de cet élément resp. de cette croix.";

@@ -1,6 +1,7 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixPositions.UI.RadixPositionsScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shared="clr-namespace:EnigmaWin.Sources.Features.Shared.UI"
              xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout">
 
     <Grid Margin="8">
@@ -14,8 +15,11 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="Radix Positions" FontSize="24" FontWeight="SemiBold"/>
-            <Button Grid.Column="1" Content="?" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Radix Positions" FontSize="24" FontWeight="SemiBold"/>
+                <shared:ChartNameHeader/>
+            </StackPanel>
+            <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
         </Grid>
 
         <!-- Data present -->

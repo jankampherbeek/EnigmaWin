@@ -1,6 +1,6 @@
 /* RadixHarmonicOrbs.strings — English */
 
-"harmonicorbs.title" = "Harmonic orbs for {0}";
+"harmonicorbs.title" = "Harmonic orbs";
 "harmonicorbs.nochart" = "Calculate or select a chart to view harmonic orbs.";
 "harmonicorbs.drawing.nochart" = "No chart selected.";
 "harmonicorbs.orb.section" = "Maximum orb";

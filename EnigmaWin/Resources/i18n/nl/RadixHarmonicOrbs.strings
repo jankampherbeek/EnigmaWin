@@ -1,6 +1,6 @@
 /* RadixHarmonicOrbs.strings — Nederlands */
 
-"harmonicorbs.title" = "Harmonic orbs voor {0}";
+"harmonicorbs.title" = "Harmonic orbs";
 "harmonicorbs.nochart" = "Bereken of selecteer een horoscoop om harmonic orbs te bekijken.";
 "harmonicorbs.drawing.nochart" = "Geen horoscoop geselecteerd.";
 "harmonicorbs.orb.section" = "Maximale orb";

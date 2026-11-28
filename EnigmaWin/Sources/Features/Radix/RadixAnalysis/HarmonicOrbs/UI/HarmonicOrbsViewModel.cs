@@ -293,7 +293,7 @@ public sealed class HarmonicOrbsViewModel : INotifyPropertyChanged
 
     // ── Labels ──────────────────────────────────────────────────────────────
 
-    public string LabelTitle => string.Format(_rosetta.GetText(RbFile.RadixHarmonicOrbs, "harmonicorbs.title"), ChartName);
+    public string LabelTitle => _rosetta.GetText(RbFile.RadixHarmonicOrbs, "harmonicorbs.title");
     public string LabelNoChart => _rosetta.GetText(RbFile.RadixHarmonicOrbs, "harmonicorbs.nochart");
     public string LabelDrawingNoChart => _rosetta.GetText(RbFile.RadixHarmonicOrbs, "harmonicorbs.drawing.nochart");
     public string LabelOrbSection => _rosetta.GetText(RbFile.RadixHarmonicOrbs, "harmonicorbs.orb.section");

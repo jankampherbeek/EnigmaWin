@@ -1,6 +1,6 @@
 /* RadixHarmonicOrbs.strings — Deutsch */
 
-"harmonicorbs.title" = "Harmonic-Orbis für {0}";
+"harmonicorbs.title" = "Harmonic-Orbis";
 "harmonicorbs.nochart" = "Berechnen oder wählen Sie ein Horoskop, um Harmonic-Orbis anzuzeigen.";
 "harmonicorbs.drawing.nochart" = "Kein Horoskop ausgewählt.";
 "harmonicorbs.orb.section" = "Maximaler Orbis";

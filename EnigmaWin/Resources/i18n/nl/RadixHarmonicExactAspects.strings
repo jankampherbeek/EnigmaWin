@@ -3,7 +3,7 @@
 "harmonicexact.title" = "Exacte aspecten in harmonics";
 "harmonicexact.nochart" = "Geen horoscoop geselecteerd.";
 "harmonicexact.norows" = "Geen aspecten gevonden. Er zijn minstens twee factoren en één aspect nodig.";
-"harmonicexact.headertitle.format" = "Exacte aspecten in harmonics voor {0}";
+"harmonicexact.headertitle" = "Exacte aspecten in harmonics";
 "harmonicexact.help.tooltip" = "Open hulp voor dit scherm.";
 "harmonicexact.help.close" = "Sluiten";
 "harmonicexact.help" = "Deze lijst toont per harmonic het aspect met de kleinste orb tussen de posities in die harmonic. De factoren komen uit je configuratie; de Ascendant en MC kun je apart opnemen of weglaten.\nKies 'Geconfigureerde aspecten' om de aspecten uit je configuratie te gebruiken, of 'Hoofdaspecten' voor conjunctie, oppositie, vierkant, driehoek en sextiel.\nStandaard worden de harmonics 2 tot en met 12 getoond; je kunt een lagere of hogere hoogste harmonic kiezen (tot 1000). Er wordt geen maximale orb gebruikt: het meest exacte aspect wordt altijd getoond. Als meerdere aspecten precies dezelfde orb hebben, worden ze allemaal getoond.";

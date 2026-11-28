@@ -1,6 +1,6 @@
 /* RadixHarmonicOrbs.strings — Français */
 
-"harmonicorbs.title" = "Orbes harmoniques pour {0}";
+"harmonicorbs.title" = "Orbes harmoniques";
 "harmonicorbs.nochart" = "Calculez ou sélectionnez un thème pour voir les orbes harmoniques.";
 "harmonicorbs.drawing.nochart" = "Aucun thème sélectionné.";
 "harmonicorbs.orb.section" = "Orbe maximal";

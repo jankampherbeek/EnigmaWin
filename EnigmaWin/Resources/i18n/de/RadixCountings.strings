@@ -2,7 +2,7 @@
 
 "countings.title" = "Zählungen";
 "countings.nochart" = "Kein Horoskop ausgewählt.";
-"countings.headertitle.format" = "Zählungen für {0}";
+"countings.headertitle" = "Zählungen";
 "countings.help.tooltip" = "Hilfe für diesen Bildschirm öffnen.";
 "countings.help.close" = "Schließen";
 "countings.help" = "Hier sehen Sie Summen sowie Tortendiagramme für Elemente und Kreuze, für die Faktoren, die Sie in der aktuellen Konfiguration aktiviert haben. Die Zählung gibt für jedes Element bzw. Kreuz die Anzahl der Himmelspunkte an, die in einem Zeichen dieses Elements bzw. Kreuzes stehen.";

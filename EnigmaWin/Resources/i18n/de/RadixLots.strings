@@ -1,7 +1,7 @@
 /* RadixLots.strings — Deutsch */
 
 "lots.navtitle" = "Hellenistische Lose";
-"lots.title" = "Hermetische Lose für {0}";
+"lots.title" = "Hermetische Lose";
 "lots.usesect" = "Sect verwenden";
 "lots.nochart" = "Berechnen oder wählen Sie ein Horoskop, um die Lose anzuzeigen.";
 "lots.help.tooltip" = "Hilfe für diesen Bildschirm öffnen.";

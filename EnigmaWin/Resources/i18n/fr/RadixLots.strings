@@ -1,7 +1,7 @@
 /* RadixLots.strings — Français */
 
 "lots.navtitle" = "Parts helléniques";
-"lots.title" = "Parts hermétiques pour {0}";
+"lots.title" = "Parts hermétiques";
 "lots.usesect" = "Utiliser la secte";
 "lots.nochart" = "Calculez ou sélectionnez un horoscope pour voir les parts.";
 "lots.help.tooltip" = "Ouvrir l'aide pour cet écran.";

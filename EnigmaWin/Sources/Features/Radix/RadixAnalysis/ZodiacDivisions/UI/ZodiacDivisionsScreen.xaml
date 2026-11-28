@@ -1,6 +1,7 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixAnalysis.ZodiacDivisions.UI.ZodiacDivisionsScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shared="clr-namespace:EnigmaWin.Sources.Features.Shared.UI"
              xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.ZodiacDivisions.UI"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -22,28 +23,27 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <WrapPanel Grid.Column="0" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding LabelTitle}"
-                               FontSize="17" FontWeight="SemiBold"
-                               VerticalAlignment="Center" Margin="0,0,14,0"/>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+                        <TextBlock Text="{Binding LabelTitle}" FontSize="17" FontWeight="SemiBold"/>
+                        <shared:ChartNameHeader/>
+                    </StackPanel>
                     <Button Content="{Binding LabelBtnPositions}"
                             Command="{Binding ShowPositionsCommand}" Margin="0,0,6,0"/>
                     <Button Content="{Binding LabelBtnFigure}"
                             Command="{Binding ShowFigureCommand}"/>
                 </WrapPanel>
                 <WrapPanel Grid.Column="1" VerticalAlignment="Center">
-                    <ToggleButton IsChecked="{Binding IsBlackWhite, Mode=OneWay}"
-                                  Command="{Binding ToggleBlackWhiteCommand}"
-                                  ToolTip="{Binding LabelBtnBlackWhite}"
-                                  Content="B/W" Margin="0,0,4,0"/>
-                    <ToggleButton IsChecked="{Binding AspectsHidden, Mode=OneWay}"
-                                  Command="{Binding ToggleAspectsCommand}"
-                                  ToolTip="{Binding LabelBtnAspects}"
-                                  Content="∠" Margin="0,0,4,0"/>
-                    <Button Content="💾" ToolTip="{Binding LabelBtnExport}"
+                    <Button Style="{StaticResource BlackWhiteButton}"
+                            Command="{Binding ToggleBlackWhiteCommand}"
+                            ToolTip="{Binding LabelBtnBlackWhite}" Margin="0,0,4,0" Tag="{Binding IsBlackWhite}"/>
+                    <Button Style="{StaticResource AspectsButton}"
+                            Command="{Binding ToggleAspectsCommand}"
+                            ToolTip="{Binding LabelBtnAspects}" Margin="0,0,4,0" Tag="{Binding AspectsHidden}"/>
+                    <Button Style="{StaticResource ExportButton}" ToolTip="{Binding LabelBtnExport}"
                             Margin="0,0,4,0" Click="OnExportClicked"/>
-                    <Button Content="📄" ToolTip="{Binding TooltipFactsheet}"
+                    <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
                             Margin="0,0,4,0" Click="OnFactsheetClicked"/>
-                    <Button Content="?" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
+                    <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
                 </WrapPanel>
             </Grid>
         </Border>

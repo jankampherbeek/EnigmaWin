@@ -116,7 +116,7 @@ public sealed class LotsViewModel : INotifyPropertyChanged
 
     // ── Labels ──────────────────────────────────────────────────────────────
 
-    public string LabelTitle => string.Format(_rosetta.GetText(RbFile.RadixLots, "lots.title"), ChartName);
+    public string LabelTitle => _rosetta.GetText(RbFile.RadixLots, "lots.title");
     public string LabelNoChart => _rosetta.GetText(RbFile.RadixLots, "lots.nochart");
     public string LabelUseSect => _rosetta.GetText(RbFile.RadixLots, "lots.usesect");
     public string LabelColName => _rosetta.GetText(RbFile.RadixLots, "lots.col.name");

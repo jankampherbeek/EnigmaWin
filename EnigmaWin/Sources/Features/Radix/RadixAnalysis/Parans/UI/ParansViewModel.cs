@@ -5,10 +5,8 @@
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using EnigmaWin.Sources.AppShell.State;
-using EnigmaWin.Sources.Data.Horoscope;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
@@ -32,7 +30,6 @@ public sealed class ParansViewModel : INotifyPropertyChanged
     private readonly IRosetta              _rosetta;
     private readonly IChartSession         _chartSession;
     private readonly IConfigContext        _configContext;
-    private readonly IHoroscopeRepository  _horoscopeRepository;
 
     private int _orbMin = 10;
     public int OrbMin
@@ -71,13 +68,11 @@ public sealed class ParansViewModel : INotifyPropertyChanged
     public ParansViewModel(
         IRosetta rosetta,
         IConfigContext configContext,
-        IChartSession chartSession,
-        IHoroscopeRepository horoscopeRepository)
+        IChartSession chartSession)
     {
         _rosetta              = rosetta;
         _configContext        = configContext;
         _chartSession         = chartSession;
-        _horoscopeRepository  = horoscopeRepository;
 
         var config = _configContext.ActiveConfig;
         var totalSec = (int)(config.FixStarConfig.ParanTimeOrb * 60.0);
@@ -109,21 +104,11 @@ public sealed class ParansViewModel : INotifyPropertyChanged
 
         try
         {
-            var geoLon = 0.0;
-            var geoLat = 0.0;
-
-            var horoscopes = _horoscopeRepository.FetchAllAsync().GetAwaiter().GetResult();
-            var horoscope = horoscopes.FirstOrDefault(h => h.Name == selected.Name);
-            if (horoscope != null)
-            {
-                geoLon = horoscope.Longitude ?? 0.0;
-                geoLat = horoscope.Latitude  ?? 0.0;
-            }
-
+            // Location of the chart itself, also for charts that are not stored (same as the Apple version).
             var config = _configContext.ActiveConfig;
             var result = ParansOrchestrator.Calculate(
                 chart,
-                geoLon, geoLat, 0.0,
+                selected.Longitude, selected.Latitude, selected.Height,
                 config.FactorConfig,
                 config.FixStarConfig,
                 config.CalculationConfig,

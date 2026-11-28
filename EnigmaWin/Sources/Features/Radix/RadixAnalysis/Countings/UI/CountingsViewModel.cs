@@ -86,7 +86,7 @@ public sealed class CountingsViewModel : INotifyPropertyChanged
 
     public string LabelTitle => _rosetta.GetText(RbFile.RadixCountings, "countings.title");
     public string LabelNoChart => _rosetta.GetText(RbFile.RadixCountings, "countings.nochart");
-    public string LabelHeaderTitle => string.Format(_rosetta.GetText(RbFile.RadixCountings, "countings.headertitle.format"), ChartName);
+    public string LabelHeaderTitle => _rosetta.GetText(RbFile.RadixCountings, "countings.headertitle");
     public string TooltipHelp => _rosetta.GetText(RbFile.RadixCountings, "countings.help.tooltip");
     public string HelpText => _rosetta.GetText(RbFile.RadixCountings, "countings.help");
     public string LabelHelpClose => _rosetta.GetText(RbFile.RadixCountings, "countings.help.close");

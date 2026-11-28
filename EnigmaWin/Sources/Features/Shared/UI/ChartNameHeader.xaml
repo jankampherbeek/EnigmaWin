@@ -1,0 +1,12 @@
+<UserControl x:Class="EnigmaWin.Sources.Features.Shared.UI.ChartNameHeader"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False">
+    <!-- Name of the horoscope a screen works with.
+         Font size between the screen titles (17-24) and regular text (12). -->
+    <TextBlock x:Name="NameText"
+               FontSize="16"
+               Opacity="0.7"
+               TextTrimming="CharacterEllipsis"
+               Margin="0,2,0,0"/>
+</UserControl>

@@ -1,6 +1,7 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixAnalysis.HarmonicExactAspects.UI.HarmonicExactAspectsScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shared="clr-namespace:EnigmaWin.Sources.Features.Shared.UI"
              xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -21,10 +22,13 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="{Binding LabelHeaderTitle}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
-            <Button Grid.Column="1" Content="📄" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked"
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="{Binding LabelHeaderTitle}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <shared:ChartNameHeader/>
+            </StackPanel>
+            <Button Style="{StaticResource FactsheetButton}" Grid.Column="1" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked"
                     Margin="0,0,4,0" VerticalAlignment="Top"/>
-            <Button Grid.Column="2" Content="?" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked" VerticalAlignment="Top"/>
+            <Button Style="{StaticResource HelpButton}" Grid.Column="2" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked" VerticalAlignment="Top"/>
         </Grid>
 
         <!-- Options -->

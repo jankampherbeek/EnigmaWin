@@ -1,7 +1,7 @@
 /* RadixLots.strings — Nederlands */
 
 "lots.navtitle" = "Hellenistische loten";
-"lots.title" = "Hermetische loten voor {0}";
+"lots.title" = "Hermetische loten";
 "lots.usesect" = "Gebruik sect";
 "lots.nochart" = "Bereken of selecteer een horoscoop om de loten te bekijken.";
 "lots.help.tooltip" = "Open hulp voor dit scherm.";

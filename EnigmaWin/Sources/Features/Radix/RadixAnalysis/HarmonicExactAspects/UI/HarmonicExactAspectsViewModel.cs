@@ -180,7 +180,7 @@ public sealed class HarmonicExactAspectsViewModel : INotifyPropertyChanged
     public string LabelTitle => _rosetta.GetText(RbFile.RadixHarmonicExactAspects, "harmonicexact.title");
     public string LabelNoChart => _rosetta.GetText(RbFile.RadixHarmonicExactAspects, "harmonicexact.nochart");
     public string LabelNoRows => _rosetta.GetText(RbFile.RadixHarmonicExactAspects, "harmonicexact.norows");
-    public string LabelHeaderTitle => string.Format(_rosetta.GetText(RbFile.RadixHarmonicExactAspects, "harmonicexact.headertitle.format"), ChartName);
+    public string LabelHeaderTitle => _rosetta.GetText(RbFile.RadixHarmonicExactAspects, "harmonicexact.headertitle");
     public string LabelFactorsSection => _rosetta.GetText(RbFile.RadixHarmonicExactAspects, "harmonicexact.factors.section");
     public string LabelIncludeAscendant => _rosetta.GetText(RbFile.RadixHarmonicExactAspects, "harmonicexact.include.ascendant");
     public string LabelIncludeMc => _rosetta.GetText(RbFile.RadixHarmonicExactAspects, "harmonicexact.include.mc");
