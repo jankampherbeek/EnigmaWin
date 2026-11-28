@@ -25,6 +25,7 @@ public enum StartupLocationSource
 
 /// <summary>
 /// Calculates a chart for the current moment and adds it to IChartSession without persisting it to the database.
+/// The chart carries the data to store it later from the overview.
 /// The location is, in order of preference: the current location of the device, the home location from the
 /// active configuration, 0° / 0°. The time is the current moment in UT, so planetary positions do not depend
 /// on the timezone.
@@ -33,6 +34,7 @@ public sealed class StartupChartBuilder
 {
     private readonly ILocationProvider _locationProvider;
     private readonly Func<DateTime> _utcNow;
+    private readonly Func<DateTime, TimeSpan> _utcOffset;
     private bool _isBuilding;
 
     /// <summary>Source of the location used for the last startup chart; null when no chart was built yet.</summary>
@@ -42,9 +44,14 @@ public sealed class StartupChartBuilder
         : this(locationProvider, () => DateTime.UtcNow) { }
 
     public StartupChartBuilder(ILocationProvider locationProvider, Func<DateTime> utcNow)
+        : this(locationProvider, utcNow, moment => TimeZoneInfo.Local.GetUtcOffset(moment)) { }
+
+    /// <param name="utcOffset">Offset of local time from UT (including daylight saving time) at the given UT moment.</param>
+    public StartupChartBuilder(ILocationProvider locationProvider, Func<DateTime> utcNow, Func<DateTime, TimeSpan> utcOffset)
     {
         _locationProvider = locationProvider;
         _utcNow = utcNow;
+        _utcOffset = utcOffset;
     }
 
     /// <summary>
@@ -86,7 +93,12 @@ public sealed class StartupChartBuilder
 
             var chart = AstronCalcOrchestrator.PerformCalculation(request);
             var name = rosetta.GetText(RbFile.Localizable, "startup.chart.name");
-            chartSession.Add(name, chart, latitude, longitude, 0.0);
+            // The name of the home location becomes the place name, but only when the home location was used.
+            var placeName = source == StartupLocationSource.HomeLocation && !string.IsNullOrWhiteSpace(calcConfig.HomeLocationName)
+                ? calcConfig.HomeLocationName.Trim()
+                : null;
+            var saveData = BuildSaveData(name, latitude, longitude, request.JulianDay, utcNow, _utcOffset(utcNow), placeName);
+            chartSession.Add(name, chart, latitude, longitude, 0.0, saveData: saveData);
             LastLocationSource = source;
             return true;
         }
@@ -94,6 +106,37 @@ public sealed class StartupChartBuilder
         {
             _isBuilding = false;
         }
+    }
+
+    /// <summary>
+    /// The data to store the startup chart later. Date, time and offset use the format of the input screen, with the
+    /// local time and the total offset from UT (daylight saving time included), so a stored startup chart can be edited.
+    /// </summary>
+    public static HoroscopeSaveData BuildSaveData(string name, double latitude, double longitude, double julianDay,
+                                                  DateTime utcMoment, TimeSpan utcOffset, string? placeName = null)
+    {
+        var local = utcMoment + utcOffset;
+        var sign = utcOffset < TimeSpan.Zero ? "-" : "+";
+        var abs = utcOffset.Duration();
+        var offset = $"{sign}{abs.Hours:D2}:{abs.Minutes:D2}:{abs.Seconds:D2}";
+
+        var horoscope = new Horoscope
+        {
+            Name      = name,
+            Category  = "Radix",
+            PlaceName = placeName,
+            Latitude  = latitude,
+            Longitude = longitude
+        };
+        var dateTime = new HoroscopeDateTime
+        {
+            HoroscopeId        = horoscope.Id,
+            JulianDate         = julianDay,
+            TimeZoneIdentifier = offset,
+            IsPreferred        = true,
+            OriginalInput      = $"{local.Year:D4}-{local.Month:D2}-{local.Day:D2} {local.Hour:D2}:{local.Minute:D2}:{local.Second:D2} {offset}"
+        };
+        return new HoroscopeSaveData(horoscope, dateTime);
     }
 
     /// <summary>Chooses the location for the startup chart. A home location of exactly 0° / 0° counts as not set.</summary>

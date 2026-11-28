@@ -31,6 +31,7 @@
 "view.radixinputscreen.offsetminute" = "Versatz Minute";
 "view.radixinputscreen.offsetsecond" = "Versatz Sekunde";
 "view.radixinputscreen.calculate" = "Berechnen";
+"view.radixinputscreen.calculateandsave" = "Berechnen und speichern";
 
 // MARK: - Hints
 "view.radixinputscreen.hint.chartname" = "Name oder ID für das Horoskop eingeben";
@@ -62,6 +63,9 @@
 "view.radixinputscreen.help.datetime.line1" = "Geben Sie Datum und Uhrzeit ein. Enigma füllt automatisch den Versatz zu UT aus (die Umrechnung von Uhrzeit in Universalzeit).";
 "view.radixinputscreen.help.datetime.line2" = "Das gilt auch für Sommerzeit (SZ) oder Standardzeit (ST).";
 "view.radixinputscreen.help.datetime.line3" = "Sie können diese Werte bei Bedarf anpassen.";
+"view.radixinputscreen.help.calculate.title" = "Berechnen";
+"view.radixinputscreen.help.calculate.line1" = "Mit 'Berechnen' wird das Horoskop berechnet und der Sitzung hinzugefügt, aber nicht in der Datenbank gespeichert. Sie können es später noch mit der Schaltfläche 'Speichern' in der Übersicht speichern.";
+"view.radixinputscreen.help.calculate.line2" = "Mit 'Berechnen und speichern' wird das Horoskop berechnet, der Sitzung hinzugefügt und auch in der Datenbank gespeichert, sodass Sie es später wieder suchen können.";
 
 "view.radixinputscreen.warning.savefailed" = "Das Horoskop konnte nicht gespeichert werden.";
 "view.radixinputscreen.warning.omittedfactors" = "Die folgenden Faktoren konnten für dieses Datum nicht berechnet werden und wurden aus dem Horoskop ausgelassen: {0}";

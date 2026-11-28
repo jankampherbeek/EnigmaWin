@@ -64,6 +64,7 @@
 "view.configedit.calc.slowpercentage"        = "Langzaam %";
 "view.configedit.calc.stationaryfooter"      = "Percentage van de snelheid voor stationair.";
 "view.configedit.calc.slowfooter"            = "Percentage van de snelheid voor langzaam.";
+"view.configedit.calc.homelocationname"      = "Naam";
 "view.configedit.calc.section.homelocation"  = "Thuislocatie";
 "view.configedit.calc.homelatitude"          = "Breedtegraad";
 "view.configedit.calc.homelongitude"         = "Lengtegraad";

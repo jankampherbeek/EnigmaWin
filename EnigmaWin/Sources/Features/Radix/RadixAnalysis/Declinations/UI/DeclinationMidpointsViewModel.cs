@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
@@ -105,7 +106,7 @@ public sealed class DeclinationMidpointsViewModel : INotifyPropertyChanged
                 OccupantGlyph: GlyphSelector.GetGlyphForFactor(item.OccupyingFactor),
                 OccDeclText:   PositionInDegreesConversion.DoubleToDms(item.OccupyingPosition),
                 OrbText:       FormatOrb(item.ActualOrb),
-                ExactnessText: $"{(int)Math.Round(item.Exactness)}%",
+                ExactnessText: item.Exactness.ToString("F2", CultureInfo.InvariantCulture) + "%",
                 IsEvenRow:     rowIndex++ % 2 == 0));
         }
 

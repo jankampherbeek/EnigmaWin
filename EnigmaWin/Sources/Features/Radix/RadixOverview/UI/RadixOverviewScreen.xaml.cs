@@ -69,9 +69,15 @@ public partial class RadixOverviewScreen : UserControl
             await _vm.DeleteAsync(row, horoscope);
     }
 
+    private async void OnSaveClicked(object sender, RoutedEventArgs e)
+    {
+        if (_vm is not null && sender is FrameworkElement { Tag: SessionChartRow row })
+            await _vm.SaveAsync(row);
+    }
+
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
-        var msg = _vm?.TooltipHelp ?? string.Empty;
-        MessageBox.Show(Window.GetWindow(this), msg, "Help", MessageBoxButton.OK, MessageBoxImage.Information);
+        if (_vm is null) return;
+        MessageBox.Show(Window.GetWindow(this), _vm.HelpText, _vm.LabelHelpTitle, MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }

@@ -17,7 +17,8 @@ public readonly record struct CalculationConfig(
     int StationaryPercentage = 10,
     int SlowPercentage = 20,
     double HomeLatitude = 0.0,
-    double HomeLongitude = 0.0)
+    double HomeLongitude = 0.0,
+    string HomeLocationName = "")
 {
     /// <summary>Default configuration (Placidus, Tropical, Geocentric, etc.).</summary>
     public static CalculationConfig Default => new(
@@ -30,5 +31,6 @@ public readonly record struct CalculationConfig(
         StationaryPercentage: 10,
         SlowPercentage: 20,
         HomeLatitude: 0.0,
-        HomeLongitude: 0.0);
+        HomeLongitude: 0.0,
+        HomeLocationName: "");
 }

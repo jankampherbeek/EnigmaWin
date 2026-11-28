@@ -15,10 +15,15 @@ public sealed class SessionChartRow
     public string     LabelSelect      { get; }
     public string     LabelEdit        { get; }
     public string     LabelDelete      { get; }
+    public string     LabelSave        { get; }
+    /// <summary>True when the chart is stored in the database: it gets 'Edit' and 'Delete', otherwise 'Save'.</summary>
+    public bool       IsStored         { get; }
+    public bool       IsNotStored      => !IsStored;
     public NamedChart NamedChart       { get; }
     public bool       IsSelected       { get; }
 
-    public SessionChartRow(NamedChart namedChart, string labelSelect, string labelEdit, string labelDelete, bool isSelected)
+    public SessionChartRow(NamedChart namedChart, string labelSelect, string labelEdit, string labelDelete, string labelSave,
+                           bool isStored, bool isSelected)
     {
         NamedChart       = namedChart;
         Id               = namedChart.Id;
@@ -27,6 +32,8 @@ public sealed class SessionChartRow
         LabelSelect      = labelSelect;
         LabelEdit        = labelEdit;
         LabelDelete      = labelDelete;
+        LabelSave        = labelSave;
+        IsStored         = isStored;
         IsSelected       = isSelected;
     }
 }

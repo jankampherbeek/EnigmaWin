@@ -30,9 +30,10 @@ public sealed partial class ChartSession : ObservableObject, IChartSession
 
     public FullChart? SelectedChart => Selected?.Chart;
 
-    public void Add(string name, FullChart chart, double latitude, double longitude, double height, Guid? horoscopeId = null)
+    public void Add(string name, FullChart chart, double latitude, double longitude, double height, Guid? horoscopeId = null,
+                    HoroscopeSaveData? saveData = null)
     {
-        var named = new NamedChart(Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId);
+        var named = new NamedChart(Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId, saveData);
         _charts.Add(named);
         OnPropertyChanged(nameof(Charts));
         Selected = named;
@@ -85,6 +86,21 @@ public sealed partial class ChartSession : ObservableObject, IChartSession
         OnPropertyChanged(nameof(Charts));
         if (Selected is not null && !_charts.Contains(Selected))
             Selected = _charts.LastOrDefault();
+    }
+
+    public void MarkStored(NamedChart namedChart, Guid horoscopeId)
+    {
+        var index = -1;
+        for (var i = 0; i < _charts.Count; i++)
+            if (_charts[i].Id == namedChart.Id) { index = i; break; }
+        if (index < 0) return;
+
+        var current = _charts[index];
+        var updated = current with { HoroscopeId = horoscopeId, SaveData = null };
+        _charts[index] = updated;
+        OnPropertyChanged(nameof(Charts));
+        if (Selected?.Id == current.Id)
+            Selected = updated;
     }
 
     public void Clear()

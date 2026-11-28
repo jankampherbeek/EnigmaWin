@@ -19,6 +19,9 @@ public partial class RadixInputHelpWindow : Window
     public string DateTimeLine1  { get; }
     public string DateTimeLine2  { get; }
     public string DateTimeLine3  { get; }
+    public string HeaderCalculate { get; }
+    public string CalculateLine1 { get; }
+    public string CalculateLine2 { get; }
     public string LabelClose     { get; }
 
     public RadixInputHelpWindow(IRosetta rosetta)
@@ -33,6 +36,9 @@ public partial class RadixInputHelpWindow : Window
         DateTimeLine1  = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.datetime.line1");
         DateTimeLine2  = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.datetime.line2");
         DateTimeLine3  = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.datetime.line3");
+        HeaderCalculate = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.calculate.title");
+        CalculateLine1 = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.calculate.line1");
+        CalculateLine2 = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.calculate.line2");
         LabelClose     = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.close");
 
         Title = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.title");

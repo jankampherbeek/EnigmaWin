@@ -14,8 +14,10 @@
 "view.radixoverviewscreen.delete.title" = "Supprimer l'horoscope";
 "view.radixoverviewscreen.delete.message" = "Voulez-vous vraiment supprimer '%s' ? Cette action est irréversible.";
 "view.radixoverviewscreen.delete.failed" = "L'horoscope n'a pas pu être supprimé.";
+"view.radixoverviewscreen.save" = "Enregistrer";
+"view.radixoverviewscreen.save.failed" = "L'horoscope n'a pas pu être enregistré.";
 "view.radixoverviewscreen.notfound" = "L'horoscope '%s' n'a pas été trouvé dans la base de données.";
 "view.radixoverviewscreen.help.title" = "Aide";
 "view.radixoverviewscreen.help.close" = "Fermer";
 "view.radixoverviewscreen.help.tooltip" = "Ouvrir l'aide pour cet écran.";
-"view.radixoverviewscreen.help.text" = "Cet écran affiche un aperçu des thèmes natals actuellement en session. Utilisez 'Nouveau thème natal' pour calculer un nouveau thème, ou 'Rechercher un thème natal' pour trouver un horoscope enregistré. Cliquez sur 'Sélectionner' pour afficher les positions d'un thème natal. Utilisez 'Modifier' pour changer les données d'un horoscope enregistré ; utilisez 'Supprimer' pour retirer définitivement l'horoscope de la base de données et de la session. Une confirmation vous sera d'abord demandée.";
+"view.radixoverviewscreen.help.text" = "Cet écran affiche un aperçu des thèmes natals actuellement en session. Utilisez 'Nouveau thème natal' pour calculer un nouveau thème, ou 'Rechercher un thème natal' pour trouver un horoscope enregistré. Cliquez sur un thème natal pour afficher ses positions. Un thème qui n'est pas encore enregistré dans la base de données, comme le thème du moment du démarrage ou un thème seulement calculé, possède le bouton 'Enregistrer' ; il permet de l'enregistrer après coup dans la base de données. Un horoscope enregistré possède les boutons 'Modifier' et 'Supprimer'. Utilisez 'Modifier' pour changer les données de l'horoscope ; utilisez 'Supprimer' pour retirer définitivement l'horoscope de la base de données et de la session. Une confirmation vous sera d'abord demandée.";

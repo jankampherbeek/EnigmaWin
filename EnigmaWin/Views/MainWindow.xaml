@@ -290,11 +290,13 @@
                     </Grid>
                 </Border>
 
+                <!-- No preview: with ShowsPreview="True" WPF can crash with a NullReferenceException in
+                     GridSplitter.RemovePreviewAdorner when the drag ends. The panes now resize while dragging. -->
                 <GridSplitter Grid.Row="1" Grid.Column="1"
                               Width="6"
                               Background="#C8C8C8"
                               ResizeDirection="Columns"
-                              ShowsPreview="True"
+                              ShowsPreview="False"
                               HorizontalAlignment="Stretch"
                               VerticalAlignment="Stretch"
                               Visibility="{Binding ShowDetailPane, Converter={StaticResource BoolToVisibility}}"/>

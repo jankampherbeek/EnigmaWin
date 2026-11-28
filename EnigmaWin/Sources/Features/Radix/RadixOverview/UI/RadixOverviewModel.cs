@@ -15,6 +15,17 @@ internal static class RadixOverviewModel
     internal static string FormattedJulianDay(double julianDay)
         => julianDay.ToString("F4");
 
+    /// <summary>True when the session chart is stored in the database.</summary>
+    internal static async Task<bool> IsStoredAsync(NamedChart named, IHoroscopeRepository repository)
+        => named.HoroscopeId is { } id && await repository.FetchAsync(id) is not null;
+
+    /// <summary>Stores a horoscope that was calculated but not saved, together with its preferred date/time.</summary>
+    internal static async Task SaveAsync(HoroscopeSaveData data, IHoroscopeRepository repository)
+    {
+        await repository.AddAsync(data.Horoscope);
+        await repository.AddDateTimeAsync(data.Horoscope.Id, data.DateTime);
+    }
+
     /// <summary>
     /// Finds the stored horoscope a session chart was calculated from.
     /// Uses the stored horoscope id when known; otherwise matches on name and Julian Day.

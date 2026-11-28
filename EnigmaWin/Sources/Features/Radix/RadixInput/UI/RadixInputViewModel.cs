@@ -206,6 +206,7 @@ public partial class RadixInputViewModel : ObservableObject
     public string LabelWarningDstUncertain => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.dstuncertain");
     public string LabelOffsetUt         => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.offsetut");
     public string LabelCalculate        => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.calculate");
+    public string LabelCalculateAndSave => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.calculateandsave");
 
     public string HintChartName     => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.hint.chartname");
     public string HintDescription   => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.hint.description");
@@ -387,7 +388,9 @@ public partial class RadixInputViewModel : ObservableObject
     }
 
     // Returns true when there are warnings about the chart — caller must show a warning dialog before calling NavigateToResult.
-    internal async Task<bool> CalculateAsync()
+    // The chart is stored in the database only when save is true; otherwise it keeps its data, so it can be stored
+    // later from the overview.
+    internal async Task<bool> CalculateAsync(bool save)
     {
         if (!CanCalculate || !int.TryParse(Year, out var enteredYear))
             return false;
@@ -443,11 +446,30 @@ public partial class RadixInputViewModel : ObservableObject
                                      OffsetDirection.Value, OffsetHour, OffsetMinute, OffsetSecond)
         };
 
-        await _horoscopeRepository.AddAsync(horoscope);
-        await _horoscopeRepository.AddDateTimeAsync(horoscope.Id, dateTime);
+        var saveData = new HoroscopeSaveData(horoscope, dateTime);
+        var saveFailed = false;
+        if (save)
+        {
+            try
+            {
+                await RadixOverview.UI.RadixOverviewModel.SaveAsync(saveData, _horoscopeRepository);
+            }
+            catch (Exception)
+            {
+                saveFailed = true;
+            }
+        }
+        var stored = save && !saveFailed;
 
-        ChartWarnings = BuildChartWarnings(chart);
-        _chartSession.Add(ChartName, chart, request.Latitude, request.Longitude, request.Height, horoscope.Id);
+        var warnings = BuildChartWarnings(chart);
+        if (saveFailed)
+        {
+            var saveWarning = _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.savefailed");
+            warnings = string.IsNullOrEmpty(warnings) ? saveWarning : saveWarning + Environment.NewLine + Environment.NewLine + warnings;
+        }
+        ChartWarnings = warnings;
+        _chartSession.Add(ChartName, chart, request.Latitude, request.Longitude, request.Height,
+            stored ? horoscope.Id : null, stored ? null : saveData);
 
         return HasChartWarnings;
     }

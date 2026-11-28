@@ -31,6 +31,7 @@
 "view.radixinputscreen.offsetminute" = "Décalage minute";
 "view.radixinputscreen.offsetsecond" = "Décalage seconde";
 "view.radixinputscreen.calculate" = "Calculer";
+"view.radixinputscreen.calculateandsave" = "Calculer et enregistrer";
 
 // MARK: - Hints
 "view.radixinputscreen.hint.chartname" = "Entrez un nom ou un identifiant pour l'horoscope";
@@ -62,6 +63,9 @@
 "view.radixinputscreen.help.datetime.line1" = "Saisissez la date et l'heure. Enigma remplit automatiquement le décalage vers l'UT (la conversion de l'heure locale en Temps Universel).";
 "view.radixinputscreen.help.datetime.line2" = "Cela s'applique également à l'heure d'été (HÉ) ou à l'heure standard (HS).";
 "view.radixinputscreen.help.datetime.line3" = "Vous pouvez ajuster ces valeurs si nécessaire.";
+"view.radixinputscreen.help.calculate.title" = "Calculer";
+"view.radixinputscreen.help.calculate.line1" = "'Calculer' calcule l'horoscope et l'ajoute à la session, sans l'enregistrer dans la base de données. Vous pouvez encore l'enregistrer plus tard avec le bouton 'Enregistrer' de l'aperçu.";
+"view.radixinputscreen.help.calculate.line2" = "'Calculer et enregistrer' calcule l'horoscope, l'ajoute à la session et l'enregistre aussi dans la base de données, afin de pouvoir le retrouver plus tard.";
 
 "view.radixinputscreen.warning.savefailed" = "L'horoscope n'a pas pu être enregistré.";
 "view.radixinputscreen.warning.omittedfactors" = "Les facteurs suivants n'ont pas pu être calculés pour cette date et sont omis de l'horoscope: {0}";

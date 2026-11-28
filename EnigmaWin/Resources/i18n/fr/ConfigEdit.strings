@@ -64,6 +64,7 @@
 "view.configedit.calc.slowpercentage"        = "% lent";
 "view.configedit.calc.stationaryfooter"      = "Pourcentage de vitesse pour stationnaire.";
 "view.configedit.calc.slowfooter"            = "Pourcentage de vitesse pour lent.";
+"view.configedit.calc.homelocationname"      = "Nom";
 "view.configedit.calc.section.homelocation"  = "Lieu d'origine";
 "view.configedit.calc.homelatitude"          = "Latitude";
 "view.configedit.calc.homelongitude"         = "Longitude";

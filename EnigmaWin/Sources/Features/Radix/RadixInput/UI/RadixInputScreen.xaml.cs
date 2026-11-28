@@ -110,11 +110,15 @@ public partial class RadixInputScreen : UserControl
         helpWindow.ShowDialog();
     }
 
-    private async void OnCalculateClicked(object sender, RoutedEventArgs e)
+    private async void OnCalculateClicked(object sender, RoutedEventArgs e) => await CalculateAsync(save: false);
+
+    private async void OnCalculateAndSaveClicked(object sender, RoutedEventArgs e) => await CalculateAsync(save: true);
+
+    private async System.Threading.Tasks.Task CalculateAsync(bool save)
     {
         if (_vm is null) return;
 
-        var hasWarnings = await _vm.CalculateAsync();
+        var hasWarnings = await _vm.CalculateAsync(save);
 
         if (!hasWarnings)
         {

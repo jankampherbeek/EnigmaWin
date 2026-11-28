@@ -40,10 +40,13 @@ public class StartupChartBuilderIntegrationTests
         return (new StartupChartBuilder(provider, () => WinterMoment), provider);
     }
 
-    private static ConfigContext MakeConfigContext(double homeLat = 0.0, double homeLon = 0.0)
+    private static ConfigContext MakeConfigContext(double homeLat = 0.0, double homeLon = 0.0, string homeName = "")
     {
         var config = UserConfiguration.Default;
-        config.CalculationConfig = config.CalculationConfig with { HomeLatitude = homeLat, HomeLongitude = homeLon };
+        config.CalculationConfig = config.CalculationConfig with
+        {
+            HomeLatitude = homeLat, HomeLongitude = homeLon, HomeLocationName = homeName
+        };
         return new ConfigContext { ActiveConfig = config };
     }
 
@@ -79,6 +82,25 @@ public class StartupChartBuilderIntegrationTests
             Assert.That(session.Selected!.Latitude, Is.EqualTo(ParisLat).Within(Tolerance));
             Assert.That(session.Selected!.Longitude, Is.EqualTo(ParisLon).Within(Tolerance));
             Assert.That(builder.LastLocationSource, Is.EqualTo(StartupLocationSource.HomeLocation));
+        });
+    }
+
+    [Test]
+    public async Task UsesHomeLocationNameAsPlaceNameOnlyWhenHomeLocationIsUsed()
+    {
+        var (homeBuilder, _) = MakeBuilder(null);
+        var homeSession = new ChartSession();
+        await homeBuilder.AddIfNeededAsync(homeSession, MakeConfigContext(ParisLat, ParisLon, "Paris"), new FakeRosetta());
+
+        var (currentBuilder, _) = MakeBuilder(Enschede);
+        var currentSession = new ChartSession();
+        await currentBuilder.AddIfNeededAsync(currentSession, MakeConfigContext(ParisLat, ParisLon, "Paris"), new FakeRosetta());
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(homeSession.Selected!.HoroscopeId, Is.Null);
+            Assert.That(homeSession.Selected!.SaveData!.Horoscope.PlaceName, Is.EqualTo("Paris"));
+            Assert.That(currentSession.Selected!.SaveData!.Horoscope.PlaceName, Is.Null);
         });
     }
 

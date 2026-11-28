@@ -188,12 +188,17 @@ public class SEWrapper
         if (string.IsNullOrEmpty(starName))
             returnCode = ext_swe_rise_trans(jdUt, ipl, null, 2, rsmi, geoPos, 0.0, 0.0, ref tret, errorText);
         else
-            returnCode = ext_swe_rise_trans(jdUt, 0, starName, 2, rsmi, geoPos, 0.0, 0.0, ref tret, errorText);
+        {
+            // swe_rise_trans writes the full star name back into starname: it needs a writable buffer
+            // (like the Apple version), not an immutable string, or the native code overruns it.
+            var starBuffer = new StringBuilder(starName, 256);
+            returnCode = ext_swe_rise_trans(jdUt, 0, starBuffer, 2, rsmi, geoPos, 0.0, 0.0, ref tret, errorText);
+        }
         return returnCode >= 0 ? tret : null;
     }
 
     [DllImport("swedll64.dll", CharSet = CharSet.Ansi, EntryPoint = "swe_rise_trans")]
-    private static extern int ext_swe_rise_trans(double tjd_ut, int ipl, string? starname, int epheflag,
+    private static extern int ext_swe_rise_trans(double tjd_ut, int ipl, StringBuilder? starname, int epheflag,
         int rsmi, double[] geopos, double atpress, double attemp, ref double tret, StringBuilder serr);
 
     /// <summary>Retrieve positions for a celestial point.</summary>

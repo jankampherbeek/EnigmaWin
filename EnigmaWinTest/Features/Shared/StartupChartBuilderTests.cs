@@ -124,6 +124,45 @@ public class StartupChartBuilderTests
         public void Complete(GeoLocation? location) => _tcs.SetResult(location);
     }
 
+    [Test]
+    public void BuildSaveData_UsesLocalTimeAndTotalOffset()
+    {
+        var utc = new System.DateTime(2026, 7, 15, 12, 0, 0, System.DateTimeKind.Utc);
+        var data = StartupChartBuilder.BuildSaveData("Now", 52.2, 6.9, 2461237.0, utc, System.TimeSpan.FromHours(2));
+        Assert.Multiple(() =>
+        {
+            Assert.That(data.Horoscope.Name, Is.EqualTo("Now"));
+            Assert.That(data.Horoscope.Latitude, Is.EqualTo(52.2));
+            Assert.That(data.Horoscope.Longitude, Is.EqualTo(6.9));
+            Assert.That(data.DateTime.HoroscopeId, Is.EqualTo(data.Horoscope.Id));
+            Assert.That(data.DateTime.JulianDate, Is.EqualTo(2461237.0));
+            Assert.That(data.DateTime.IsPreferred, Is.True);
+            Assert.That(data.DateTime.TimeZoneIdentifier, Is.EqualTo("+02:00:00"));
+            Assert.That(data.DateTime.OriginalInput, Is.EqualTo("2026-07-15 14:00:00 +02:00:00"));
+        });
+    }
+
+    [Test]
+    public void BuildSaveData_UsesThePlaceName()
+    {
+        var utc = new System.DateTime(2026, 7, 15, 12, 0, 0, System.DateTimeKind.Utc);
+        var withName = StartupChartBuilder.BuildSaveData("Now", 52.2, 6.9, 2461237.0, utc, System.TimeSpan.Zero, "Enschede");
+        var withoutName = StartupChartBuilder.BuildSaveData("Now", 52.2, 6.9, 2461237.0, utc, System.TimeSpan.Zero);
+        Assert.Multiple(() =>
+        {
+            Assert.That(withName.Horoscope.PlaceName, Is.EqualTo("Enschede"));
+            Assert.That(withoutName.Horoscope.PlaceName, Is.Null);
+        });
+    }
+
+    [Test]
+    public void BuildSaveData_NegativeOffset()
+    {
+        var utc = new System.DateTime(2026, 1, 1, 3, 0, 0, System.DateTimeKind.Utc);
+        var data = StartupChartBuilder.BuildSaveData("Now", 40.7, -74.0, 2461041.625, utc, System.TimeSpan.FromHours(-5.5));
+        Assert.That(data.DateTime.OriginalInput, Is.EqualTo("2025-12-31 21:30:00 -05:30:00"));
+    }
+
     private sealed class FakeRosetta : IRosetta
     {
         public void SetLanguage(string language) { }
@@ -144,14 +183,16 @@ public class StartupChartBuilderTests
         public void AddExistingChart() =>
             _charts.Add(new NamedChart(System.Guid.NewGuid(), "User chart", null!, 0.0, 0.0, 0.0));
 
-        public void Add(string name, FullChart chart, double latitude, double longitude, double height, System.Guid? horoscopeId = null) =>
-            _charts.Add(new NamedChart(System.Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId));
+        public void Add(string name, FullChart chart, double latitude, double longitude, double height, System.Guid? horoscopeId = null,
+                        HoroscopeSaveData? saveData = null) =>
+            _charts.Add(new NamedChart(System.Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId, saveData));
 
         public void Select(NamedChart namedChart) { }
         public void Replace(NamedChart old, string newName, FullChart newChart, double latitude, double longitude, double height,
                             System.Guid? horoscopeId = null) { }
         public void Remove(NamedChart namedChart) => _charts.Remove(namedChart);
         public void RemoveByName(string name) => _charts.RemoveAll(c => c.Name == name);
+        public void MarkStored(NamedChart namedChart, System.Guid horoscopeId) { }
         public void Clear() => _charts.Clear();
         public void RecalculateAll(IReadOnlyList<Factors> factorsToUse, CalculationConfig calculationConfig) { }
     }

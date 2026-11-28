@@ -5,6 +5,7 @@
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
@@ -84,11 +85,11 @@ public sealed class DeclinationParallelsViewModel : INotifyPropertyChanged
             var decl2     = PositionInDegreesConversion.DoubleToDms(p.Factor2Declination);
             var orbText   = FormatOrb(p.ActualOrb);
             var exactness = p.MaxOrb > 0
-                ? Math.Max(0, Math.Min(100, (int)((1.0 - p.ActualOrb / p.MaxOrb) * 100)))
-                : 100;
+                ? Math.Max(0.0, Math.Min(100.0, (1.0 - p.ActualOrb / p.MaxOrb) * 100))
+                : 100.0;
 
             Rows.Add(new ParallelRow(glyph1, decl1, typeGlyph, glyph2, decl2,
-                orbText, $"{exactness}%", rowIndex++ % 2 == 0));
+                orbText, exactness.ToString("F2", CultureInfo.InvariantCulture) + "%", rowIndex++ % 2 == 0));
         }
 
         HasData = Rows.Count > 0;

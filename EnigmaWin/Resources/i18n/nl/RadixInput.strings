@@ -30,7 +30,8 @@
 "view.radixinputscreen.offsethour" = "Offset uur";
 "view.radixinputscreen.offsetminute" = "Offset minuut";
 "view.radixinputscreen.offsetsecond" = "Offset seconde";
-"view.radixinputscreen.calculate" = "Berekenen";
+"view.radixinputscreen.calculate" = "Bereken";
+"view.radixinputscreen.calculateandsave" = "Bereken en bewaar";
 
 // MARK: - Hints
 "view.radixinputscreen.hint.chartname" = "Voer een naam of id in voor de horoscoop";
@@ -62,6 +63,9 @@
 "view.radixinputscreen.help.datetime.line1" = "Voer datum en tijd in. Enigma vult automatisch de waarde voor de offset naar UT in (de conversie van kloktijd naar Universele Tijd).";
 "view.radixinputscreen.help.datetime.line2" = "Dat geldt ook voor Zomertijd (ZT) of standaard tijd (ST).";
 "view.radixinputscreen.help.datetime.line3" = "Je kunt deze waarden zonodig aanpassen.";
+"view.radixinputscreen.help.calculate.title" = "Bereken";
+"view.radixinputscreen.help.calculate.line1" = "Met 'Bereken' wordt de horoscoop berekend en aan de sessie toegevoegd, maar niet in de database opgeslagen. Je kunt hem later alsnog bewaren met de knop 'Bewaar' in het Overzicht.";
+"view.radixinputscreen.help.calculate.line2" = "Met 'Bereken en bewaar' wordt de horoscoop berekend, aan de sessie toegevoegd én in de database opgeslagen, zodat je hem later weer kunt opzoeken.";
 
 "view.radixinputscreen.warning.savefailed" = "De horoscoop kon niet worden opgeslagen.";
 "view.radixinputscreen.warning.omittedfactors" = "De volgende factoren konden niet worden berekend voor deze datum en zijn weggelaten uit de horoscoop: {0}";

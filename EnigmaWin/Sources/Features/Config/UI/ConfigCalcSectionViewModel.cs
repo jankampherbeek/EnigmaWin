@@ -47,6 +47,7 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
     private int _origLonDeg, _origLonMin, _origLonSec;
     private LatitudeHemisphere  _origLatDir;
     private LongitudeHemisphere _origLonDir;
+    private string _origLocationName = "";
 
     // ── Observable selected indices ─────────────────────────────────────────
 
@@ -73,6 +74,9 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
 
     [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
     private double _slowPercentage = 20;
+
+    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
+    private string _homeLocationName = "";
 
     [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
     private int _homeLatDeg;
@@ -112,7 +116,8 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
         HomeLatDeg != _origLatDeg || HomeLatMin != _origLatMin || HomeLatSec != _origLatSec ||
         HomeLatDir?.Value != _origLatDir                         ||
         HomeLonDeg != _origLonDeg || HomeLonMin != _origLonMin || HomeLonSec != _origLonSec ||
-        HomeLonDir?.Value != _origLonDir;
+        HomeLonDir?.Value != _origLonDir                         ||
+        HomeLocationName.Trim() != _origLocationName;
 
     // ── Localized labels ────────────────────────────────────────────────────
 
@@ -147,6 +152,7 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
     public string LabelHelpLine8          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line8");
     public string LabelHelpLine9          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line9");
     public string LabelSectionHomeLocation => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.section.homelocation");
+    public string LabelHomeLocationName    => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelocationname");
     public string LabelHomeLatitude        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelatitude");
     public string LabelHomeLongitude       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelongitude");
     public string LabelHomeLocationFooter  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelocation.footer");
@@ -218,6 +224,8 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
             _stationaryPercentage            = calc.StationaryPercentage;
             _slowPercentage                  = calc.SlowPercentage;
 
+            _homeLocationName = calc.HomeLocationName ?? "";
+
             var (latDeg, latMin, latSec, latDir) = DecimalToDms(calc.HomeLatitude, isLatitude: true);
             _homeLatDeg = latDeg; _homeLatMin = latMin; _homeLatSec = latSec;
             _homeLatDir = LatitudeDirectionValues.First(d => d.Value == (LatitudeHemisphere)latDir);
@@ -251,6 +259,7 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
         _origLatDir = HomeLatDir?.Value ?? LatitudeHemisphere.North;
         _origLonDeg = HomeLonDeg; _origLonMin = HomeLonMin; _origLonSec = HomeLonSec;
         _origLonDir = HomeLonDir?.Value ?? LongitudeHemisphere.East;
+        _origLocationName = HomeLocationName.Trim();
     }
 
     // ── Commands ────────────────────────────────────────────────────────────
@@ -275,7 +284,8 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
             (int)Math.Round(StationaryPercentage),
             (int)Math.Round(SlowPercentage),
             DmsToDecimal(HomeLatDeg, HomeLatMin, HomeLatSec, HomeLatDir?.Value == LatitudeHemisphere.South),
-            DmsToDecimal(HomeLonDeg, HomeLonMin, HomeLonSec, HomeLonDir?.Value == LongitudeHemisphere.West));
+            DmsToDecimal(HomeLonDeg, HomeLonMin, HomeLonSec, HomeLonDir?.Value == LongitudeHemisphere.West),
+            HomeLocationName.Trim());
 
         await _repo.UpdateAsync(config);
         if (config.Id == _configContext.ActiveConfig.Id)
@@ -298,6 +308,7 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
         HomeLatDir = LatitudeDirectionValues.First(d => d.Value == _origLatDir);
         HomeLonDeg = _origLonDeg; HomeLonMin = _origLonMin; HomeLonSec = _origLonSec;
         HomeLonDir = LongitudeDirectionValues.First(d => d.Value == _origLonDir);
+        HomeLocationName = _origLocationName;
     }
 
     internal void GoBack()

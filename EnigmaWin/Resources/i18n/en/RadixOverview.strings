@@ -14,8 +14,10 @@
 "view.radixoverviewscreen.delete.title" = "Delete horoscope";
 "view.radixoverviewscreen.delete.message" = "Are you sure you want to delete '%s'? This cannot be undone.";
 "view.radixoverviewscreen.delete.failed" = "The horoscope could not be deleted.";
+"view.radixoverviewscreen.save" = "Save";
+"view.radixoverviewscreen.save.failed" = "The horoscope could not be saved.";
 "view.radixoverviewscreen.notfound" = "The horoscope '%s' was not found in the database.";
 "view.radixoverviewscreen.help.title" = "Help";
 "view.radixoverviewscreen.help.close" = "Close";
 "view.radixoverviewscreen.help.tooltip" = "Open help for this screen.";
-"view.radixoverviewscreen.help.text" = "This screen shows an overview of the charts currently in the session. Use 'New Chart' to calculate a new chart, or 'Search Chart' to find a saved horoscope. Click 'Select' to view a chart's positions. Use 'Edit' to change the data of a saved horoscope; use 'Delete' to permanently remove the horoscope from the database and the session. You will be asked for confirmation first.";
+"view.radixoverviewscreen.help.text" = "This screen shows an overview of the charts currently in the session. Use 'New Chart' to calculate a new chart, or 'Search Chart' to find a saved horoscope. Click a chart to view its positions. A chart that is not yet saved in the database, such as the chart of the moment of startup or a chart that was only calculated, has the 'Save' button; use it to save the chart in the database after all. A saved horoscope has the 'Edit' and 'Delete' buttons. Use 'Edit' to change the data of the horoscope; use 'Delete' to permanently remove the horoscope from the database and the session. You will be asked for confirmation first.";

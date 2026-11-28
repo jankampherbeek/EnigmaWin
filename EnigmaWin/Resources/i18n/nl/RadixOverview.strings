@@ -14,8 +14,10 @@
 "view.radixoverviewscreen.delete.title" = "Horoscoop verwijderen";
 "view.radixoverviewscreen.delete.message" = "Weet u zeker dat u '%s' wilt verwijderen? Dit kan niet ongedaan worden gemaakt.";
 "view.radixoverviewscreen.delete.failed" = "De horoscoop kon niet worden verwijderd.";
+"view.radixoverviewscreen.save" = "Bewaar";
+"view.radixoverviewscreen.save.failed" = "De horoscoop kon niet worden opgeslagen.";
 "view.radixoverviewscreen.notfound" = "De horoscoop '%s' is niet gevonden in de database.";
 "view.radixoverviewscreen.help.title" = "Help";
 "view.radixoverviewscreen.help.close" = "Sluiten";
 "view.radixoverviewscreen.help.tooltip" = "Open help voor dit scherm.";
-"view.radixoverviewscreen.help.text" = "Dit scherm toont een overzicht van de horoscopen die momenteel in de sessie staan. Gebruik 'Nieuwe horoscoop' om een nieuwe horoscoop te berekenen, of 'Horoscoop zoeken' om een opgeslagen horoscoop te vinden. Klik op 'Selecteer' om de posities van een horoscoop te bekijken. Met 'Wijzig' past u de gegevens van een opgeslagen horoscoop aan; met 'Verwijder' verwijdert u de horoscoop definitief uit de database en uit de sessie. U wordt eerst om bevestiging gevraagd.";
+"view.radixoverviewscreen.help.text" = "Dit scherm toont een overzicht van de horoscopen die momenteel in de sessie staan. Gebruik 'Nieuwe horoscoop' om een nieuwe horoscoop te berekenen, of 'Horoscoop zoeken' om een opgeslagen horoscoop te vinden. Klik op een horoscoop om de posities te bekijken. Een horoscoop die nog niet in de database is opgeslagen, zoals de horoscoop van het moment van opstarten of een horoscoop die alleen is berekend, heeft de knop 'Bewaar'; daarmee slaat u hem alsnog op in de database. Een opgeslagen horoscoop heeft de knoppen 'Wijzig' en 'Verwijder'. Met 'Wijzig' past u de gegevens van de horoscoop aan; met 'Verwijder' verwijdert u de horoscoop definitief uit de database en uit de sessie. U wordt eerst om bevestiging gevraagd.";

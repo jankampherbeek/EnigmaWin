@@ -56,6 +56,10 @@
                 <Button Content="Clear" Click="OnClearClicked" Margin="0,0,8,0"/>
                 <Button Content="{Binding LabelCalculate}"
                         Click="OnCalculateClicked"
+                        IsEnabled="{Binding CanCalculate}"
+                        Margin="0,0,8,0"/>
+                <Button Content="{Binding LabelCalculateAndSave}"
+                        Click="OnCalculateAndSaveClicked"
                         IsEnabled="{Binding CanCalculate}"/>
             </WrapPanel>
         </Grid>

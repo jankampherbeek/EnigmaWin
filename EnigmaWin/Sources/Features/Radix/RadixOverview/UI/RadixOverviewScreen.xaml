@@ -75,20 +75,42 @@
                                                 <ContextMenu>
                                                     <MenuItem Header="{Binding LabelEdit}"
                                                               Tag="{Binding}"
-                                                              Click="OnEditClicked"/>
+                                                              Click="OnEditClicked"
+                                                              Visibility="{Binding IsStored, Converter={StaticResource BoolToVisibility}}"/>
                                                     <MenuItem Header="{Binding LabelDelete}"
                                                               Tag="{Binding}"
-                                                              Click="OnDeleteClicked"/>
+                                                              Click="OnDeleteClicked"
+                                                              Visibility="{Binding IsStored, Converter={StaticResource BoolToVisibility}}"/>
+                                                    <MenuItem Header="{Binding LabelSave}"
+                                                              Tag="{Binding}"
+                                                              Click="OnSaveClicked"
+                                                              Visibility="{Binding IsNotStored, Converter={StaticResource BoolToVisibility}}"/>
                                                 </ContextMenu>
                                             </DockPanel.ContextMenu>
 
-                                            <!-- Row buttons: docked first, so they always get their full width -->
-                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,4,0">
-                                                <Button Content="{Binding LabelEdit}" Tag="{Binding}" Click="OnEditClicked"
-                                                        Padding="8,2" Margin="0,0,6,0"/>
-                                                <Button Content="{Binding LabelDelete}" Tag="{Binding}" Click="OnDeleteClicked"
-                                                        Padding="8,2"/>
-                                            </StackPanel>
+                                            <!-- Row buttons: docked first, so they always get their full width.
+                                                 A stored chart gets 'Edit' and 'Delete', a chart that is not stored gets 'Save'.
+                                                 The space for 'Edit' and 'Delete' is always reserved, so the columns stay aligned. -->
+                                            <Grid DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,4,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <StackPanel.Style>
+                                                        <Style TargetType="StackPanel">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsStored}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Hidden"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </StackPanel.Style>
+                                                    <Button Content="{Binding LabelEdit}" Tag="{Binding}" Click="OnEditClicked"
+                                                            Padding="8,2" Margin="0,0,6,0"/>
+                                                    <Button Content="{Binding LabelDelete}" Tag="{Binding}" Click="OnDeleteClicked"
+                                                            Padding="8,2"/>
+                                                </StackPanel>
+                                                <Button Content="{Binding LabelSave}" Tag="{Binding}" Click="OnSaveClicked"
+                                                        Padding="8,2" HorizontalAlignment="Right"
+                                                        Visibility="{Binding IsNotStored, Converter={StaticResource BoolToVisibility}}"/>
+                                            </Grid>
 
                                             <!-- Chart information: clicking it selects the chart -->
                                             <layout:WrappingRowPanel FirstMinWidth="120" SecondWidth="110"

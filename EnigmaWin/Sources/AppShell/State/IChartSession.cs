@@ -18,7 +18,8 @@ public interface IChartSession : INotifyPropertyChanged
     Horoscope? EditingHoroscope { get; set; }
     NamedChart? EditingNamedChart { get; set; }
 
-    void Add(string name, FullChart chart, double latitude, double longitude, double height, Guid? horoscopeId = null);
+    void Add(string name, FullChart chart, double latitude, double longitude, double height, Guid? horoscopeId = null,
+             HoroscopeSaveData? saveData = null);
     void Select(NamedChart namedChart);
     /// <summary>
     /// Replaces a session chart with recalculated content (e.g. after editing), keeping its identity.
@@ -32,6 +33,8 @@ public interface IChartSession : INotifyPropertyChanged
     /// </summary>
     void Remove(NamedChart namedChart);
     void RemoveByName(string name);
+    /// <summary>Marks a session chart as stored in the database, keeping its identity.</summary>
+    void MarkStored(NamedChart namedChart, Guid horoscopeId);
     void Clear();
 
     /// <summary>
