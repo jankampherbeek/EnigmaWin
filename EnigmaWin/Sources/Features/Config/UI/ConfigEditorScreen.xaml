@@ -65,10 +65,10 @@
             </ComboBox>
         </Grid>
 
-        <WrapPanel HorizontalAlignment="Right">
+        <layout:ButtonWrapPanel HorizontalAlignment="Right">
             <Button Content="Cancel" Command="{Binding CancelCommand}" Margin="0,0,8,0"/>
             <Button Content="Save" Command="{Binding SaveCommand}"/>
-        </WrapPanel>
+        </layout:ButtonWrapPanel>
     </StackPanel>
     </ScrollViewer>
 </UserControl>

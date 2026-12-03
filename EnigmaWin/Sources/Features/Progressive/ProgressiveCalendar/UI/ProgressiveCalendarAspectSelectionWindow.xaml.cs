@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Progressive.ProgressiveCalendar.UI;
 
@@ -20,7 +21,7 @@ public partial class ProgressiveCalendarAspectSelectionWindow : Window
         public AspectItem(Aspects a, bool selected)
         {
             Aspect = a;
-            Label = $"{a} ({a.Angle():0.##}°)";
+            Label = $"{a} ({DecimalFormat.Trimmed(a.Angle(), 2)}°)";
             IsSelected = selected;
         }
     }

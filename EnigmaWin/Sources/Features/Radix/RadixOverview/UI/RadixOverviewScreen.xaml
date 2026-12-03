@@ -18,15 +18,15 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
-            <Button Grid.Column="1" Content="?" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
+            <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
         </Grid>
 
         <!-- Action buttons and error message -->
         <StackPanel Grid.Row="1" Margin="0,0,0,8">
-            <WrapPanel>
+            <layout:ButtonWrapPanel>
                 <Button Content="{Binding LabelNewChart}"    Click="OnNewChartClicked"    Margin="0,0,8,0"/>
                 <Button Content="{Binding LabelSearchChart}" Click="OnSearchChartClicked"/>
-            </WrapPanel>
+            </layout:ButtonWrapPanel>
             <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" Margin="0,6,0,0"
                        Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVisibility}}"/>
         </StackPanel>
@@ -55,10 +55,10 @@
                             <Border BorderThickness="0,0,0,1" Padding="0,0,0,6">
                                 <DockPanel LastChildFill="True">
                                     <!-- Invisible copy of the row buttons, so the header columns line up with the rows. -->
-                                    <WrapPanel DockPanel.Dock="Right" Margin="8,0,4,0" Visibility="Hidden">
+                                    <layout:ButtonWrapPanel DockPanel.Dock="Right" Margin="8,0,4,0" Visibility="Hidden">
                                         <Button Content="{Binding LabelEdit}"   Padding="8,2" Margin="0,0,6,0" Focusable="False"/>
                                         <Button Content="{Binding LabelDelete}" Padding="8,2" Focusable="False"/>
-                                    </WrapPanel>
+                                    </layout:ButtonWrapPanel>
                                     <layout:WrappingRowPanel FirstMinWidth="120" SecondWidth="110">
                                         <TextBlock Text="{Binding LabelColName}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="4,0"/>
                                         <TextBlock Text="{Binding LabelColJulianDay}" FontWeight="SemiBold" TextWrapping="Wrap"

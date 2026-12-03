@@ -1,6 +1,6 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI.DeclinationsScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:shared="clr-namespace:EnigmaWin.Sources.Features.Shared.UI"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI">
 
@@ -13,13 +13,13 @@
         <!-- Chart name and tab buttons -->
         <StackPanel Grid.Row="0">
             <shared:ChartNameHeader Margin="8,6,8,0"/>
-            <WrapPanel Margin="8,6">
+            <layout:ButtonWrapPanel Margin="8,6">
                 <Button Content="{Binding LabelBtnAllDeclinations}" Command="{Binding ShowAllDeclinationsCommand}" Margin="0,0,4,0"/>
                 <Button Content="{Binding LabelBtnParallels}"       Command="{Binding ShowParallelsCommand}"       Margin="0,0,4,0"/>
                 <Button Content="{Binding LabelBtnEquivalents}"     Command="{Binding ShowEquivalentsCommand}"     Margin="0,0,4,0"/>
                 <Button Content="{Binding LabelBtnDiagram}"         Command="{Binding ShowDiagramCommand}"         Margin="0,0,4,0"/>
                 <Button Content="{Binding LabelBtnMidpoints}"       Command="{Binding ShowMidpointsCommand}"       Margin="0,0,4,0"/>
-            </WrapPanel>
+            </layout:ButtonWrapPanel>
         </StackPanel>
 
         <!-- Active sub-view -->

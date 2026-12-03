@@ -1,6 +1,6 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Synastry.UI.SynastryCompareScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:progressive="clr-namespace:EnigmaWin.Sources.Features.Progressive.DualWheel">
 
     <Grid>
@@ -16,17 +16,17 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <WrapPanel Grid.Column="0" HorizontalAlignment="Center">
+                <layout:ButtonWrapPanel Grid.Column="0" HorizontalAlignment="Center">
                     <TextBlock Text="{Binding LabelInnerLabel}" VerticalAlignment="Center" Margin="0,0,4,0" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding InnerChartName}" VerticalAlignment="Center" Margin="0,0,16,0"/>
                     <TextBlock Text="{Binding LabelOuterLabel}" VerticalAlignment="Center" Margin="0,0,4,0" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding OuterChartName}" VerticalAlignment="Center" Margin="0,0,16,0"/>
                     <Button Content="{Binding LabelSwap}" Command="{Binding SwapCommand}" Margin="2,0"/>
-                    <Button Content="{Binding LabelWheelBlackWhite}" Command="{Binding ToggleBlackWhiteCommand}" Margin="8,0,2,0"/>
-                    <Button Content="{Binding LabelWheelAspects}" Command="{Binding ToggleAspectsCommand}" Margin="2,0"/>
-                    <Button Content="{Binding LabelWheelExport}" Click="OnExportClicked" Margin="2,0"/>
-                </WrapPanel>
-                <Button Grid.Column="1" Content="?" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
+                    <Button Style="{StaticResource BlackWhiteButton}" Command="{Binding ToggleBlackWhiteCommand}" Margin="8,0,2,0" ToolTip="{Binding LabelWheelBlackWhite}" Tag="{Binding IsBlackWhite}"/>
+                    <Button Style="{StaticResource AspectsButton}" Command="{Binding ToggleAspectsCommand}" Margin="2,0" ToolTip="{Binding LabelWheelAspects}" Tag="{Binding HideAspects}"/>
+                    <Button Style="{StaticResource ExportButton}" Click="OnExportClicked" Margin="2,0" ToolTip="{Binding LabelWheelExport}"/>
+                </layout:ButtonWrapPanel>
+                <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
             </Grid>
         </Border>
 

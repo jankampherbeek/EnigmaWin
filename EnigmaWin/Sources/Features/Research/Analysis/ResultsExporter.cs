@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Research.Analysis;
 
@@ -71,7 +72,7 @@ public sealed class ResultsExporter(IRosetta rosetta)
     private string SkippedLine(int count) => $"# {T("skipped")}: {count}";
 
     private static string Ctrl(int count, int divisor) =>
-        divisor > 1 ? string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0:F1}", (double)count / divisor)
+        divisor > 1 ? DecimalFormat.Fixed((double)count / divisor, 1)
                     : count.ToString();
 
     // ── Factors in Signs ──────────────────────────────────────────────────────
@@ -349,8 +350,7 @@ public sealed class ResultsExporter(IRosetta rosetta)
         var lines     = new List<string>();
         var colHeader = $"{T("factor")};{T("count")}";
 
-        lines.Add(string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                                "{0};{1}", T("obliquity"), result.Obliquity));
+        lines.Add($"{T("obliquity")};{DecimalFormat.Fixed(result.Obliquity, 5)}");
         lines.Add("");
 
         lines.Add(LblData);
@@ -370,7 +370,7 @@ public sealed class ResultsExporter(IRosetta rosetta)
 
     private static string FormatAngle(double angle)
     {
-        var formatted = angle.ToString("G", System.Globalization.CultureInfo.InvariantCulture);
+        var formatted = DecimalFormat.Significant(angle, 5);
         return formatted;
     }
 }

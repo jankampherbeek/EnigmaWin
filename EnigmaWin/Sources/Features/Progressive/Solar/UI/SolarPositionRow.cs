@@ -30,7 +30,7 @@ public sealed class SolarPositionRow
         }
         else
         {
-            LongitudeText = $"{position.Longitude:F4}°";
+            LongitudeText = DecimalFormat.Fixed(position.Longitude, 4) + "°";
             SignGlyph     = string.Empty;
         }
 

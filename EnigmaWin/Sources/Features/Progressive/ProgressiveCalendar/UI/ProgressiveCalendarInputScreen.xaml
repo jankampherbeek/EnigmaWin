@@ -30,7 +30,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="20" FontWeight="SemiBold"/>
-                <Button Grid.Column="1" Content="?" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
+                <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
             </Grid>
 
         <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Grid.Row="1" VerticalScrollBarVisibility="Auto">
@@ -154,13 +154,13 @@
                             </Grid.RowDefinitions>
 
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding LabelAspectOrb}" VerticalAlignment="Center" Margin="0,4"/>
-                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding AspectOrb, Mode=TwoWay, StringFormat=F2}" Margin="0,4"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding AspectOrb, Mode=TwoWay, Converter={StaticResource DecimalConverter}, ConverterParameter=2}" Margin="0,4"/>
 
                             <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding LabelParallelOrb}" VerticalAlignment="Center" Margin="0,4"/>
-                            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ParallelOrb, Mode=TwoWay, StringFormat=F2}" Margin="0,4"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ParallelOrb, Mode=TwoWay, Converter={StaticResource DecimalConverter}, ConverterParameter=2}" Margin="0,4"/>
 
                             <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding LabelCuspOrb}" VerticalAlignment="Center" Margin="0,4"/>
-                            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding CuspOrb, Mode=TwoWay, StringFormat=F2}" Margin="0,4"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding CuspOrb, Mode=TwoWay, Converter={StaticResource DecimalConverter}, ConverterParameter=2}" Margin="0,4"/>
                         </Grid>
                     </GroupBox>
 

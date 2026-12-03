@@ -76,13 +76,13 @@ public static class PositionInDegreesConversion
     }
     
     /// <summary>Converts a double to a formatted string with decimal degrees.</summary>
-    /// <remarks>Format: "degrees.decimal°" with variable precision. Uses InvariantCulture to ensure consistent formatting across locales.</remarks>
+    /// <remarks>Format: "degrees.decimal°" with variable precision. The decimal separator follows the language of the user interface (see DecimalFormat).</remarks>
     /// <param name="value">The double value in degrees</param>
     /// <param name="decimalPlaces">Number of digits after the decimal point (default: 2)</param>
     /// <returns>Formatted string (e.g., "45.50°")</returns>
     public static string DoubleToDegrees(double value, int decimalPlaces = 2)
     {
-        var formattedValue = Math.Abs(value).ToString($"F{decimalPlaces}", CultureInfo.InvariantCulture);
+        var formattedValue = DecimalFormat.Fixed(Math.Abs(value), decimalPlaces);
         var sign = value < 0 ? "-" : "";
         return $"{sign}{formattedValue}°";
     }

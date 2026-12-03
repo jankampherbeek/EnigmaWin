@@ -17,8 +17,7 @@
         </Grid.RowDefinitions>
 
         <DockPanel Grid.Row="0" Margin="0,0,0,8">
-            <Button DockPanel.Dock="Right" Content="?" ToolTip="{Binding TooltipHelp}"
-                    Padding="6,0" Click="OnHelpClicked"/>
+            <Button Style="{StaticResource HelpButton}" DockPanel.Dock="Right" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
             <TextBlock Text="{Binding LabelFactorHeader}" FontWeight="SemiBold" VerticalAlignment="Center"/>
         </DockPanel>
 

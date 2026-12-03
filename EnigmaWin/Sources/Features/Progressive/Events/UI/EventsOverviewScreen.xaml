@@ -15,7 +15,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
-                    <Button Grid.Column="1" Content="?" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
+                    <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
                 </Grid>
 
                 <!-- Error message -->

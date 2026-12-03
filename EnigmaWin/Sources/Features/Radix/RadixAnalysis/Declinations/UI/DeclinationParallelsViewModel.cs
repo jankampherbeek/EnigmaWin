@@ -89,7 +89,7 @@ public sealed class DeclinationParallelsViewModel : INotifyPropertyChanged
                 : 100.0;
 
             Rows.Add(new ParallelRow(glyph1, decl1, typeGlyph, glyph2, decl2,
-                orbText, exactness.ToString("F2", CultureInfo.InvariantCulture) + "%", rowIndex++ % 2 == 0));
+                orbText, DecimalFormat.Fixed(exactness, 2) + "%", rowIndex++ % 2 == 0));
         }
 
         HasData = Rows.Count > 0;

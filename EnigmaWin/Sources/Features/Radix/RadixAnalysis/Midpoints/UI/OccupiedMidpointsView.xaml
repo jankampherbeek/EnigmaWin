@@ -26,14 +26,14 @@
                     <TextBlock Text="{Binding LabelTitle}" FontSize="20" FontWeight="SemiBold"/>
                     <shared:ChartNameHeader/>
                 </StackPanel>
-                <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+                <layout:ButtonWrapPanel Grid.Column="1" VerticalAlignment="Center">
                     <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
                             Margin="0,0,4,0"
                             Click="OnFactsheetClicked"/>
                     <Button Style="{StaticResource HelpButton}"
                             ToolTip="{Binding TooltipHelp}"
                             Click="OnHelpClicked"/>
-                </WrapPanel>
+                </layout:ButtonWrapPanel>
             </Grid>
         </Border>
 

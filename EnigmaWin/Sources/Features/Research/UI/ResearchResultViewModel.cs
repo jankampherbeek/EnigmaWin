@@ -11,6 +11,7 @@ using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Research.Analysis;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using InquiriesEnum = EnigmaWin.Sources.Features.Research.Inquiries.Inquiries;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Research.UI;
 
@@ -430,7 +431,7 @@ public sealed partial class ResearchResultViewModel : ObservableObject
         if (_result is AnalysisResult.Oob o)
             return string.Format(
                 _rosetta.GetText(RbFile.ResearchProjects, "view.researchresultscreen.oob.obliquity"),
-                o.Result.Obliquity.ToString("F4", System.Globalization.CultureInfo.InvariantCulture));
+                DecimalFormat.Fixed(o.Result.Obliquity, 5));
         return "";
     }
 
@@ -456,7 +457,7 @@ public sealed partial class ResearchResultViewModel : ObservableObject
     {
         var d = Divisor;
         return d > 1
-            ? ((double)count / d).ToString("F1", System.Globalization.CultureInfo.CurrentCulture)
+            ? DecimalFormat.Fixed(((double)count / d), 1)
             : count.ToString();
     }
 

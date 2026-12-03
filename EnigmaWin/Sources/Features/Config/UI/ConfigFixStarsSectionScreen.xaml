@@ -66,7 +66,7 @@
                 <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding LabelOrb}"
                            VerticalAlignment="Center" Margin="0,4"/>
                 <TextBox   Grid.Row="2" Grid.Column="1"
-                           Text="{Binding FixStarOrb, Mode=TwoWay, StringFormat=F2, UpdateSourceTrigger=LostFocus}"
+                           Text="{Binding FixStarOrb, Mode=TwoWay, Converter={StaticResource DecimalConverter}, ConverterParameter=2, UpdateSourceTrigger=LostFocus}"
                            Width="80" Margin="0,4"/>
 
                 <!-- Include Galactic Center -->

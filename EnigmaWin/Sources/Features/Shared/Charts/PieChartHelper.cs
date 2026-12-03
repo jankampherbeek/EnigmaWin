@@ -9,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using ScottPlot.WPF;
 using WpfColor = System.Windows.Media.Color;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Shared.Charts;
 
@@ -86,7 +87,7 @@ public static class PieChartHelper
         };
         var text = new TextBlock
         {
-            Text = $"{label} ({value:0.#})",
+            Text = $"{label} ({DecimalFormat.Trimmed(value, 1)})",
             VerticalAlignment = VerticalAlignment.Center
         };
         var row = new StackPanel

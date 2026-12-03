@@ -1,6 +1,6 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixAnalysis.VSP.UI.VspScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:shared="clr-namespace:EnigmaWin.Sources.Features.Shared.UI"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.VSP.UI"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -24,11 +24,11 @@
                 <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
                 <shared:ChartNameHeader/>
             </StackPanel>
-            <WrapPanel Grid.Column="1">
+            <layout:ButtonWrapPanel Grid.Column="1">
                 <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
                         Margin="0,0,4,0" Click="OnFactsheetClicked"/>
                 <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
-            </WrapPanel>
+            </layout:ButtonWrapPanel>
         </Grid>
 
         <!-- No chart message -->

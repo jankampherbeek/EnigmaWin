@@ -22,7 +22,7 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+                <layout:ButtonWrapPanel Grid.Column="0" VerticalAlignment="Center">
                     <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
                         <TextBlock Text="{Binding LabelTitle}" FontSize="17" FontWeight="SemiBold"/>
                         <shared:ChartNameHeader/>
@@ -31,8 +31,8 @@
                             Command="{Binding ShowPositionsCommand}" Margin="0,0,6,0"/>
                     <Button Content="{Binding LabelBtnFigure}"
                             Command="{Binding ShowFigureCommand}"/>
-                </WrapPanel>
-                <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+                </layout:ButtonWrapPanel>
+                <layout:ButtonWrapPanel Grid.Column="1" VerticalAlignment="Center">
                     <Button Style="{StaticResource BlackWhiteButton}"
                             Command="{Binding ToggleBlackWhiteCommand}"
                             ToolTip="{Binding LabelBtnBlackWhite}" Margin="0,0,4,0" Tag="{Binding IsBlackWhite}"/>
@@ -44,7 +44,7 @@
                     <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
                             Margin="0,0,4,0" Click="OnFactsheetClicked"/>
                     <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
-                </WrapPanel>
+                </layout:ButtonWrapPanel>
             </Grid>
         </Border>
 

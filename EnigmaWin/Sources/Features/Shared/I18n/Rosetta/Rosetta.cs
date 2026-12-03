@@ -22,6 +22,7 @@ public sealed class Rosetta : IRosetta
     {
         if (language != "en" && language != "nl" && language != "de" && language != "fr") return;
         _currentLanguage = language;
+        EnigmaWin.Sources.Features.Shared.Conversion.DecimalFormat.Language = language;
         LoadAllFiles();
     }
 

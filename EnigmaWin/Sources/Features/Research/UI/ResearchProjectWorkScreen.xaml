@@ -306,7 +306,7 @@
                 <Button Grid.Column="1" Content="{Binding LabelCancelRun}" Margin="0,0,8,0"
                         Click="OnCancelClicked">
                     <Button.Style>
-                        <Style TargetType="Button">
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
                             <Setter Property="Visibility" Value="Collapsed"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsRunning}" Value="True">
@@ -343,7 +343,7 @@
                                 <Button Grid.Column="1" Content="{Binding ToggleLabel}" Margin="0,0,8,0"
                                         Click="OnResultToggleClicked">
                                     <Button.Style>
-                                        <Style TargetType="Button">
+                                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
                                             <Setter Property="Visibility" Value="Collapsed"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding ShowToggleButton}" Value="True">
@@ -355,7 +355,7 @@
                                 </Button>
                                 <Button Grid.Column="2" Content="{Binding LabelExport}" Margin="0,0,8,0"
                                         Click="OnResultExportClicked"/>
-                                <Button Grid.Column="3" Content="?"
+                                <Button Style="{StaticResource HelpButton}" Grid.Column="3"
                                         ToolTip="{Binding TooltipHelp}"
                                         Click="OnResultHelpClicked"/>
                             </Grid>

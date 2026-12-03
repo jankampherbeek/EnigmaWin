@@ -25,7 +25,7 @@
                 <Button Grid.Column="2" Content="{Binding ToggleLabel}" Margin="0,0,8,0"
                         Click="OnToggleClicked">
                     <Button.Style>
-                        <Style TargetType="Button">
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
                             <Setter Property="Visibility" Value="Collapsed"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding ShowToggleButton}" Value="True">
@@ -37,7 +37,7 @@
                 </Button>
                 <Button Grid.Column="3" Content="{Binding LabelExport}" Margin="0,0,8,0"
                         Click="OnExportClicked"/>
-                <Button Grid.Column="4" Content="?"
+                <Button Style="{StaticResource HelpButton}" Grid.Column="4"
                         ToolTip="{Binding TooltipHelp}"
                         Click="OnHelpClicked"/>
             </Grid>

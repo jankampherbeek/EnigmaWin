@@ -56,12 +56,12 @@ public sealed class LongTimeEphemerisResultViewModel : INotifyPropertyChanged
     private string FormatValue(double value)
     {
         if (_model.DisplayFormat == LongTimeEphemerisDisplayFormat.Decimal)
-            return value.ToString("F4");
+            return DecimalFormat.Fixed(value, 4);
 
         return _model.SelectedCoordinate switch
         {
             LongTimeEphemerisCoordinate.Longitude => FormatLongitude(value),
-            LongTimeEphemerisCoordinate.Distance  => value.ToString("F5"),
+            LongTimeEphemerisCoordinate.Distance  => DecimalFormat.Fixed(value, 5),
             _                                      => PositionInDegreesConversion.DoubleToDms(value)
         };
     }

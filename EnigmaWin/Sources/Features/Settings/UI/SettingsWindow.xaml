@@ -17,7 +17,7 @@
             <Setter Property="Opacity" Value="0.7"/>
             <Setter Property="Margin" Value="0,6,0,0"/>
         </Style>
-        <Style TargetType="Button">
+        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Padding" Value="10,2"/>
             <Setter Property="Margin" Value="6,0,0,0"/>
         </Style>

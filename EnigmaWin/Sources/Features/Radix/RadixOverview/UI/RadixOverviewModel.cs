@@ -7,13 +7,14 @@ using System.Linq;
 using System.Threading.Tasks;
 using EnigmaWin.Sources.Data.Horoscope;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixOverview.UI;
 
 internal static class RadixOverviewModel
 {
     internal static string FormattedJulianDay(double julianDay)
-        => julianDay.ToString("F4");
+        => DecimalFormat.Fixed(julianDay, 4);
 
     /// <summary>True when the session chart is stored in the database.</summary>
     internal static async Task<bool> IsStoredAsync(NamedChart named, IHoroscopeRepository repository)

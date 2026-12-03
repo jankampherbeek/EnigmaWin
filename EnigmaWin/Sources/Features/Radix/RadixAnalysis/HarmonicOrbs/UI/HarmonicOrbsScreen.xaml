@@ -45,10 +45,10 @@
             </Grid.RowDefinitions>
 
             <!-- Tab picker -->
-            <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+            <layout:ButtonWrapPanel Grid.Row="0" Margin="0,0,0,8">
                 <Button Content="{Binding LabelTabChart}" Command="{Binding ShowChartCommand}" Padding="12,4" Margin="0,0,4,0"/>
                 <Button Content="{Binding LabelTabAspects}" Command="{Binding ShowAspectsCommand}" Padding="12,4"/>
-            </WrapPanel>
+            </layout:ButtonWrapPanel>
 
             <!-- Chart tab -->
             <Grid Grid.Row="1" Visibility="{Binding ShowChart, Converter={StaticResource BoolToVisibility}}">
@@ -56,10 +56,10 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                <layout:ButtonWrapPanel Grid.Row="0" Margin="0,0,0,8">
                     <Button Style="{StaticResource BlackWhiteButton}" ToolTip="{Binding TooltipBlackWhite}" Command="{Binding ToggleBlackWhiteCommand}" Margin="0,0,4,0" Tag="{Binding IsBlackWhite}"/>
                     <Button Style="{StaticResource ExportButton}" ToolTip="{Binding TooltipExport}" Click="OnExportClicked"/>
-                </WrapPanel>
+                </layout:ButtonWrapPanel>
                 <cd:ChartWheelCanvas Grid.Row="1"
                                       DrawingType="{Binding DrawingType}"
                                       PlotData="{Binding PlotData}"

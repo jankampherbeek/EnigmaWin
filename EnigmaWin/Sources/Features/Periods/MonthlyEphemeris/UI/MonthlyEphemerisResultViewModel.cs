@@ -120,7 +120,7 @@ public sealed class MonthlyEphemerisResultViewModel : INotifyPropertyChanged
                         EphemerisCoordinate.Latitude         => new EphemerisTableCell(FormatSexagesimal(pos.Latitude), string.Empty),
                         EphemerisCoordinate.RightAscension   => new EphemerisTableCell(FormatSexagesimal(pos.RightAscension), string.Empty),
                         EphemerisCoordinate.Declination      => new EphemerisTableCell(FormatSexagesimal(pos.Declination), string.Empty),
-                        EphemerisCoordinate.Distance         => new EphemerisTableCell($"{pos.Distance:F6}", string.Empty),
+                        EphemerisCoordinate.Distance         => new EphemerisTableCell(DecimalFormat.Fixed(pos.Distance, 6), string.Empty),
                         EphemerisCoordinate.SpeedLongitude   => new EphemerisTableCell(FormatSexagesimal(pos.SpeedLongitude), string.Empty),
                         EphemerisCoordinate.SpeedDeclination => new EphemerisTableCell(FormatSexagesimal(pos.SpeedDeclination), string.Empty),
                         _                                    => new EphemerisTableCell("—", string.Empty)
@@ -149,6 +149,8 @@ public sealed class MonthlyEphemerisResultViewModel : INotifyPropertyChanged
         return plot =>
         {
             plot.Reset();
+            // Numeric tick labels use the decimal separator of the UI language.
+            plot.Plot.Axes.Left.TickGenerator = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = DecimalFormat.AxisLabel };
 
             if (File.Exists(GlyphFontPath))
                 ScottPlot.Fonts.AddFontFile("EnigmaAstrology3", GlyphFontPath);

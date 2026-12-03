@@ -16,12 +16,12 @@
 
             <Separator Margin="0,0,0,16"/>
 
-            <WrapPanel Margin="0,0,0,16">
+            <layout:ButtonWrapPanel Margin="0,0,0,16">
                 <Button Content="{Binding LabelExport}" MinWidth="100" Padding="12,4" Margin="0,0,12,0"
                         IsEnabled="{Binding IsIdle}" Click="OnExportClicked"/>
                 <Button Content="{Binding LabelImport}" MinWidth="100" Padding="12,4"
                         IsEnabled="{Binding IsIdle}" Click="OnImportClicked"/>
-            </WrapPanel>
+            </layout:ButtonWrapPanel>
 
             <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="ForestGreen" Margin="0,0,0,8"
                        Visibility="{Binding HasStatus, Converter={StaticResource BoolToVisibility}}"/>

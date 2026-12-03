@@ -28,7 +28,7 @@ public sealed class AgePointOverviewRow
         }
         else
         {
-            LongitudeText = $"{longitude:F4}°";
+            LongitudeText = DecimalFormat.Fixed(longitude, 4) + "°";
             SignGlyph     = string.Empty;
         }
     }

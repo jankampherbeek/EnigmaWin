@@ -3,6 +3,7 @@
 // Created by Jan Kampherbeek 2026.
 
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Progressive.Events.UI;
 
@@ -26,7 +27,7 @@ public sealed class EventRow
         IsOddRow        = index % 2 != 0;
         IsSelected      = isSelected;
         Title           = chartEvent.Title;
-        DisplayDateTime = chartEvent.OriginalInput ?? $"{chartEvent.JulianDate:F4}";
+        DisplayDateTime = chartEvent.OriginalInput ?? DecimalFormat.Fixed(chartEvent.JulianDate, 4);
         DisplayLocation = chartEvent.PlaceName ?? "–";
         LabelSelect     = labelSelect;
         LabelEdit       = labelEdit;

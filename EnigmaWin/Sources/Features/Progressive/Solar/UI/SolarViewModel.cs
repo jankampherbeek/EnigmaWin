@@ -370,7 +370,7 @@ public partial class SolarViewModel : ObservableObject
         }
 
         SolarDateText = result.DateText;
-        SolarJdText   = $"{result.SolarJd:F6}";
+        SolarJdText   = DecimalFormat.Fixed(result.SolarJd, 6);
         SolarSunText  = PositionInDegreesConversion.DoubleToDms(result.SolarSunLongitude);
         ShowSidereal  = UseSidereal;
 

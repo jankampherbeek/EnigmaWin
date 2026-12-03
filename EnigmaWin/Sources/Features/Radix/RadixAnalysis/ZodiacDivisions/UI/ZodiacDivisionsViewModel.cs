@@ -190,7 +190,7 @@ public sealed class ZodiacDivisionsViewModel : INotifyPropertyChanged
 
             var factorGlyph  = GlyphSelector.GetGlyphForFactor(setting.Factor);
             var (dms, sign, ok) = PositionInDegreesConversion.DoubleToDmsSign(longitude);
-            var posStr       = ok && sign.HasValue ? dms : $"{longitude:F4}°";
+            var posStr       = ok && sign.HasValue ? dms : DecimalFormat.Fixed(longitude, 4) + "°";
             var signGlyph    = SignGlyphFor(signIdx);
             var decanGlyph   = _useDecansPlanet ? PlanetGlyphFor(decanIdx) : SignGlyphFor(decanIdx);
             var dodecatGlyph = SignGlyphFor(dodecatIdx);

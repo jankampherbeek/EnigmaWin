@@ -11,16 +11,16 @@
 
         <!-- Header -->
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
-            <WrapPanel HorizontalAlignment="Right" Margin="0,0,0,4">
+            <layout:ButtonWrapPanel HorizontalAlignment="Right" Margin="0,0,0,4">
                 <Button Content="{Binding LabelCancel}"
                         Visibility="{Binding IsDirty, Converter={StaticResource BoolToVisibility}}"
                         Click="OnCancelClicked" Margin="0,0,6,0"/>
                 <Button Content="{Binding LabelSave}"
                         Visibility="{Binding IsDirty, Converter={StaticResource BoolToVisibility}}"
                         Click="OnSaveClicked" Margin="0,0,6,0"/>
-                <Button Content="?" ToolTip="{Binding LabelHelpTooltip}"
+                <Button Style="{StaticResource HelpButton}" ToolTip="{Binding LabelHelpTooltip}"
                         Click="OnHelpClicked"/>
-            </WrapPanel>
+            </layout:ButtonWrapPanel>
             <TextBlock Text="{Binding ConfigTitle}" FontSize="22" FontWeight="SemiBold"/>
         </StackPanel>
 
@@ -85,7 +85,7 @@
                                 <Button Content="{Binding LabelSetActive}"
                                         Click="OnSetActiveClicked">
                                     <Button.Style>
-                                        <Style TargetType="Button">
+                                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
                                             <Setter Property="Visibility" Value="Visible"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsActive}" Value="True">

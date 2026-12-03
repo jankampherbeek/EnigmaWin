@@ -18,11 +18,11 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                <WrapPanel Grid.Column="1">
+                <layout:ButtonWrapPanel Grid.Column="1">
                     <Button Content="{Binding LabelExportPdf}" Click="OnExportPdfClicked" Margin="2,0"
                             Visibility="{Binding HasAspects, Converter={StaticResource BoolToVisibility}}"/>
-                    <Button Content="?" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="2,0"/>
-                </WrapPanel>
+                    <Button Style="{StaticResource HelpButton}" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="2,0"/>
+                </layout:ButtonWrapPanel>
             </Grid>
         </Border>
 

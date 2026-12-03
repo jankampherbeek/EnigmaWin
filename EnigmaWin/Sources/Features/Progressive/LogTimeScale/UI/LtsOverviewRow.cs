@@ -28,7 +28,7 @@ public sealed class LtsOverviewRow
         }
         else
         {
-            LongitudeText = $"{longitude:F4}°";
+            LongitudeText = DecimalFormat.Fixed(longitude, 4) + "°";
             SignGlyph     = string.Empty;
         }
     }

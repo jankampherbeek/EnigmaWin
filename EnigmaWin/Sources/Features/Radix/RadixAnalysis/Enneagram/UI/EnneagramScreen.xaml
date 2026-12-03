@@ -26,22 +26,22 @@
                 <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
                 <shared:ChartNameHeader/>
             </StackPanel>
-            <WrapPanel Grid.Column="1">
+            <layout:ButtonWrapPanel Grid.Column="1">
                 <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
                         Margin="0,0,4,0" Click="OnFactsheetClicked"/>
                 <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
-            </WrapPanel>
+            </layout:ButtonWrapPanel>
         </Grid>
 
         <!-- Tab buttons -->
-        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+        <layout:ButtonWrapPanel Grid.Row="1" Margin="0,0,0,8">
             <Button Content="{Binding LabelBtnOverview}"
                     Command="{Binding ShowOverviewCommand}"
                     Padding="12,4" Margin="0,0,4,0"/>
             <Button Content="{Binding LabelBtnDetails}"
                     Command="{Binding ShowDetailsCommand}"
                     Padding="12,4"/>
-        </WrapPanel>
+        </layout:ButtonWrapPanel>
 
         <!-- Tab content -->
         <Grid Grid.Row="2">
@@ -100,7 +100,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock Grid.Column="0" Text="{Binding Type}"                      FontSize="13"/>
                                                 <TextBlock Grid.Column="1" Text="{Binding Name}"                      FontSize="13"/>
-                                                <TextBlock Grid.Column="2" Text="{Binding Strength, StringFormat=F4}" FontSize="13" TextAlignment="Right"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding Strength, Converter={StaticResource DecimalConverter}, ConverterParameter=4}" FontSize="13" TextAlignment="Right"/>
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
@@ -168,15 +168,15 @@
                                             <TextBlock Grid.Column="0"  Text="{Binding FactorName}"          FontSize="12"/>
                                             <TextBlock Grid.Column="1"  Text="{Binding PositionType}"        FontSize="12"/>
                                             <TextBlock Grid.Column="2"  Text="{Binding Position}"            FontSize="12" TextAlignment="Center"/>
-                                            <TextBlock Grid.Column="3"  Text="{Binding F1, StringFormat=F3}" FontSize="12" TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="4"  Text="{Binding F2, StringFormat=F3}" FontSize="12" TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="5"  Text="{Binding F3, StringFormat=F3}" FontSize="12" TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="6"  Text="{Binding F4, StringFormat=F3}" FontSize="12" TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="7"  Text="{Binding F5, StringFormat=F3}" FontSize="12" TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="8"  Text="{Binding F6, StringFormat=F3}" FontSize="12" TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="9"  Text="{Binding F7, StringFormat=F3}" FontSize="12" TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="10" Text="{Binding F8, StringFormat=F3}" FontSize="12" TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="11" Text="{Binding F9, StringFormat=F3}" FontSize="12" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="3"  Text="{Binding F1, Converter={StaticResource DecimalConverter}, ConverterParameter=3}" FontSize="12" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="4"  Text="{Binding F2, Converter={StaticResource DecimalConverter}, ConverterParameter=3}" FontSize="12" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="5"  Text="{Binding F3, Converter={StaticResource DecimalConverter}, ConverterParameter=3}" FontSize="12" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="6"  Text="{Binding F4, Converter={StaticResource DecimalConverter}, ConverterParameter=3}" FontSize="12" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="7"  Text="{Binding F5, Converter={StaticResource DecimalConverter}, ConverterParameter=3}" FontSize="12" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="8"  Text="{Binding F6, Converter={StaticResource DecimalConverter}, ConverterParameter=3}" FontSize="12" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="9"  Text="{Binding F7, Converter={StaticResource DecimalConverter}, ConverterParameter=3}" FontSize="12" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="10" Text="{Binding F8, Converter={StaticResource DecimalConverter}, ConverterParameter=3}" FontSize="12" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="11" Text="{Binding F9, Converter={StaticResource DecimalConverter}, ConverterParameter=3}" FontSize="12" TextAlignment="Right"/>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>

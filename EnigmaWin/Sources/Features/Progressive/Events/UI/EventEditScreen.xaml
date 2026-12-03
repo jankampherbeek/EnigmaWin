@@ -144,13 +144,13 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,12,0,0">
-                <Button Content="?" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="0,0,8,0"/>
+            <layout:ButtonWrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button Style="{StaticResource HelpButton}" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="0,0,8,0"/>
                 <Button Content="{Binding LabelCancel}" Click="OnCancelClicked" Margin="0,0,8,0"/>
                 <Button Content="{Binding LabelSave}"
                         Command="{Binding SaveCommand}"
                         IsEnabled="{Binding CanSave}"/>
-            </WrapPanel>
+            </layout:ButtonWrapPanel>
         </Grid>
     </Border>
 </UserControl>

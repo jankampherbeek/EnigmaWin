@@ -151,7 +151,7 @@ public partial class AgePointViewModel : ObservableObject
         {
             if (!_results.TryGetValue(Factors.AgePoint, out var pos)) return string.Empty;
             var (dms, sign, ok) = PositionInDegreesConversion.DoubleToDmsSign(pos.Longitude);
-            if (!ok || !sign.HasValue) return $"{pos.Longitude:F4}°";
+            if (!ok || !sign.HasValue) return DecimalFormat.Fixed(pos.Longitude, 4) + "°";
             return $"{dms} {GlyphSelector.GetGlyphForSign(sign.Value)}";
         }
     }

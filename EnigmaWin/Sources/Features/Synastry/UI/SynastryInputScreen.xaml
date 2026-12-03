@@ -17,7 +17,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="20" FontWeight="SemiBold"/>
-            <Button Grid.Column="1" Content="?" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
+            <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
         </Grid>
 
         <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Grid.Row="1" VerticalScrollBarVisibility="Auto">
@@ -90,7 +90,7 @@
                 </Border>
 
                 <!-- Action buttons -->
-                <WrapPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <layout:ButtonWrapPanel Margin="0,0,0,8">
                     <Button Content="{Binding LabelButtonCompare}" Command="{Binding OpenCompareCommand}"
                             IsEnabled="{Binding HasExactlyTwo}" Margin="0,0,8,8" Padding="10,4"/>
                     <Button Content="{Binding LabelButtonComposite}" Command="{Binding OpenCompositeCommand}"
@@ -103,7 +103,7 @@
                             IsEnabled="{Binding HasExactlyTwo}" Margin="0,0,8,8" Padding="10,4"/>
                     <Button Content="{Binding LabelButtonDeclinationComparison}" Command="{Binding OpenDeclinationComparisonCommand}"
                             IsEnabled="{Binding HasExactlyTwo}" Margin="0,0,8,8" Padding="10,4"/>
-                </WrapPanel>
+                </layout:ButtonWrapPanel>
 
             </StackPanel>
         </ScrollViewer>

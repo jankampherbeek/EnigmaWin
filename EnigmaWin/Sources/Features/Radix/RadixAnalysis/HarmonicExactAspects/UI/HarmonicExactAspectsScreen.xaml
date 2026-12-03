@@ -32,7 +32,7 @@
         </Grid>
 
         <!-- Options -->
-        <WrapPanel Grid.Row="1" Margin="0,0,0,12">
+        <layout:ButtonWrapPanel Grid.Row="1" Margin="0,0,0,12">
 
             <StackPanel Margin="0,0,24,8">
                 <TextBlock Text="{Binding LabelFactorsSection}" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,4"/>
@@ -50,16 +50,16 @@
 
             <StackPanel Margin="0,0,0,8">
                 <TextBlock Text="{Binding LabelMaxHarmonic}" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,4"/>
-                <WrapPanel>
+                <layout:ButtonWrapPanel>
                     <Button Content="−" Width="24" Command="{Binding DecreaseMaxHarmonicCommand}"/>
                     <TextBox Width="48" Margin="4,0" TextAlignment="Right" VerticalContentAlignment="Center"
                              Text="{Binding MaxHarmonic, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                              KeyDown="OnMaxHarmonicKeyDown"/>
                     <Button Content="+" Width="24" Command="{Binding IncreaseMaxHarmonicCommand}"/>
-                </WrapPanel>
+                </layout:ButtonWrapPanel>
             </StackPanel>
 
-        </WrapPanel>
+        </layout:ButtonWrapPanel>
 
         <!-- No chart message -->
         <TextBlock Grid.Row="2"

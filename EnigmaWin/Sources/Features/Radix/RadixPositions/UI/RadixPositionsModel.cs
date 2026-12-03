@@ -174,5 +174,5 @@ public sealed class RadixPositionsModel
         value.HasValue ? PositionInDegreesConversion.DoubleToDms(value.Value) : "-";
 
     private static string FormatDistance(double? value) =>
-        value.HasValue ? value.Value.ToString("F6", CultureInfo.InvariantCulture) : "-";
+        value.HasValue ? DecimalFormat.Fixed(value.Value, 6) : "-";
 }

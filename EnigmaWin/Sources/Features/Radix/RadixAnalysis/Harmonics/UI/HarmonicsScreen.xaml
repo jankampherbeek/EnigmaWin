@@ -1,6 +1,6 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixAnalysis.Harmonics.UI.HarmonicsScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:shared="clr-namespace:EnigmaWin.Sources.Features.Shared.UI"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.Harmonics.UI"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -24,7 +24,7 @@
         <!-- Top navigation bar -->
         <Border Grid.Row="1" BorderThickness="0,0,0,1" Padding="8,6,8,6">
             <!-- Tab buttons (centre) -->
-            <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <layout:ButtonWrapPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Button Content="{Binding LabelBtnAllHarmonics}"
                         Command="{Binding ShowAllHarmonicsCommand}"
                         Margin="0,0,8,0"/>
@@ -36,7 +36,7 @@
                         Margin="0,0,8,0"/>
                 <Button Content="{Binding LabelBtnDrawing}"
                         Command="{Binding ShowDrawingCommand}"/>
-            </WrapPanel>
+            </layout:ButtonWrapPanel>
         </Border>
 
         <!-- Main content area -->

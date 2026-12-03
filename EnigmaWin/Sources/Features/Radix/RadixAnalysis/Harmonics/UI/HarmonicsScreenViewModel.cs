@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Harmonics.UI;
@@ -84,8 +85,7 @@ public sealed class HarmonicsScreenViewModel : INotifyPropertyChanged
             _harmonicNumberText = value;
             OnPropertyChanged();
 
-            if (double.TryParse(value, System.Globalization.NumberStyles.Any,
-                                System.Globalization.CultureInfo.InvariantCulture, out var parsed)
+            if (DecimalFormat.TryParse(value, out var parsed)
                 && parsed > 1 && parsed <= 100_000)
             {
                 _harmonic = parsed;

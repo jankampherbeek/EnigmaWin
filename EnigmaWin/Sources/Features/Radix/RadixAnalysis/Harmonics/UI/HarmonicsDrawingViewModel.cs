@@ -48,6 +48,7 @@ public sealed class HarmonicsDrawingViewModel : INotifyPropertyChanged
         {
             _hideAspects = !_hideAspects;
             OnPropertyChanged(nameof(ShowAspects));
+            OnPropertyChanged(nameof(AspectsHidden));
             OnPropertyChanged(nameof(LabelBtnAspects));
         });
 
@@ -61,6 +62,7 @@ public sealed class HarmonicsDrawingViewModel : INotifyPropertyChanged
 
     public bool IsBlackWhite => _isBlackWhite;
     public bool ShowAspects  => !_hideAspects;
+    public bool AspectsHidden => _hideAspects;
 
     public string LabelTitle         => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.title.drawing");
     public string TooltipFactsheet   => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.factsheet.tooltip");

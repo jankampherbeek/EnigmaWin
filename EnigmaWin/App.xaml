@@ -1,6 +1,7 @@
 <Application x:Class="EnigmaWin.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
              xmlns:converters="clr-namespace:EnigmaWin.Sources.Features.Shared.Converters"
              xmlns:routeVm="clr-namespace:EnigmaWin.ViewModels.Routes"
              xmlns:shellUi="clr-namespace:EnigmaWin.Sources.AppShell.UI"
@@ -54,7 +55,127 @@
             <SolidColorBrush x:Key="RowOddBrush"  Color="#F2F2F2"/>
             <converters:BoolToRowBackgroundConverter x:Key="BoolToRowBgConverter"/>
             <converters:BoolNegationConverter x:Key="BoolNegation"/>
+            <converters:DecimalConverter x:Key="DecimalConverter"/>
             <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+            <!-- Buttons: rounded corners, light fill, clear hover/pressed/focus/disabled states.
+                 Implicit styles, so they apply to every Button and ToggleButton in the app.
+                 A local Button.Style must use BasedOn="{StaticResource {x:Type Button}}" to keep this look. -->
+            <SolidColorBrush x:Key="ButtonBackgroundBrush"        Color="#F5F5F5"/>
+            <SolidColorBrush x:Key="ButtonBorderBrush"            Color="#C6C6C6"/>
+            <SolidColorBrush x:Key="ButtonHoverBackgroundBrush"   Color="#E9E9E9"/>
+            <SolidColorBrush x:Key="ButtonHoverBorderBrush"       Color="#A9A9A9"/>
+            <SolidColorBrush x:Key="ButtonPressedBackgroundBrush" Color="#DADADA"/>
+            <SolidColorBrush x:Key="ButtonAccentBrush"            Color="#0067C0"/>
+            <SolidColorBrush x:Key="ButtonCheckedBackgroundBrush" Color="#D6E8F8"/>
+            <Style x:Key="RoundedButtonBase" TargetType="{x:Type ButtonBase}">
+                <Setter Property="Background" Value="{StaticResource ButtonBackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ButtonBorderBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Foreground" Value="#1A1A1A"/>
+                <Setter Property="Padding" Value="10,3"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ButtonBase}">
+                            <Border x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="5"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                  RecognizesAccessKey="True"
+                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource ButtonHoverBackgroundBrush}"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ButtonHoverBorderBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource ButtonPressedBackgroundBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ButtonAccentBrush}"/>
+                                    <Setter TargetName="Bd" Property="BorderThickness" Value="2"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.45"/>
+                                    <Setter Property="Cursor" Value="Arrow"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource RoundedButtonBase}"/>
+            <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource RoundedButtonBase}">
+                <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Background" Value="{StaticResource ButtonCheckedBackgroundBrush}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource ButtonAccentBrush}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <!-- Icon buttons: the same icon for the same function on every screen.
+                 Black/white: shows what a click switches to: half-filled circle while in colour, palette while in black/white.
+                 All icon buttons have the same height.
+                 Aspects: dimmed while the aspects are hidden. Tag carries the state (bool) from the view model. -->
+            <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+            <Style x:Key="IconButtonBase" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="FontFamily" Value="Segoe UI Symbol"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Padding" Value="4,0"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Height" Value="28"/>
+                <Setter Property="MinWidth" Value="30"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="BlackWhiteButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
+                <Setter Property="FontSize" Value="17"/>
+                <Setter Property="Content" Value="&#x25D0;"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag">
+                        <Trigger.Value><sys:Boolean>True</sys:Boolean></Trigger.Value>
+                        <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="Content" Value="&#xE790;"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="AspectsButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
+                <Setter Property="FontSize" Value="18"/>
+                <Setter Property="Content" Value="&#x2220;"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag">
+                        <Trigger.Value><sys:Boolean>True</sys:Boolean></Trigger.Value>
+                        <Setter Property="Foreground" Value="#999999"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ExportButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
+                <Setter Property="FontSize" Value="18"/>
+                <Setter Property="Content" Value="&#x2B73;"/>
+            </Style>
+            <!-- Export of a list/table (as opposed to ExportButton, which exports an image). -->
+            <Style x:Key="ExportListButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
+                <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
+                <Setter Property="Content" Value="&#xE8FD;"/>
+            </Style>
+            <Style x:Key="FactsheetButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
+                <Setter Property="Content" Value="&#x1F4C4;"/>
+            </Style>
+            <Style x:Key="HelpButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
+                <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
+                <Setter Property="Content" Value="&#xE9CE;"/>
+            </Style>
             <converters:IntEqualsConverter x:Key="IntEqualsZero"  TargetValue="0"/>
             <converters:IntEqualsConverter x:Key="IntEqualsOne"   TargetValue="1"/>
             <converters:IntEqualsConverter x:Key="IntEqualsTwo"   TargetValue="2"/>

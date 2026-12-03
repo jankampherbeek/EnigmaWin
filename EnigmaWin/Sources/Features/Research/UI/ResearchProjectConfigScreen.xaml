@@ -37,7 +37,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                <Button Grid.Column="1" Content="?" VerticalAlignment="Top"
+                <Button Style="{StaticResource HelpButton}" Grid.Column="1" VerticalAlignment="Top"
                         ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
             </Grid>
 

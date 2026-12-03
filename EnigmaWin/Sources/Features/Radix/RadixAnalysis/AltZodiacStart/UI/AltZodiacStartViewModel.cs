@@ -208,7 +208,7 @@ public sealed partial class AltZodiacStartViewModel : ObservableObject
         var (dms, sign, ok) = PositionInDegreesConversion.DoubleToDmsSign(longitude);
         return ok && sign.HasValue
             ? (dms, GlyphSelector.GetGlyphForSign(sign.Value))
-            : ($"{longitude:F4}°", "");
+            : (DecimalFormat.Fixed(longitude, 4) + "°", "");
     }
 
     // ── Labels ───────────────────────────────────────────────────────────────

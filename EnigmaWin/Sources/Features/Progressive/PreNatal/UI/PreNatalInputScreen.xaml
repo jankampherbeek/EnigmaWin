@@ -14,7 +14,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="20" FontWeight="SemiBold"/>
-                    <Button Grid.Column="1" Content="?" ToolTip="{Binding LabelHelp}"
+                    <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding LabelHelp}"
                             Click="OnHelpClicked"/>
                 </Grid>
 
@@ -235,13 +235,13 @@
                         </Grid>
 
                         <!-- Buttons -->
-                        <WrapPanel layout:InputColumn.IsInputRow="True">
+                        <layout:ButtonWrapPanel layout:InputColumn.IsInputRow="True">
                             <Button Content="{Binding LabelCombineBtn}"
                                     Command="{Binding CombineCommand}"
                                     Margin="0,0,8,0"/>
                             <Button Content="{Binding LabelResetBtn}"
                                     Command="{Binding ResetCommand}"/>
-                        </WrapPanel>
+                        </layout:ButtonWrapPanel>
 
                     </StackPanel>
                 </GroupBox>

@@ -110,6 +110,8 @@ public sealed class WavesChartViewModel : INotifyPropertyChanged
         return plot =>
         {
             plot.Reset();
+            // Numeric tick labels use the decimal separator of the UI language.
+            plot.Plot.Axes.Left.TickGenerator = new ScottPlot.TickGenerators.NumericAutomatic { LabelFormatter = DecimalFormat.AxisLabel };
             var widthPx = widthHint > 0 ? widthHint : plot.ActualWidth;
             var dateAxis = plot.Plot.Axes.DateTimeTicksBottom();
             dateAxis.TickGenerator = PickTickInterval(spanDays, widthPx);
@@ -185,7 +187,7 @@ public sealed class WavesChartViewModel : INotifyPropertyChanged
         sb.AppendLine();
         foreach (var row in rows)
         {
-            sb.Append(CsvEscape(row.DateText)).Append(',').Append(CsvEscape($"{row.JulianDay:F4}"));
+            sb.Append(CsvEscape(row.DateText)).Append(',').Append(CsvEscape(DecimalFormat.Fixed(row.JulianDay, 4)));
             foreach (var v in row.Values)
                 sb.Append(',').Append(v.HasValue ? CsvEscape(FormatValue(v.Value)) : string.Empty);
             sb.AppendLine();
@@ -194,7 +196,7 @@ public sealed class WavesChartViewModel : INotifyPropertyChanged
     }
 
     private string FormatValue(double v) =>
-        _showDms ? PositionInDegreesConversion.DoubleToDms(v) : $"{v:F4}";
+        _showDms ? PositionInDegreesConversion.DoubleToDms(v) : DecimalFormat.Fixed(v, 4);
 
     private static string CsvEscape(string s) =>
         s.Contains(',') || s.Contains('"') || s.Contains('\n')
@@ -256,10 +258,10 @@ public sealed class WavesTableRow(string dateText, double julianDay, List<double
     public double        JulianDay { get; } = julianDay;
     public List<double?> Values    { get; } = values;
 
-    public string FormattedJd => $"{JulianDay:F4}";
+    public string FormattedJd => DecimalFormat.Fixed(JulianDay, 4);
     public List<string> FormattedValues => Values
         .Select(v => v.HasValue
-            ? (showDms ? PositionInDegreesConversion.DoubleToDms(v.Value) : $"{v.Value:F4}")
+            ? (showDms ? PositionInDegreesConversion.DoubleToDms(v.Value) : DecimalFormat.Fixed(v.Value, 4))
             : "—")
         .ToList();
 }

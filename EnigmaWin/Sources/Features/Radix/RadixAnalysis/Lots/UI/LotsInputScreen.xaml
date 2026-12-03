@@ -22,10 +22,10 @@
                     <TextBlock Text="{Binding LabelTitle}" FontWeight="SemiBold" FontSize="18" TextWrapping="Wrap"/>
                     <shared:ChartNameHeader/>
                 </StackPanel>
-                <WrapPanel Grid.Column="1">
+                <layout:ButtonWrapPanel Grid.Column="1">
                     <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Margin="0,0,4,0" Click="OnFactsheetClicked"/>
                     <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
-                </WrapPanel>
+                </layout:ButtonWrapPanel>
             </Grid>
 
             <CheckBox Content="{Binding LabelUseSect}"
