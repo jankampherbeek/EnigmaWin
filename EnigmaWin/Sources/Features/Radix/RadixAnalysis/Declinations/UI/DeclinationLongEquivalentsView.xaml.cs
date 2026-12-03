@@ -2,9 +2,13 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Win32;
+using EnigmaWin.Sources.AppShell.State;
+using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
@@ -40,8 +44,43 @@ public partial class DeclinationLongEquivalentsView : UserControl
 
     private void OnExportClicked(object sender, RoutedEventArgs e)
     {
-        // Export via WheelExportService can be wired here when needed.
+        if (DataContext is not DeclinationLongEquivalentsViewModel vm || !vm.HasData) return;
+
+        var dlg = new SaveFileDialog
+        {
+            Title      = vm.LabelExportImage,
+            FileName   = "Longitude equivalents",
+            Filter     = "PNG Image (*.png)|*.png|PDF Document (*.pdf)|*.pdf",
+            DefaultExt = ".png"
+        };
+        if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
+
+        var (data, canvasType) = vm.ExportWheel;
+        if (dlg.FileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+            WheelExportService.ExportToPdfAsync(data, vm.Theme, vm.ShowAspects, canvasType, dlg.FileName);
+        else
+            WheelExportService.ExportToPngAsync(data, vm.Theme, vm.ShowAspects, canvasType, dlg.FileName);
     }
+
+    private void OnExportListClicked(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not DeclinationLongEquivalentsViewModel vm || !vm.HasData) return;
+
+        var dlg = new SaveFileDialog
+        {
+            Title      = vm.LabelExportList,
+            FileName   = "Longitude equivalents.pdf",
+            Filter     = "PDF Document (*.pdf)|*.pdf",
+            DefaultExt = ".pdf"
+        };
+        if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
+
+        DeclinationsListPdfExporter.Export(dlg.FileName, vm.LabelTitle, SelectedChartName(),
+                                           vm.ExportColumns, vm.ExportRows);
+    }
+
+    private static string SelectedChartName() =>
+        ((App)Application.Current).Services.GetService<IChartSession>()?.Selected?.Name ?? "";
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {

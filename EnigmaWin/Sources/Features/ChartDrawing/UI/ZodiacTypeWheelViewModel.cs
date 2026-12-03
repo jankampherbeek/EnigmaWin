@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.ChartDrawing.WheelDrawing;
@@ -65,16 +66,18 @@ public partial class ZodiacTypeWheelViewModel : ObservableObject
         }
         remappedPlanets = GlyphOverlapResolver.Resolve(remappedPlanets);
 
-        var remappedAspects = new WheelAspectItem[data.AspectItems.Length];
-        for (var i = 0; i < data.AspectItems.Length; i++)
+        var timeFreeAspects = data.AspectItems.Where(a => !a.InvolvesAngle).ToArray();
+        var remappedAspects = new WheelAspectItem[timeFreeAspects.Length];
+        for (var i = 0; i < timeFreeAspects.Length; i++)
         {
-            var item = data.AspectItems[i];
+            var item = timeFreeAspects[i];
             remappedAspects[i] = new WheelAspectItem(
                 Angle1:    WheelGeometry.Normalise(item.Angle1 + ascLong),
                 Angle2:    WheelGeometry.Normalise(item.Angle2 + ascLong),
                 Color:     item.Color,
                 Exactness: item.Exactness,
-                Aspect:    item.Aspect);
+                Aspect:    item.Aspect,
+                InvolvesAngle: item.InvolvesAngle);
         }
 
         return new WheelPlotData(

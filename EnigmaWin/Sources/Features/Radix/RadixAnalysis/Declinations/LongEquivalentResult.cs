@@ -9,4 +9,5 @@ namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations;
 public record LongEquivalentResult(
     Factors Factor,
     double LongitudeEquivalent,
-    bool IsOutOfBounds);
+    bool IsOutOfBounds,
+    double? CoDeclination = null);  // declination reflected with respect to the maximum declination of the Sun; only for OOB factors

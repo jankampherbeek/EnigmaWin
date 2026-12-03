@@ -13,7 +13,8 @@ public record WheelAspectItem(
     double Angle2,
     Color Color,
     double Exactness,
-    Aspects Aspect);
+    Aspects Aspect,
+    bool InvolvesAngle = false);  // true when Ascendant or MC is one of the factors (hidden without birth time)
 
 /// <summary>A single planet/factor ready to be drawn on the wheel.</summary>
 public record WheelPlotItem(

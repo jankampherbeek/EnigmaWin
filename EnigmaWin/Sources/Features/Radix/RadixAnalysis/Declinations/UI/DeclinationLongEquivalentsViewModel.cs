@@ -38,6 +38,7 @@ public sealed class DeclinationLongEquivalentsViewModel : INotifyPropertyChanged
         string LongitudeSignGlyph,
         string EquivDms,
         string EquivSignGlyph,
+        string CoDeclDms,
         bool   IsEvenRow);
 
     public ObservableCollection<EquivRow> Rows { get; } = [];
@@ -111,6 +112,33 @@ public sealed class DeclinationLongEquivalentsViewModel : INotifyPropertyChanged
     public bool IsDial45Wheel  => DrawingType == DrawingTypes.Dial45;
     public bool IsAnyDial      => IsDial360Wheel || IsDial90Wheel || IsDial45Wheel;
 
+    /// <summary>The plot data and canvas type of the wheel as currently shown, for the image export.</summary>
+    public (WheelPlotData Data, WheelCanvasType CanvasType) ExportWheel => DrawingType switch
+    {
+        DrawingTypes.HouseBased => (HousePlotData,  WheelCanvasType.House),
+        DrawingTypes.French     => (PlotData,       WheelCanvasType.French),
+        DrawingTypes.Ring       => (PlotData,       WheelCanvasType.Ring),
+        DrawingTypes.Dial360    => (DialPlotData,   WheelCanvasType.Dial360),
+        DrawingTypes.Dial90     => (Dial90PlotData, WheelCanvasType.Dial90),
+        DrawingTypes.Dial45     => (Dial45PlotData, WheelCanvasType.Dial45),
+        _                       => (PlotData,       WheelCanvasType.Zodiac)
+    };
+
+    /// <summary>Column definitions and cells of the table, for the list export.</summary>
+    public IReadOnlyList<DeclListColumn> ExportColumns =>
+    [
+        new(LabelColFactor, 50), new(LabelColLon, 110), new(LabelColEquiv, 110), new(LabelColCoDecl, 100)
+    ];
+
+    public IReadOnlyList<IReadOnlyList<DeclListCell>> ExportRows =>
+        Rows.Select(r => (IReadOnlyList<DeclListCell>)
+        [
+            DeclListCell.GlyphOnly(r.FactorGlyph),
+            new DeclListCell(r.LongitudeDms, r.LongitudeSignGlyph),
+            new DeclListCell(r.EquivDms, r.EquivSignGlyph),
+            new DeclListCell(r.CoDeclDms)
+        ]).ToList();
+
     private WheelPlotData _rawPlotData       = WheelPlotData.Empty;
     private WheelPlotData _rawHousePlotData  = WheelPlotData.Empty;
     private WheelPlotData _rawDialPlotData   = WheelPlotData.Empty;
@@ -128,6 +156,9 @@ public sealed class DeclinationLongEquivalentsViewModel : INotifyPropertyChanged
     public string LabelColFactor   => T(RbFile.RadixDeclinations, "declinations.equiv.col.factor");
     public string LabelColLon      => T(RbFile.RadixDeclinations, "declinations.equiv.col.longitude");
     public string LabelColEquiv    => T(RbFile.RadixDeclinations, "declinations.equiv.col.equiv");
+    public string LabelColCoDecl   => T(RbFile.RadixDeclinations, "declinations.equiv.col.codecl");
+    public string LabelExportImage => T(RbFile.RadixDeclinations, "declinations.export.image");
+    public string LabelExportList  => T(RbFile.RadixDeclinations, "declinations.export.list");
     public string TooltipFactsheet => T(RbFile.RadixDeclinations, "declinations.factsheet.tooltip");
     public string TooltipHelp      => T(RbFile.RadixDeclinations, "declinations.help.tooltip");
 
@@ -182,7 +213,11 @@ public sealed class DeclinationLongEquivalentsViewModel : INotifyPropertyChanged
             var (equivDms, equivSign, equivOk) = PositionInDegreesConversion.DoubleToDmsSign(e.LongitudeEquivalent);
             var lonSignGlyph   = lonOk   && lonSign.HasValue   ? GlyphSelector.GetGlyphForSign(lonSign.Value)   : "";
             var equivSignGlyph = equivOk && equivSign.HasValue ? GlyphSelector.GetGlyphForSign(equivSign.Value) : "";
-            Rows.Add(new EquivRow(factorGlyph, lonDms, lonSignGlyph, equivDms, equivSignGlyph, rowIndex++ % 2 == 0));
+            var coDeclDms = e.CoDeclination.HasValue
+                ? PositionInDegreesConversion.DoubleToDms(e.CoDeclination.Value)
+                : "";
+            Rows.Add(new EquivRow(factorGlyph, lonDms, lonSignGlyph, equivDms, equivSignGlyph, coDeclDms,
+                                  rowIndex++ % 2 == 0));
         }
 
         HasData = Rows.Count > 0;

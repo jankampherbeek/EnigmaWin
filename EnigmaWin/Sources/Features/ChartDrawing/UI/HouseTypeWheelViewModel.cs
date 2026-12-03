@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.ChartDrawing.WheelDrawing;
@@ -47,6 +48,6 @@ public partial class HouseTypeWheelViewModel : ObservableObject
             CuspLongitudes:     data.CuspLongitudes,
             PlanetItems:        data.PlanetItems,
             HasTime:            false,
-            AspectItems:        data.AspectItems);
+            AspectItems:        [.. data.AspectItems.Where(a => !a.InvolvesAngle)]);
     }
 }

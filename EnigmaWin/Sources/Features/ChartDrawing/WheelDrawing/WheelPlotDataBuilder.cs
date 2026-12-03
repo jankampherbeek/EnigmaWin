@@ -59,7 +59,7 @@ public static class WheelPlotDataBuilder
 
         var resolved    = GlyphOverlapResolver.Resolve(items);
         var aspectItems = config is not null
-            ? BuildAspectItems(chart, resolved, ascLong, config)
+            ? BuildAspectItems(chart, resolved, ascLong, mcLong, config)
             : [];
 
         return new WheelPlotData(
@@ -75,6 +75,7 @@ public static class WheelPlotDataBuilder
         FullChart chart,
         WheelPlotItem[] planetItems,
         double ascLong,
+        double mcLong,
         UserConfiguration config)
     {
         var foundAspects = AspectsOrchestrator.Calculate(
@@ -83,23 +84,36 @@ public static class WheelPlotDataBuilder
             config.AspectConfig,
             config.OrbConfig);
 
-        return ToAspectItems(foundAspects, planetItems, config.AspectConfig);
+        // Ascendant and MC are drawn as cusp lines, not as planet items, so their angles are added separately.
+        var angleAngles = new Dictionary<Factors, double>
+        {
+            [Factors.Ascendant] = WheelGeometry.MundaneAngle(ascLong, ascLong),
+            [Factors.Mc]        = WheelGeometry.MundaneAngle(mcLong, ascLong)
+        };
+
+        return ToAspectItems(foundAspects, planetItems, config.AspectConfig, angleAngles);
     }
 
     /// <summary>
     /// Converts found aspects to drawable aspect items, using the mundane angles of the planet items
     /// and the aspect colors from the configuration. Aspects involving a factor that is not drawn are skipped.
+    /// <paramref name="angleAngles"/> optionally supplies the angles of Ascendant and MC; aspects to these
+    /// are marked with InvolvesAngle so they can be hidden when the birth time is hidden.
     /// </summary>
     public static WheelAspectItem[] ToAspectItems(
         IReadOnlyList<FoundAspect> foundAspects,
         WheelPlotItem[] planetItems,
-        AspectConfig aspectConfig)
+        AspectConfig aspectConfig,
+        IReadOnlyDictionary<Factors, double>? angleAngles = null)
     {
         if (foundAspects.Count == 0) return [];
 
         var angleMap = new Dictionary<Factors, double>();
         foreach (var item in planetItems)
             angleMap[item.Factor] = item.MundaneAngle;
+        if (angleAngles is not null)
+            foreach (var (factor, angle) in angleAngles)
+                angleMap[factor] = angle;
 
         var colorMap = new Dictionary<Aspects, Color>();
         foreach (var setting in aspectConfig.Settings)
@@ -123,7 +137,9 @@ public static class WheelPlotDataBuilder
                 ? Math.Max(0.0, 1.0 - found.Orb / found.MaxOrb)
                 : 1.0;
 
-            result.Add(new WheelAspectItem(angle1, angle2, color, exactness, found.Aspect));
+            var involvesAngle = angleAngles is not null
+                && (angleAngles.ContainsKey(found.Factor1) || angleAngles.ContainsKey(found.Factor2));
+            result.Add(new WheelAspectItem(angle1, angle2, color, exactness, found.Aspect, involvesAngle));
         }
 
         return [.. result];

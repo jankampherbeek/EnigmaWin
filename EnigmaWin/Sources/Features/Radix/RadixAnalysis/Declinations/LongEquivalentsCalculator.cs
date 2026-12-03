@@ -54,7 +54,8 @@ public static class LongEquivalentsCalculator
                 ? candidate1
                 : candidate2;
 
-            results.Add(new LongEquivalentResult(setting.Factor, equivalent, isOob));
+            results.Add(new LongEquivalentResult(setting.Factor, equivalent, isOob,
+                isOob ? declination : null));
         }
 
         return results;
