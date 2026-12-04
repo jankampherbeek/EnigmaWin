@@ -18,9 +18,9 @@
 "declinations.help.close"       = "Schließen";
 "declinations.all.help"         = "Dieser Bildschirm zeigt die Deklination für jeden in der Konfiguration ausgewählten Faktor. Links sehen Sie eine grafische Übersicht; der obere Teil der Abbildung (dunkelblau) zeigt die Out-of-Bounds (OOB)-Positionen an.\n\nDie Tabelle zeigt die genauen Stellungen. Südliche Deklination ist mit einem Minuszeichen gekennzeichnet.";
 "declinations.parallels.help"   = "Dieser Bildschirm zeigt Parallelen und Kontra-Parallelen. Eine Parallele tritt auf, wenn zwei Faktoren die gleiche Deklination und das gleiche Vorzeichen haben (Nord oder Süd). Eine Kontra-Parallele entsteht, wenn die Deklination gleich ist, aber die Vorzeichen verschieden sind: ein Faktor hat südliche Deklination und ein Faktor hat nördliche Deklination.";
-"declinations.equiv.help"       = "Hier sehen Sie das Längengrad-Äquivalent für jeden Faktor. Dies ist die Position auf der Ekliptik, die der Deklination entspricht, als hätte der Faktor keine Breite. Die Horoskopzeichnung verwendet diese Stellungen und die Tabelle zeigt die genauen Werte neben den üblichen Radix-Positionen.";
+"declinations.equiv.help"       = "Hier sehen Sie das Längengrad-Äquivalent für jeden Faktor. Dies ist die Position auf der Ekliptik, die der Deklination entspricht, als hätte der Faktor keine Breite. Die Horoskopzeichnung verwendet diese Stellungen und die Tabelle zeigt die genauen Werte neben den üblichen Radix-Positionen. Für Faktoren außerhalb der Grenzen (OOB) wird die Deklination zuerst an der maximalen Deklination der Sonne zurückgespiegelt; diese Ko-Deklination steht in einer eigenen Spalte und ist die Grundlage für das Äquivalent. Mit den Export-Schaltflächen exportieren Sie das Bild (PNG oder PDF) und die Liste (PDF) getrennt.";
 "declinations.diagram.help"     = "Dieses Diagramm zeigt eine Darstellung der Deklinationen nach dem Vorschlag von Kt. Boehrer. Die horizontale Achse gibt die Länge an, wobei zwischen den Zeichen in der oberen Hälfte und den Zeichen in der unteren Hälfte unterschieden werden muss. Faktoren mit nördlicher Deklination befinden sich oberhalb der horizontalen Linie, Faktoren mit südlicher Deklination unterhalb. Die roten und blauen Kurven zeigen die jährliche Deklination der Sonne. Die Zonen oben und unten im Diagramm (in einem dunklen Blauton) kennzeichnen Out-of-Bounds (OOB)-Positionen. Mit dem Rastersymbol können Sie Positionslinien im Diagramm anzeigen.";
-"declinations.midpoints.help"   = "Dieser Bildschirm zeigt die Halbsummen in der Deklination, sowohl grafisch als auch in einer Tabelle. In der Abbildung können Sie die Maus über das Symbol eines Faktors bewegen, um die gebildeten Halbsummen zu sehen. Ein Klick fixiert die Linien; ein weiterer Klick lässt sie verschwinden.\n\nDie Tabelle zeigt zwei Faktoren, die eine Halbsumme bilden, die Stellung der Halbsumme, den Faktor auf der Halbsumme und seine Stellung, den Orb und schließlich die Exaktheit dieses Orbs.";
+"declinations.midpoints.help"   = "Dieser Bildschirm zeigt die Halbsummen in der Deklination, sowohl grafisch als auch in einer Tabelle. In der Abbildung können Sie die Maus über das Symbol eines Faktors bewegen, um die gebildeten Halbsummen zu sehen. Ein Klick fixiert die Linien; ein weiterer Klick lässt sie verschwinden.\n\nDie Tabelle zeigt zwei Faktoren, die eine Halbsumme bilden, die Stellung der Halbsumme, den Faktor auf der Halbsumme und seine Stellung, den Orb und schließlich die Exaktheit dieses Orbs. Mit den Export-Schaltflächen exportieren Sie das Bild (PNG oder PDF) und die Liste (PDF) getrennt.";
 "declinations.col.factor"              = "Faktor";
 "declinations.col.longitude"           = "Länge";
 "declinations.col.declination"         = "Deklination";
@@ -36,6 +36,7 @@
 "declinations.equiv.col.factor"        = "Faktor";
 "declinations.equiv.col.longitude"     = "Länge";
 "declinations.equiv.col.equiv"         = "Äquivalent";
+"declinations.equiv.col.codecl"        = "Ko-Deklination";
 "declinations.equiv.nodata"            = "Kein Chart geladen.";
 "declinations.diagram.btn.poslines"    = "Positionslinien";
 
@@ -50,3 +51,5 @@
 "declinations.midpoints.col.occdecl"   = "Bes Dekl";
 "declinations.midpoints.col.orb"       = "Orb";
 "declinations.midpoints.col.exactness" = "Genau";
+"declinations.export.image"    = "Bild exportieren";
+"declinations.export.list"     = "Liste exportieren";

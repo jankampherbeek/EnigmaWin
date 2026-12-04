@@ -412,6 +412,7 @@
 // Main menu
 "menu.radix"                      = "Radix";
 "menu.radix.newchart"             = "Neues Horoskop";
+"menu.radix.new"                  = "Neu";
 "menu.radix.overview"             = "Übersicht";
 "menu.radix.positions"            = "Positionen";
 "menu.radix.search"               = "Suchen";
@@ -430,8 +431,8 @@
 "menu.progressive"                = "Progressiv";
 "menu.progressive.events"         = "Ereignisse";
 "menu.progressive.transit"        = "Transite";
-"menu.progressive.secondary"      = "Sekundär";
-"menu.progressive.symbolic"       = "Symbolisch";
+"menu.progressive.secondary"      = "Sekundäre Direktionen";
+"menu.progressive.symbolic"       = "Symbolische Direktionen";
 "menu.progressive.logtimescale"   = "Logarithmische Zeitskala";
 "menu.progressive.agepoint"       = "Alterspunkt";
 "menu.progressive.solarreturn"    = "Sonnenrückkehr";

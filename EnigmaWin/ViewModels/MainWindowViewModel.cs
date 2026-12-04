@@ -187,6 +187,11 @@ public partial class MainWindowViewModel : ViewModelBase
         switch (section)
         {
             // Selection screens go in the center pane, the chart wheel in the right pane.
+            case NavSection.RadixNew:
+                // Same as the New button in the overview: chart (or empty) in the center, input on the right.
+                NavigateRadixMain();
+                _navigationService.NavigateDetail(AppRoutes.RadixInput, new RadixInputNavigationParameter(Guid.NewGuid()));
+                break;
             case NavSection.RadixOverview: NavigateRadixSelection(AppRoutes.RadixOverview); break;
             case NavSection.RadixAnalysis: NavigateRadixSelection(AppRoutes.RadixAnalysis); break;
             case NavSection.RadixSearch:   NavigateRadixSelection(AppRoutes.RadixSearch);   break;

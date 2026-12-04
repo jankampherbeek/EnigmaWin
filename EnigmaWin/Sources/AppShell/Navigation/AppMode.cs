@@ -23,6 +23,7 @@ public enum AppMode
 /// <summary>The sub-items of the work modes, shown in the sidebar under the active mode and in the menu.</summary>
 public enum NavSection
 {
+    RadixNew,
     RadixOverview,
     RadixPositions,
     RadixAnalysis,
@@ -60,7 +61,8 @@ public static class AppNavigation
     {
         [AppMode.Radix] =
         [
-            NavSection.RadixOverview, NavSection.RadixPositions, NavSection.RadixAnalysis, NavSection.RadixSearch
+            NavSection.RadixNew, NavSection.RadixSearch, NavSection.RadixOverview, NavSection.RadixPositions,
+            NavSection.RadixAnalysis
         ],
         [AppMode.Synastry] = [],
         [AppMode.Progressive] =
@@ -109,6 +111,7 @@ public static class AppNavigation
     /// <summary>Key in Localizable.strings for the name of the sub-item.</summary>
     public static string RbKey(NavSection section) => section switch
     {
+        NavSection.RadixNew                => "menu.radix.new",
         NavSection.RadixOverview           => "menu.radix.overview",
         NavSection.RadixPositions          => "menu.radix.positions",
         NavSection.RadixAnalysis           => "menu.radix.analysis",

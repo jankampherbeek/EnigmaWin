@@ -414,6 +414,7 @@
 // Main menu
 "menu.radix"                      = "Radix";
 "menu.radix.newchart"             = "New Chart";
+"menu.radix.new"                  = "New";
 "menu.radix.overview"             = "Overview";
 "menu.radix.positions"            = "Positions";
 "menu.radix.search"               = "Search";
@@ -432,12 +433,12 @@
 "menu.progressive"                = "Progressive";
 "menu.progressive.events"         = "Events";
 "menu.progressive.transit"        = "Transit";
-"menu.progressive.secondary"      = "Secondary";
-"menu.progressive.symbolic"       = "Symbolic";
+"menu.progressive.secondary"      = "Secondary directions";
+"menu.progressive.symbolic"       = "Symbolic directions";
 "menu.progressive.logtimescale"   = "Log Time Scale";
 "menu.progressive.agepoint"       = "Age Point";
 "menu.progressive.solarreturn"    = "Solar Return";
-"menu.progressive.primdir"        = "Primary Directions";
+"menu.progressive.primdir"        = "Primary directions";
 "menu.progressive.prenatal"       = "Pre-Natal Events";
 "menu.progressive.calendar"       = "Progressive Calendar";
 "menu.synastry"                   = "Synastry";

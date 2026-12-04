@@ -414,9 +414,10 @@
 // Main menu
 "menu.radix"                      = "Radix";
 "menu.radix.newchart"             = "Nieuwe horoscoop";
+"menu.radix.new"                  = "Nieuw";
 "menu.radix.overview"             = "Overzicht";
 "menu.radix.positions"            = "Posities";
-"menu.radix.search"               = "Zoeken";
+"menu.radix.search"               = "Zoek";
 "menu.radix.analysis"             = "Analyse";
 "menu.radix.declinations"         = "Declinaties";
 "menu.backview1"                  = "Terug scherm 1";
@@ -432,12 +433,12 @@
 "menu.progressive"                = "Progressief";
 "menu.progressive.events"         = "Gebeurtenissen";
 "menu.progressive.transit"        = "Transits";
-"menu.progressive.secondary"      = "Secundair";
-"menu.progressive.symbolic"       = "Symbolisch";
+"menu.progressive.secondary"      = "Secundaire directies";
+"menu.progressive.symbolic"       = "Symbolische directies";
 "menu.progressive.logtimescale"   = "Logaritmische Tijdschaal";
 "menu.progressive.agepoint"       = "Leeftijdspunt";
 "menu.progressive.solarreturn"    = "Solaar";
-"menu.progressive.primdir"        = "Primaire Directies";
+"menu.progressive.primdir"        = "Primaire directies";
 "menu.progressive.prenatal"       = "PreNataal";
 "menu.progressive.calendar"       = "Progressieve kalender";
 "menu.synastry"                   = "Synastrie";

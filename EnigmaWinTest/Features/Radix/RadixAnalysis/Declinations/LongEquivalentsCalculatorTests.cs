@@ -139,6 +139,42 @@ public class LongEquivalentsCalculatorTests
     // MARK: - Out of bounds (OOB)
 
     [Test]
+    public void TestOobNorthCoDeclination()
+    {
+        // Jupiter: decl=30°, co-declination = obliquity − (30 − obliquity) ≈ 16.8734°
+        var chart  = MakeChart([(Factors.Jupiter, 60.0, 30.0)], Obliquity);
+        var config = MakeConfig([Factors.Jupiter]);
+        var result = LongEquivalentsCalculator.Calculate(chart, config);
+
+        var expected = Obliquity - (30.0 - Obliquity);
+        Assert.That(result[0].CoDeclination, Is.Not.Null);
+        Assert.That(Math.Abs(result[0].CoDeclination!.Value - expected), Is.LessThan(Delta));
+    }
+
+    [Test]
+    public void TestOobSouthCoDeclination()
+    {
+        // Mercury: decl=−30°, co-declination ≈ −16.8734°
+        var chart  = MakeChart([(Factors.Mercury, 300.0, -30.0)], Obliquity);
+        var config = MakeConfig([Factors.Mercury]);
+        var result = LongEquivalentsCalculator.Calculate(chart, config);
+
+        var expected = -(Obliquity - (30.0 - Obliquity));
+        Assert.That(result[0].CoDeclination, Is.Not.Null);
+        Assert.That(Math.Abs(result[0].CoDeclination!.Value - expected), Is.LessThan(Delta));
+    }
+
+    [Test]
+    public void TestInBoundsHasNoCoDeclination()
+    {
+        var chart  = MakeChart([(Factors.Sun, 5.0, 10.0)], Obliquity);
+        var config = MakeConfig([Factors.Sun]);
+        var result = LongEquivalentsCalculator.Calculate(chart, config);
+
+        Assert.That(result[0].CoDeclination, Is.Null);
+    }
+
+    [Test]
     public void TestOobFlagSet()
     {
         // Jupiter: decl=30° > 23.4367° → OOB

@@ -18,9 +18,9 @@
 "declinations.help.close"       = "Sluiten";
 "declinations.all.help"         = "Dit scherm toont de declinatie voor elke factor die in de configuratie is geselecteerd. Links zie je een grafische weergave, het bovenste deel van de figuur (donker blauw) geeft de Out Of Bound (OOB) posities aan.\n\nIn de tabel zie je de exacte standen. Zuiderdeclinatie is aangegeven met een min-teken.";
 "declinations.parallels.help"   = "Dit scherm toon parallellen en contra-parallelen. Een parallel treedt op wanneer twee factoren dezelfde declinatie hebben en hetzelfde teken (Noord of Zuid). Een contra-parallel krijg je als de declinatie gelijk is maar de tekens verschillen: één factor heeft zuider declinatie en één factor heeft noorder declinatie.";
-"declinations.equiv.help"       = "Hier zie je het lengtegraad-equivalent voor elke factor. Dat is de positie op de ecliptica die overeenkomt met de declinatie als de factor geen breedte zou hebben. De horoscooptekening gebruikt deze standen en de tabel geeft de exacte waarden, naast de gebruikelijke radix posities.";
+"declinations.equiv.help"       = "Hier zie je het lengtegraad-equivalent voor elke factor. Dat is de positie op de ecliptica die overeenkomt met de declinatie als de factor geen breedte zou hebben. De horoscooptekening gebruikt deze standen en de tabel geeft de exacte waarden, naast de gebruikelijke radix posities. Voor factoren die buiten de grenzen (OOB) staan wordt de declinatie eerst teruggespiegeld ten opzichte van de maximale declinatie van de Zon; deze co-declinatie staat in een aparte kolom en is de basis voor het equivalent. Met de exportknoppen exporteer je de afbeelding (PNG of PDF) en de lijst (PDF) afzonderlijk.";
 "declinations.diagram.help"     = "Dit diagram toont een weergave van de declinaties zoals die is voorgesteld door Kt. Boehrer. De horizontale as geeft de lengte aan waarbij je verschil moet maken met de tekens in de bovenste helft en de tekens in de onderste helft. Factoren met noorder declinatie vind je boven de horizontale streep en factoren met zuiderdeclinatie onder de horizontale streep. De rode en blauwe curves geven de jaarlijkse declinatie van de Zon weer. De zones boven en onder in het diagram (in een donkere tint blauw) geven Out of Bound (OOB) posities aan. Met het icoon van een grid kun je positielijnen tonen in het diagram.";
-"declinations.midpoints.help"   = "In dit scherm zie je de middelpunten in declinatie, zowel in een grafische weergave als in een tabel. In de figuur kun je met de muis over het symbool voor een factor bewegen om de gevormde middelpunten te zien. Door te klikken zet je de lijnen vast, nog een keer klikken en ze verdwijnen.\n\nDe tabel toont twee factoren die een middelpunt vormen, de lengte van het middelpunt, de factor die op het middelpunt staat en de lengte van die factor, de orb en ten slotte de exactheid van die orb.";
+"declinations.midpoints.help"   = "In dit scherm zie je de middelpunten in declinatie, zowel in een grafische weergave als in een tabel. In de figuur kun je met de muis over het symbool voor een factor bewegen om de gevormde middelpunten te zien. Door te klikken zet je de lijnen vast, nog een keer klikken en ze verdwijnen.\n\nDe tabel toont twee factoren die een middelpunt vormen, de lengte van het middelpunt, de factor die op het middelpunt staat en de lengte van die factor, de orb en ten slotte de exactheid van die orb. Met de exportknoppen exporteer je de afbeelding (PNG of PDF) en de lijst (PDF) afzonderlijk.";
 "declinations.col.factor"              = "Factor";
 "declinations.col.longitude"           = "Lengte";
 "declinations.col.declination"         = "Declinatie";
@@ -36,6 +36,7 @@
 "declinations.equiv.col.factor"        = "Factor";
 "declinations.equiv.col.longitude"     = "Lengte";
 "declinations.equiv.col.equiv"         = "Equivalent";
+"declinations.equiv.col.codecl"        = "Co-declinatie";
 "declinations.equiv.nodata"            = "Geen chart geladen.";
 "declinations.diagram.btn.poslines"    = "Positielijnen";
 
@@ -50,3 +51,5 @@
 "declinations.midpoints.col.occdecl"   = "Bez Decl";
 "declinations.midpoints.col.orb"       = "Orb";
 "declinations.midpoints.col.exactness" = "Exact";
+"declinations.export.image"    = "Afbeelding exporteren";
+"declinations.export.list"     = "Lijst exporteren";

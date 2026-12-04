@@ -111,14 +111,16 @@
                 <MenuItem Header="{Binding Labels.Activate[Radix]}" InputGestureText="Ctrl+Shift+1"
                           Command="{Binding ActivateModeCommand}" CommandParameter="{x:Static nav:AppMode.Radix}"/>
                 <Separator/>
+                <MenuItem Header="{Binding Labels.Sections[RadixNew]}"
+                          Command="{Binding OpenSectionCommand}" CommandParameter="{x:Static nav:NavSection.RadixNew}"/>
+                <MenuItem Header="{Binding Labels.Sections[RadixSearch]}" InputGestureText="Alt+4"
+                          Command="{Binding OpenSectionCommand}" CommandParameter="{x:Static nav:NavSection.RadixSearch}"/>
                 <MenuItem Header="{Binding Labels.Sections[RadixOverview]}" InputGestureText="Alt+1"
                           Command="{Binding OpenSectionCommand}" CommandParameter="{x:Static nav:NavSection.RadixOverview}"/>
                 <MenuItem Header="{Binding Labels.Sections[RadixPositions]}" InputGestureText="Alt+2"
                           Command="{Binding OpenSectionCommand}" CommandParameter="{x:Static nav:NavSection.RadixPositions}"/>
                 <MenuItem Header="{Binding Labels.Sections[RadixAnalysis]}" InputGestureText="Alt+3"
                           Command="{Binding OpenSectionCommand}" CommandParameter="{x:Static nav:NavSection.RadixAnalysis}"/>
-                <MenuItem Header="{Binding Labels.Sections[RadixSearch]}" InputGestureText="Alt+4"
-                          Command="{Binding OpenSectionCommand}" CommandParameter="{x:Static nav:NavSection.RadixSearch}"/>
             </MenuItem>
 
             <!-- All analyses, grouped as defined in AnalysisCatalog (same grouping as the analysis screen). -->
@@ -142,6 +144,11 @@
                         </Style.Triggers>
                     </Style>
                 </MenuItem.ItemContainerStyle>
+            </MenuItem>
+
+            <MenuItem Header="{Binding Labels.Modes[Synastry]}">
+                <MenuItem Header="{Binding Labels.Activate[Synastry]}"
+                          Command="{Binding ActivateModeCommand}" CommandParameter="{x:Static nav:AppMode.Synastry}"/>
             </MenuItem>
 
             <MenuItem Header="{Binding Labels.Modes[Progressive]}">
