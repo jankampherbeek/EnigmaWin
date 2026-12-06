@@ -10,6 +10,20 @@ namespace EnigmaWin.Sources.Features.Config;
 
 public enum FixStarSelections { Ptolemy, Robson, Brady, Magnitude, SelfDefined }
 
+public static class FixStarSelectionsExtensions
+{
+    /// Key for the localized name, in RbFile.Localizable.
+    public static string RbKey(this FixStarSelections selection) => selection switch
+    {
+        FixStarSelections.Ptolemy     => "enum.fixstarselections.ptolemy",
+        FixStarSelections.Robson      => "enum.fixstarselections.robson",
+        FixStarSelections.Brady       => "enum.fixstarselections.brady",
+        FixStarSelections.Magnitude   => "enum.fixstarselections.magnitude",
+        FixStarSelections.SelfDefined => "enum.fixstarselections.selfdefined",
+        _                             => selection.ToString()
+    };
+}
+
 public record FixStarSetting(StarDefinitions FixStar, bool IsUsed);
 
 public record FixStarConfig(

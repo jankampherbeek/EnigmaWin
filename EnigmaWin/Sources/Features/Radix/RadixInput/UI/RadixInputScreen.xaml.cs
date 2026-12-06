@@ -4,6 +4,9 @@
 
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
@@ -34,6 +37,7 @@ public partial class RadixInputScreen : UserControl
         var configContext       = app.Services.GetRequiredService<IConfigContext>();
         _vm = new RadixInputViewModel(new RadixInputModel(), navigationService, chartSession, rosetta, horoscopeRepository, configContext);
         DataContext = _vm;
+        Loaded += (_, _) => FocusFirstField(_activeSection);
     }
 
     private void OnSectionExpanded(object sender, RoutedEventArgs e)
@@ -78,6 +82,8 @@ public partial class RadixInputScreen : UserControl
             _activeSection = newSection;
         }
 
+        FocusFirstField(newSection);
+
         _isUpdatingExpanders = true;
         try
         {
@@ -95,6 +101,10 @@ public partial class RadixInputScreen : UserControl
     {
         if (sender is not Expander section || _isUpdatingExpanders || section.IsExpanded)
             return;
+        // A mouse click on the header focuses its toggle button before the click toggles it.
+        // Expanding here would let that click collapse the section again, so leave it to the click.
+        if (e.OriginalSource is ToggleButton && Mouse.LeftButton == MouseButtonState.Pressed)
+            return;
         section.IsExpanded = true;
     }
 
@@ -109,6 +119,8 @@ public partial class RadixInputScreen : UserControl
         };
         helpWindow.ShowDialog();
     }
+
+    private void OnCloseClicked(object sender, RoutedEventArgs e) => _vm?.Close();
 
     private async void OnCalculateClicked(object sender, RoutedEventArgs e) => await CalculateAsync(save: false);
 
@@ -152,6 +164,23 @@ public partial class RadixInputScreen : UserControl
         {
             _isUpdatingExpanders = false;
         }
+        FocusFirstField(InputSection.About);
+    }
+
+    /// <summary>Puts the cursor in the first field of a section, once its content is shown.</summary>
+    private void FocusFirstField(InputSection section)
+    {
+        TextBox target = section switch
+        {
+            InputSection.About    => AboutView.NameTextBox,
+            InputSection.Location => LocationView.CountryTextBox,
+            _                     => DateTimeView.YearTextBox
+        };
+        Dispatcher.BeginInvoke(DispatcherPriority.Input, () =>
+        {
+            target.Focus();
+            Keyboard.Focus(target);
+        });
     }
 
     private Expander ExpanderFor(InputSection section) => section switch

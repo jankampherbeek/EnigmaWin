@@ -35,6 +35,32 @@ public partial class ConfigEditScreen : UserControl
         if (_vm is not null) await _vm.SetActiveAsync();
     }
 
+    private async void OnRestoreDefaultsClicked(object sender, RoutedEventArgs e)
+    {
+        if (_vm is null) return;
+        var result = MessageBox.Show(
+            Window.GetWindow(this),
+            _vm.RestoreMessage,
+            _vm.LabelRestoreTitle,
+            MessageBoxButton.OKCancel,
+            MessageBoxImage.Warning);
+        if (result == MessageBoxResult.OK)
+            await _vm.RestoreDefaultsAsync();
+    }
+
+    private async void OnRemoveClicked(object sender, RoutedEventArgs e)
+    {
+        if (_vm is null) return;
+        var result = MessageBox.Show(
+            Window.GetWindow(this),
+            _vm.DeleteMessage,
+            _vm.LabelDeleteTitle,
+            MessageBoxButton.OKCancel,
+            MessageBoxImage.Warning);
+        if (result == MessageBoxResult.OK)
+            await _vm.DeleteAsync();
+    }
+
     private void OnCalcClicked(object sender, RoutedEventArgs e)         => _vm?.NavigateTo(AppRoutes.ConfigSectionCalc);
     private void OnDisplayClicked(object sender, RoutedEventArgs e)      => _vm?.NavigateTo(AppRoutes.ConfigSectionDisplay);
     private void OnGlyphsClicked(object sender, RoutedEventArgs e)       => _vm?.NavigateTo(AppRoutes.ConfigSectionGlyphs);

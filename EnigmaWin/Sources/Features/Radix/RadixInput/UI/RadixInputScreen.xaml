@@ -7,14 +7,28 @@
     <Border Padding="20">
         <Grid>
             <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <!-- Title + close + help -->
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"
+                           TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="{Binding LabelClose}" Click="OnCloseClicked"
+                        VerticalAlignment="Center" Margin="8,0,8,0"/>
+                <Button Grid.Column="2" Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}"
+                        Click="OnHelpClicked" VerticalAlignment="Center"/>
+            </Grid>
+
+            <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Grid.Row="1" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"
-                               Margin="0,0,0,12"/>
 
                     <Expander x:Name="AboutSection"
                               IsExpanded="True"
@@ -25,7 +39,7 @@
                         <Expander.Header>
                             <TextBlock Text="{Binding LabelAboutChart}" FontSize="16" FontWeight="SemiBold"/>
                         </Expander.Header>
-                        <ui:AboutSectionView/>
+                        <ui:AboutSectionView x:Name="AboutView"/>
                     </Expander>
 
                     <Expander x:Name="LocationSection"
@@ -36,7 +50,7 @@
                         <Expander.Header>
                             <TextBlock Text="{Binding LabelLocation}" FontSize="16" FontWeight="SemiBold"/>
                         </Expander.Header>
-                        <ui:LocationSectionView/>
+                        <ui:LocationSectionView x:Name="LocationView"/>
                     </Expander>
 
                     <Expander x:Name="DateTimeSection"
@@ -46,13 +60,12 @@
                         <Expander.Header>
                             <TextBlock Text="{Binding LabelDateAndTime}" FontSize="16" FontWeight="SemiBold"/>
                         </Expander.Header>
-                        <ui:DateTimeSectionView/>
+                        <ui:DateTimeSectionView x:Name="DateTimeView"/>
                     </Expander>
                 </StackPanel>
             </ScrollViewer>
 
-            <layout:ButtonWrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,12,0,0">
-                <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked" Margin="0,0,8,0"/>
+            <layout:ButtonWrapPanel Grid.Row="2" HorizontalAlignment="Right" Margin="0,12,0,0">
                 <Button Content="Clear" Click="OnClearClicked" Margin="0,0,8,0"/>
                 <Button Content="{Binding LabelCalculate}"
                         Click="OnCalculateClicked"

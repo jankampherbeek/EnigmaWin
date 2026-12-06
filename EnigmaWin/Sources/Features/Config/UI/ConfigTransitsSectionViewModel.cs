@@ -47,9 +47,10 @@ public sealed partial class ConfigTransitsSectionViewModel : ObservableObject, I
     // ── Labels ───────────────────────────────────────────────────────────────
 
     public string SectionTitle        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.nav.transits");
-    public string LabelBackToOverview => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.backtoverview");
+    public string LabelBackToOverview => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.backtooverview");
     public string LabelSave           => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.save");
     public string LabelCancel         => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
+    public string LabelRestoreDefaults => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.restoredefaults");
     public string LabelSectionOrb     => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.section.orb");
     public string LabelSectionFactors => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.section.factors");
     public string LabelOrb            => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.orb");
@@ -104,7 +105,15 @@ public sealed partial class ConfigTransitsSectionViewModel : ObservableObject, I
     {
         LoadFromConfig();
         _rowsDirty = false;
-        OnPropertyChanged(nameof(IsDirty));
+        OnPropertyChanged(string.Empty);
+    }
+
+    internal void RestoreDefaults()
+    {
+        var cfg = TransitsConfig.Default;
+        (OrbDeg, OrbMin) = ToSexagesimal(cfg.Orb);
+        foreach (var row in FactorRows)
+            row.IsSelected = cfg.Factors.Contains(row.Factor);
     }
 
     internal void GoBack()

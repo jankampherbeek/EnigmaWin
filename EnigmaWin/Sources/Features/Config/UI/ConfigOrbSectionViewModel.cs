@@ -88,6 +88,7 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
     public string LabelBackToOverview   => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.backtoverview");
     public string LabelSave             => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.save");
     public string LabelCancel           => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
+    public string LabelRestoreDefaults  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.restoredefaults");
     public string LabelSectionValues    => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.section.values");
     public string LabelAspectBase       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.aspectbase");
     public string LabelMidpoint360      => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.orb.midpoint360");
@@ -173,6 +174,18 @@ public sealed partial class ConfigOrbSectionViewModel : ObservableObject, IUnsav
         HarmonicDeg    = _origHarmonicDeg;    HarmonicMin    = _origHarmonicMin;
         ParallelDeg            = _origParallelDeg;            ParallelMin            = _origParallelMin;
         DeclinationMidpointDeg = _origDeclinationMidpointDeg; DeclinationMidpointMin = _origDeclinationMidpointMin;
+    }
+
+    internal void RestoreDefaults()
+    {
+        var orb = OrbConfig.Default;
+        (AspectBaseDeg,          AspectBaseMin)          = ToSexagesimal(orb.AspectBaseOrb);
+        (Midpoint360Deg,         Midpoint360Min)         = ToSexagesimal(orb.Midpoint360DialOrb);
+        (Midpoint90Deg,          Midpoint90Min)          = ToSexagesimal(orb.Midpoint90DialOrb);
+        (Midpoint45Deg,          Midpoint45Min)          = ToSexagesimal(orb.Midpoint45DialOrb);
+        (HarmonicDeg,            HarmonicMin)            = ToSexagesimal(orb.HarmonicOrb);
+        (ParallelDeg,            ParallelMin)            = ToSexagesimal(orb.ParallelOrb);
+        (DeclinationMidpointDeg, DeclinationMidpointMin) = ToSexagesimal(orb.DeclinationMidpointOrb);
     }
 
     internal void GoBack()

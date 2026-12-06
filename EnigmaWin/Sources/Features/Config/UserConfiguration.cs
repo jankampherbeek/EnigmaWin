@@ -16,6 +16,8 @@ public class UserConfiguration
     public Guid   Id          { get; set; } = Guid.NewGuid();
     public string Name        { get; set; } = string.Empty;
     public bool   IsActive    { get; set; }
+    /// <summary>The standard configuration, created at first start. It cannot be deleted.</summary>
+    public bool   IsStandard  { get; set; }
     /// <summary>BCP-47 language code (e.g. "en", "nl"). Empty string means system locale.</summary>
     public string Language    { get; set; } = string.Empty;
 

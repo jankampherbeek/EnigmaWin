@@ -51,6 +51,9 @@
                         <Button Content="{Binding LabelFactorsSection}"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                                 Padding="8,6" Margin="0,0,0,2" Click="OnFactorsClicked"/>
+                        <Button Content="{Binding LabelFixStarsSection}"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                Padding="8,6" Margin="0,0,0,2" Click="OnFixStarsClicked"/>
                         <Button Content="{Binding LabelAspectsSection}"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                                 Padding="8,6" Margin="0,0,0,2" Click="OnAspectsClicked"/>
@@ -59,10 +62,7 @@
                                 Padding="8,6" Margin="0,0,0,2" Click="OnOrbsClicked"/>
                         <Button Content="{Binding LabelProgressionsSection}"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                                Padding="8,6" Margin="0,0,0,2" Click="OnProgressionsClicked"/>
-                        <Button Content="{Binding LabelFixStarsSection}"
-                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                                Padding="8,6" Click="OnFixStarsClicked"/>
+                                Padding="8,6" Click="OnProgressionsClicked"/>
                     </StackPanel>
                 </Border>
 
@@ -99,6 +99,29 @@
                         </Grid>
                         <TextBlock Text="{Binding LabelActiveFooter}"
                                    TextWrapping="Wrap" Opacity="0.7" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Maintenance: restore defaults; remove the configuration (not the standard configuration) -->
+                <Border BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,12,0,0">
+                    <StackPanel>
+                        <Button Content="{Binding LabelRestoreDefaults}" HorizontalAlignment="Left" Padding="8,4"
+                                Margin="0,0,0,8" Click="OnRestoreDefaultsClicked"/>
+                        <Button Content="{Binding LabelRemove}" HorizontalAlignment="Left" Padding="8,4"
+                                Foreground="Firebrick" Click="OnRemoveClicked">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsStandard}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <TextBlock Text="{Binding LabelStandardFooter}"
+                                   TextWrapping="Wrap" Opacity="0.7" FontSize="11"
+                                   Visibility="{Binding IsStandard, Converter={StaticResource BoolToVisibility}}"/>
                     </StackPanel>
                 </Border>
             </StackPanel>

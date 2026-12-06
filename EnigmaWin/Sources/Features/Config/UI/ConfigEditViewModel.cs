@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EnigmaWin.Sources.AppShell.Navigation;
@@ -28,6 +29,9 @@ public sealed partial class ConfigEditViewModel : ObservableObject, IUnsavedChan
     [ObservableProperty]
     private bool _isActive;
 
+    /// <summary>The standard configuration cannot be deleted.</summary>
+    public bool IsStandard { get; }
+
     public bool IsDirty => Name.Trim() != _originalName;
 
     // ── Localized labels ────────────────────────────────────────────────────
@@ -43,6 +47,11 @@ public sealed partial class ConfigEditViewModel : ObservableObject, IUnsavedChan
     public string LabelHelpClose     => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.help.close");
     public string LabelHelpLine1     => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.help.line1");
     public string LabelHelpLine2     => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.help.line2");
+    public string LabelRestoreDefaults => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.restoredefaults");
+    public string LabelRestoreTitle  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.alert.restoretitle");
+    public string LabelRemove        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.remove");
+    public string LabelStandardFooter => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.standardfooter");
+    public string LabelDeleteTitle   => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.list.alert.deletetitle");
     public string LabelSetActive     => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.activetoggle");
 
     public string LabelCalcSection        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.section.calculation");
@@ -75,6 +84,7 @@ public sealed partial class ConfigEditViewModel : ObservableObject, IUnsavedChan
             _name = config.Name;
             _originalName = config.Name;
             _isActive = config.IsActive;
+            IsStandard = config.IsStandard;
         }
     }
 
@@ -119,6 +129,70 @@ public sealed partial class ConfigEditViewModel : ObservableObject, IUnsavedChan
         config.IsActive = true;
         _configContext.ActiveConfig = config;
         IsActive = true;
+    }
+
+    // ── Restore defaults ────────────────────────────────────────────────────
+
+    public string RestoreMessage => string.Format(
+        _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.alert.restoremessage"),
+        _configContext.EditingConfig?.Name ?? Name);
+
+    /// <summary>Resets all settings of the configuration being edited to their default values; the name is kept.
+    /// Like the Apple version.</summary>
+    internal async Task RestoreDefaultsAsync()
+    {
+        var config = _configContext.EditingConfig;
+        if (config is null) return;
+
+        config.CalculationConfig  = CalculationConfig.Default;
+        config.DisplayConfig      = DisplayConfig.Default;
+        config.GlyphsConfig       = GlyphsConfig.Default;
+        config.FactorConfig       = FactorConfig.Default;
+        config.AspectConfig       = AspectConfig.Default;
+        config.OrbConfig          = OrbConfig.Default;
+        config.ProgressionsConfig = ProgressionsConfig.Default;
+        config.FixStarConfig      = FixStarConfig.Default;
+
+        await _repo.UpdateAsync(config);
+        // Glyphs, sign colors and open charts follow the active configuration.
+        if (config.Id == _configContext.ActiveConfig.Id)
+            _configContext.ActiveConfig = config;
+    }
+
+    // ── Delete ──────────────────────────────────────────────────────────────
+
+    public string DeleteMessage => string.Format(
+        _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.list.alert.deletemessage"),
+        _configContext.EditingConfig?.Name ?? Name);
+
+    /// <summary>
+    /// Deletes the configuration being edited and shows the active configuration. When the active configuration
+    /// is deleted, the standard configuration becomes active. Like the Apple version.
+    /// </summary>
+    internal async Task DeleteAsync()
+    {
+        var config = _configContext.EditingConfig;
+        if (config is null || config.IsStandard) return;
+
+        try
+        {
+            await _repo.DeleteAsync(config.Id);
+        }
+        catch (InvalidOperationException)
+        {
+            return;   // Deletion not allowed (last configuration, or no standard configuration to take over)
+        }
+
+        // A changed name of the deleted configuration has nothing to be saved to.
+        _originalName = Name.Trim();
+        OnPropertyChanged(nameof(IsDirty));
+
+        var active = await _repo.FetchActiveAsync();
+        if (active is null) return;
+        _configContext.EditingConfig = active;
+        // Also refreshes the configuration list.
+        _configContext.ActiveConfig = active;
+        _nav.NavigateDetail(AppRoutes.ConfigEdit, new ConfigEditNavigationParameter(active.Id));
     }
 
     // ── Section navigation ──────────────────────────────────────────────────

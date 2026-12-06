@@ -123,13 +123,14 @@ public partial class RadixInputViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsDstUncertain))]
     private string _year = string.Empty;
 
+    // Month, day and time start empty (null) so we can check that the user entered them.
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanCalculate))]
-    private int _month = 1;
+    private int? _month;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanCalculate))]
-    private int _day = 1;
+    private int? _day;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanCalculate))]
@@ -140,13 +141,15 @@ public partial class RadixInputViewModel : ObservableObject
     private DisplayItem<YearCount> _yearCount = null!;
 
     [ObservableProperty]
-    private int _hour;
+    [NotifyPropertyChangedFor(nameof(CanCalculate))]
+    private int? _hour;
+
+    // Empty minutes and seconds count as zero.
+    [ObservableProperty]
+    private int? _minute;
 
     [ObservableProperty]
-    private int _minute;
-
-    [ObservableProperty]
-    private int _second;
+    private int? _second;
 
     [ObservableProperty]
     private DisplayItem<DSTOption> _dst = null!;
@@ -213,6 +216,7 @@ public partial class RadixInputViewModel : ObservableObject
     public string HintSource        => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.hint.source");
     public string HintLocationName  => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.hint.Locationname");
     public string TooltipHelp       => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.tooltip");
+    public string LabelClose        => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.close");
 
     public RadixInputViewModel(RadixInputModel model, INavigationService navigationService, IChartSession chartSession, IRosetta rosetta, IHoroscopeRepository horoscopeRepository, IConfigContext configContext)
     {
@@ -229,8 +233,8 @@ public partial class RadixInputViewModel : ObservableObject
 
     partial void OnChartNameChanged(string value) => ValidateAbout();
     partial void OnYearChanged(string value) { ValidateDateTime(); RecalculateOffset(); }
-    partial void OnMonthChanged(int value) { ValidateDateTime(); RecalculateOffset(); }
-    partial void OnDayChanged(int value) { ValidateDateTime(); RecalculateOffset(); }
+    partial void OnMonthChanged(int? value) { ValidateDateTime(); RecalculateOffset(); }
+    partial void OnDayChanged(int? value) { ValidateDateTime(); RecalculateOffset(); }
     partial void OnCalendarChanged(DisplayItem<CalendarStyle> value) => ValidateDateTime();
     partial void OnYearCountChanged(DisplayItem<YearCount> value) => ValidateDateTime();
 
@@ -343,7 +347,7 @@ public partial class RadixInputViewModel : ObservableObject
     {
         if (SelectedCity is null) return;
         if (!TryGetCurrentAstronomicalDate(out var date)) return;
-        var dt = new AstronomicalDateTime(date, new AstronomicalTime(Hour, Minute, Second));
+        var dt = new AstronomicalDateTime(date, new AstronomicalTime(Hour ?? 12, Minute ?? 0, Second ?? 0));
         var zone = _locationOrchestrator.TimezoneInfo(SelectedCity.TimezoneName, dt, SelectedCity.Longitude);
         ApplyZoneInfo(zone);
     }
@@ -365,12 +369,13 @@ public partial class RadixInputViewModel : ObservableObject
 
     private bool TryGetCurrentAstronomicalDate(out AstronomicalDate date)
     {
-        if (!int.TryParse(Year, out var enteredYear) || !TryGetAstronomicalYear(enteredYear, out var astroYear))
+        if (!int.TryParse(Year, out var enteredYear) || !TryGetAstronomicalYear(enteredYear, out var astroYear)
+            || Month is not int month || Day is not int day)
         {
             date = default!;
             return false;
         }
-        date = new AstronomicalDate(astroYear, Month, Day, Calendar.Value == CalendarStyle.Gregorian);
+        date = new AstronomicalDate(astroYear, month, day, Calendar.Value == CalendarStyle.Gregorian);
         return true;
     }
 
@@ -392,20 +397,23 @@ public partial class RadixInputViewModel : ObservableObject
     // later from the overview.
     internal async Task<bool> CalculateAsync(bool save)
     {
-        if (!CanCalculate || !int.TryParse(Year, out var enteredYear))
+        if (!CanCalculate || !int.TryParse(Year, out var enteredYear)
+            || Month is not int month || Day is not int day || Hour is not int hour)
             return false;
+        var minute = Minute ?? 0;
+        var second = Second ?? 0;
         ChartWarnings = string.Empty;
 
         var inputData = new RadixInputModel.InputData(
             ChartName: ChartName,
             Year: enteredYear,
-            Month: Month,
-            Day: Day,
+            Month: month,
+            Day: day,
             Calendar: Calendar.Value,
             YearCount: YearCount.Value,
-            Hour: Hour,
-            Minute: Minute,
-            Second: Second,
+            Hour: hour,
+            Minute: minute,
+            Second: second,
             OffsetHour: OffsetHour,
             OffsetMinute: OffsetMinute,
             OffsetSecond: OffsetSecond,
@@ -442,7 +450,7 @@ public partial class RadixInputViewModel : ObservableObject
             TimeZoneIdentifier = BuildOffsetString(OffsetDirection.Value, OffsetHour, OffsetMinute, OffsetSecond),
             TimeIsUnknown      = false,
             IsPreferred        = true,
-            OriginalInput      = BuildOriginalInput(enteredYear, Month, Day, Hour, Minute, Second,
+            OriginalInput      = BuildOriginalInput(enteredYear, month, day, hour, minute, second,
                                      OffsetDirection.Value, OffsetHour, OffsetMinute, OffsetSecond)
         };
 
@@ -478,6 +486,21 @@ public partial class RadixInputViewModel : ObservableObject
     {
         _navigationService.NavigateMain(AppRoutes.RadixChart);
         _navigationService.NavigateDetail(AppRoutes.RadixPositions);
+    }
+
+    /// <summary>Leaves the input screen without calculating: back to the current chart, or to the overview when there is none.</summary>
+    internal void Close()
+    {
+        if (_chartSession.SelectedChart is not null)
+        {
+            _navigationService.NavigateMain(AppRoutes.RadixChart);
+            _navigationService.NavigateDetail(AppRoutes.RadixPositions);
+        }
+        else
+        {
+            _navigationService.NavigateMain(AppRoutes.RadixOverview);
+            _navigationService.NavigateDetail(AppRoutes.RadixChart);
+        }
     }
 
     public string LabelOmittedWarningTitle   => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.omittedfactors.title");
@@ -535,11 +558,11 @@ public partial class RadixInputViewModel : ObservableObject
         LatitudeMinute = 0;
         LatitudeSecond = 0;
         Year = string.Empty;
-        Month = 1;
-        Day = 1;
-        Hour = 0;
-        Minute = 0;
-        Second = 0;
+        Month = null;
+        Day = null;
+        Hour = null;
+        Minute = null;
+        Second = null;
         OffsetHour = 0;
         OffsetMinute = 0;
         OffsetSecond = 0;
@@ -591,8 +614,14 @@ public partial class RadixInputViewModel : ObservableObject
         return true;
     }
 
+    // Returns false without a message when required fields (year, month, day, hour) are still empty:
+    // an error is only shown for something the user entered.
     private bool IsDateTimeSectionValid(out string errorMessage)
     {
+        errorMessage = string.Empty;
+        if (string.IsNullOrWhiteSpace(Year))
+            return false;
+
         if (!int.TryParse(Year, out var enteredYear))
         {
             errorMessage = _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.validation.yearnotanumber");
@@ -605,10 +634,13 @@ public partial class RadixInputViewModel : ObservableObject
             return false;
         }
 
+        if (Month is not int month || Day is not int day)
+            return false;
+
         var date = new AstronomicalDate(
             Year: astronomicalYear,
-            Month: Month,
-            Day: Day,
+            Month: month,
+            Day: day,
             Gregorian: Calendar.Value == CalendarStyle.Gregorian
         );
 
@@ -627,8 +659,7 @@ public partial class RadixInputViewModel : ObservableObject
             // Fall back to deterministic calendar validation already performed above.
         }
 
-        errorMessage = string.Empty;
-        return true;
+        return Hour is not null;
     }
 
     private static bool IsValidByCalendarRules(AstronomicalDate date)

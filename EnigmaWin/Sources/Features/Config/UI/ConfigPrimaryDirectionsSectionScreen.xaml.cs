@@ -24,6 +24,7 @@ public partial class ConfigPrimaryDirectionsSectionScreen : UserControl
 
     private void OnBackClicked(object sender, RoutedEventArgs e)   => _vm?.GoBack();
     private void OnCancelClicked(object sender, RoutedEventArgs e) => _vm?.Revert();
+    private void OnRestoreDefaultsClicked(object sender, RoutedEventArgs e) => _vm?.RestoreDefaults();
 
     private async void OnSaveClicked(object sender, RoutedEventArgs e)
     {
@@ -42,7 +43,7 @@ public partial class ConfigPrimaryDirectionsSectionScreen : UserControl
             Owner = Window.GetWindow(this)
         };
         var panel = new StackPanel { Margin = new Thickness(16) };
-        foreach (var line in new[] { _vm.LabelHelpLine1, _vm.LabelHelpLine2, _vm.LabelHelpLine3 })
+        foreach (var line in new[] { _vm.LabelHelpLine3, _vm.LabelHelpLine1, _vm.LabelHelpLine2 })
             panel.Children.Add(new TextBlock { Text = line, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) });
         var closeBtn = new Button { Content = _vm.LabelHelpClose, HorizontalAlignment = HorizontalAlignment.Center };
         closeBtn.Click += (_, _) => dialog.Close();

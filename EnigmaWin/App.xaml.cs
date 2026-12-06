@@ -60,6 +60,30 @@ public partial class App : Application
         base.OnExit(e);
     }
 
+    /// <summary>Names of the standard configuration in all supported languages (see view.configedit.default.configname).
+    /// Used to recognize the standard configuration in databases created before the standard flag existed.</summary>
+    private static readonly string[] StandardConfigNames = ["Default", "Standaard", "Standard"];
+
+    /// <summary>Like the Apple version: creates the standard configuration in an empty database, marks it in an
+    /// existing database, and returns the active configuration.</summary>
+    private static Sources.Features.Config.UserConfiguration EnsureStandardAndActiveConfig(IUserConfigurationRepository repo, IRosetta rosetta)
+    {
+        var all = repo.FetchAllAsync().GetAwaiter().GetResult();
+        if (all.Count == 0)
+            return repo.AddStandardAsync(rosetta.GetText(RbFile.ConfigEdit, "view.configedit.default.configname"))
+                       .GetAwaiter().GetResult();
+
+        repo.MarkStandardIfNeededAsync(StandardConfigNames).GetAwaiter().GetResult();
+        var active = repo.FetchActiveAsync().GetAwaiter().GetResult();
+        if (active is not null) return active;
+
+        all = repo.FetchAllAsync().GetAwaiter().GetResult();
+        var fallback = all.FirstOrDefault(c => c.IsStandard) ?? all[0];
+        repo.SetActiveAsync(fallback.Id).GetAwaiter().GetResult();
+        fallback.IsActive = true;
+        return fallback;
+    }
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -82,9 +106,7 @@ public partial class App : Application
         var configContext = Services.GetRequiredService<IConfigContext>();
         var configRepo    = Services.GetRequiredService<IUserConfigurationRepository>();
 
-        var activeConfig = configRepo.FetchActiveAsync().GetAwaiter().GetResult();
-        if (activeConfig is null)
-            activeConfig = configRepo.AddAsync("Default").GetAwaiter().GetResult();
+        var activeConfig = EnsureStandardAndActiveConfig(configRepo, Services.GetRequiredService<IRosetta>());
 
         configContext.ActiveConfig = activeConfig;
 

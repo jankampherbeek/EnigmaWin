@@ -20,15 +20,17 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Button Grid.Column="0" Content="{Binding LabelBackToOverview}" Click="OnBackClicked" Margin="0,0,6,0"/>
-                <Button Grid.Column="2" Content="{Binding LabelRestoreDefaults}" Click="OnRestoreDefaultsClicked" Margin="0,0,6,0"/>
+                <Button Grid.Column="2" Content="{Binding LabelClearSelection}" Click="OnClearSelectionClicked" Margin="0,0,6,0"/>
                 <Button Grid.Column="3" Content="{Binding LabelCancel}"
                         Visibility="{Binding IsDirty, Converter={StaticResource BoolToVisibility}}"
                         Click="OnCancelClicked" Margin="0,0,6,0"/>
                 <Button Grid.Column="4" Content="{Binding LabelSave}"
                         Visibility="{Binding IsDirty, Converter={StaticResource BoolToVisibility}}"
-                        Click="OnSaveClicked"/>
+                        Click="OnSaveClicked" Margin="0,0,6,0"/>
+                <Button Style="{StaticResource HelpButton}" Grid.Column="5" ToolTip="{Binding LabelHelpTooltip}" Click="OnHelpClicked"/>
             </Grid>
             <TextBlock Text="{Binding SectionTitle}" FontSize="20" FontWeight="SemiBold"/>
         </StackPanel>
@@ -45,19 +47,20 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <!-- Active selection -->
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding LabelActiveSelection}"
                            VerticalAlignment="Center" Margin="0,4"/>
-                <ComboBox  Grid.Row="0" Grid.Column="1" ItemsSource="{Binding SelectionValues}"
-                           SelectedItem="{Binding ActiveSelection, Mode=TwoWay}" MinWidth="150" Margin="0,4"/>
+                <ComboBox  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" ItemsSource="{Binding SelectionNames}"
+                           SelectedIndex="{Binding SelectedSelectionIndex, Mode=TwoWay}" MinWidth="150" Margin="0,4"/>
 
                 <!-- Magnitude limit — only visible when Magnitude is selected -->
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding LabelMagnitudeLimit}"
                            VerticalAlignment="Center" Margin="0,4"
                            Visibility="{Binding IsMagnitudeSelection, Converter={StaticResource BoolToVisibility}}"/>
-                <TextBox   Grid.Row="1" Grid.Column="1"
+                <TextBox   Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left"
                            Text="{Binding MagnitudeLimit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                            Width="60" Margin="0,4"
                            Visibility="{Binding IsMagnitudeSelection, Converter={StaticResource BoolToVisibility}}"/>
@@ -65,14 +68,26 @@
                 <!-- Orb -->
                 <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding LabelOrb}"
                            VerticalAlignment="Center" Margin="0,4"/>
-                <TextBox   Grid.Row="2" Grid.Column="1"
+                <TextBox   Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left"
                            Text="{Binding FixStarOrb, Mode=TwoWay, Converter={StaticResource DecimalConverter}, ConverterParameter=2, UpdateSourceTrigger=LostFocus}"
                            Width="80" Margin="0,4"/>
 
-                <!-- Include Galactic Center -->
-                <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding LabelGalacticCenter}"
+                <!-- Time orb for parans: minutes and seconds -->
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding LabelParanTimeOrb}"
                            VerticalAlignment="Center" Margin="0,4"/>
-                <CheckBox  Grid.Row="3" Grid.Column="1"
+                <StackPanel Grid.Row="3" Grid.Column="1" HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,4">
+                    <TextBox Text="{Binding ParanMinutes, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                             Width="40" HorizontalContentAlignment="Right"/>
+                    <TextBlock Text="'" VerticalAlignment="Center" Margin="2,0,8,0"/>
+                    <TextBox Text="{Binding ParanSeconds, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                             Width="40" HorizontalContentAlignment="Right"/>
+                    <TextBlock Text="&quot;" VerticalAlignment="Center" Margin="2,0,0,0"/>
+                </StackPanel>
+
+                <!-- Include Galactic Center -->
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding LabelGalacticCenter}"
+                           VerticalAlignment="Center" Margin="0,4"/>
+                <CheckBox  Grid.Row="4" Grid.Column="1" HorizontalAlignment="Left"
                            IsChecked="{Binding IncludeGalacticCenter, Mode=TwoWay}"
                            VerticalAlignment="Center" Margin="0,4"/>
             </Grid>
@@ -90,7 +105,7 @@
                 <Grid Margin="4,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="75"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="{Binding LabelColName}"
                                FontWeight="SemiBold" FontSize="12" Opacity="0.7"/>
@@ -107,7 +122,7 @@
                             <Grid Margin="4,1">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="50"/>
+                                    <ColumnDefinition Width="75"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="{Binding DisplayName}" VerticalAlignment="Center"/>
                                 <CheckBox  Grid.Column="1" IsChecked="{Binding IsUsed, Mode=TwoWay}"

@@ -24,6 +24,16 @@ public interface IUserConfigurationRepository
     Task<Features.Config.UserConfiguration> AddAsync(string name,
         Features.Config.UserConfiguration? copyFrom = null);
 
+    /// <summary>Creates the standard configuration. It is active and cannot be deleted.</summary>
+    Task<Features.Config.UserConfiguration> AddStandardAsync(string name);
+
+    /// <summary>
+    /// Marks the standard configuration in databases created before the standard flag existed:
+    /// the configuration with one of the given names (the names of the standard configuration).
+    /// Does nothing when a standard configuration already exists.
+    /// </summary>
+    Task MarkStandardIfNeededAsync(IReadOnlyCollection<string> standardNames);
+
     /// <summary>Persists changes to an existing configuration.</summary>
     Task UpdateAsync(Features.Config.UserConfiguration config);
 
@@ -34,7 +44,9 @@ public interface IUserConfigurationRepository
 
     /// <summary>
     /// Deletes a configuration.
-    /// Throws <see cref="InvalidOperationException"/> when the configuration is active or is the only one.
+    /// When the active configuration is deleted, the standard configuration becomes active.
+    /// Throws <see cref="InvalidOperationException"/> when the configuration is the standard one or the only one,
+    /// or when it is active and there is no standard configuration to take over.
     /// </summary>
     Task DeleteAsync(Guid id);
 }

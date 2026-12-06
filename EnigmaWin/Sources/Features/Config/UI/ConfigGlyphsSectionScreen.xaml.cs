@@ -23,7 +23,7 @@ public partial class ConfigGlyphsSectionScreen : UserControl
     }
 
     private void OnBackClicked(object sender, RoutedEventArgs e)            => _vm?.GoBack();
-    private void OnCancelClicked(object sender, RoutedEventArgs e)          => _vm?.RestoreDefaults();
+    private void OnCancelClicked(object sender, RoutedEventArgs e)          => _vm?.Revert();
     private void OnRestoreDefaultsClicked(object sender, RoutedEventArgs e) => _vm?.RestoreDefaults();
 
     private async void OnSaveClicked(object sender, RoutedEventArgs e)

@@ -69,9 +69,10 @@ public sealed partial class ConfigPrimaryDirectionsSectionViewModel : Observable
     // ── Labels ───────────────────────────────────────────────────────────────
 
     public string SectionTitle         => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.nav.primary");
-    public string LabelBackToOverview  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.backtoverview");
+    public string LabelBackToOverview  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.backtooverview");
     public string LabelSave            => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.save");
     public string LabelCancel          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
+    public string LabelRestoreDefaults => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.restoredefaults");
     public string LabelSectionSettings => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.section.settings");
     public string LabelSectionFactors  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.section.factors");
     public string LabelMethod          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.primary.method");
@@ -146,7 +147,21 @@ public sealed partial class ConfigPrimaryDirectionsSectionViewModel : Observable
     {
         LoadFromConfig();
         _rowsDirty = false;
-        OnPropertyChanged(nameof(IsDirty));
+        OnPropertyChanged(string.Empty);
+    }
+
+    internal void RestoreDefaults()
+    {
+        var cfg = PrimaryDirectionsConfig.Default;
+        SelectedMethodIndex   = Math.Max(0, Array.IndexOf(Enum.GetValues<PrimaryMethods>(),    cfg.Method));
+        SelectedApproachIndex = Math.Max(0, Array.IndexOf(Enum.GetValues<PrimaryApproaches>(), cfg.Approach));
+        SelectedTimeKeyIndex  = Math.Max(0, Array.IndexOf(Enum.GetValues<PrimaryTimeKeys>(),   cfg.TimeKey));
+        (OrbDeg, OrbMin) = ToSexagesimal(cfg.Orb);
+        foreach (var row in FactorRows)
+        {
+            row.IsPromissor    = cfg.Promissors.Contains(row.Factor);
+            row.IsSignificator = cfg.Significators.Contains(row.Factor);
+        }
     }
 
     internal void GoBack()

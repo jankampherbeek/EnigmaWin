@@ -57,7 +57,6 @@
 "view.configedit.calc.ayanamsha"             = "Ayanamsha";
 "view.configedit.calc.observerposition"      = "Position de l'observateur";
 "view.configedit.calc.projectiontype"        = "Type de projection";
-"view.configedit.calc.blackmooncorrection"   = "Correction Lune noire";
 "view.configedit.calc.lunarnode"             = "Nœud lunaire";
 "view.configedit.calc.lotstype"              = "Sorts";
 "view.configedit.calc.stationarypercentage"  = "% stationnaire";
@@ -93,6 +92,8 @@
 "view.configedit.factor.restoredefaults" = "Restaurer les valeurs par défaut";
 
 // Navigation progressions
+"view.configedit.prog.backtooverview" = "Aperçu des progressions";
+"view.configedit.prog.restoredefaults" = "Restaurer les valeurs par défaut";
 "view.configedit.prog.nav.primary"   = "Directions primaires";
 "view.configedit.prog.nav.transits"  = "Transits";
 "view.configedit.prog.nav.secondary" = "Directions secondaires";
@@ -141,6 +142,7 @@
 "view.configedit.aspect.col.orb"         = "Orbe %";
 "view.configedit.aspect.col.color"       = "Couleur";
 "view.configedit.aspect.restoredefaults" = "Restaurer les valeurs par défaut";
+"view.configedit.orb.restoredefaults" = "Restaurer les valeurs par défaut";
 
 // Textes d'aide
 "view.configedit.calc.help.tooltip"  = "Aide pour le calcul";
@@ -148,7 +150,6 @@
 "view.configedit.calc.help.line1"    = "Indiquez ce que vous souhaitez utiliser pour le calcul.";
 "view.configedit.calc.help.line2"    = "Si vous souhaitez utiliser la parallaxe, choisissez Topocentrique pour 'Observateur'.";
 "view.configedit.calc.help.line3"    = "Laissez le type de projection sur 'Par défaut : bidimensionnel'.";
-"view.configedit.calc.help.line4"    = "La correction de la Lune noire n'est pertinente que pour l'Astrologie des Luminaires Invisibles.";
 "view.configedit.calc.help.line5"    = "Choisissez 'Avec secte' si vous souhaitez faire la distinction entre jour et nuit pour les sorts.";
 "view.configedit.calc.help.line6"    = "Saisissez les coordonnées de votre lieu de résidence habituel. Enigma les utilise pour calculer le thème actuel affiché au démarrage.";
 "view.configedit.calc.help.line7"    = "Avec 'Stationnaire' et 'Lent', indiquez à quel pourcentage une planète est considérée comme stationnaire ou lente.";
@@ -211,3 +212,29 @@
 "view.configedit.prog.solar.help.groupbox" = "Retour solaire";
 "view.configedit.prog.solar.help.line1"    = "Choisissez la méthode et le lieu pour le calcul du retour solaire.";
 "view.configedit.prog.solar.help.line2"    = "Définissez l'orbe pour le calcul.";
+
+// Fixed stars help
+"view.configedit.fixstar.help.tooltip"        = "Aide pour les étoiles fixes";
+"view.configedit.fixstar.help.groupbox"       = "Étoiles fixes";
+"view.configedit.fixstar.help.line1"          = "Indiquez quelles étoiles fixes vous souhaitez utiliser pour l'aperçu des étoiles fixes et pour le calcul des parans. Vous voyez le nom des étoiles, éventuellement un ou plusieurs alias, et, entre parenthèses, la désignation astronomique.";
+"view.configedit.fixstar.help.line2"          = "Vous pouvez choisir parmi des ensembles proposés par Bernadette Brady, Vivian Robson ou Claudius Ptolémée. Vous pouvez également indiquer que vous souhaitez inclure des étoiles à partir d'une certaine magnitude, ou que vous souhaitez définir les étoiles vous-même.";
+"view.configedit.fixstar.help.line3"          = "Si vous choisissez la magnitude, vous verrez une option pour spécifier la magnitude minimale. Gardez à l'esprit qu'une magnitude avec un nombre faible est plus brillante qu'une magnitude avec un nombre élevé.";
+"view.configedit.fixstar.help.line4"          = "Vous pouvez ajuster les orbes pour les étoiles fixes. Pour les parans, vous utilisez des orbes en temps : minutes et secondes.";
+"view.configedit.fixstar.help.line5"          = "'Effacer la sélection' désélectionne toutes les étoiles et l'ensemble devient 'Défini soi-même'. Vous pouvez ensuite sélectionner vous-même les étoiles que vous souhaitez utiliser.";
+"view.configedit.fixstar.clearselection"       = "Effacer la sélection";
+
+// Fixed stars labels
+"view.configedit.fixstar.includegalcenter"    = "Inclure le centre galactique";
+"view.configedit.fixstar.orblabel"            = "Orbe pour les étoiles fixes";
+"view.configedit.fixstar.setlabel"            = "Ensemble d'étoiles fixes";
+"view.configedit.fixstar.magnitudelabel"      = "Limite de magnitude";
+"view.configedit.fixstar.starssection"        = "Étoiles fixes";
+"view.configedit.fixstar.parantimeorb"        = "Orbe temporel pour les parans";
+
+// Standard configuration
+"view.configedit.list.standardbadge"       = "Configuration standard";
+"view.configedit.edit.remove"              = "Supprimer la configuration";
+"view.configedit.edit.standardfooter"      = "La configuration standard ne peut pas être supprimée.";
+"view.configedit.edit.restoredefaults"     = "Restaurer les valeurs par défaut";
+"view.configedit.edit.alert.restoretitle"  = "Restaurer les valeurs par défaut ?";
+"view.configedit.edit.alert.restoremessage" = "Tous les réglages de « {0} » seront remis à leurs valeurs par défaut. Le nom est conservé.";

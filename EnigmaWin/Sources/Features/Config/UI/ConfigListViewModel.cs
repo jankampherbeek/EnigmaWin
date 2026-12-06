@@ -44,15 +44,13 @@ public sealed partial class ConfigListViewModel : ObservableObject
     public string LabelTitle        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.list.title");
     public string LabelAdd          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.list.new");
     public string LabelActiveBadge  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.list.activebadge");
-    public string LabelDeleteTitle  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.list.alert.deletetitle");
-    public string LabelDeleteButton => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.list.alert.deletebutton");
-    public string LabelDeleteMessage => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.list.alert.deletemessage");
     public string LabelCancel       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
     public string LabelNewTitle     => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.new.sheettitle");
     public string LabelNewName      => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.new.namelabel");
     public string LabelNewNamePlaceholder => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.new.nameplaceholder");
     public string LabelNewBasedOn   => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.new.basedon");
     public string LabelNewBasedOnFooter => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.new.basedonfooter");
+    public string LabelStandardBadge => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.list.standardbadge");
     public string LabelNewDefaults  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.new.defaults");
     public string LabelNewCreate    => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.new.create");
     public string LabelEmptyTitle   => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.empty.title");
@@ -78,18 +76,34 @@ public sealed partial class ConfigListViewModel : ObservableObject
 
     private void OnConfigContextPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        // A section editor sets ActiveConfig when it saves the active configuration. Only refresh the list:
+        // selecting a configuration here would navigate away from the editor (and ask about unsaved changes
+        // while the editor is still saving).
         if (e.PropertyName == nameof(IConfigContext.ActiveConfig))
-            _ = LoadAsync();
+            _ = LoadAsync(selectConfig: false);
     }
 
     // ── Data loading ────────────────────────────────────────────────────────
 
-    private async Task LoadAsync()
+    /// <param name="selectConfig">True: select the active configuration and open it. False: only refresh the
+    /// list and keep showing the configuration that is being edited.</param>
+    private async Task LoadAsync(bool selectConfig = true)
     {
         var all = await _repo.FetchAllAsync();
-        Configurations.Clear();
-        foreach (var c in all)
-            Configurations.Add(c);
+        _restoringSelection = true;
+        try
+        {
+            Configurations.Clear();
+            foreach (var c in all)
+                Configurations.Add(c);
+            if (!selectConfig)
+            {
+                var editingId = _configContext.EditingConfig?.Id ?? SelectedConfig?.Id;
+                SelectedConfig = Configurations.FirstOrDefault(c => c.Id == editingId);
+                return;
+            }
+        }
+        finally { _restoringSelection = false; }
 
         // The active configuration can change (e.g. saved when leaving the configuration workspace);
         // only navigate while this list is the screen being shown.
@@ -154,38 +168,6 @@ public sealed partial class ConfigListViewModel : ObservableObject
         BasedOnConfig = null;
     }
 
-    // ── Delete config ───────────────────────────────────────────────────────
-
-    /// <summary>
-    /// Attempts to delete <paramref name="config"/>. Silently ignores if deletion is
-    /// not allowed (active config or last remaining config).
-    /// </summary>
-    internal async Task DeleteConfigAsync(UserConfiguration config)
-    {
-        try
-        {
-            await _repo.DeleteAsync(config.Id);
-            Configurations.Remove(config);
-
-            if (SelectedConfig?.Id == config.Id)
-            {
-                var next = Configurations.FirstOrDefault(c => c.IsActive)
-                        ?? Configurations.FirstOrDefault();
-                if (next is not null)
-                    SelectConfig(next);
-                else
-                {
-                    SelectedConfig = null;
-                    _configContext.EditingConfig = null;
-                }
-            }
-        }
-        catch (InvalidOperationException)
-        {
-            // Deletion was prevented (active or last config) — ignore silently
-        }
-    }
-
     // ── Set active ──────────────────────────────────────────────────────────
 
     internal async Task SetActiveAsync(UserConfiguration config)
@@ -194,9 +176,4 @@ public sealed partial class ConfigListViewModel : ObservableObject
         _configContext.ActiveConfig = config;
         await LoadAsync();
     }
-
-    // ── Formatted delete message ─────────────────────────────────────────────
-
-    public string FormatDeleteMessage(string configName) =>
-        string.Format(LabelDeleteMessage, configName);
 }

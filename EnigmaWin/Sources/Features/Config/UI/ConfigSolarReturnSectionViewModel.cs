@@ -53,9 +53,10 @@ public sealed partial class ConfigSolarReturnSectionViewModel : ObservableObject
     // ── Labels ───────────────────────────────────────────────────────────────
 
     public string SectionTitle         => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.nav.solar");
-    public string LabelBackToOverview  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.backtoverview");
+    public string LabelBackToOverview  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.backtooverview");
     public string LabelSave            => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.save");
     public string LabelCancel          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
+    public string LabelRestoreDefaults => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.restoredefaults");
     public string LabelSectionSettings => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.section.settings");
     public string LabelMethod          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.solar.method");
     public string LabelLocation        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.solar.location");
@@ -114,7 +115,15 @@ public sealed partial class ConfigSolarReturnSectionViewModel : ObservableObject
     internal void Revert()
     {
         LoadFromConfig();
-        OnPropertyChanged(nameof(IsDirty));
+        OnPropertyChanged(string.Empty);
+    }
+
+    internal void RestoreDefaults()
+    {
+        var cfg = SolarReturnConfig.Default;
+        SelectedMethodIndex   = Math.Max(0, Array.IndexOf(Enum.GetValues<SolarMethods>(),   cfg.Method));
+        SelectedLocationIndex = Math.Max(0, Array.IndexOf(Enum.GetValues<SolarLocations>(), cfg.Location));
+        (OrbDeg, OrbMin) = ToSexagesimal(cfg.Orb);
     }
 
     internal void GoBack()

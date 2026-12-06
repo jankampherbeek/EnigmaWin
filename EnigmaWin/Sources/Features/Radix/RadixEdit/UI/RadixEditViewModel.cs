@@ -36,19 +36,22 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
 
     internal async Task ApplyAsync()
     {
-        if (!CanCalculate || !int.TryParse(Year, out var enteredYear))
+        if (!CanCalculate || !int.TryParse(Year, out var enteredYear)
+            || Month is not int month || Day is not int day || Hour is not int hour)
             return;
+        var minute = Minute ?? 0;
+        var second = Second ?? 0;
 
         var inputData = new RadixInputModel.InputData(
             ChartName:          ChartName,
             Year:               enteredYear,
-            Month:              Month,
-            Day:                Day,
+            Month:              month,
+            Day:                day,
             Calendar:           Calendar.Value,
             YearCount:          YearCount.Value,
-            Hour:               Hour,
-            Minute:             Minute,
-            Second:             Second,
+            Hour:               hour,
+            Minute:             minute,
+            Second:             second,
             OffsetHour:         OffsetHour,
             OffsetMinute:       OffsetMinute,
             OffsetSecond:       OffsetSecond,
@@ -92,7 +95,7 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
                 {
                     JulianDate         = request.JulianDay,
                     TimeZoneIdentifier = BuildOffsetString(OffsetDirection.Value, OffsetHour, OffsetMinute, OffsetSecond),
-                    OriginalInput      = BuildOriginalInput(enteredYear, Month, Day, Hour, Minute, Second,
+                    OriginalInput      = BuildOriginalInput(enteredYear, month, day, hour, minute, second,
                                             OffsetDirection.Value, OffsetHour, OffsetMinute, OffsetSecond)
                 };
                 await _horoscopeRepository.UpdateDateTimeAsync(updatedDateTime);

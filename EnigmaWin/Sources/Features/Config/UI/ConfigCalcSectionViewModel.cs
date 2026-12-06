@@ -145,7 +145,6 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
     public string LabelHelpLine1          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line1");
     public string LabelHelpLine2          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line2");
     public string LabelHelpLine3          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line3");
-    public string LabelHelpLine4          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line4");
     public string LabelHelpLine5          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line5");
     public string LabelHelpLine6          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line6");
     public string LabelHelpLine7          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line7");

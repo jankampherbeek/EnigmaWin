@@ -43,6 +43,10 @@ internal static class Schema
         ALTER TABLE UserConfiguration ADD COLUMN FixStarConfigJson TEXT NOT NULL DEFAULT '';
         """;
 
+    internal const string V6 = """
+        ALTER TABLE UserConfiguration ADD COLUMN IsStandard INTEGER NOT NULL DEFAULT 0;
+        """;
+
     internal const string V1 = """
         CREATE TABLE IF NOT EXISTS Horoscope (
             Id           TEXT PRIMARY KEY,

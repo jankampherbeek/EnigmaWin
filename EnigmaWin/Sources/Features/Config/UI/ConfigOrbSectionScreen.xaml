@@ -18,15 +18,17 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Button Grid.Column="0" Content="{Binding LabelBackToOverview}" Click="OnBackClicked" Margin="0,0,6,0"/>
-                <Button Grid.Column="2" Content="{Binding LabelCancel}"
+                <Button Grid.Column="2" Content="{Binding LabelRestoreDefaults}" Click="OnRestoreDefaultsClicked" Margin="0,0,6,0"/>
+                <Button Grid.Column="3" Content="{Binding LabelCancel}"
                         Visibility="{Binding IsDirty, Converter={StaticResource BoolToVisibility}}"
                         Click="OnCancelClicked" Margin="0,0,6,0"/>
-                <Button Grid.Column="3" Content="{Binding LabelSave}"
+                <Button Grid.Column="4" Content="{Binding LabelSave}"
                         Visibility="{Binding IsDirty, Converter={StaticResource BoolToVisibility}}"
                         Click="OnSaveClicked" Margin="0,0,6,0"/>
-                <Button Style="{StaticResource HelpButton}" Grid.Column="4" ToolTip="{Binding LabelHelpTooltip}" Click="OnHelpClicked"/>
+                <Button Style="{StaticResource HelpButton}" Grid.Column="5" ToolTip="{Binding LabelHelpTooltip}" Click="OnHelpClicked"/>
             </Grid>
             <TextBlock Text="{Binding SectionTitle}" FontSize="20" FontWeight="SemiBold"/>
         </StackPanel>

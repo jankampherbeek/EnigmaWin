@@ -55,9 +55,10 @@ public sealed partial class ConfigSymbolicDirectionsSectionViewModel : Observabl
     // ── Labels ───────────────────────────────────────────────────────────────
 
     public string SectionTitle         => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.nav.symbolic");
-    public string LabelBackToOverview  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.backtoverview");
+    public string LabelBackToOverview  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.backtooverview");
     public string LabelSave            => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.save");
     public string LabelCancel          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
+    public string LabelRestoreDefaults => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.restoredefaults");
     public string LabelSectionSettings => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.section.settings");
     public string LabelSectionFactors  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.section.factors");
     public string LabelTimeKey         => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.prog.symbolic.timekey");
@@ -119,7 +120,16 @@ public sealed partial class ConfigSymbolicDirectionsSectionViewModel : Observabl
     {
         LoadFromConfig();
         _rowsDirty = false;
-        OnPropertyChanged(nameof(IsDirty));
+        OnPropertyChanged(string.Empty);
+    }
+
+    internal void RestoreDefaults()
+    {
+        var cfg = SymbolicDirectionsConfig.Default;
+        SelectedTimeKeyIndex = Math.Max(0, Array.IndexOf(Enum.GetValues<SymbolicTimeKeys>(), cfg.TimeKey));
+        (OrbDeg, OrbMin) = ToSexagesimal(cfg.Orb);
+        foreach (var row in FactorRows)
+            row.IsSelected = cfg.Factors.Contains(row.Factor);
     }
 
     internal void GoBack()

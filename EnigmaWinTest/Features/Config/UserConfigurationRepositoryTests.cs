@@ -203,6 +203,71 @@ public class UserConfigurationRepositoryTests : IDisposable
         Assert.That(all.Count,   Is.EqualTo(1));
         Assert.That(all[0].Name, Is.EqualTo("Active"));
     }
+
+    // Standard configuration
+
+    [Test]
+    public async Task AddStandard_IsActiveAndStandard()
+    {
+        await _repo.AddStandardAsync("Standaard");
+
+        var all = await _repo.FetchAllAsync();
+        Assert.That(all.Count,         Is.EqualTo(1));
+        Assert.That(all[0].IsStandard, Is.True);
+        Assert.That(all[0].IsActive,   Is.True);
+    }
+
+    [Test]
+    public async Task Delete_StandardConfig_ThrowsInvalidOperation()
+    {
+        var standard = await _repo.AddStandardAsync("Standaard");
+        var other    = await _repo.AddAsync("Other");
+        await _repo.SetActiveAsync(other.Id);
+
+        Assert.ThrowsAsync<InvalidOperationException>(
+            () => _repo.DeleteAsync(standard.Id));
+    }
+
+    [Test]
+    public async Task Delete_ActiveConfig_WithStandard_MakesStandardActive()
+    {
+        var standard = await _repo.AddStandardAsync("Standaard");
+        var other    = await _repo.AddAsync("Other");
+        await _repo.SetActiveAsync(other.Id);
+
+        await _repo.DeleteAsync(other.Id);
+
+        var all = await _repo.FetchAllAsync();
+        Assert.That(all.Count,       Is.EqualTo(1));
+        Assert.That(all[0].Id,       Is.EqualTo(standard.Id));
+        Assert.That(all[0].IsActive, Is.True);
+    }
+
+    [Test]
+    public async Task MarkStandardIfNeeded_MarksConfigWithStandardName()
+    {
+        await _repo.AddAsync("Default");
+        await _repo.AddAsync("Mine");
+
+        await _repo.MarkStandardIfNeededAsync(["Default", "Standaard", "Standard"]);
+
+        var all = await _repo.FetchAllAsync();
+        Assert.That(all.Single(c => c.Name == "Default").IsStandard, Is.True);
+        Assert.That(all.Single(c => c.Name == "Mine").IsStandard,    Is.False);
+    }
+
+    [Test]
+    public async Task MarkStandardIfNeeded_KeepsExistingStandard()
+    {
+        await _repo.AddStandardAsync("Standaard");
+        await _repo.AddAsync("Default");
+
+        await _repo.MarkStandardIfNeededAsync(["Default", "Standaard", "Standard"]);
+
+        var all = await _repo.FetchAllAsync();
+        Assert.That(all.Count(c => c.IsStandard), Is.EqualTo(1));
+        Assert.That(all.Single(c => c.IsStandard).Name, Is.EqualTo("Standaard"));
+    }
 }
 
 // â”€â”€ Test helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

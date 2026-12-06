@@ -73,6 +73,41 @@ public sealed class UserConfigurationRepository(IDbConnectionFactory factory) : 
         return config;
     }
 
+    public async Task<Features.Config.UserConfiguration> AddStandardAsync(string name)
+    {
+        var config = new Features.Config.UserConfiguration
+        {
+            Id         = Guid.NewGuid(),
+            Name       = name,
+            IsActive   = true,
+            IsStandard = true
+        };
+
+        using var conn = factory.Create();
+        using var tx = conn.BeginTransaction();
+        await conn.ExecuteAsync("UPDATE UserConfiguration SET IsActive = 0", transaction: tx);
+        await conn.ExecuteAsync(InsertSql, ToRow(config), tx);
+        tx.Commit();
+        return config;
+    }
+
+    public async Task MarkStandardIfNeededAsync(IReadOnlyCollection<string> standardNames)
+    {
+        using var conn = factory.Create();
+        var hasStandard = await conn.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM UserConfiguration WHERE IsStandard = 1");
+        if (hasStandard > 0) return;
+
+        var names = await conn.QueryAsync<(string Id, string Name)>(
+            "SELECT Id, Name FROM UserConfiguration ORDER BY Name");
+        var standard = names.FirstOrDefault(n => standardNames.Contains(n.Name));
+        if (standard.Id is null) return;
+
+        await conn.ExecuteAsync(
+            "UPDATE UserConfiguration SET IsStandard = 1 WHERE Id = @Id",
+            new { standard.Id });
+    }
+
     public async Task UpdateAsync(Features.Config.UserConfiguration config)
     {
         using var conn = factory.Create();
@@ -95,6 +130,13 @@ public sealed class UserConfigurationRepository(IDbConnectionFactory factory) : 
     {
         using var conn = factory.Create();
 
+        var isStandard = await conn.ExecuteScalarAsync<int>(
+            "SELECT IsStandard FROM UserConfiguration WHERE Id = @Id",
+            new { Id = id.ToString() });
+        if (isStandard == 1)
+            throw new InvalidOperationException(
+                "Cannot delete the standard configuration.");
+
         var count = await conn.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM UserConfiguration");
         if (count <= 1)
@@ -104,25 +146,38 @@ public sealed class UserConfigurationRepository(IDbConnectionFactory factory) : 
         var isActive = await conn.ExecuteScalarAsync<int>(
             "SELECT IsActive FROM UserConfiguration WHERE Id = @Id",
             new { Id = id.ToString() });
+        string? standardId = null;
         if (isActive == 1)
-            throw new InvalidOperationException(
-                "Cannot delete the active configuration.");
+        {
+            // Like the Apple version: the standard configuration takes over as the active configuration.
+            standardId = await conn.ExecuteScalarAsync<string?>(
+                "SELECT Id FROM UserConfiguration WHERE IsStandard = 1 LIMIT 1");
+            if (standardId is null)
+                throw new InvalidOperationException(
+                    "Cannot delete the active configuration when there is no standard configuration.");
+        }
 
+        using var tx = conn.BeginTransaction();
+        if (standardId is not null)
+            await conn.ExecuteAsync(
+                "UPDATE UserConfiguration SET IsActive = 1 WHERE Id = @Id",
+                new { Id = standardId }, tx);
         await conn.ExecuteAsync(
             "DELETE FROM UserConfiguration WHERE Id = @Id",
-            new { Id = id.ToString() });
+            new { Id = id.ToString() }, tx);
+        tx.Commit();
     }
 
     // ── SQL strings ─────────────────────────────────────────────────────────
 
     private const string InsertSql = """
         INSERT INTO UserConfiguration
-            (Id, Name, IsActive, Language,
+            (Id, Name, IsActive, IsStandard, Language,
              CalculationConfigJson, DisplayConfigJson, GlyphsConfigJson,
              FactorConfigJson, AspectConfigJson, OrbConfigJson, ProgressionsConfigJson,
              FixStarConfigJson)
         VALUES
-            (@Id, @Name, @IsActive, @Language,
+            (@Id, @Name, @IsActive, @IsStandard, @Language,
              @CalculationConfigJson, @DisplayConfigJson, @GlyphsConfigJson,
              @FactorConfigJson, @AspectConfigJson, @OrbConfigJson, @ProgressionsConfigJson,
              @FixStarConfigJson)
@@ -132,6 +187,7 @@ public sealed class UserConfigurationRepository(IDbConnectionFactory factory) : 
         UPDATE UserConfiguration SET
             Name                  = @Name,
             IsActive              = @IsActive,
+            IsStandard            = @IsStandard,
             Language              = @Language,
             CalculationConfigJson = @CalculationConfigJson,
             DisplayConfigJson     = @DisplayConfigJson,
@@ -151,6 +207,7 @@ public sealed class UserConfigurationRepository(IDbConnectionFactory factory) : 
         Id                 = Guid.Parse(row.Id),
         Name               = row.Name,
         IsActive           = row.IsActive == 1,
+        IsStandard         = row.IsStandard == 1,
         Language           = row.Language,
         CalculationConfig  = Deserialize(row.CalculationConfigJson,  CalculationConfig.Default),
         DisplayConfig      = Deserialize(row.DisplayConfigJson,      DisplayConfig.Default),
@@ -236,6 +293,7 @@ public sealed class UserConfigurationRepository(IDbConnectionFactory factory) : 
         Id                    = c.Id.ToString(),
         Name                  = c.Name,
         IsActive              = c.IsActive ? 1 : 0,
+        IsStandard            = c.IsStandard ? 1 : 0,
         Language              = c.Language,
         CalculationConfigJson = Serialize(c.CalculationConfig),
         DisplayConfigJson     = Serialize(c.DisplayConfig),
@@ -277,6 +335,7 @@ internal sealed class UserConfigurationRow
     public string Id                    { get; set; } = string.Empty;
     public string Name                  { get; set; } = string.Empty;
     public int    IsActive              { get; set; }
+    public int    IsStandard            { get; set; }
     public string Language              { get; set; } = string.Empty;
     public string CalculationConfigJson { get; set; } = string.Empty;
     public string DisplayConfigJson     { get; set; } = string.Empty;

@@ -452,3 +452,10 @@
 "menu.importexport.enigma"        = "Enigma";
 "menu.importexport.quickchart"    = "QuickChart";
 "menu.importexport.aaf"           = "AAF'97";
+
+// Fixed star selections
+"enum.fixstarselections.ptolemy"    = "Ptolemaeus";
+"enum.fixstarselections.robson"     = "Robson";
+"enum.fixstarselections.brady"      = "Brady";
+"enum.fixstarselections.magnitude"  = "Minimale magnitude";
+"enum.fixstarselections.selfdefined" = "Zelf gedefinieerd";

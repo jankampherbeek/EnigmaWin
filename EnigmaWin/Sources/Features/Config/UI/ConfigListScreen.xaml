@@ -28,23 +28,21 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding Name}" FontSize="14"/>
                                 <TextBlock FontSize="11" Opacity="0.65"
-                                           Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}">
-                                    <Run Text="● Active"/>
-                                </TextBlock>
+                                           Text="{Binding DataContext.LabelActiveBadge, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                           Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}"/>
+                                <TextBlock FontSize="11" Opacity="0.65"
+                                           Text="{Binding DataContext.LabelStandardBadge, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                           Visibility="{Binding IsStandard, Converter={StaticResource BoolToVisibility}}"/>
                             </StackPanel>
 
                             <TextBlock Grid.Column="1" Text="✓" FontSize="16"
                                        VerticalAlignment="Center" Margin="6,0"
                                        Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}"/>
-
-                            <Button Grid.Column="2" Content="✕" FontSize="12" Padding="6,2"
-                                    VerticalAlignment="Center" Click="OnDeleteClicked"/>
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>

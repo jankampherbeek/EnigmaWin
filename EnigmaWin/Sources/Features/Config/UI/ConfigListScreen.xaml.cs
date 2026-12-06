@@ -46,25 +46,4 @@ public partial class ConfigListScreen : UserControl
     {
         _vm?.CancelAdd();
     }
-
-    private async void OnDeleteClicked(object sender, RoutedEventArgs e)
-    {
-        if (_vm is null || sender is not Button { DataContext: UserConfiguration config }) return;
-        var confirmed = ShowDeleteConfirm(config.Name);
-        if (confirmed)
-            await _vm.DeleteConfigAsync(config);
-    }
-
-    private bool ShowDeleteConfirm(string configName)
-    {
-        if (_vm is null) return false;
-        var msg = _vm.FormatDeleteMessage(configName);
-        var result = MessageBox.Show(
-            Window.GetWindow(this),
-            msg,
-            _vm.LabelDeleteTitle,
-            MessageBoxButton.OKCancel,
-            MessageBoxImage.Warning);
-        return result == MessageBoxResult.OK;
-    }
 }

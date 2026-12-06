@@ -57,7 +57,6 @@
 "view.configedit.calc.ayanamsha"             = "Ayanamsha";
 "view.configedit.calc.observerposition"      = "Beobachterposition";
 "view.configedit.calc.projectiontype"        = "Projektionstyp";
-"view.configedit.calc.blackmooncorrection"   = "Schwarzmond-Korrektur";
 "view.configedit.calc.lunarnode"             = "Mondknoten";
 "view.configedit.calc.lotstype"              = "Lots";
 "view.configedit.calc.stationarypercentage"  = "Stationär %";
@@ -93,6 +92,8 @@
 "view.configedit.factor.restoredefaults" = "Standard wiederherstellen";
 
 // Progressionen Navigation
+"view.configedit.prog.backtooverview" = "Übersicht Progressionen";
+"view.configedit.prog.restoredefaults" = "Standard wiederherstellen";
 "view.configedit.prog.nav.primary"   = "Primäre Direktionen";
 "view.configedit.prog.nav.transits"  = "Transite";
 "view.configedit.prog.nav.secondary" = "Sekundäre Direktionen";
@@ -141,6 +142,7 @@
 "view.configedit.aspect.col.orb"         = "Orb %";
 "view.configedit.aspect.col.color"       = "Farbe";
 "view.configedit.aspect.restoredefaults" = "Standard wiederherstellen";
+"view.configedit.orb.restoredefaults" = "Standard wiederherstellen";
 
 // Hilfe-Texte
 "view.configedit.calc.help.tooltip"  = "Hilfe zur Berechnung";
@@ -148,7 +150,6 @@
 "view.configedit.calc.help.line1"    = "Gib an, was du für die Berechnung verwenden möchtest.";
 "view.configedit.calc.help.line2"    = "Wenn du Parallaxe verwenden möchtest, wähle bei 'Beobachter' Topozentrisch.";
 "view.configedit.calc.help.line3"    = "Lasse den Projektionstyp auf 'Standard: zweidimensional'.";
-"view.configedit.calc.help.line4"    = "Die Schwarzmond-Korrektur ist nur relevant für die Invisible Luminaries Astrology.";
 "view.configedit.calc.help.line5"    = "Wähle 'Mit Sekte', wenn du für Lots zwischen Tag und Nacht unterscheiden möchtest.";
 "view.configedit.calc.help.line6"    = "Gib die Koordinaten deines Standardwohnorts ein. Enigma verwendet diese, um das aktuelle Horoskop zu berechnen, das beim Start angezeigt wird.";
 "view.configedit.calc.help.line7"    = "Mit 'Stationär' und 'Langsam' gibst du an, bei welchem Prozentsatz ein Planet als stationär oder langsam gilt.";
@@ -211,3 +212,29 @@
 "view.configedit.prog.solar.help.groupbox" = "Sonnenwendepunkt";
 "view.configedit.prog.solar.help.line1"    = "Wähle Methode und Ort für die Berechnung des Sonnenwendepunkts.";
 "view.configedit.prog.solar.help.line2"    = "Stelle den Orb für die Berechnung ein.";
+
+// Fixed stars help
+"view.configedit.fixstar.help.tooltip"        = "Hilfe für Fixsterne";
+"view.configedit.fixstar.help.groupbox"       = "Fixsterne";
+"view.configedit.fixstar.help.line1"          = "Gib an, welche Fixsterne du für die Übersicht der Fixsterne und für die Berechnung von Parans verwenden möchtest. Du siehst den Namen der Sterne, ggf. einen oder mehrere Aliasnamen sowie, in Klammern, die astronomische Bezeichnung.";
+"view.configedit.fixstar.help.line2"          = "Du kannst aus Sets wählen, wie sie von Bernadette Brady, Vivian Robson oder Claudius Ptolemaeus vorgeschlagen wurden. Du kannst auch angeben, dass du Sterne ab einer bestimmten Magnitude einbeziehen möchtest, oder dass du die Sterne selbst definieren möchtest.";
+"view.configedit.fixstar.help.line3"          = "Wenn du Magnitude wählst, erscheint eine Option zur Angabe der Mindestmagnitude. Beachte, dass eine Magnitude mit einem niedrigen Wert heller ist als eine Magnitude mit einem hohen Wert.";
+"view.configedit.fixstar.help.line4"          = "Du kannst die Orben für Fixsterne anpassen. Für Parans verwendest du Zeitorben: Minuten und Sekunden.";
+"view.configedit.fixstar.help.line5"          = "Mit 'Auswahl löschen' schaltest du alle Sterne aus und die Auswahl wird 'Selbst definiert'. Danach kannst du die Sterne, die du verwenden möchtest, selbst einschalten.";
+"view.configedit.fixstar.clearselection"       = "Auswahl löschen";
+
+// Fixed stars labels
+"view.configedit.fixstar.includegalcenter"    = "Galaktisches Zentrum einbeziehen";
+"view.configedit.fixstar.orblabel"            = "Orb für Fixsterne";
+"view.configedit.fixstar.setlabel"            = "Set von Fixsternen";
+"view.configedit.fixstar.magnitudelabel"      = "Magnitudengrenze";
+"view.configedit.fixstar.starssection"        = "Fixsterne";
+"view.configedit.fixstar.parantimeorb"        = "Zeitorb für Parans";
+
+// Standard configuration
+"view.configedit.list.standardbadge"       = "Standardkonfiguration";
+"view.configedit.edit.remove"              = "Konfiguration löschen";
+"view.configedit.edit.standardfooter"      = "Die Standardkonfiguration kann nicht gelöscht werden.";
+"view.configedit.edit.restoredefaults"     = "Standardwerte wiederherstellen";
+"view.configedit.edit.alert.restoretitle"  = "Standardwerte wiederherstellen?";
+"view.configedit.edit.alert.restoremessage" = "Alle Einstellungen von '{0}' werden auf die Standardwerte zurückgesetzt. Der Name bleibt erhalten.";

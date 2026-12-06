@@ -3,6 +3,7 @@
 // Created by Jan Kampherbeek 2026.
 
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -51,6 +52,14 @@ public sealed partial class ConfigFixStarsSectionViewModel : ObservableObject, I
 
     public ObservableCollection<FixStarRowViewModel> StarRows { get; } = [];
     public FixStarSelections[] SelectionValues { get; } = Enum.GetValues<FixStarSelections>();
+    public IReadOnlyList<string> SelectionNames { get; }
+
+    /// Index in SelectionValues/SelectionNames of the active selection, for the ComboBox.
+    public int SelectedSelectionIndex
+    {
+        get => Array.IndexOf(SelectionValues, ActiveSelection);
+        set { if (value >= 0 && value < SelectionValues.Length) ActiveSelection = SelectionValues[value]; }
+    }
 
     [ObservableProperty]
     private FixStarSelections _activeSelection;
@@ -64,6 +73,14 @@ public sealed partial class ConfigFixStarsSectionViewModel : ObservableObject, I
     [ObservableProperty]
     private int _magnitudeLimit;
 
+    /// Time orb for parans, minutes part (0-59).
+    [ObservableProperty]
+    private int _paranMinutes;
+
+    /// Time orb for parans, seconds part (0-59).
+    [ObservableProperty]
+    private int _paranSeconds;
+
     public bool IsMagnitudeSelection => ActiveSelection == FixStarSelections.Magnitude;
 
     public bool IsDirty => _rowsDirty;
@@ -72,13 +89,22 @@ public sealed partial class ConfigFixStarsSectionViewModel : ObservableObject, I
     public string LabelBackToOverview  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.backtoverview");
     public string LabelSave            => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.save");
     public string LabelCancel          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
-    public string LabelRestoreDefaults => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.factor.restoredefaults");
-    public string LabelActiveSelection => "Active Selection";
-    public string LabelOrb             => "Orb (°)";
-    public string LabelMagnitudeLimit  => "Magnitude Limit";
-    public string LabelGalacticCenter  => "Include Galactic Center";
-    public string LabelColName         => "Star";
-    public string LabelColUsed         => "Use";
+    public string LabelClearSelection  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.clearselection");
+    public string LabelHelpTooltip     => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.help.tooltip");
+    public string LabelHelpTitle       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.help.groupbox");
+    public string LabelHelpClose       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.help.close");
+    public string LabelHelpLine1       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.help.line1");
+    public string LabelHelpLine2       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.help.line2");
+    public string LabelHelpLine3       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.help.line3");
+    public string LabelHelpLine4       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.help.line4");
+    public string LabelHelpLine5       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.help.line5");
+    public string LabelActiveSelection => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.setlabel");
+    public string LabelParanTimeOrb    => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.parantimeorb");
+    public string LabelOrb             => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.orblabel");
+    public string LabelMagnitudeLimit  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.magnitudelabel");
+    public string LabelGalacticCenter  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.includegalcenter");
+    public string LabelColName         => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.fixstar.starssection");
+    public string LabelColUsed         => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.factor.col.used");
 
     public ConfigFixStarsSectionViewModel(
         IUserConfigurationRepository repo,
@@ -91,12 +117,17 @@ public sealed partial class ConfigFixStarsSectionViewModel : ObservableObject, I
         _configContext = configContext;
         _rosetta       = rosetta;
 
+        SelectionNames = SelectionValues
+            .Select(s => rosetta.GetText(RbFile.Localizable, s.RbKey()))
+            .ToList();
+
         LoadFromConfig(CurrentFixStarConfig());
     }
 
     partial void OnActiveSelectionChanged(FixStarSelections value)
     {
         OnPropertyChanged(nameof(IsMagnitudeSelection));
+        OnPropertyChanged(nameof(SelectedSelectionIndex));
         if (_loading) return;
         ApplySelection(value);
         MarkDirty();
@@ -128,6 +159,18 @@ public sealed partial class ConfigFixStarsSectionViewModel : ObservableObject, I
 
     partial void OnIncludeGalacticCenterChanged(bool value) { if (!_loading) MarkDirty(); }
     partial void OnFixStarOrbChanged(double value)          { if (!_loading) MarkDirty(); }
+
+    partial void OnParanMinutesChanged(int value)
+    {
+        if (value is < 0 or > 59) { ParanMinutes = Math.Clamp(value, 0, 59); return; }
+        if (!_loading) MarkDirty();
+    }
+
+    partial void OnParanSecondsChanged(int value)
+    {
+        if (value is < 0 or > 59) { ParanSeconds = Math.Clamp(value, 0, 59); return; }
+        if (!_loading) MarkDirty();
+    }
     partial void OnMagnitudeLimitChanged(int value)
     {
         if (_loading) return;
@@ -149,7 +192,7 @@ public sealed partial class ConfigFixStarsSectionViewModel : ObservableObject, I
         config.FixStarConfig = new FixStarConfig(
             IncludeGalacticCenter: IncludeGalacticCenter,
             FixStarOrb:            FixStarOrb,
-            ParanTimeOrb:          config.FixStarConfig.ParanTimeOrb,
+            ParanTimeOrb:          ParanMinutes + ParanSeconds / 60.0,
             ActiveSelection:       ActiveSelection,
             MagnitudeLimit:        MagnitudeLimit,
             FixStarSettings:       StarRows.Select(r => r.ToFixStarSetting()).ToList());
@@ -168,11 +211,12 @@ public sealed partial class ConfigFixStarsSectionViewModel : ObservableObject, I
         OnPropertyChanged(nameof(IsDirty));
     }
 
-    internal void RestoreDefaults()
+    /// Deselects all stars and switches to a self-defined set; stored only after saving.
+    internal void ClearSelection()
     {
-        LoadFromConfig(FixStarConfig.Default);
-        _rowsDirty = true;
-        OnPropertyChanged(nameof(IsDirty));
+        ActiveSelection = FixStarSelections.SelfDefined;
+        foreach (var row in StarRows)
+            row.IsUsed = false;
     }
 
     internal void GoBack()
@@ -193,6 +237,9 @@ public sealed partial class ConfigFixStarsSectionViewModel : ObservableObject, I
         {
             IncludeGalacticCenter = cfg.IncludeGalacticCenter;
             FixStarOrb            = cfg.FixStarOrb;
+            var paranTotalSeconds = (int)Math.Round(cfg.ParanTimeOrb * 60.0);
+            ParanMinutes          = Math.Clamp(paranTotalSeconds / 60, 0, 59);
+            ParanSeconds          = paranTotalSeconds % 60;
             MagnitudeLimit        = cfg.MagnitudeLimit;
             ActiveSelection       = cfg.ActiveSelection;
 
