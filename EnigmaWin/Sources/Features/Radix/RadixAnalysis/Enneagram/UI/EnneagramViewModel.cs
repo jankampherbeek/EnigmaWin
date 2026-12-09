@@ -22,6 +22,8 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
     private readonly IConfigContext _configContext;
     private readonly IChartSession _chartSession;
     private FullChart? _currentChart;
+    private FullChart? _enneagramChartSource;
+    private FullChart? _enneagramChart;
 
     // Per-factor toggle backing fields
     private bool _sunSelected = true;
@@ -141,10 +143,11 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
 
         try
         {
+            var chart = GetEnneagramChart(_currentChart);
             var strengths = EnneagramCalculator.CalcStrengths(
-                _currentChart, selected, _includeHouses, _countPlutoTwice, _useUpdated);
+                chart, selected, _includeHouses, _countPlutoTwice, _useUpdated);
             var details = EnneagramCalculator.CalcDetails(
-                _currentChart, selected, _includeHouses, _countPlutoTwice, _useUpdated);
+                chart, selected, _includeHouses, _countPlutoTwice, _useUpdated);
 
             var typeRowIndex = 0;
             foreach (var (type, strength) in strengths)
@@ -167,6 +170,23 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
             Serilog.Log.Warning(ex, "Enneagram calculation failed.");
             HasData = false;
         }
+    }
+
+    /// <summary>
+    /// Chart with all enneagram factors, independent of the factors selected in the configuration.
+    /// Cached per source chart, so the extra calculation runs only once per chart.
+    /// </summary>
+    private FullChart GetEnneagramChart(FullChart source)
+    {
+        if (ReferenceEquals(source, _enneagramChartSource) && _enneagramChart is not null) return _enneagramChart;
+        var named = _chartSession.Selected;
+        var chart = named is not null && ReferenceEquals(named.Chart, source)
+            ? EnneagramCalculator.ChartWithEnneagramFactors(source, named.Latitude, named.Longitude, named.Height,
+                _configContext.ActiveConfig.CalculationConfig)
+            : source;
+        _enneagramChartSource = source;
+        _enneagramChart       = chart;
+        return chart;
     }
 
     private void BuildDrawing(List<(int Type, double Strength)> strengths)

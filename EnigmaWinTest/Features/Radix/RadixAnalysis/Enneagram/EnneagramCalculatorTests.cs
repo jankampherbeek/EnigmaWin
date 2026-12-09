@@ -10,14 +10,14 @@ using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Enneagram;
 namespace EnigmaWintest.Features.Radix.RadixAnalysis.Enneagram;
 
 /// <summary>
-/// Standard cusps: 13-element array (index 0 unused), evenly spaced 30° apart starting at 15°.
+/// Standard cusps: 12 cusps, zero-based like HousePositions.Cusps (index 0 = cusp 1), evenly spaced 30° apart starting at 15°.
 /// House 1 = 15..45°, house 2 = 45..75°, ..., house 12 = 345..15°.
 /// </summary>
 [TestFixture]
 public class EnneagramCalculatorTests
 {
     private static readonly double[] StandardCusps =
-        [0.0, 15.0, 45.0, 75.0, 105.0, 135.0, 165.0, 195.0, 225.0, 255.0, 285.0, 315.0, 345.0];
+        [15.0, 45.0, 75.0, 105.0, 135.0, 165.0, 195.0, 225.0, 255.0, 285.0, 315.0, 345.0];
 
     private static FullChart MakeChart(
         Dictionary<Factors, double>? longitudes = null,

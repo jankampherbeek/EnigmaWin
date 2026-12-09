@@ -6,11 +6,41 @@ using System.Collections.Generic;
 using System.Linq;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
+using EnigmaWin.Sources.Features.Config;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Enneagram;
 
 public static class EnneagramCalculator
 {
+    /// <summary>Fixed order of the factors used by the enneagram (same order as EnigmaApl).</summary>
+    public static readonly IReadOnlyList<Factors> FactorOrder =
+    [
+        Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus, Factors.Mars, Factors.Jupiter,
+        Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto, Factors.Chiron,
+        Factors.NorthNode, Factors.ApogeeMean
+    ];
+
+    /// <summary>
+    /// Returns a chart that contains all factors the enneagram uses, independent of the factors that are
+    /// selected in the configuration. When the chart already contains them, it is returned unchanged;
+    /// otherwise the chart is recalculated with the same moment, location and calculation settings.
+    /// </summary>
+    public static FullChart ChartWithEnneagramFactors(FullChart chart, double latitude, double longitude,
+        double height, CalculationConfig calculationConfig)
+    {
+        if (FactorOrder.All(chart.Coordinates.ContainsKey)) return chart;
+        var request = new CalcRequest(
+            julianDay:    chart.JulianDay,
+            factorsToUse: FactorOrder.ToList(),
+            houseSystem:  calculationConfig.HouseSystem.SeId(),
+            seFlags:      258,
+            latitude:     latitude,
+            longitude:    longitude,
+            height:       height,
+            configData:   calculationConfig);
+        return AstronCalcOrchestrator.PerformCalculation(request);
+    }
+
     // Returns a list of (typeNumber 1-9, strength) pairs sorted descending by strength
     public static List<(int Type, double Strength)> CalcStrengths(
         FullChart chart,
@@ -50,9 +80,9 @@ public static class EnneagramCalculator
                     AddFactors(housesData, PointId(factor), house, factorLists);
             }
 
-            // Ascendant and MC in signs and houses
-            var ascLon = chart.HousePositions.Ascendant.Longitude;
-            var mcLon  = chart.HousePositions.Midheaven.Longitude;
+            // Ascendant and MC in signs and houses (cusp 1 and cusp 10, as in EnigmaApl)
+            var ascLon = cusps[1];
+            var mcLon  = cusps[10];
 
             AddFactors(signsData,  1001, LongitudeToSign(ascLon),         factorLists);
             AddFactors(signsData,  1002, LongitudeToSign(mcLon),          factorLists);
@@ -102,9 +132,9 @@ public static class EnneagramCalculator
         {
             var cusps = GetCusps(chart);
 
-            // Ascendant and MC in signs
-            var ascLon = chart.HousePositions.Ascendant.Longitude;
-            var mcLon  = chart.HousePositions.Midheaven.Longitude;
+            // Ascendant and MC in signs (cusp 1 and cusp 10, as in EnigmaApl)
+            var ascLon = cusps[1];
+            var mcLon  = cusps[10];
             var ascSignFactors = FindFactors(signsData, 1001, LongitudeToSign(ascLon));
             if (ascSignFactors != null) result.Add(new EnneagramDetailsLine(Factors.Ascendant, LongitudeToSign(ascLon), true, ascSignFactors));
             var mcSignFactors = FindFactors(signsData, 1002, LongitudeToSign(mcLon));
@@ -150,10 +180,11 @@ public static class EnneagramCalculator
 
     private static double[] GetCusps(FullChart chart)
     {
-        // Returns array where index 1=house1cusp ... index 12=house12cusp; index 0 unused
+        // Returns array where index 1=house1cusp ... index 12=house12cusp; index 0 unused.
+        // HousePositions.Cusps is zero-based: Cusps[0] is the cusp of house 1.
         var cusps = new double[13];
-        for (var i = 1; i <= 12 && i < chart.HousePositions.Cusps.Length; i++)
-            cusps[i] = chart.HousePositions.Cusps[i].Longitude;
+        for (var i = 0; i < 12 && i < chart.HousePositions.Cusps.Length; i++)
+            cusps[i + 1] = chart.HousePositions.Cusps[i].Longitude;
         return cusps;
     }
 
