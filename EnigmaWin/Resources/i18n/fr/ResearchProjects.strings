@@ -57,13 +57,21 @@
 "view.researchprojectworkscreen.label.description"  = "Description";
 "view.researchprojectworkscreen.label.inquiry"      = "Type d'investigation";
 "view.researchprojectworkscreen.label.factors"      = "Facteurs";
+"view.researchprojectworkscreen.label.aspects"      = "Aspects";
 "view.researchprojectworkscreen.label.housesystem"  = "Système de maisons";
 "view.researchprojectworkscreen.label.orb"          = "Orbe";
+"view.researchprojectworkscreen.label.baseorb"      = "Orbe de base";
+"view.researchprojectworkscreen.baseorb.fromconfig" = "selon la configuration";
 "view.researchprojectworkscreen.label.dials"        = "Cadrans";
 "view.researchprojectworkscreen.label.harmonicnr"   = "Nombre harmonique";
 "view.researchprojectworkscreen.label.cgmult"       = "Multiplicateur du groupe de contrôle";
 "view.researchprojectworkscreen.label.path"         = "Dossier du projet";
 "view.researchprojectworkscreen.label.created"      = "Créé le";
+"view.researchprojectworkscreen.label.observerposition"  = "Position de l'observateur";
+"view.researchprojectworkscreen.label.ayanamsha"  = "Ayanamsha";
+"view.researchprojectworkscreen.label.projectiontype"  = "Type de projection";
+"view.researchprojectworkscreen.label.lunarnode"  = "Type de nœud lunaire";
+"view.researchprojectworkscreen.label.lotstype"  = "Type de lots";
 "view.researchprojectworkscreen.label.filetype"     = "Type de fichier";
 "view.researchprojectworkscreen.label.datafile"     = "Fichier de données";
 "view.researchprojectworkscreen.button.selectfile"  = "Choisir un fichier...";
@@ -106,6 +114,7 @@
 "view.researchresultscreen.export.failed"     = "Échec de l'export : {0}";
 "view.researchresultscreen.help.tooltip"      = "Les résultats affichent le nombre de données et le groupe de contrôle normalisé. Utilisez le bouton bascule pour alterner entre totaux et moyennes pour le groupe de contrôle.";
 
+"view.researchresultscreen.csv.inquiry"   = "Type d'investigation";
 "view.researchresultscreen.csv.data"      = "Données";
 "view.researchresultscreen.csv.control"   = "Groupe de contrôle";
 "view.researchresultscreen.csv.total"     = "Total";
@@ -138,6 +147,7 @@
 "view.researchprojectconfigscreen.section.harmonics"        = "Harmoniques";
 "view.researchprojectconfigscreen.orb.fromconfig"           = "Valeur par défaut de la configuration";
 "view.researchprojectconfigscreen.orb.override"             = "Remplacer l'orbe pour ce projet";
+"view.researchprojectconfigscreen.orb.overridebase"    = "Remplacer par un orbe de base fixe";
 "view.researchprojectconfigscreen.dial.360"                 = "360°";
 "view.researchprojectconfigscreen.dial.90"                  = "90°";
 "view.researchprojectconfigscreen.dial.45"                  = "45°";

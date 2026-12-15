@@ -409,7 +409,7 @@
 "enum.inquiry.harmonics"        = "Harmonics";
 "enum.inquiry.parallels"        = "Parallellen";
 "enum.inquiry.declmidpoints"    = "Declinatie middelpunten";
-"enum.inquiry.oob"              = "Buiten grenzen";
+"enum.inquiry.oob"              = "Buiten grenzen (OOB)";
 
 // Main menu
 "menu.radix"                      = "Radix";

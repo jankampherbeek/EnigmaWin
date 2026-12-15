@@ -80,7 +80,7 @@
                         <Run Text=": "/>
                         <Run Text="{Binding OrbFromConfigAspect, Mode=OneWay}"/>
                     </TextBlock>
-                    <CheckBox Content="{Binding LabelOrbOverride}"
+                    <CheckBox Content="{Binding LabelBaseOrbOverride}"
                               IsChecked="{Binding OverrideAspectOrb}" Margin="0,0,0,4"/>
                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                         <StackPanel.Style>
@@ -145,7 +145,7 @@
                         <Run Text=": "/>
                         <Run Text="{Binding OrbFromConfigUnaspect, Mode=OneWay}"/>
                     </TextBlock>
-                    <CheckBox Content="{Binding LabelOrbOverride}"
+                    <CheckBox Content="{Binding LabelBaseOrbOverride}"
                               IsChecked="{Binding OverrideUnaspectOrb}" Margin="0,0,0,4"/>
                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                         <StackPanel.Style>
@@ -408,6 +408,7 @@
                             <DataTemplate>
                                 <CheckBox Content="{Binding DisplayName}"
                                           IsChecked="{Binding IsSelected}"
+                                          IsEnabled="{Binding IsEnabled}"
                                           Click="OnFactorToggled"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>

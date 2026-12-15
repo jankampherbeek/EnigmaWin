@@ -81,8 +81,8 @@ public sealed partial class ResearchResultViewModel : ObservableObject
 
     partial void OnProportionalChanged(bool value)
     {
-        ControlListTotal = BuildControlListTotal();
-        OnPropertyChanged(nameof(ControlListTotal));
+        ControlListTotalRow = BuildListTotalRow(isData: false);
+        OnPropertyChanged(nameof(ControlListTotalRow));
     }
 
     public bool ShowToggleButton => _cgMultiplier > 1;
@@ -125,9 +125,9 @@ public sealed partial class ResearchResultViewModel : ObservableObject
     public string OobInfoLine  { get; }
     public bool   HasOobInfo   => !string.IsNullOrEmpty(OobInfoLine);
 
-    // Totals row for list inquiries that have a meaningful grand total (Unaspect, Oob)
-    public string DataListTotal    { get; private set; } = "";
-    public string ControlListTotal { get; private set; } = "";
+    // Totals row for list inquiries; the totals are placed in the count column(s).
+    public SimpleRow DataListTotalRow    { get; private set; } = new("");
+    public SimpleRow ControlListTotalRow { get; private set; } = new("");
 
     // ── Export state ─────────────────────────────────────────────────────────
 
@@ -180,8 +180,8 @@ public sealed partial class ResearchResultViewModel : ObservableObject
         ListHeaders         = BuildListHeaders();
         HarmonicInfoLine    = BuildHarmonicInfoLine();
         OobInfoLine         = BuildOobInfoLine();
-        DataListTotal       = BuildDataListTotal();
-        ControlListTotal    = BuildControlListTotal();
+        DataListTotalRow    = BuildListTotalRow(isData: true);
+        ControlListTotalRow = BuildListTotalRow(isData: false);
     }
 
     // ── Actions ──────────────────────────────────────────────────────────────
@@ -437,19 +437,29 @@ public sealed partial class ResearchResultViewModel : ObservableObject
 
     // ── List totals ───────────────────────────────────────────────────────────
 
-    private string BuildDataListTotal() => _result switch
+    private SimpleRow BuildListTotalRow(bool isData)
     {
-        AnalysisResult.Unaspect r => r.Result.Counts.Sum(c => c.DataCount).ToString(),
-        AnalysisResult.Oob      r => r.Result.Counts.Sum(c => c.DataCount).ToString(),
-        _ => ""
-    };
-
-    private string BuildControlListTotal() => _result switch
-    {
-        AnalysisResult.Unaspect r => CtrlText(r.Result.Counts.Sum(c => c.ControlCount)),
-        AnalysisResult.Oob      r => CtrlText(r.Result.Counts.Sum(c => c.ControlCount)),
-        _ => ""
-    };
+        string Sum(IEnumerable<int> counts) => CtrlOrDirect(counts.Sum(), isData);
+        return _result switch
+        {
+            AnalysisResult.Unaspect r =>
+                new SimpleRow(LabelTotal, Sum(r.Result.Counts.Select(c => isData ? c.DataCount : c.ControlCount))),
+            AnalysisResult.Midpoints r =>
+                new SimpleRow(LabelTotal, Col5: Sum(r.Result.Counts.Select(c => isData ? c.DataCount : c.ControlCount))),
+            AnalysisResult.Harmonics r =>
+                new SimpleRow(LabelTotal, Col3: Sum(r.Result.Counts.Select(c => isData ? c.DataCount : c.ControlCount))),
+            AnalysisResult.Parallels r =>
+                new SimpleRow(LabelTotal,
+                    Col3: Sum(r.Result.Counts.Where(c => !c.IsContraParallel).Select(c => isData ? c.DataCount : c.ControlCount)),
+                    Col4: Sum(r.Result.Counts.Where(c => c.IsContraParallel).Select(c => isData ? c.DataCount : c.ControlCount)),
+                    Col5: Sum(r.Result.Counts.Select(c => isData ? c.DataCount : c.ControlCount))),
+            AnalysisResult.DeclMidpoints r =>
+                new SimpleRow(LabelTotal, Col4: Sum(r.Result.Counts.Select(c => isData ? c.DataCount : c.ControlCount))),
+            AnalysisResult.Oob r =>
+                new SimpleRow(LabelTotal, Sum(r.Result.Counts.Select(c => isData ? c.DataCount : c.ControlCount))),
+            _ => new SimpleRow("")
+        };
+    }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
 

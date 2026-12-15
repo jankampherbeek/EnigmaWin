@@ -103,18 +103,20 @@ public sealed class AnalysisOrchestrator
 
                 case InquiriesEnum.Aspects:
                 {
-                    var (angles, orb) = AspectParameters(config);
-                    var worker = new AspectsWorker(binaryFile, config, angles, orb);
+                    var (angles, baseOrb) = AspectParameters(config);
+                    var worker = new AspectsWorker(binaryFile, config, angles,
+                        AspectOrbFractions(config, angles), FactorOrbFractions(config), baseOrb);
                     return new AnalysisResult.Aspects { Result = worker.Run() };
                 }
 
                 case InquiriesEnum.Unaspect:
                 {
                     var (angles, _) = AspectParameters(config);
-                    var unaspectOrb = config.UnaspectOrbOverride
-                                   ?? config.OrbConfig?.AspectBaseOrb
-                                   ?? 8.0;
-                    var worker = new UnaspectWorker(binaryFile, config, angles, unaspectOrb);
+                    var baseOrb = config.UnaspectOrbOverride
+                               ?? config.OrbConfig?.AspectBaseOrb
+                               ?? 8.0;
+                    var worker = new UnaspectWorker(binaryFile, config, angles,
+                        AspectOrbFractions(config, angles), FactorOrbFractions(config), baseOrb);
                     return new AnalysisResult.Unaspect { Result = worker.Run() };
                 }
 
@@ -173,6 +175,30 @@ public sealed class AnalysisOrchestrator
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
+
+    /// <summary>Orb fraction (orb percentage / 100) per aspect angle, in the same order as angles.
+    /// The angle identifies the aspect. Missing percentages (older projects) count as 100%.</summary>
+    private static List<double> AspectOrbFractions(ResearchConfig config, IReadOnlyList<double> angles)
+    {
+        var percentages = new Dictionary<int, int>();
+        foreach (var p in config.AspectOrbPercentages ?? []) percentages.TryAdd(p.Id, p.Percentage);
+        return angles.Select(angle =>
+        {
+            var aspect = Enum.GetValues<Aspects>().Where(a => Math.Abs(a.Angle() - angle) < 1e-9)
+                                                  .Select(a => (Aspects?)a).FirstOrDefault();
+            return aspect is { } a && percentages.TryGetValue((int)a, out var pct) ? pct / 100.0 : 1.0;
+        }).ToList();
+    }
+
+    /// <summary>Orb fraction (orb percentage / 100) per factor. Factors without a stored
+    /// percentage (older projects) are not included and count as 100%.</summary>
+    private static Dictionary<Factors, double> FactorOrbFractions(ResearchConfig config)
+    {
+        var fractions = new Dictionary<Factors, double>();
+        foreach (var p in config.FactorOrbPercentages ?? [])
+            if (Enum.IsDefined(typeof(Factors), p.Id)) fractions.TryAdd((Factors)p.Id, p.Percentage / 100.0);
+        return fractions;
+    }
 
     private static (List<double> angles, double orb) AspectParameters(ResearchConfig config)
     {

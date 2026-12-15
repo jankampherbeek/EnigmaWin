@@ -40,6 +40,7 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
     public string LabelSectionHarmon  => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectconfigscreen.section.harmonics");
     public string LabelOrbFromConfig  => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectconfigscreen.orb.fromconfig");
     public string LabelOrbOverride    => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectconfigscreen.orb.override");
+    public string LabelBaseOrbOverride => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectconfigscreen.orb.overridebase");
     public string LabelDial360        => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectconfigscreen.dial.360");
     public string LabelDial90         => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectconfigscreen.dial.90");
     public string LabelDial45         => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectconfigscreen.dial.45");
@@ -214,7 +215,7 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
         _draft             = draft;
 
         FactorItems = FactorsExtensions.SelectableFactors
-            .Select(f => new FactorItem(f, FactorDisplayName(f, rosetta)))
+            .Select(f => new FactorItem(f, FactorDisplayName(f, rosetta), IsSelectableFactor(f)))
             .ToList();
 
         HouseSystemItems = Enum.GetValues<HouseSystems>()
@@ -302,6 +303,23 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
             enabledDialSizes = sizes;
         }
 
+        // Orb percentages of factors and aspects, used for the aspect orb (as in the radix analysis).
+        List<OrbPercentage>? factorOrbPercentages = null;
+        List<OrbPercentage>? aspectOrbPercentages = null;
+        // Aspects: only the selected aspects. Unaspected: all aspects, as that inquiry checks every aspect.
+        if (Inquiry is InquiriesEnum.Aspects or InquiriesEnum.Unaspect)
+        {
+            factorOrbPercentages = activeConfig.FactorConfig.Settings
+                .Where(s => selectedFactorIds.Contains((int)s.Factor))
+                .Select(s => new OrbPercentage { Id = (int)s.Factor, Percentage = s.OrbPercentage })
+                .ToList();
+            var selectedAspectIds = enabledAspectIds ?? [];
+            aspectOrbPercentages = activeConfig.AspectConfig.Settings
+                .Where(s => Inquiry == InquiriesEnum.Unaspect || selectedAspectIds.Contains((int)s.Aspect))
+                .Select(s => new OrbPercentage { Id = (int)s.Aspect, Percentage = s.OrbPercentage })
+                .ToList();
+        }
+
         var researchConfig = new ResearchConfig
         {
             EnabledFactorIds        = selectedFactorIds,
@@ -316,7 +334,9 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
             HarmonicOrbOverride     = harmonicOrbOverride,
             ParallelOrbOverride     = parallelOrbOverride,
             EnabledDialSizes        = enabledDialSizes,
-            HarmonicNumber          = resolvedHarmonicNumber
+            HarmonicNumber          = resolvedHarmonicNumber,
+            FactorOrbPercentages    = factorOrbPercentages,
+            AspectOrbPercentages    = aspectOrbPercentages
         };
 
         var projectFolder = Path.Combine(_draft.Path, _draft.Name);
@@ -360,7 +380,7 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
         foreach (var item in FactorItems)
         {
             var setting = factors.Settings.FirstOrDefault(s => s.Factor == item.Value);
-            item.IsSelected = setting.IsUsed;
+            item.IsSelected = setting.IsUsed && item.IsEnabled;
         }
 
         SelectedHouseSystemItem = HouseSystemItems.FirstOrDefault(h => h.Value == calcConf.HouseSystem)
@@ -457,6 +477,10 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
         return $"{d}° {m}'";
     }
 
+    /// <summary>OOB requires a factor that can have latitude; all other inquiries accept every factor.</summary>
+    private bool IsSelectableFactor(Factors factor) =>
+        Inquiry != InquiriesEnum.Oob || factor.CanHaveLatitude();
+
     private static string FactorDisplayName(Factors factor, IRosetta rosetta) =>
         rosetta.GetText(RbFile.Localizable, factor.LocalizedName());
 
@@ -468,10 +492,11 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
 }
 
 /// <summary>Checkbox item representing a celestial factor.</summary>
-public sealed class FactorItem(Factors value, string displayName) : ObservableObject
+public sealed class FactorItem(Factors value, string displayName, bool isEnabled = true) : ObservableObject
 {
     public Factors Value       { get; } = value;
     public string  DisplayName { get; } = displayName;
+    public bool    IsEnabled   { get; } = isEnabled;
 
     private bool _isSelected;
     public bool IsSelected

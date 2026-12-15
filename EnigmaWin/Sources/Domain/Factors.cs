@@ -3,6 +3,7 @@
 // Created by Jan Kampherbeek 2026.
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace EnigmaWin.Sources.Domain;
@@ -302,6 +303,18 @@ public static class FactorsExtensions
     /// etc.).</summary>
     public static readonly Factors[] SelectableFactors =
         Enum.GetValues<Factors>().Where(f => f != Factors.LogTimeScale && f != Factors.AgePoint).ToArray();
+
+    /// <summary>Factors that by definition have no astronomical (ecliptic) latitude: they lie on
+    /// the ecliptic. For these factors an out-of-bounds analysis is meaningless.</summary>
+    public static readonly IReadOnlySet<Factors> FactorsWithoutLatitude = new HashSet<Factors>
+    {
+        Factors.Sun, Factors.Mc, Factors.Ascendant, Factors.NorthNode, Factors.SouthNode,
+        Factors.PersephoneRam, Factors.HermesRam, Factors.PersephoneCarteret, Factors.VulcanusCarteret,
+        Factors.BlackSun, Factors.Diamond, Factors.ApogeeDuval, Factors.PriapusDuval
+    };
+
+    /// <summary>True when this factor can have an astronomical (ecliptic) latitude.</summary>
+    public static bool CanHaveLatitude(this Factors factor) => !FactorsWithoutLatitude.Contains(factor);
 
     /// <summary>Get a Factors enum value from an index.</summary>
     /// <param name="index">The index (0-based).</param>

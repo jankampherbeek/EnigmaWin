@@ -33,8 +33,10 @@ public sealed class MidpointsWorkerException(MidpointsWorkerError error)
 // ── Worker ────────────────────────────────────────────────────────────────────
 
 /// <summary>Reads results.bin and counts occupied midpoints on one or more dial sizes.
-/// For dial d: reduce all longitudes mod d, compute midpoint of A and B as (lonA + lonB) / 2 mod d,
-/// then check if factorC's reduced longitude is within orb of that midpoint.</summary>
+/// For dial d: compute the midpoint of A and B in 360° as (lonA + lonB) / 2, reduce it mod d, and
+/// check if factorC's longitude (also reduced mod d) is within orb of that midpoint. Both the midpoint
+/// and the opposite point count: in the 360° dial the opposite point is checked separately, in the
+/// 90° and 45° dials it coincides with the midpoint.</summary>
 public sealed class MidpointsWorker
 {
     private readonly ResultsBinaryFile         _binaryFile;
@@ -91,20 +93,24 @@ public sealed class MidpointsWorker
                 for (var a = 0; a < n; a++)
                 {
                     if (longitudes[a] is not { } lonA) continue;
-                    var ra = lonA % d;
                     for (var b = a + 1; b < n; b++)
                     {
                         if (longitudes[b] is not { } lonB) continue;
-                        var rb   = lonB % d;
-                        var mid1 = ((ra + rb) / 2) % d;
-                        var mid2 = (mid1 + d / 2) % d;
+                        // The midpoint is calculated in 360° and only then reduced to the dial.
+                        // In the 360° dial the opposite point (midpoint + 180°) is also checked.
+                        // In the 90° and 45° dials the opposite point coincides with the midpoint
+                        // after reduction, so it is included automatically. Reducing the longitudes
+                        // before averaging would add a spurious point at half the dial size.
+                        var mid1 = ((lonA + lonB) / 2) % d;
+                        double? mid2 = dial == 360 ? (mid1 + 180) % 360 : null;
                         for (var c = 0; c < n; c++)
                         {
                             if (longitudes[c] is not { } lonC) continue;
-                            var rc    = lonC % d;
-                            var diff1 = Math.Min(Math.Abs(rc - mid1), d - Math.Abs(rc - mid1));
-                            var diff2 = Math.Min(Math.Abs(rc - mid2), d - Math.Abs(rc - mid2));
-                            if (Math.Min(diff1, diff2) <= orb)
+                            var rc        = lonC % d;
+                            var deviation = Math.Min(Math.Abs(rc - mid1), d - Math.Abs(rc - mid1));
+                            if (mid2 is { } m2)
+                                deviation = Math.Min(deviation, Math.Min(Math.Abs(rc - m2), d - Math.Abs(rc - m2)));
+                            if (deviation <= orb)
                             {
                                 var key = new FourKey(a, b, c, di);
                                 if (isData)

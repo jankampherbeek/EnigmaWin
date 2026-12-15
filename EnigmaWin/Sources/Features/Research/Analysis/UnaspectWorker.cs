@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Research.Pipeline;
 
@@ -28,21 +29,32 @@ public sealed class UnaspectWorkerException(UnaspectWorkerError error)
 
 /// <summary>Reads results.bin and counts how many times each enabled factor is unaspected —
 /// i.e. forms no aspect (within orb) with any other enabled factor — separately for
-/// real-data and control-group records.</summary>
+/// real-data and control-group records.
+/// The maximum orb per combination is the same as for the aspects inquiry:
+/// baseOrb × aspect orb fraction × max(orb fraction factor 1, orb fraction factor 2).
+/// Pairs with an implicit aspect (e.g. North and South Node) are ignored.</summary>
 public sealed class UnaspectWorker
 {
     private readonly ResultsBinaryFile    _binaryFile;
     private readonly ResearchConfig       _config;
     private readonly IReadOnlyList<double> _aspectAngles;
-    private readonly double _orb;
+    private readonly IReadOnlyList<double> _aspectOrbFractions;
+    private readonly IReadOnlyDictionary<Factors, double> _factorOrbFractions;
+    private readonly double _baseOrb;
 
+    /// <param name="aspectOrbFractions">Orb fraction (orb percentage / 100) per aspect, in the same order as aspectAngles.</param>
+    /// <param name="factorOrbFractions">Orb fraction per factor. Missing factors use 1.0.</param>
+    /// <param name="baseOrb">Base orb in degrees.</param>
     public UnaspectWorker(ResultsBinaryFile binaryFile, ResearchConfig config,
-                          IReadOnlyList<double> aspectAngles, double orb)
+                          IReadOnlyList<double> aspectAngles, IReadOnlyList<double> aspectOrbFractions,
+                          IReadOnlyDictionary<Factors, double> factorOrbFractions, double baseOrb)
     {
-        _binaryFile   = binaryFile;
-        _config       = config;
-        _aspectAngles = aspectAngles;
-        _orb          = orb;
+        _binaryFile         = binaryFile;
+        _config             = config;
+        _aspectAngles       = aspectAngles;
+        _aspectOrbFractions = aspectOrbFractions;
+        _factorOrbFractions = factorOrbFractions;
+        _baseOrb            = baseOrb;
     }
 
     public UnaspectResult Run()
@@ -57,6 +69,13 @@ public sealed class UnaspectWorker
         var dataCounts    = new int[n];
         var controlCounts = new int[n];
         var skipped = 0;
+        var implicitPair = new bool[n, n];
+        for (var i = 0; i < n; i++)
+            for (var j = 0; j < n; j++)
+                implicitPair[i, j] = ImplicitAspects.IsImplicit(layouts[i].Factor, layouts[j].Factor);
+        var factorFractions = layouts.Select(l => _factorOrbFractions.TryGetValue(l.Factor, out var f) ? f : 1.0).ToArray();
+        var aspectFractions = Enumerable.Range(0, _aspectAngles.Count)
+            .Select(k => k < _aspectOrbFractions.Count ? _aspectOrbFractions[k] : 1.0).ToArray();
 
         for (var position = 0; position < recordCount; position++)
         {
@@ -83,11 +102,13 @@ public sealed class UnaspectWorker
                 var isUnaspected = true;
                 for (var j = 0; j < n && isUnaspected; j++)
                 {
-                    if (j == i || longitudes[j] is not { } lonJ) continue;
+                    if (j == i || implicitPair[i, j] || longitudes[j] is not { } lonJ) continue;
                     var arc = ShortestArc(lonI, lonJ);
-                    foreach (var angle in _aspectAngles)
+                    var factorFraction = Math.Max(factorFractions[i], factorFractions[j]);
+                    for (var k = 0; k < _aspectAngles.Count; k++)
                     {
-                        if (Math.Abs(arc - angle) <= _orb) { isUnaspected = false; break; }
+                        if (Math.Abs(arc - _aspectAngles[k]) <= _baseOrb * factorFraction * aspectFractions[k])
+                        { isUnaspected = false; break; }
                     }
                 }
 

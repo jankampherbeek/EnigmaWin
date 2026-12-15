@@ -407,7 +407,7 @@
 "enum.inquiry.harmonics"        = "Harmonics";
 "enum.inquiry.parallels"        = "Parallelen";
 "enum.inquiry.declmidpoints"    = "Deklinations-Midpunkte";
-"enum.inquiry.oob"              = "Außerhalb der Grenzen";
+"enum.inquiry.oob"              = "Außerhalb der Grenzen (OOB)";
 
 // Main menu
 "menu.radix"                      = "Radix";

@@ -37,6 +37,7 @@
 "view.researchprojectconfigscreen.section.harmonics"        = "Harmonics";
 "view.researchprojectconfigscreen.orb.fromconfig"           = "Default from configuration";
 "view.researchprojectconfigscreen.orb.override"             = "Override orb for this project";
+"view.researchprojectconfigscreen.orb.overridebase"    = "Override with fixed base orb";
 "view.researchprojectconfigscreen.dial.360"                 = "360°";
 "view.researchprojectconfigscreen.dial.90"                  = "90°";
 "view.researchprojectconfigscreen.dial.45"                  = "45°";
@@ -79,13 +80,21 @@
 "view.researchprojectworkscreen.label.description"  = "Description";
 "view.researchprojectworkscreen.label.inquiry"      = "Inquiry type";
 "view.researchprojectworkscreen.label.factors"      = "Factors";
+"view.researchprojectworkscreen.label.aspects"      = "Aspects";
 "view.researchprojectworkscreen.label.housesystem"  = "House system";
 "view.researchprojectworkscreen.label.orb"          = "Orb";
+"view.researchprojectworkscreen.label.baseorb"      = "Base orb";
+"view.researchprojectworkscreen.baseorb.fromconfig" = "according to configuration";
 "view.researchprojectworkscreen.label.dials"        = "Dials";
 "view.researchprojectworkscreen.label.harmonicnr"   = "Harmonic number";
 "view.researchprojectworkscreen.label.cgmult"       = "Control group multiplier";
 "view.researchprojectworkscreen.label.path"         = "Project folder";
 "view.researchprojectworkscreen.label.created"      = "Created";
+"view.researchprojectworkscreen.label.observerposition"  = "Observer position";
+"view.researchprojectworkscreen.label.ayanamsha"  = "Ayanamsha";
+"view.researchprojectworkscreen.label.projectiontype"  = "Projection type";
+"view.researchprojectworkscreen.label.lunarnode"  = "Lunar node";
+"view.researchprojectworkscreen.label.lotstype"  = "Lots type";
 "view.researchprojectworkscreen.label.filetype"     = "File type";
 "view.researchprojectworkscreen.label.datafile"     = "Data file";
 "view.researchprojectworkscreen.button.selectfile"  = "Select file...";
@@ -128,6 +137,7 @@
 "view.researchresultscreen.export.failed"     = "Export failed: {0}";
 "view.researchresultscreen.help.tooltip"      = "Results show data count and normalised control-group count. Use the toggle button to switch between totals and mean values for the control group.";
 
+"view.researchresultscreen.csv.inquiry"   = "Inquiry type";
 "view.researchresultscreen.csv.data"      = "Data";
 "view.researchresultscreen.csv.control"   = "Control group";
 "view.researchresultscreen.csv.total"     = "Total";

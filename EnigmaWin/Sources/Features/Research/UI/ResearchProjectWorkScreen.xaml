@@ -65,6 +65,26 @@
                         <TextBlock Grid.Column="1" Text="{Binding FactorsDisplay}" TextWrapping="Wrap"/>
                     </Grid>
 
+                    <!-- Aspects (Aspects only) -->
+                    <Grid Margin="0,3">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowAspects}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding LabelAspects}" Opacity="0.7"/>
+                        <TextBlock Grid.Column="1" Text="{Binding AspectsDisplay}" TextWrapping="Wrap"/>
+                    </Grid>
+
                     <!-- House system (FactorsInHouses only) -->
                     <Grid Margin="0,3">
                         <Grid.Style>
@@ -143,6 +163,106 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="{Binding LabelOrb}" Opacity="0.7"/>
                         <TextBlock Grid.Column="1" Text="{Binding OrbDisplay}"/>
+                    </Grid>
+
+                    <!-- Observer position -->
+                    <Grid Margin="0,3">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowCalculationConfig}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding LabelObserverPosition}" Opacity="0.7"/>
+                        <TextBlock Grid.Column="1" Text="{Binding ObserverPositionDisplay}"/>
+                    </Grid>
+
+                    <!-- Ayanamsha -->
+                    <Grid Margin="0,3">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowCalculationConfig}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding LabelAyanamsha}" Opacity="0.7"/>
+                        <TextBlock Grid.Column="1" Text="{Binding AyanamshaDisplay}"/>
+                    </Grid>
+
+                    <!-- Projection type -->
+                    <Grid Margin="0,3">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowCalculationConfig}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding LabelProjectionType}" Opacity="0.7"/>
+                        <TextBlock Grid.Column="1" Text="{Binding ProjectionTypeDisplay}"/>
+                    </Grid>
+
+                    <!-- Lunar node -->
+                    <Grid Margin="0,3">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowCalculationConfig}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding LabelLunarNode}" Opacity="0.7"/>
+                        <TextBlock Grid.Column="1" Text="{Binding LunarNodeDisplay}"/>
+                    </Grid>
+
+                    <!-- Lots type -->
+                    <Grid Margin="0,3">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowCalculationConfig}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding LabelLotsType}" Opacity="0.7"/>
+                        <TextBlock Grid.Column="1" Text="{Binding LotsTypeDisplay}"/>
                     </Grid>
 
                     <!-- CG multiplier -->
@@ -579,13 +699,16 @@
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
+                                                <Separator/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                                    <TextBlock Text="{Binding DataListTotalRow.Col1}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="{Binding DataListTotalRow.Col2}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="{Binding DataListTotalRow.Col3}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="{Binding DataListTotalRow.Col4}" MinWidth="70"  FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="{Binding DataListTotalRow.Col5}" MinWidth="70"  FontSize="11" FontWeight="SemiBold"/>
+                                                </StackPanel>
                                             </StackPanel>
                                         </ScrollViewer>
-                                        <Separator/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,2">
-                                            <TextBlock Text="{Binding LabelTotal}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
-                                            <TextBlock Text="{Binding DataListTotal}" MinWidth="120" FontSize="11" FontWeight="SemiBold"/>
-                                        </StackPanel>
                                     </StackPanel>
                                 </Border>
 
@@ -621,13 +744,16 @@
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
+                                                <Separator/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                                    <TextBlock Text="{Binding ControlListTotalRow.Col1}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="{Binding ControlListTotalRow.Col2}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="{Binding ControlListTotalRow.Col3}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="{Binding ControlListTotalRow.Col4}" MinWidth="70"  FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="{Binding ControlListTotalRow.Col5}" MinWidth="70"  FontSize="11" FontWeight="SemiBold"/>
+                                                </StackPanel>
                                             </StackPanel>
                                         </ScrollViewer>
-                                        <Separator/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,2">
-                                            <TextBlock Text="{Binding LabelTotal}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
-                                            <TextBlock Text="{Binding ControlListTotal}" MinWidth="120" FontSize="11" FontWeight="SemiBold"/>
-                                        </StackPanel>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>

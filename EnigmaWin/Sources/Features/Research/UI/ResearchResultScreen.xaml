@@ -268,13 +268,16 @@
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
+                                    <Separator/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                                        <TextBlock Text="{Binding DataListTotalRow.Col1}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding DataListTotalRow.Col2}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding DataListTotalRow.Col3}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding DataListTotalRow.Col4}" MinWidth="70"  FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding DataListTotalRow.Col5}" MinWidth="70"  FontSize="11" FontWeight="SemiBold"/>
+                                    </StackPanel>
                                 </StackPanel>
                             </ScrollViewer>
-                            <Separator/>
-                            <StackPanel Orientation="Horizontal" Margin="0,2">
-                                <TextBlock Text="{Binding LabelTotal}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
-                                <TextBlock Text="{Binding DataListTotal}" MinWidth="120" FontSize="11" FontWeight="SemiBold"/>
-                            </StackPanel>
                         </StackPanel>
                     </Border>
 
@@ -310,13 +313,16 @@
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
+                                    <Separator/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                                        <TextBlock Text="{Binding ControlListTotalRow.Col1}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding ControlListTotalRow.Col2}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding ControlListTotalRow.Col3}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding ControlListTotalRow.Col4}" MinWidth="70"  FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding ControlListTotalRow.Col5}" MinWidth="70"  FontSize="11" FontWeight="SemiBold"/>
+                                    </StackPanel>
                                 </StackPanel>
                             </ScrollViewer>
-                            <Separator/>
-                            <StackPanel Orientation="Horizontal" Margin="0,2">
-                                <TextBlock Text="{Binding LabelTotal}" MinWidth="120" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0"/>
-                                <TextBlock Text="{Binding ControlListTotal}" MinWidth="120" FontSize="11" FontWeight="SemiBold"/>
-                            </StackPanel>
                         </StackPanel>
                     </Border>
                 </StackPanel>

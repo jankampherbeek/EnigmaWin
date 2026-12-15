@@ -34,13 +34,20 @@ public sealed partial class ResearchProjectWorkViewModel : ObservableObject
     public string LabelDescription     => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.description");
     public string LabelInquiry         => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.inquiry");
     public string LabelFactors         => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.factors");
+    public string LabelAspects         => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.aspects");
     public string LabelHouseSystem     => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.housesystem");
-    public string LabelOrb             => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.orb");
+    public string LabelOrb             => _rosetta.GetText(RbFile.ResearchProjects,
+        _isBaseOrb ? "view.researchprojectworkscreen.label.baseorb" : "view.researchprojectworkscreen.label.orb");
     public string LabelDials           => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.dials");
     public string LabelHarmonicNr      => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.harmonicnr");
     public string LabelCgMult          => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.cgmult");
     public string LabelPath            => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.path");
     public string LabelCreated         => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.created");
+    public string LabelObserverPosition => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.observerposition");
+    public string LabelAyanamsha       => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.ayanamsha");
+    public string LabelProjectionType  => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.projectiontype");
+    public string LabelLunarNode       => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.lunarnode");
+    public string LabelLotsType        => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.lotstype");
     public string LabelFileType        => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.filetype");
     public string LabelDataFile        => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.label.datafile");
     public string LabelSelectFile      => _rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.button.selectfile");
@@ -62,14 +69,25 @@ public sealed partial class ResearchProjectWorkViewModel : ObservableObject
     public string CreatedDisplay     { get; }
 
     // inquiry-specific info rows
+    public bool   ShowAspects        { get; }
+    public string AspectsDisplay     { get; } = "";
     public bool   ShowHouseSystem    { get; }
     public string HouseSystemDisplay { get; } = "";
     public bool   ShowOrb            { get; }
+    private readonly bool _isBaseOrb;
     public string OrbDisplay         { get; } = "";
     public bool   ShowDials          { get; }
     public string DialsDisplay       { get; } = "";
     public bool   ShowHarmonicNr     { get; }
     public string HarmonicNrDisplay  { get; } = "";
+
+    // Calculation settings (all inquiry types)
+    public bool   ShowCalculationConfig    { get; }
+    public string ObserverPositionDisplay  { get; } = "";
+    public string AyanamshaDisplay         { get; } = "";
+    public string ProjectionTypeDisplay    { get; } = "";
+    public string LunarNodeDisplay         { get; } = "";
+    public string LotsTypeDisplay          { get; } = "";
 
     // ── File selection ────────────────────────────────────────────────────────
 
@@ -161,13 +179,21 @@ public sealed partial class ResearchProjectWorkViewModel : ObservableObject
                     break;
 
                 case InquiriesEnum.Aspects:
-                    ShowOrb   = true;
-                    OrbDisplay = FormatOrb(config.AspectOrbOverride ?? config.OrbConfig?.AspectBaseOrb);
+                    // All selected aspects, in the order of the Aspects enum.
+                    ShowAspects    = true;
+                    AspectsDisplay = string.Join(", ", (config.EnabledAspectIds ?? [])
+                        .OrderBy(id => id)
+                        .Where(id => Enum.IsDefined(typeof(Aspects), id))
+                        .Select(id => rosetta.GetText(RbFile.Localizable, ((Aspects)id).LocalizedName())));
+                    ShowOrb    = true;
+                    _isBaseOrb = true;
+                    OrbDisplay = FormatBaseOrb(config.AspectOrbOverride, config.OrbConfig?.AspectBaseOrb, rosetta);
                     break;
 
                 case InquiriesEnum.Unaspect:
-                    ShowOrb   = true;
-                    OrbDisplay = FormatOrb(config.UnaspectOrbOverride ?? config.OrbConfig?.AspectBaseOrb);
+                    ShowOrb    = true;
+                    _isBaseOrb = true;
+                    OrbDisplay = FormatBaseOrb(config.UnaspectOrbOverride, config.OrbConfig?.AspectBaseOrb, rosetta);
                     break;
 
                 case InquiriesEnum.Midpoints:
@@ -195,6 +221,16 @@ public sealed partial class ResearchProjectWorkViewModel : ObservableObject
                     ShowOrb   = true;
                     OrbDisplay = FormatOrb(config.DeclMidpointOrbOverride ?? config.OrbConfig?.DeclinationMidpointOrb);
                     break;
+            }
+
+            if (config.CalculationConfig is { } calcConfig)
+            {
+                ShowCalculationConfig   = true;
+                ObserverPositionDisplay = rosetta.GetText(RbFile.Localizable, calcConfig.ObserverPosition.LocalizedName());
+                AyanamshaDisplay        = rosetta.GetText(RbFile.Localizable, calcConfig.Ayanamsha.LocalizedName());
+                ProjectionTypeDisplay   = rosetta.GetText(RbFile.Localizable, calcConfig.ProjectionType.LocalizedName());
+                LunarNodeDisplay        = rosetta.GetText(RbFile.Localizable, calcConfig.LunarNodeType.LocalizedName());
+                LotsTypeDisplay         = rosetta.GetText(RbFile.Localizable, calcConfig.LotsType.LocalizedName());
             }
         }
         else
@@ -351,6 +387,14 @@ public sealed partial class ResearchProjectWorkViewModel : ObservableObject
         var min = (int)Math.Round((value.Value - deg) * 60.0);
         if (min >= 60) { deg++; min = 0; }
         return $"{deg}° {min}'";
+    }
+
+    /// <summary>Formats a base orb; a value taken from the configuration gets the suffix 'according to configuration'.</summary>
+    private static string FormatBaseOrb(double? overrideOrb, double? configOrb, IRosetta rosetta)
+    {
+        if (overrideOrb is not null) return FormatOrb(overrideOrb);
+        if (configOrb is null) return "-";
+        return $"{FormatOrb(configOrb)} {rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.baseorb.fromconfig")}";
     }
 
     private static string FormatMidpointOrbs(ResearchConfig config)

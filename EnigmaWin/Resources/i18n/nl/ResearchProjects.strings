@@ -57,13 +57,21 @@
 "view.researchprojectworkscreen.label.description"  = "Omschrijving";
 "view.researchprojectworkscreen.label.inquiry"      = "Type onderzoek";
 "view.researchprojectworkscreen.label.factors"      = "Factoren";
+"view.researchprojectworkscreen.label.aspects"      = "Aspecten";
 "view.researchprojectworkscreen.label.housesystem"  = "Huizensysteem";
 "view.researchprojectworkscreen.label.orb"          = "Orb";
+"view.researchprojectworkscreen.label.baseorb"      = "Basisorb";
+"view.researchprojectworkscreen.baseorb.fromconfig" = "volgens configuratie";
 "view.researchprojectworkscreen.label.dials"        = "Wijzerplaten";
 "view.researchprojectworkscreen.label.harmonicnr"   = "Harmonic getal";
 "view.researchprojectworkscreen.label.cgmult"       = "Vermenigvuldiger controlegroep";
 "view.researchprojectworkscreen.label.path"         = "Projectmap";
 "view.researchprojectworkscreen.label.created"      = "Aangemaakt";
+"view.researchprojectworkscreen.label.observerposition"  = "Waarnemer positie";
+"view.researchprojectworkscreen.label.ayanamsha"  = "Ayanamsha";
+"view.researchprojectworkscreen.label.projectiontype"  = "Projectietype";
+"view.researchprojectworkscreen.label.lunarnode"  = "Maansknoop type";
+"view.researchprojectworkscreen.label.lotstype"  = "Loten type";
 "view.researchprojectworkscreen.label.filetype"     = "Bestandstype";
 "view.researchprojectworkscreen.label.datafile"     = "Databestand";
 "view.researchprojectworkscreen.button.selectfile"  = "Bestand kiezen...";
@@ -106,6 +114,7 @@
 "view.researchresultscreen.export.failed"     = "Export mislukt: {0}";
 "view.researchresultscreen.help.tooltip"      = "Resultaten tonen data-aantallen en genormaliseerde controlegroep. Gebruik de wisselknop om te schakelen tussen totalen en gemiddelden voor de controlegroep.";
 
+"view.researchresultscreen.csv.inquiry"   = "Type onderzoek";
 "view.researchresultscreen.csv.data"      = "Data";
 "view.researchresultscreen.csv.control"   = "Controlegroep";
 "view.researchresultscreen.csv.total"     = "Totaal";
@@ -138,6 +147,7 @@
 "view.researchprojectconfigscreen.section.harmonics"        = "Harmonics";
 "view.researchprojectconfigscreen.orb.fromconfig"           = "Standaard uit configuratie";
 "view.researchprojectconfigscreen.orb.override"             = "Orb overschrijven voor dit project";
+"view.researchprojectconfigscreen.orb.overridebase"    = "Overschrijf met vaste basisorb";
 "view.researchprojectconfigscreen.dial.360"                 = "360°";
 "view.researchprojectconfigscreen.dial.90"                  = "90°";
 "view.researchprojectconfigscreen.dial.45"                  = "45°";

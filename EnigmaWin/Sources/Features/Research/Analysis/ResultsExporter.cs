@@ -24,6 +24,7 @@ public sealed class ResultsExporterException(ResultsExporterError error, string 
 
 /// <summary>Exports analysis results to a semicolon-delimited CSV file.
 /// Each AnalysisResult case produces its own column layout.
+/// The first line always states the type of inquiry.
 /// When divisor > 1, control-group counts are divided by divisor and formatted to one decimal place.
 /// All texts (headers, factor and sign names) are localized in the language of the user interface.</summary>
 public sealed class ResultsExporter(IRosetta rosetta)
@@ -47,11 +48,31 @@ public sealed class ResultsExporter(IRosetta rosetta)
             AnalysisResult.Oob             r => BuildOobCsv(r.Result,             divisor),
             _ => throw new ResultsExporterException(ResultsExporterError.UnsupportedResult)
         };
-        try { File.WriteAllText(destinationPath, csv, Encoding.UTF8); }
+        var output = $"{InquiryLine(result)}\n\n{csv}";
+        try { File.WriteAllText(destinationPath, output, Encoding.UTF8); }
         catch { throw new ResultsExporterException(ResultsExporterError.WriteFailed, destinationPath); }
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
+
+    /// <summary>First line of every export: the localized type of inquiry.</summary>
+    private string InquiryLine(AnalysisResult result)
+    {
+        var inquiryKey = result switch
+        {
+            AnalysisResult.FactorsInSigns  => "enum.inquiry.factorsinsigns",
+            AnalysisResult.FactorsInHouses => "enum.inquiry.factorsinhouses",
+            AnalysisResult.Aspects         => "enum.inquiry.aspects",
+            AnalysisResult.Unaspect        => "enum.inquiry.unaspect",
+            AnalysisResult.Midpoints       => "enum.inquiry.midpoints",
+            AnalysisResult.Harmonics       => "enum.inquiry.harmonics",
+            AnalysisResult.Parallels       => "enum.inquiry.parallels",
+            AnalysisResult.DeclMidpoints   => "enum.inquiry.declmidpoints",
+            AnalysisResult.Oob             => "enum.inquiry.oob",
+            _ => throw new ResultsExporterException(ResultsExporterError.UnsupportedResult)
+        };
+        return $"{T("inquiry")};{rosetta.GetText(RbFile.Localizable, inquiryKey)}";
+    }
 
     private const string CsvKeyPrefix = "view.researchresultscreen.csv.";
 
@@ -235,12 +256,14 @@ public sealed class ResultsExporter(IRosetta rosetta)
         lines.Add(colHeader);
         foreach (var c in result.Counts)
             lines.Add($"{Name(c.FactorA)};{Name(c.FactorB)};{Name(c.Occupant)};{c.DialSize};{c.DataCount}");
+        lines.Add($"{LblTotal};;;;{result.Counts.Sum(c => c.DataCount)}");
 
         lines.Add("");
         lines.Add(LblControl);
         lines.Add(colHeader);
         foreach (var c in result.Counts)
             lines.Add($"{Name(c.FactorA)};{Name(c.FactorB)};{Name(c.Occupant)};{c.DialSize};{Ctrl(c.ControlCount, divisor)}");
+        lines.Add($"{LblTotal};;;;{Ctrl(result.Counts.Sum(c => c.ControlCount), divisor)}");
 
         if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
@@ -259,11 +282,13 @@ public sealed class ResultsExporter(IRosetta rosetta)
         lines.Add(LblData);
         lines.Add(colHeader);
         foreach (var c in result.Counts) lines.Add($"{Name(c.HarmonicFactor)};{Name(c.RadixFactor)};{c.DataCount}");
+        lines.Add($"{LblTotal};;{result.Counts.Sum(c => c.DataCount)}");
 
         lines.Add("");
         lines.Add(LblControl);
         lines.Add(colHeader);
         foreach (var c in result.Counts) lines.Add($"{Name(c.HarmonicFactor)};{Name(c.RadixFactor)};{Ctrl(c.ControlCount, divisor)}");
+        lines.Add($"{LblTotal};;{Ctrl(result.Counts.Sum(c => c.ControlCount), divisor)}");
 
         if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
@@ -333,11 +358,13 @@ public sealed class ResultsExporter(IRosetta rosetta)
         lines.Add(LblData);
         lines.Add(colHeader);
         foreach (var c in result.Counts) lines.Add($"{Name(c.FactorA)};{Name(c.FactorB)};{Name(c.Occupant)};{c.DataCount}");
+        lines.Add($"{LblTotal};;;{result.Counts.Sum(c => c.DataCount)}");
 
         lines.Add("");
         lines.Add(LblControl);
         lines.Add(colHeader);
         foreach (var c in result.Counts) lines.Add($"{Name(c.FactorA)};{Name(c.FactorB)};{Name(c.Occupant)};{Ctrl(c.ControlCount, divisor)}");
+        lines.Add($"{LblTotal};;;{Ctrl(result.Counts.Sum(c => c.ControlCount), divisor)}");
 
         if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);
@@ -356,11 +383,13 @@ public sealed class ResultsExporter(IRosetta rosetta)
         lines.Add(LblData);
         lines.Add(colHeader);
         foreach (var c in result.Counts) lines.Add($"{Name(c.Factor)};{c.DataCount}");
+        lines.Add($"{LblTotal};{result.Counts.Sum(c => c.DataCount)}");
 
         lines.Add("");
         lines.Add(LblControl);
         lines.Add(colHeader);
         foreach (var c in result.Counts) lines.Add($"{Name(c.Factor)};{Ctrl(c.ControlCount, divisor)}");
+        lines.Add($"{LblTotal};{Ctrl(result.Counts.Sum(c => c.ControlCount), divisor)}");
 
         if (result.SkippedRecords > 0) { lines.Add(""); lines.Add(SkippedLine(result.SkippedRecords)); }
         return string.Join("\n", lines);

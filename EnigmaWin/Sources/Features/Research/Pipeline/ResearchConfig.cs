@@ -83,6 +83,16 @@ public sealed class ResearchConfig
     [JsonPropertyName("harmonicNumber")]
     public int? HarmonicNumber { get; init; }
 
+    /// <summary>Orb percentages of the selected factors, copied from the configuration. Only used
+    /// for the aspects and unaspect inquiries. Null (older projects) = 100% for every factor.</summary>
+    [JsonPropertyName("factorOrbPercentages")]
+    public List<OrbPercentage>? FactorOrbPercentages { get; init; }
+
+    /// <summary>Orb percentages of the aspects, copied from the configuration: the selected aspects
+    /// for the aspects inquiry, all aspects for unaspect. Null (older projects) = 100% for every aspect.</summary>
+    [JsonPropertyName("aspectOrbPercentages")]
+    public List<OrbPercentage>? AspectOrbPercentages { get; init; }
+
     // ── Derived coordinate flags ─────────────────────────────────────────────
 
     [JsonIgnore]
@@ -177,6 +187,16 @@ public sealed class ResearchConfig
 }
 
 public sealed class ResearchConfigException(string message) : Exception(message);
+
+/// <summary>Orb percentage for one factor or aspect, identified by its enum value.</summary>
+public sealed class OrbPercentage
+{
+    [JsonPropertyName("id")]
+    public int Id { get; init; }
+
+    [JsonPropertyName("percentage")]
+    public int Percentage { get; init; }
+}
 
 /// <summary>Orb configuration for research analysis, serialised as orbConfigJson inside ResearchConfig.</summary>
 public sealed class OrbConfig

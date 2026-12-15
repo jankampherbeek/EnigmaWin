@@ -409,7 +409,7 @@
 "enum.inquiry.harmonics"        = "Harmoniques";
 "enum.inquiry.parallels"        = "Parallèles";
 "enum.inquiry.declmidpoints"    = "Mi-points en déclinaison";
-"enum.inquiry.oob"              = "Hors limites";
+"enum.inquiry.oob"              = "Hors limites (OOB)";
 
 // Main menu
 "menu.radix"                      = "Radix";
