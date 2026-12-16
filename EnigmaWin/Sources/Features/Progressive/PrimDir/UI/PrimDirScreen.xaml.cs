@@ -11,6 +11,15 @@ public partial class PrimDirScreen : UserControl
 {
     public PrimDirScreen() => InitializeComponent();
 
+    private void OnFactsheetClicked(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not PrimDirViewModel vm) return;
+        new PrimDirFactsheetWindow(vm.LabelFactsheetTitle)
+        {
+            Owner = Window.GetWindow(this)
+        }.ShowDialog();
+    }
+
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
         if (DataContext is not PrimDirViewModel vm) return;

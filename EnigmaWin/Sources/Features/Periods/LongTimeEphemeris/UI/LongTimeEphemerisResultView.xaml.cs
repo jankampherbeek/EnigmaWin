@@ -9,6 +9,8 @@ using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 
 namespace EnigmaWin.Sources.Features.Periods.LongTimeEphemeris.UI;
@@ -34,6 +36,12 @@ public partial class LongTimeEphemerisResultView : UserControl
             _vm.PropertyChanged += OnVmPropertyChanged;
 
         RebuildGrid();
+    }
+
+    private void OnHelpClicked(object sender, RoutedEventArgs e)
+    {
+        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
+        new LongTimeEphemerisHelpWindow(rosetta, "view.ltephemeris.help") { Owner = Window.GetWindow(this) }.ShowDialog();
     }
 
     private void OnVmPropertyChanged(object? sender, PropertyChangedEventArgs e)

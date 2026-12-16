@@ -16,6 +16,13 @@ public partial class SolarScreen : UserControl
         InitializeComponent();
     }
 
+    private void OnFactsheetClicked(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not SolarViewModel vm) return;
+        var window = new SolarFactsheetWindow(vm.LabelFactsheetTitle);
+        window.ShowDialog();
+    }
+
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
         if (DataContext is not SolarViewModel vm) return;

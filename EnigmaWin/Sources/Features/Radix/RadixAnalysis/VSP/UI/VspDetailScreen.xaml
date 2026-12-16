@@ -11,6 +11,13 @@
     <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto" Margin="4">
         <StackPanel>
 
+            <!-- Factsheet and help buttons -->
+            <layout:ButtonWrapPanel HorizontalAlignment="Right" Margin="0,0,0,8">
+                <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
+                        Margin="0,0,4,0" Click="OnFactsheetClicked"/>
+                <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
+            </layout:ButtonWrapPanel>
+
             <!-- Explanation text -->
             <TextBlock Text="{Binding LabelExplanation}"
                        TextWrapping="Wrap"

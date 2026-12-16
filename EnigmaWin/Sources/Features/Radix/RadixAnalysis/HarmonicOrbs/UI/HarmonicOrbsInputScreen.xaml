@@ -11,22 +11,11 @@
     <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto" Margin="8">
         <StackPanel>
 
-            <!-- Title row with factsheet and help buttons -->
-            <Grid Margin="0,0,0,12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding LabelTitle}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                    <shared:ChartNameHeader/>
-                </StackPanel>
-                <Button Style="{StaticResource FactsheetButton}" Grid.Column="1" ToolTip="{Binding TooltipFactsheet}"
-                        Margin="0,0,4,0" Click="OnFactsheetClicked"/>
-                <Button Style="{StaticResource HelpButton}" Grid.Column="2" ToolTip="{Binding TooltipHelp}"
-                        Click="OnHelpClicked"/>
-            </Grid>
+            <!-- Title row -->
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="{Binding LabelTitle}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <shared:ChartNameHeader/>
+            </StackPanel>
 
             <!-- No chart message -->
             <TextBlock Text="{Binding LabelNoChart}"

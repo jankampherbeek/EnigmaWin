@@ -12,21 +12,11 @@
     <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto" Margin="8">
         <StackPanel>
 
-            <!-- Title row with help/factsheet buttons -->
-            <Grid Margin="0,0,0,12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding LabelTitle}" FontWeight="SemiBold" FontSize="18" TextWrapping="Wrap"/>
-                    <shared:ChartNameHeader/>
-                </StackPanel>
-                <layout:ButtonWrapPanel Grid.Column="1">
-                    <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Margin="0,0,4,0" Click="OnFactsheetClicked"/>
-                    <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
-                </layout:ButtonWrapPanel>
-            </Grid>
+            <!-- Title row -->
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="{Binding LabelTitle}" FontWeight="SemiBold" FontSize="18" TextWrapping="Wrap"/>
+                <shared:ChartNameHeader/>
+            </StackPanel>
 
             <CheckBox Content="{Binding LabelUseSect}"
                       IsChecked="{Binding UseSect, Mode=TwoWay}"

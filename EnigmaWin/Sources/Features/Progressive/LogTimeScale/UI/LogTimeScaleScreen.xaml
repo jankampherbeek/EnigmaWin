@@ -42,7 +42,10 @@
                             <TextBlock Text="{Binding LabelResultsTitle}" FontSize="18" FontWeight="SemiBold"/>
                             <shared:ChartNameHeader/>
                         </StackPanel>
-                        <Button Style="{StaticResource HelpButton}"   Grid.Column="1" ToolTip="{Binding LabelResultsHelp}" Click="OnHelpClicked"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                            <Button Style="{StaticResource FactsheetButton}" ToolTip="Factsheet" Click="OnFactsheetClicked" Margin="0,0,4,0"/>
+                            <Button Style="{StaticResource HelpButton}" ToolTip="{Binding LabelResultsHelp}" Click="OnHelpClicked"/>
+                        </StackPanel>
                     </Grid>
 
                     <!-- Tabs: Overview shows Positions + Wheel; Event mode shows Positions + Matches + Midpoints + Wheel -->

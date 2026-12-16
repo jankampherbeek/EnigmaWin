@@ -24,11 +24,6 @@
                 <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
                 <shared:ChartNameHeader/>
             </StackPanel>
-            <layout:ButtonWrapPanel Grid.Column="1">
-                <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
-                        Margin="0,0,4,0" Click="OnFactsheetClicked"/>
-                <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
-            </layout:ButtonWrapPanel>
         </Grid>
 
         <!-- No chart message -->

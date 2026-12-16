@@ -18,11 +18,4 @@ public partial class SolarInputScreen : UserControl
             vm.LabelHelpTitle, vm.LabelHelpClose);
         window.ShowDialog();
     }
-
-    private void OnFactsheetClicked(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is not SolarViewModel vm) return;
-        var window = new SolarFactsheetWindow(vm.LabelFactsheetTitle);
-        window.ShowDialog();
-    }
 }

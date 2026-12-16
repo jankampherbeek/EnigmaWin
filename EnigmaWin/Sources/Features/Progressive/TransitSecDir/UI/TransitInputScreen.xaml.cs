@@ -26,12 +26,6 @@ public partial class TransitInputScreen : UserControl
             Vm?.SelectEvent(row.Event);
     }
 
-    private void OnFactsheetClicked(object sender, RoutedEventArgs e)
-    {
-        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
-        new TransitFactsheetWindow(rosetta) { Owner = Window.GetWindow(this) }.ShowDialog();
-    }
-
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();

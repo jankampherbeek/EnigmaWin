@@ -19,13 +19,4 @@ public partial class PrimDirInputScreen : UserControl
             Owner = Window.GetWindow(this)
         }.ShowDialog();
     }
-
-    private void OnFactsheetClicked(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is not PrimDirViewModel vm) return;
-        new PrimDirFactsheetWindow(vm.LabelFactsheetTitle)
-        {
-            Owner = Window.GetWindow(this)
-        }.ShowDialog();
-    }
 }

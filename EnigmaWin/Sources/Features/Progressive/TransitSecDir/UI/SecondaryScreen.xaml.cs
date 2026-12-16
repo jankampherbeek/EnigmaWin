@@ -18,6 +18,12 @@ public partial class SecondaryScreen : UserControl
         InitializeComponent();
     }
 
+    private void OnFactsheetClicked(object sender, RoutedEventArgs e)
+    {
+        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
+        new SecondaryFactsheetWindow(rosetta) { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
+
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();

@@ -34,6 +34,12 @@ public partial class HarmonicOrbsScreen : UserControl
         Application.Current.Dispatcher.BeginInvoke(() => AspectGrid.SetData(factors, cells));
     }
 
+    private void OnFactsheetClicked(object sender, RoutedEventArgs e)
+    {
+        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
+        new HarmonicOrbsFactsheetWindow(rosetta) { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
+
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();

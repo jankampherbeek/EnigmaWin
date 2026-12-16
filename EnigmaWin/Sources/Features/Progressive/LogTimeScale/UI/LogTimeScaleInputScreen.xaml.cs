@@ -26,12 +26,6 @@ public partial class LogTimeScaleInputScreen : UserControl
             Vm?.SelectEvent(row.Event);
     }
 
-    private void OnFactsheetClicked(object sender, RoutedEventArgs e)
-    {
-        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
-        new LogTimeScaleFactsheetWindow(rosetta) { Owner = Window.GetWindow(this) }.ShowDialog();
-    }
-
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
