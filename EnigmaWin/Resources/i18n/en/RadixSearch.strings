@@ -18,4 +18,4 @@
 "view.radixsearchscreen.help.title" = "Help";
 "view.radixsearchscreen.help.close" = "Close";
 "view.radixsearchscreen.help.tooltip" = "Open help for this screen.";
-"view.radixsearchscreen.help.text" = "Search for one or more horoscopes by entering part of the name and clicking 'Search'. You can then select a horoscope from the displayed list.";
+"view.radixsearchscreen.help.text" = "Search for one or more horoscopes by entering part of the name and clicking 'Search'. You can then select a horoscope from the displayed list. Leave the field empty to see all horoscopes.";

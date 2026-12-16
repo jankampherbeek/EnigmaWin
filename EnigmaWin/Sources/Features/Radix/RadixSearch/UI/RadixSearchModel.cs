@@ -22,6 +22,8 @@ public sealed record HoroscopeSearchRow(
     double Latitude,
     double Longitude,
     double JulianDate,
+    double TimeZoneOffsetHours,
+    bool   Gregorian,
     string LabelSelect,
     string LabelDelete);
 
@@ -58,10 +60,40 @@ public static class RadixSearchModel
                 Latitude:        full.Latitude ?? 0.0,
                 Longitude:       full.Longitude ?? 0.0,
                 JulianDate:      preferred?.JulianDate ?? 0.0,
+                TimeZoneOffsetHours: ParseTimeZoneOffset(preferred?.TimeZoneIdentifier),
+                Gregorian:       IsGregorian(preferred?.OriginalInput),
                 LabelSelect:     labelSelect,
                 LabelDelete:     labelDelete));
         }
         return rows;
+    }
+
+    /// <summary>
+    /// Parses a time zone identifier like "+01:00:00", "-05:30" or "+02:00" into decimal hours.
+    /// Returns 0.0 when the identifier is missing or cannot be read.
+    /// </summary>
+    public static double ParseTimeZoneOffset(string? identifier)
+    {
+        if (string.IsNullOrWhiteSpace(identifier) || identifier.Length < 2) return 0.0;
+        var sign = identifier[0] switch { '-' => -1.0, '+' => 1.0, _ => 0.0 };
+        if (sign == 0.0) return 0.0;
+        var parts = identifier[1..].Split(':');
+        if (parts.Length < 2 || !int.TryParse(parts[0], out var hours) || !int.TryParse(parts[1], out var minutes))
+            return 0.0;
+        var seconds = parts.Length > 2 && int.TryParse(parts[2], out var s) ? s : 0;
+        return sign * (hours + minutes / 60.0 + seconds / 3600.0);
+    }
+
+    /// <summary>
+    /// False when the original input shows the Julian calendar: the mark "Jul." (input screens) or a date
+    /// ending in 'j' (AAF import, e.g. "AAF 4.10.1582j ..."). True otherwise.
+    /// </summary>
+    public static bool IsGregorian(string? originalInput)
+    {
+        if (string.IsNullOrWhiteSpace(originalInput)) return true;
+        var parts = originalInput.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Contains("Jul.")) return false;
+        return !(parts.Length > 1 && parts[0] == "AAF" && parts[1].EndsWith('j'));
     }
 
     public static FullChart CalculateChart(HoroscopeSearchRow row, FactorConfig? factorConfig = null, CalculationConfig? calculationConfig = null)

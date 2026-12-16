@@ -50,8 +50,8 @@ internal sealed class HoroscopeRepository(IDbConnectionFactory factory) : IHoros
     {
         using var conn = factory.Create();
         await conn.ExecuteAsync("""
-            INSERT INTO Horoscope (Id, Name, Category, Notes, Source, RoddenRating, PlaceName, Latitude, Longitude)
-            VALUES (@Id, @Name, @Category, @Notes, @Source, @RoddenRating, @PlaceName, @Latitude, @Longitude)
+            INSERT INTO Horoscope (Id, Name, Category, Notes, Source, RoddenRating, PlaceName, Country, Latitude, Longitude)
+            VALUES (@Id, @Name, @Category, @Notes, @Source, @RoddenRating, @PlaceName, @Country, @Latitude, @Longitude)
             """, horoscope);
     }
 
@@ -66,6 +66,7 @@ internal sealed class HoroscopeRepository(IDbConnectionFactory factory) : IHoros
                 Source       = @Source,
                 RoddenRating = @RoddenRating,
                 PlaceName    = @PlaceName,
+                Country      = @Country,
                 Latitude     = @Latitude,
                 Longitude    = @Longitude
             WHERE Id = @Id

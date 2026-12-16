@@ -44,6 +44,7 @@ public sealed class EnigmaImportExportOrchestrator(
                 Source = h.Source,
                 RoddenRating = h.RoddenRating.ToString(),
                 PlaceName = h.PlaceName,
+                Country = h.Country,
                 Latitude = h.Latitude,
                 Longitude = h.Longitude,
                 DateTimes = h.DateTimes.Select(dt => new EnigmaDateTimeDto
@@ -66,6 +67,7 @@ public sealed class EnigmaImportExportOrchestrator(
                 TimeZoneIdentifier = e.TimeZoneIdentifier,
                 OriginalInput = e.OriginalInput,
                 PlaceName = e.PlaceName,
+                Country = e.Country,
                 Latitude = e.Latitude,
                 Longitude = e.Longitude,
                 ChartIds = e.HoroscopeIds.ToList()
@@ -172,6 +174,7 @@ public sealed class EnigmaImportExportOrchestrator(
             ? rating
             : RoddenRating.None,
         PlaceName = dto.PlaceName,
+        Country = dto.Country,
         Latitude = dto.Latitude,
         Longitude = dto.Longitude
     };
@@ -197,6 +200,7 @@ public sealed class EnigmaImportExportOrchestrator(
         TimeZoneIdentifier = dto.TimeZoneIdentifier,
         OriginalInput = dto.OriginalInput,
         PlaceName = dto.PlaceName,
+        Country = dto.Country,
         Latitude = dto.Latitude,
         Longitude = dto.Longitude,
         HoroscopeIds = horoscopeIds

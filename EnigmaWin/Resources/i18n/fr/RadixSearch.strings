@@ -1,7 +1,7 @@
 // RadixSearch.strings - Français
 // EnigmaWin
 
-"view.radixsearchscreen.title" = "Rechercher un horoscope";
+"view.radixsearchscreen.title" = "Rechercher un thème natal";
 "view.radixsearchscreen.partofname" = "Partie du nom";
 "view.radixsearchscreen.search" = "Rechercher";
 "view.radixsearchscreen.noresults" = "Aucun résultat trouvé.";
@@ -18,4 +18,4 @@
 "view.radixsearchscreen.help.title" = "Aide";
 "view.radixsearchscreen.help.close" = "Fermer";
 "view.radixsearchscreen.help.tooltip" = "Ouvrir l'aide pour cet écran.";
-"view.radixsearchscreen.help.text" = "Recherchez un ou plusieurs horoscopes en saisissant une partie du nom et en cliquant sur 'Rechercher'. Vous pouvez ensuite sélectionner un horoscope dans la liste affichée.";
+"view.radixsearchscreen.help.text" = "Recherchez un ou plusieurs horoscopes en saisissant une partie du nom et en cliquant sur 'Rechercher'. Vous pouvez ensuite sélectionner un horoscope dans la liste affichée. Laissez le champ vide pour voir tous les horoscopes.";

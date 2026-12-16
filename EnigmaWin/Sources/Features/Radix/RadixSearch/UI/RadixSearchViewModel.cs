@@ -41,6 +41,8 @@ public sealed partial class RadixSearchViewModel : ObservableObject
     public string LabelDeleteConfirm => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.delete.confirm");
     public string LabelDeleteCancel  => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.delete.cancel");
     public string TooltipHelp        => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.help.tooltip");
+    public string LabelHelpTitle     => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.help.title");
+    public string HelpText           => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.help.text");
 
     public RadixSearchViewModel(
         IHoroscopeRepository repository,
@@ -72,7 +74,8 @@ public sealed partial class RadixSearchViewModel : ObservableObject
         var factorConfig = _configContext?.ActiveConfig.FactorConfig;
         var calcConfig  = _configContext?.ActiveConfig.CalculationConfig;
         var chart = RadixSearchModel.CalculateChart(row, factorConfig, calcConfig);
-        _chartSession.Add(row.Name, chart, row.Latitude, row.Longitude, 0.0, row.HoroscopeId);
+        _chartSession.Add(row.Name, chart, row.Latitude, row.Longitude, 0.0, row.HoroscopeId,
+                          timeZoneOffsetHours: row.TimeZoneOffsetHours, gregorian: row.Gregorian);
         _navigationService.NavigateMain(AppRoutes.RadixChart);
         _navigationService.NavigateDetail(AppRoutes.RadixPositions);
     }

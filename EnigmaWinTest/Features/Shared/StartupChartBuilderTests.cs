@@ -184,12 +184,14 @@ public class StartupChartBuilderTests
             _charts.Add(new NamedChart(System.Guid.NewGuid(), "User chart", null!, 0.0, 0.0, 0.0));
 
         public void Add(string name, FullChart chart, double latitude, double longitude, double height, System.Guid? horoscopeId = null,
-                        HoroscopeSaveData? saveData = null) =>
-            _charts.Add(new NamedChart(System.Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId, saveData));
+                        HoroscopeSaveData? saveData = null, double timeZoneOffsetHours = 0.0, bool gregorian = true) =>
+            _charts.Add(new NamedChart(System.Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId, saveData,
+                                       timeZoneOffsetHours, gregorian));
 
         public void Select(NamedChart namedChart) { }
         public void Replace(NamedChart old, string newName, FullChart newChart, double latitude, double longitude, double height,
-                            System.Guid? horoscopeId = null) { }
+                            System.Guid? horoscopeId = null, double? timeZoneOffsetHours = null,
+                            bool? gregorian = null) { }
         public void Remove(NamedChart namedChart) => _charts.Remove(namedChart);
         public void RemoveByName(string name) => _charts.RemoveAll(c => c.Name == name);
         public void MarkStored(NamedChart namedChart, System.Guid horoscopeId) { }

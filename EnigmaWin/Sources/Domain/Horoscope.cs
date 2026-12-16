@@ -16,6 +16,8 @@ public sealed record Horoscope
     public string? Source { get; init; }
     public RoddenRating RoddenRating { get; init; } = RoddenRating.None;
     public string? PlaceName { get; init; }
+    /// <summary>Name of the country, as chosen in the location search. Null for horoscopes stored before it was kept.</summary>
+    public string? Country { get; init; }
     public double? Latitude { get; init; }
     public double? Longitude { get; init; }
     public IReadOnlyList<HoroscopeDateTime> DateTimes { get; init; } = [];

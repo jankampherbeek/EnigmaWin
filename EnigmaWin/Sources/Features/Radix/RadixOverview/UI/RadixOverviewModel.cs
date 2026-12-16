@@ -7,14 +7,27 @@ using System.Linq;
 using System.Threading.Tasks;
 using EnigmaWin.Sources.Data.Horoscope;
 using EnigmaWin.Sources.Domain;
-using EnigmaWin.Sources.Features.Shared.Conversion;
+using EnigmaWin.Sources.Features.AstronCalc;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixOverview.UI;
 
 internal static class RadixOverviewModel
 {
-    internal static string FormattedJulianDay(double julianDay)
-        => DecimalFormat.Fixed(julianDay, 4);
+    /// <summary>
+    /// Formats the local date and time of a session chart as "yyyy/mm/dd hh:mm:ss G" (Gregorian calendar) or
+    /// "... J" (Julian calendar): the UT Julian Day corrected with the chart's offset from UT (daylight saving
+    /// time included), rounded to whole seconds.
+    /// </summary>
+    internal static string FormattedDateTime(NamedChart named)
+    {
+        var localJulianDay = Math.Round((named.Chart.JulianDay + named.TimeZoneOffsetHours / 24.0) * 86400.0) / 86400.0;
+        var dateTime = SEWrapper.DateFromJulianDay(localJulianDay, named.Gregorian);
+        var date = dateTime.Date;
+        var totalSeconds = Math.Min((int)Math.Round(dateTime.Time.HourDecimal * 3600.0), 86399);
+        var calendar = named.Gregorian ? "G" : "J";
+        return $"{date.Year:D4}/{date.Month:D2}/{date.Day:D2} " +
+               $"{totalSeconds / 3600:D2}:{totalSeconds % 3600 / 60:D2}:{totalSeconds % 60:D2} {calendar}";
+    }
 
     /// <summary>True when the session chart is stored in the database.</summary>
     internal static async Task<bool> IsStoredAsync(NamedChart named, IHoroscopeRepository repository)

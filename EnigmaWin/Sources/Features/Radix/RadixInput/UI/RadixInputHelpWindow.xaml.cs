@@ -23,9 +23,12 @@ public partial class RadixInputHelpWindow : Window
     public string CalculateLine1 { get; }
     public string CalculateLine2 { get; }
     public string LabelClose     { get; }
+    /// <summary>Shows the explanation of 'Calculate' and 'Calculate and save' (only on the input screen for a new chart).</summary>
+    public bool   ShowCalculateHelp { get; }
 
-    public RadixInputHelpWindow(IRosetta rosetta)
+    public RadixInputHelpWindow(IRosetta rosetta, bool showCalculateHelp = true)
     {
+        ShowCalculateHelp = showCalculateHelp;
         HeaderAbout    = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.aboutchart");
         AboutLine1     = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.aboutchart.line1");
         AboutLine2     = rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.help.aboutchart.line2");

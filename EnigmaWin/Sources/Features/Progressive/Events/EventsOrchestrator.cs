@@ -34,6 +34,7 @@ public sealed class EventsOrchestrator(IEventRepository repository)
             PlaceName          = values.PlaceName,
             Latitude           = values.Latitude,
             Longitude          = values.Longitude,
+            Country            = values.Country,
             HoroscopeIds       = [horoscopeId]
         };
         await repository.AddAsync(chartEvent);
@@ -70,7 +71,8 @@ public sealed class EventsOrchestrator(IEventRepository repository)
             OriginalInput      = values.OriginalInput,
             PlaceName          = values.PlaceName,
             Latitude           = values.Latitude,
-            Longitude          = values.Longitude
+            Longitude          = values.Longitude,
+            Country            = values.Country
         };
         await repository.UpdateAsync(updated);
     }

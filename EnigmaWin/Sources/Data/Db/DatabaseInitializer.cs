@@ -55,6 +55,18 @@ public sealed class DatabaseInitializer(IDbConnectionFactory factory)
             conn.Execute(Schema.V6);
             conn.Execute("PRAGMA user_version = 6");
         }
+
+        if (version < 7)
+        {
+            conn.Execute(Schema.V7);
+            conn.Execute("PRAGMA user_version = 7");
+        }
+
+        if (version < 8)
+        {
+            conn.Execute(Schema.V8);
+            conn.Execute("PRAGMA user_version = 8");
+        }
     }
 
     private static void RegisterTypeHandlers()

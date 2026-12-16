@@ -7,7 +7,7 @@
 "view.radixoverviewscreen.sessiongroup" = "Horoskope in der Sitzung";
 "view.radixoverviewscreen.nocharts" = "Keine Horoskope in der Sitzung.";
 "view.radixoverviewscreen.column.name" = "Name";
-"view.radixoverviewscreen.column.julianday" = "Julianischer Tag";
+"view.radixoverviewscreen.column.datetime" = "Datum und Uhrzeit";
 "view.radixoverviewscreen.select" = "Auswählen";
 "view.radixoverviewscreen.edit" = "Bearbeiten";
 "view.radixoverviewscreen.delete" = "Löschen";

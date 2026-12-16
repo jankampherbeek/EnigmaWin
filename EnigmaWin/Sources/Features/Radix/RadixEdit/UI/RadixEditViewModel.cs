@@ -21,6 +21,7 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
     public new string LabelTitle   => _rosetta.GetText(RbFile.RadixEdit, "view.radixeditscreen.title");
     public     string LabelApply   => _rosetta.GetText(RbFile.RadixEdit, "view.radixeditscreen.apply");
     public new string TooltipHelp  => _rosetta.GetText(RbFile.RadixEdit, "view.radixeditscreen.help.tooltip");
+    public new string LabelClose   => _rosetta.GetText(RbFile.RadixEdit, "view.radixeditscreen.help.close");
 
     public RadixEditViewModel(
         RadixInputModel      model,
@@ -80,6 +81,7 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
                 Source       = string.IsNullOrWhiteSpace(Source) ? null : Source,
                 RoddenRating = RoddenRating.Value,
                 PlaceName    = string.IsNullOrWhiteSpace(LocationName) ? null : LocationName,
+                Country      = CountryName,
                 Latitude     = request.Latitude,
                 Longitude    = request.Longitude
             };
@@ -94,9 +96,8 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
                 var updatedDateTime = preferredDateTime with
                 {
                     JulianDate         = request.JulianDay,
-                    TimeZoneIdentifier = BuildOffsetString(OffsetDirection.Value, OffsetHour, OffsetMinute, OffsetSecond),
-                    OriginalInput      = BuildOriginalInput(enteredYear, month, day, hour, minute, second,
-                                            OffsetDirection.Value, OffsetHour, OffsetMinute, OffsetSecond)
+                    TimeZoneIdentifier = RadixInputModel.TimeZoneIdentifier(inputData),
+                    OriginalInput      = RadixInputModel.OriginalInput(inputData)
                 };
                 await _horoscopeRepository.UpdateDateTimeAsync(updatedDateTime);
             }
@@ -108,10 +109,20 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
         if (editingNamedChart is not null)
         {
             _chartSession.Replace(editingNamedChart, ChartName, chart,
-                request.Latitude, request.Longitude, request.Height, horoscopeId);
+                request.Latitude, request.Longitude, request.Height, horoscopeId,
+                RadixInputModel.TimeZoneOffsetHours(inputData), inputData.Calendar == CalendarStyle.Gregorian);
             _chartSession.EditingNamedChart = null;
         }
 
+        _navigationService.NavigateMain(AppRoutes.RadixOverview);
+        _navigationService.NavigateDetail(AppRoutes.RadixChart);
+    }
+
+    /// <summary>Leaves the edit screen without saving and returns to the overview.</summary>
+    internal void CloseEdit()
+    {
+        _chartSession.EditingHoroscope  = null;
+        _chartSession.EditingNamedChart = null;
         _navigationService.NavigateMain(AppRoutes.RadixOverview);
         _navigationService.NavigateDetail(AppRoutes.RadixChart);
     }
@@ -127,6 +138,7 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
         RoddenRating = RoddenRatingValues.FirstOrDefault(v => v.Value == horoscope.RoddenRating)
                        ?? RoddenRatingValues.First();
         LocationName = horoscope.PlaceName ?? string.Empty;
+        PrePopulateLocation(horoscope.Country, horoscope.PlaceName);
 
         if (horoscope.Longitude.HasValue)
         {
@@ -155,10 +167,18 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
             ParseOriginalInput(input);
     }
 
+    /// <summary>
+    /// Parses the original input: "yyyy-mm-dd hh:mm:ss +hh:mm:ss[ DST][ Greg.|Jul.]".
+    /// Older entries have no DST and calendar marks: they are read as without DST, Gregorian calendar.
+    /// </summary>
     private void ParseOriginalInput(string originalInput)
     {
         var parts = originalInput.Split(' ');
         if (parts.Length < 3) return;
+
+        var marks = parts.Skip(3).ToList();
+        Dst      = DstValues.First(v => v.Value == (marks.Contains("DST") ? DSTOption.DST : DSTOption.NoDST));
+        Calendar = CalendarValues.First(v => v.Value == (marks.Contains("Jul.") ? CalendarStyle.Julian : CalendarStyle.Gregorian));
 
         var dateParts = parts[0].Split('-');
         var timeParts = parts[1].Split(':');
@@ -214,18 +234,5 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
         if (sec == 60) { sec = 0; min++; }
         if (min == 60) { min = 0; deg++; }
         return (deg, min, sec, negative);
-    }
-
-    private static string BuildOffsetString(UTOffsetDirection direction, int hours, int minutes, int seconds)
-    {
-        var sign = direction == UTOffsetDirection.Later ? "+" : "-";
-        return $"{sign}{hours:D2}:{minutes:D2}:{seconds:D2}";
-    }
-
-    private static string BuildOriginalInput(int year, int month, int day, int hour, int minute, int second,
-        UTOffsetDirection direction, int offsetH, int offsetM, int offsetS)
-    {
-        var offset = BuildOffsetString(direction, offsetH, offsetM, offsetS);
-        return $"{year:D4}-{month:D2}-{day:D2} {hour:D2}:{minute:D2}:{second:D2} {offset}";
     }
 }

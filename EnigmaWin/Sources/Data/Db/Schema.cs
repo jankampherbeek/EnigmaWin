@@ -47,6 +47,14 @@ internal static class Schema
         ALTER TABLE UserConfiguration ADD COLUMN IsStandard INTEGER NOT NULL DEFAULT 0;
         """;
 
+    internal const string V7 = """
+        ALTER TABLE Horoscope ADD COLUMN Country TEXT;
+        """;
+
+    internal const string V8 = """
+        ALTER TABLE ChartEvent ADD COLUMN Country TEXT;
+        """;
+
     internal const string V1 = """
         CREATE TABLE IF NOT EXISTS Horoscope (
             Id           TEXT PRIMARY KEY,

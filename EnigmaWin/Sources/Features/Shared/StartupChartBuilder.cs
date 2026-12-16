@@ -98,7 +98,8 @@ public sealed class StartupChartBuilder
                 ? calcConfig.HomeLocationName.Trim()
                 : null;
             var saveData = BuildSaveData(name, latitude, longitude, request.JulianDay, utcNow, _utcOffset(utcNow), placeName);
-            chartSession.Add(name, chart, latitude, longitude, 0.0, saveData: saveData);
+            chartSession.Add(name, chart, latitude, longitude, 0.0, saveData: saveData,
+                             timeZoneOffsetHours: _utcOffset(utcNow).TotalHours);
             LastLocationSource = source;
             return true;
         }

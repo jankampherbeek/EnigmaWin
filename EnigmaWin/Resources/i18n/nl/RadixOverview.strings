@@ -7,7 +7,7 @@
 "view.radixoverviewscreen.sessiongroup" = "Horoscopen in sessie";
 "view.radixoverviewscreen.nocharts" = "Geen horoscopen in de sessie.";
 "view.radixoverviewscreen.column.name" = "Naam";
-"view.radixoverviewscreen.column.julianday" = "Juliaanse dag";
+"view.radixoverviewscreen.column.datetime" = "Datum en tijd";
 "view.radixoverviewscreen.select" = "Selecteer";
 "view.radixoverviewscreen.edit" = "Wijzig";
 "view.radixoverviewscreen.delete" = "Verwijder";

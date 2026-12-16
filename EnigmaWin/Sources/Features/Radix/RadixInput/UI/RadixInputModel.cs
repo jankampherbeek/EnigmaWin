@@ -108,11 +108,42 @@ public sealed class RadixInputModel
     }
 
     private static double ToUtJulianDay(double localJulianDay, InputData inputData)
+        => localJulianDay - TimeZoneOffsetHours(inputData) / 24.0;
+
+    /// <summary>Offset of the local time from UT in decimal hours, daylight saving time included.</summary>
+    internal static double TimeZoneOffsetHours(InputData inputData)
     {
         var offsetSeconds = (inputData.OffsetHour * 3600.0) + (inputData.OffsetMinute * 60.0) + inputData.OffsetSecond;
         var utOffsetSign = inputData.OffsetDirection == UTOffsetDirection.Earlier ? 1.0 : -1.0;
         var dstSeconds = inputData.Dst == DSTOption.DST ? -3600.0 : 0.0;
-        return localJulianDay + ((utOffsetSign * offsetSeconds + dstSeconds) / 86400.0);
+        return -(utOffsetSign * offsetSeconds + dstSeconds) / 3600.0;
+    }
+
+    /// <summary>
+    /// The time zone identifier to store: the total offset from UT, daylight saving time included, e.g. "+02:00:00".
+    /// </summary>
+    internal static string TimeZoneIdentifier(InputData inputData) => FormatOffset(TimeZoneOffsetHours(inputData));
+
+    /// <summary>Formats an offset from UT in decimal hours as "+hh:mm:ss" or "-hh:mm:ss".</summary>
+    internal static string FormatOffset(double offsetHours)
+    {
+        var totalSeconds = (int)Math.Round(offsetHours * 3600.0);
+        var sign = totalSeconds < 0 ? "-" : "+";
+        var abs = Math.Abs(totalSeconds);
+        return $"{sign}{abs / 3600:D2}:{abs % 3600 / 60:D2}:{abs % 60:D2}";
+    }
+
+    /// <summary>
+    /// The original input to store, as entered: "yyyy-mm-dd hh:mm:ss +hh:mm:ss[ DST] Greg.|Jul.".
+    /// The offset is the standard offset; ' DST' is added when daylight saving time applies.
+    /// </summary>
+    internal static string OriginalInput(InputData d)
+    {
+        var sign = d.OffsetDirection == UTOffsetDirection.Later ? "+" : "-";
+        var offset = $"{sign}{d.OffsetHour:D2}:{d.OffsetMinute:D2}:{d.OffsetSecond:D2}";
+        var dst = d.Dst == DSTOption.DST ? " DST" : string.Empty;
+        var calendar = d.Calendar == CalendarStyle.Julian ? "Jul." : "Greg.";
+        return $"{d.Year:D4}-{d.Month:D2}-{d.Day:D2} {d.Hour:D2}:{d.Minute:D2}:{d.Second:D2} {offset}{dst} {calendar}";
     }
 
     private static double ToDecimalDegrees(int degrees, int minutes, int seconds, bool negative)

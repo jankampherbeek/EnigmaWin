@@ -18,4 +18,4 @@
 "view.radixsearchscreen.help.title" = "Help";
 "view.radixsearchscreen.help.close" = "Sluiten";
 "view.radixsearchscreen.help.tooltip" = "Open help voor dit scherm.";
-"view.radixsearchscreen.help.text" = "Zoek een of meer horoscopen door een deel van de naam in te voeren en op 'Zoek' te klikken. U kunt vervolgens een horoscoop uit de getoonde lijst selecteren.";
+"view.radixsearchscreen.help.text" = "Zoek één of meerdere horoscopen door een deel van de naam in te voeren en op 'Zoek' te klikken. Daarna kun je de horoscoop selecteren in de getoonde lijst. Laat je het veld leeg, dan zie je alle horoscopen.";

@@ -56,9 +56,9 @@ internal sealed class EventRepository(IDbConnectionFactory factory) : IEventRepo
 
         await conn.ExecuteAsync("""
             INSERT INTO ChartEvent
-                (Id, Title, EventDescription, JulianDate, TimeZoneIdentifier, OriginalInput, PlaceName, Latitude, Longitude)
+                (Id, Title, EventDescription, JulianDate, TimeZoneIdentifier, OriginalInput, PlaceName, Country, Latitude, Longitude)
             VALUES
-                (@Id, @Title, @EventDescription, @JulianDate, @TimeZoneIdentifier, @OriginalInput, @PlaceName, @Latitude, @Longitude)
+                (@Id, @Title, @EventDescription, @JulianDate, @TimeZoneIdentifier, @OriginalInput, @PlaceName, @Country, @Latitude, @Longitude)
             """, chartEvent, tx);
 
         foreach (var horoscopeId in chartEvent.HoroscopeIds)
@@ -80,6 +80,7 @@ internal sealed class EventRepository(IDbConnectionFactory factory) : IEventRepo
                 TimeZoneIdentifier = @TimeZoneIdentifier,
                 OriginalInput      = @OriginalInput,
                 PlaceName          = @PlaceName,
+                Country            = @Country,
                 Latitude           = @Latitude,
                 Longitude          = @Longitude
             WHERE Id = @Id

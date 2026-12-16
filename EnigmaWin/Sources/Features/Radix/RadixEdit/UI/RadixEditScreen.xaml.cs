@@ -98,9 +98,18 @@ public partial class RadixEditScreen : UserControl
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
-        var msg = _vm?.TooltipHelp ?? string.Empty;
-        MessageBox.Show(Window.GetWindow(this), msg, "Help", MessageBoxButton.OK, MessageBoxImage.Information);
+        // Same help as the input screen (as in EnigmaApl), without the explanation of the calculate buttons.
+        if (Application.Current is not App app) return;
+        var rosetta = app.Services.GetRequiredService<IRosetta>();
+        var helpWindow = new RadixInputHelpWindow(rosetta, showCalculateHelp: false)
+        {
+            Owner = Window.GetWindow(this),
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
+        helpWindow.ShowDialog();
     }
+
+    private void OnCloseClicked(object sender, RoutedEventArgs e) => _vm?.CloseEdit();
 
     private async void OnApplyClicked(object sender, RoutedEventArgs e)
     {

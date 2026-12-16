@@ -7,7 +7,7 @@
 "view.radixoverviewscreen.sessiongroup" = "Charts in session";
 "view.radixoverviewscreen.nocharts" = "No charts in session.";
 "view.radixoverviewscreen.column.name" = "Name";
-"view.radixoverviewscreen.column.julianday" = "Julian Day";
+"view.radixoverviewscreen.column.datetime" = "Date and time";
 "view.radixoverviewscreen.select" = "Select";
 "view.radixoverviewscreen.edit" = "Edit";
 "view.radixoverviewscreen.delete" = "Delete";

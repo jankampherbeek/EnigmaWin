@@ -322,6 +322,42 @@ public partial class RadixInputViewModel : ObservableObject
         _suppressCitySearch = false;
     }
 
+    /// <summary>The country to store: the chosen country, otherwise the text in the country field; null when empty.</summary>
+    protected string? CountryName =>
+        SelectedCountry?.Name ?? (string.IsNullOrWhiteSpace(CountryQuery) ? null : CountryQuery.Trim());
+
+    /// <summary>
+    /// Fills the country and city fields with stored names, without opening the dropdowns. The country is looked up,
+    /// so the city search works afterwards; when it is not found, its name is shown as text only.
+    /// </summary>
+    protected void PrePopulateLocation(string? country, string? city)
+    {
+        if (!string.IsNullOrWhiteSpace(country))
+        {
+            IReadOnlyList<LocationCountry> results;
+            try { results = _locationOrchestrator.Countries(_rosetta.GetLanguage(), country); }
+            catch (Exception) { results = []; }
+            var found = results.FirstOrDefault(c => string.Equals(c.Name, country, StringComparison.OrdinalIgnoreCase))
+                        ?? results.FirstOrDefault();
+            if (found is not null)
+            {
+                SelectCountry(found);
+            }
+            else
+            {
+                _suppressCountrySearch = true;
+                CountryQuery = country;
+                _suppressCountrySearch = false;
+            }
+        }
+        if (!string.IsNullOrWhiteSpace(city))
+        {
+            _suppressCitySearch = true;
+            CityQuery = city;
+            _suppressCitySearch = false;
+        }
+    }
+
     private void ApplyCity(LocationCity city)
     {
         var (latDeg, latMin, latSec, latNeg) = DecimalToDms(city.Latitude);
@@ -439,6 +475,7 @@ public partial class RadixInputViewModel : ObservableObject
             Source       = string.IsNullOrWhiteSpace(Source) ? null : Source,
             RoddenRating = RoddenRating.Value,
             PlaceName    = string.IsNullOrWhiteSpace(LocationName) ? null : LocationName,
+            Country      = CountryName,
             Latitude     = request.Latitude,
             Longitude    = request.Longitude
         };
@@ -447,11 +484,10 @@ public partial class RadixInputViewModel : ObservableObject
         {
             HoroscopeId        = horoscope.Id,
             JulianDate         = request.JulianDay,
-            TimeZoneIdentifier = BuildOffsetString(OffsetDirection.Value, OffsetHour, OffsetMinute, OffsetSecond),
+            TimeZoneIdentifier = RadixInputModel.TimeZoneIdentifier(inputData),
             TimeIsUnknown      = false,
             IsPreferred        = true,
-            OriginalInput      = BuildOriginalInput(enteredYear, month, day, hour, minute, second,
-                                     OffsetDirection.Value, OffsetHour, OffsetMinute, OffsetSecond)
+            OriginalInput      = RadixInputModel.OriginalInput(inputData)
         };
 
         var saveData = new HoroscopeSaveData(horoscope, dateTime);
@@ -477,7 +513,8 @@ public partial class RadixInputViewModel : ObservableObject
         }
         ChartWarnings = warnings;
         _chartSession.Add(ChartName, chart, request.Latitude, request.Longitude, request.Height,
-            stored ? horoscope.Id : null, stored ? null : saveData);
+            stored ? horoscope.Id : null, stored ? null : saveData, RadixInputModel.TimeZoneOffsetHours(inputData),
+            inputData.Calendar == CalendarStyle.Gregorian);
 
         return HasChartWarnings;
     }
@@ -523,19 +560,6 @@ public partial class RadixInputViewModel : ObservableObject
 
     private string FactorNames(IEnumerable<Factors> factors) =>
         string.Join(", ", factors.Select(f => _rosetta.GetText(RbFile.Localizable, f.LocalizedName())));
-
-    private static string BuildOffsetString(UTOffsetDirection direction, int hours, int minutes, int seconds)
-    {
-        var sign = direction == UTOffsetDirection.Later ? "+" : "-";
-        return $"{sign}{hours:D2}:{minutes:D2}:{seconds:D2}";
-    }
-
-    private static string BuildOriginalInput(int year, int month, int day, int hour, int minute, int second,
-        UTOffsetDirection direction, int offsetH, int offsetM, int offsetS)
-    {
-        var offset = BuildOffsetString(direction, offsetH, offsetM, offsetS);
-        return $"{year:D4}-{month:D2}-{day:D2} {hour:D2}:{minute:D2}:{second:D2} {offset}";
-    }
 
     internal void Clear()
     {

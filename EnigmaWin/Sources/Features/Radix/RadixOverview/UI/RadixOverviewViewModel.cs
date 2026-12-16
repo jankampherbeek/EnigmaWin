@@ -34,7 +34,7 @@ public sealed partial class RadixOverviewViewModel : ObservableObject
     public string LabelSessionGroup => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.sessiongroup");
     public string LabelNoCharts     => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.nocharts");
     public string LabelColName      => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.column.name");
-    public string LabelColJulianDay => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.column.julianday");
+    public string LabelColDateTime  => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.column.datetime");
     public string LabelSelect       => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.select");
     public string LabelEdit         => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.edit");
     public string LabelDelete       => _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.delete");

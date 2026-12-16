@@ -188,6 +188,10 @@ public partial class EventInputViewModel : ObservableObject
         _suppressCitySearch = false;
     }
 
+    /// <summary>The country to store: the chosen country, otherwise the text in the country field; null when empty.</summary>
+    private string? CountryName =>
+        SelectedCountry?.Name ?? (string.IsNullOrWhiteSpace(CountryQuery) ? null : CountryQuery.Trim());
+
     private void ApplyCity(LocationCity city)
     {
         var (latDeg, latMin, latSec, latNeg) = DecimalToDms(city.Latitude);
@@ -240,12 +244,13 @@ public partial class EventInputViewModel : ObservableObject
         var values = new EventValues(
             Title: EventTitle.Trim(),
             JulianDate: jd,
-            TimeZoneIdentifier: BuildOffsetString(),
+            TimeZoneIdentifier: BuildTimeZoneIdentifier(),
             EventDescription: string.IsNullOrWhiteSpace(EventDescription) ? null : EventDescription,
             OriginalInput: BuildOriginalInput(date),
             PlaceName: hasLocation ? LocationName : null,
             Latitude: lat,
-            Longitude: lon);
+            Longitude: lon,
+            Country: CountryName);
 
         try
         {
@@ -308,6 +313,15 @@ public partial class EventInputViewModel : ObservableObject
         var sign = OffsetDirection?.Value == UTOffsetDirection.Earlier ? 1.0 : -1.0;
         var dst  = Dst?.Value == DSTOption.DST ? -3600.0 : 0.0;
         return localJd + (sign * offsetSec + dst) / 86_400.0;
+    }
+
+    /// <summary>The total offset from UT, daylight saving time included, e.g. "+02:00".</summary>
+    private string BuildTimeZoneIdentifier()
+    {
+        var sign = OffsetDirection?.Value == UTOffsetDirection.Earlier ? -1 : 1;
+        var totalMinutes = sign * (OffsetHour * 60 + OffsetMinute) + (Dst?.Value == DSTOption.DST ? 60 : 0);
+        var abs = Math.Abs(totalMinutes);
+        return $"{(totalMinutes < 0 ? "-" : "+")}{abs / 60:D2}:{abs % 60:D2}";
     }
 
     private string BuildOffsetString()

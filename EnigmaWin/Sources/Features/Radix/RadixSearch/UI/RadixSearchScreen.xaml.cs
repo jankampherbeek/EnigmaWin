@@ -59,7 +59,7 @@ public partial class RadixSearchScreen : UserControl
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
-        var msg = _vm?.TooltipHelp ?? string.Empty;
-        MessageBox.Show(Window.GetWindow(this), msg, "Help", MessageBoxButton.OK, MessageBoxImage.Information);
+        if (_vm is null) return;
+        MessageBox.Show(Window.GetWindow(this), _vm.HelpText, _vm.LabelHelpTitle, MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }

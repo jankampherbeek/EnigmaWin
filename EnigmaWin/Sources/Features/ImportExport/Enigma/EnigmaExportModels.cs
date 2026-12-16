@@ -55,6 +55,7 @@ public sealed class EnigmaChartDto
     public string? Source { get; set; }
     public string RoddenRating { get; set; } = "None";
     public string? PlaceName { get; set; }
+    public string? Country { get; set; }
     public double? Latitude { get; set; }
     public double? Longitude { get; set; }
     public List<EnigmaDateTimeDto> DateTimes { get; set; } = [];
@@ -72,7 +73,6 @@ public sealed class EnigmaEventDto
     public double? Latitude { get; set; }
     public double? Longitude { get; set; }
 
-    /// <summary>Written by the Apple version; EnigmaWin has no such field and ignores it on import.</summary>
     public string? Country { get; set; }
 
     /// <summary>Written by the Apple version; EnigmaWin has no such field and ignores it on import.</summary>

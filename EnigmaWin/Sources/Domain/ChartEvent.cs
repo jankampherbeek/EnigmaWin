@@ -17,6 +17,8 @@ public sealed record ChartEvent
     public string TimeZoneIdentifier { get; init; } = "UTC";
     public string? OriginalInput { get; init; }
     public string? PlaceName { get; init; }
+    /// <summary>Name of the country, as chosen in the location search. Null for events stored before it was kept.</summary>
+    public string? Country { get; init; }
     public double? Latitude { get; init; }
     public double? Longitude { get; init; }
     public IReadOnlyList<Guid> HoroscopeIds { get; init; } = [];

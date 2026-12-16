@@ -31,9 +31,10 @@ public sealed partial class ChartSession : ObservableObject, IChartSession
     public FullChart? SelectedChart => Selected?.Chart;
 
     public void Add(string name, FullChart chart, double latitude, double longitude, double height, Guid? horoscopeId = null,
-                    HoroscopeSaveData? saveData = null)
+                    HoroscopeSaveData? saveData = null, double timeZoneOffsetHours = 0.0, bool gregorian = true)
     {
-        var named = new NamedChart(Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId, saveData);
+        var named = new NamedChart(Guid.NewGuid(), name, chart, latitude, longitude, height, horoscopeId, saveData,
+                                   timeZoneOffsetHours, gregorian);
         _charts.Add(named);
         OnPropertyChanged(nameof(Charts));
         Selected = named;
@@ -45,7 +46,7 @@ public sealed partial class ChartSession : ObservableObject, IChartSession
     }
 
     public void Replace(NamedChart old, string newName, FullChart newChart, double latitude, double longitude, double height,
-                        Guid? horoscopeId = null)
+                        Guid? horoscopeId = null, double? timeZoneOffsetHours = null, bool? gregorian = null)
     {
         var index = _charts.IndexOf(old);
         if (index < 0) return;
@@ -57,7 +58,9 @@ public sealed partial class ChartSession : ObservableObject, IChartSession
             Latitude    = latitude,
             Longitude   = longitude,
             Height      = height,
-            HoroscopeId = horoscopeId ?? old.HoroscopeId
+            HoroscopeId = horoscopeId ?? old.HoroscopeId,
+            TimeZoneOffsetHours = timeZoneOffsetHours ?? old.TimeZoneOffsetHours,
+            Gregorian   = gregorian ?? old.Gregorian
         };
         _charts[index] = updated;
         OnPropertyChanged(nameof(Charts));

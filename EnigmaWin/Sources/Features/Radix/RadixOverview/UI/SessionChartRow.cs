@@ -11,7 +11,7 @@ public sealed class SessionChartRow
 {
     public Guid       Id               { get; }
     public string     Name             { get; }
-    public string     DisplayJulianDay { get; }
+    public string     DisplayDateTime  { get; }
     public string     LabelSelect      { get; }
     public string     LabelEdit        { get; }
     public string     LabelDelete      { get; }
@@ -28,7 +28,7 @@ public sealed class SessionChartRow
         NamedChart       = namedChart;
         Id               = namedChart.Id;
         Name             = namedChart.Name;
-        DisplayJulianDay = RadixOverviewModel.FormattedJulianDay(namedChart.Chart.JulianDay);
+        DisplayDateTime  = RadixOverviewModel.FormattedDateTime(namedChart);
         LabelSelect      = labelSelect;
         LabelEdit        = labelEdit;
         LabelDelete      = labelDelete;

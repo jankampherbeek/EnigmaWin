@@ -16,4 +16,5 @@ public sealed record EventValues(
     string? OriginalInput     = null,
     string? PlaceName         = null,
     double? Latitude          = null,
-    double? Longitude         = null);
+    double? Longitude         = null,
+    string? Country           = null);
