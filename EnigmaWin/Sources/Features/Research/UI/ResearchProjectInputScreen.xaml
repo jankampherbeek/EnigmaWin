@@ -48,7 +48,7 @@
             <StackPanel Grid.Row="4" Margin="0,0,0,10">
                 <TextBlock Text="{Binding LabelCgMult}" FontWeight="SemiBold" Margin="0,0,0,4"/>
                 <TextBox Text="{Binding CgMultiplicationText, UpdateSourceTrigger=PropertyChanged}"
-                         MaxWidth="100" HorizontalAlignment="Left"/>
+                         Width="110" HorizontalAlignment="Left"/>
             </StackPanel>
 
             <!-- Project folder -->
