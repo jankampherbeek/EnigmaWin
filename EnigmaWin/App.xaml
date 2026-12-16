@@ -160,6 +160,17 @@
                     </Trigger>
                 </Style.Triggers>
             </Style>
+            <!-- Time: chart without known birth time. Dimmed while the time is hidden. Tag carries the state (bool). -->
+            <Style x:Key="TimeButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
+                <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
+                <Setter Property="Content" Value="&#xE121;"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag">
+                        <Trigger.Value><sys:Boolean>True</sys:Boolean></Trigger.Value>
+                        <Setter Property="Foreground" Value="#999999"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
             <Style x:Key="ExportButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
                 <Setter Property="FontSize" Value="18"/>
                 <Setter Property="Content" Value="&#x2B73;"/>
