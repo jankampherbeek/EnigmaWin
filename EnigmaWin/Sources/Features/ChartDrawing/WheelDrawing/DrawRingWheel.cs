@@ -51,10 +51,11 @@ public static class DrawRingWheel
         var ascLong = data.AscendantLongitude;
         var color   = (theme?.IsBlackWhite ?? false) ? Colors.Black : RingColor;
 
-        for (var i = 0; i < data.CuspLongitudes.Length; i++)
+        var cusps = data.CuspOrAngleLongitudes;
+        for (var i = 0; i < cusps.Length; i++)
         {
-            var angle = WheelGeometry.MundaneAngle(data.CuspLongitudes[i], ascLong);
-            var lw    = (i % 3 == 0) ? thick : thin;
+            var angle = WheelGeometry.MundaneAngle(cusps[i], ascLong);
+            var lw    = data.IsAngle(i) ? thick : thin;
             var pen   = new Pen(new SolidColorBrush(color), lw);
             var p2    = WheelGeometry.PointOnCircle(angle, ringR, center);
             ctx.DrawLine(pen, center, p2);
@@ -70,7 +71,7 @@ public static class DrawRingWheel
         var ascLong  = data.AscendantLongitude;
         var brush    = new SolidColorBrush(theme.CuspText);
 
-        foreach (var cuspLong in data.CuspLongitudes)
+        foreach (var cuspLong in data.CuspOrAngleLongitudes)
         {
             var angle = WheelGeometry.MundaneAngle(cuspLong, ascLong);
             var pt    = WheelGeometry.PointOnCircle(angle, r, center);
@@ -89,7 +90,7 @@ public static class DrawRingWheel
         var typeface = WheelMetrics.GlyphTypeface;
 
         var occupiedSigns = new HashSet<int>();
-        foreach (var cl in data.CuspLongitudes)
+        foreach (var cl in data.CuspOrAngleLongitudes)
             occupiedSigns.Add((int)(cl / 30.0) % 12);
 
         for (var signIdx = 0; signIdx < 12; signIdx++)

@@ -40,12 +40,16 @@ public sealed class RadixPositionsModel
     private static readonly Factors[] AngularFactors =
         [Factors.Ascendant, Factors.Mc, Factors.EastPoint, Factors.Vertex];
 
+    /// <param name="ascendantLabel">Label of the ascendant row, used when the chart has no cusps.</param>
+    /// <param name="mcLabel">Label of the MC row, used when the chart has no cusps.</param>
     public (IReadOnlyList<PlanetPositionRow> PlanetRows, IReadOnlyList<CuspPositionRow> CuspRows) BuildRows(
         FullChart chart,
-        FactorConfig? factorConfig = null)
+        FactorConfig? factorConfig = null,
+        string ascendantLabel = "Asc",
+        string mcLabel = "MC")
     {
         var planetRows = BuildPlanetRows(chart, factorConfig);
-        var cuspRows   = BuildCuspRows(chart);
+        var cuspRows   = BuildCuspRows(chart, ascendantLabel, mcLabel);
         return (planetRows, cuspRows);
     }
 
@@ -135,16 +139,23 @@ public sealed class RadixPositionsModel
         _                  => null,
     };
 
-    private static List<CuspPositionRow> BuildCuspRows(FullChart chart)
+    /// <summary>Rows for the house cusps, numbered from 1. Without cusps (house system 'No houses')
+    /// only the ascendant and MC.</summary>
+    private static List<CuspPositionRow> BuildCuspRows(FullChart chart, string ascendantLabel, string mcLabel)
     {
+        var houses = chart.HousePositions;
+        List<(string Label, FullCuspPosition Cusp)> rows = houses.Cusps.Length == 0
+            ? [(ascendantLabel, houses.Ascendant), (mcLabel, houses.Midheaven)]
+            : houses.Cusps.Select((c, i) => ((i + 1).ToString(), c)).ToList();
+
         var result = new List<CuspPositionRow>();
-        for (var i = 0; i < chart.HousePositions.Cusps.Length; i++)
+        for (var i = 0; i < rows.Count; i++)
         {
-            var cusp = chart.HousePositions.Cusps[i];
+            var (label, cusp) = rows[i];
             var (longitudeDms, longitudeSignGlyph) = FormatLongitude(cusp.Longitude);
 
             result.Add(new CuspPositionRow(
-                Cusp:               (i + 1).ToString(),
+                Cusp:               label,
                 LongitudeDms:       longitudeDms,
                 LongitudeSignGlyph: longitudeSignGlyph,
                 RightAscension:     PositionInDegreesConversion.DoubleToDms(cusp.RightAscension),

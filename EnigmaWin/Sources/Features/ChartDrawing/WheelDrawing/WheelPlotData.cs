@@ -39,6 +39,14 @@ public record WheelPlotData(
     bool HasTime,
     WheelAspectItem[] AspectItems)
 {
+    /// <summary>Longitudes of the house cusps; without cusps (house system 'No houses') the ascendant and MC.</summary>
+    public double[] CuspOrAngleLongitudes =>
+        CuspLongitudes.Length == 0 ? [AscendantLongitude, McLongitude] : CuspLongitudes;
+
+    /// <summary>True if entry <paramref name="index"/> of <see cref="CuspOrAngleLongitudes"/> is an angle
+    /// (ascendant, IC, descendant or MC).</summary>
+    public bool IsAngle(int index) => CuspLongitudes.Length == 0 || index % 3 == 0;
+
     public static readonly WheelPlotData Empty = new(
         AscendantLongitude: 0,
         McLongitude: 0,

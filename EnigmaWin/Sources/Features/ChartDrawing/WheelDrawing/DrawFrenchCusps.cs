@@ -33,10 +33,11 @@ public static class DrawFrenchCusps
         var cl      = theme.CuspLine;
         var color   = Color.FromArgb((byte)(WheelMetrics.CuspLineOpacity * 255), cl.R, cl.G, cl.B);
 
-        for (var i = 0; i < data.CuspLongitudes.Length; i++)
+        var cusps = data.CuspOrAngleLongitudes;
+        for (var i = 0; i < cusps.Length; i++)
         {
-            var angle     = WheelGeometry.MundaneAngle(data.CuspLongitudes[i], ascLong);
-            var lineWidth = (i % 3 == 0) ? thick : thin;
+            var angle     = WheelGeometry.MundaneAngle(cusps[i], ascLong);
+            var lineWidth = data.IsAngle(i) ? thick : thin;
             var pen       = new Pen(new SolidColorBrush(color), lineWidth);
             var p1        = WheelGeometry.PointOnCircle(angle, innerR, center);
             var p2        = WheelGeometry.PointOnCircle(angle, outerR, center);

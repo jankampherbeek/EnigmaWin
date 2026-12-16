@@ -134,9 +134,13 @@ public static class SECalculation
 
             // Cusps array includes index 0, so actual houses start at index 1 (12 cusps, or 36 for Gauquelin;
             // after a Porphyry fallback always 12).
-            for (var index = 1; index < houseCusps.Length; index++)
+            // With 'No houses' only the ascendant and MC (and vertex/eastpoint) are used: no cusps.
+            if (request.ConfigData.HouseSystem != HouseSystems.NoHouses)
             {
-                cusps[index] = houseCusps[index];
+                for (var index = 1; index < houseCusps.Length; index++)
+                {
+                    cusps[index] = houseCusps[index];
+                }
             }
 
             // Extract ascendant, midheaven, vertex, and eastpoint from ascmc array

@@ -100,7 +100,7 @@ public static class DrawCusps
         var brush    = new SolidColorBrush(theme.CuspText);
         var typeface = new Typeface("Segoe UI");
 
-        foreach (var cuspLong in data.CuspLongitudes)
+        foreach (var cuspLong in data.CuspOrAngleLongitudes)
         {
             var angle = WheelGeometry.MundaneAngle(cuspLong, ascLong);
             var pt    = WheelGeometry.PointOnCircle(angle, r, center);

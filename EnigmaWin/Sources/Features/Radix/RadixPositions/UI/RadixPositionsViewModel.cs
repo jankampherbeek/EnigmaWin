@@ -74,7 +74,9 @@ public sealed class RadixPositionsViewModel : INotifyPropertyChanged
         }
 
         var factorConfig = _configContext?.ActiveConfig.FactorConfig;
-        var (planetRows, cuspRows) = _model.BuildRows(chart, factorConfig);
+        var (planetRows, cuspRows) = _model.BuildRows(chart, factorConfig,
+            _rosetta.GetText(RbFile.RadixPositions, "positions.cusp.ascendant"),
+            _rosetta.GetText(RbFile.RadixPositions, "positions.cusp.mc"));
         foreach (var row in planetRows)
             PlanetRows.Add(row);
 

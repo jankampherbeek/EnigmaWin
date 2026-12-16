@@ -79,7 +79,21 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
     public bool NorthNodeSelected     { get => _northNodeSelected;     set { if (_northNodeSelected == value) return; _northNodeSelected = value; OnPropertyChanged(); Recalculate(); } }
     public bool ApogeeMeanSelected    { get => _apogeeMeanSelected;    set { if (_apogeeMeanSelected    == value) return; _apogeeMeanSelected    = value; OnPropertyChanged(); Recalculate(); } }
 
-    public bool IncludeHouses   { get => _includeHouses;   set { if (_includeHouses   == value) return; _includeHouses   = value; OnPropertyChanged(); Recalculate(); } }
+    /// <summary>False when the configuration uses 'No houses': there are no cusps, so houses cannot be used.</summary>
+    public bool HasHouses => _configContext.ActiveConfig.CalculationConfig.HouseSystem != HouseSystems.NoHouses;
+
+    /// <summary>Shown as off with 'No houses'; the user's own choice is kept for other house systems.</summary>
+    public bool IncludeHouses
+    {
+        get => _includeHouses && HasHouses;
+        set
+        {
+            if (!HasHouses || _includeHouses == value) return;
+            _includeHouses = value;
+            OnPropertyChanged();
+            Recalculate();
+        }
+    }
     public bool CountPlutoTwice { get => _countPlutoTwice; set { if (_countPlutoTwice == value) return; _countPlutoTwice = value; OnPropertyChanged(); Recalculate(); } }
     public bool UseUpdated      { get => _useUpdated;      set { if (_useUpdated      == value) return; _useUpdated      = value; OnPropertyChanged(); Recalculate(); } }
 
@@ -100,6 +114,12 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
                 _currentChart = _chartSession.SelectedChart;
                 Recalculate();
             };
+
+        configContext.CalculationSettingsChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(HasHouses));
+            OnPropertyChanged(nameof(IncludeHouses));
+        };
 
         ShowOverviewCommand = new RelayCommand(() => SetTab(Tab.Overview));
         ShowDetailsCommand  = new RelayCommand(() => SetTab(Tab.Details));
@@ -145,9 +165,9 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
         {
             var chart = GetEnneagramChart(_currentChart);
             var strengths = EnneagramCalculator.CalcStrengths(
-                chart, selected, _includeHouses, _countPlutoTwice, _useUpdated);
+                chart, selected, IncludeHouses, _countPlutoTwice, _useUpdated);
             var details = EnneagramCalculator.CalcDetails(
-                chart, selected, _includeHouses, _countPlutoTwice, _useUpdated);
+                chart, selected, IncludeHouses, _countPlutoTwice, _useUpdated);
 
             var typeRowIndex = 0;
             foreach (var (type, strength) in strengths)

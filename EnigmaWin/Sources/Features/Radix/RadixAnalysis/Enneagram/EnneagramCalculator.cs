@@ -65,7 +65,8 @@ public static class EnneagramCalculator
                 AddFactors(signsData, PointId(factor), sign, factorLists);
         }
 
-        if (includeHouses)
+        // Without cusps (house system 'No houses') houses are not used.
+        if (includeHouses && chart.HousePositions.Cusps.Length >= 12)
         {
             var cusps = GetCusps(chart);
 
@@ -128,7 +129,8 @@ public static class EnneagramCalculator
             }
         }
 
-        if (includeHouses)
+        // Without cusps (house system 'No houses') houses are not used.
+        if (includeHouses && chart.HousePositions.Cusps.Length >= 12)
         {
             var cusps = GetCusps(chart);
 

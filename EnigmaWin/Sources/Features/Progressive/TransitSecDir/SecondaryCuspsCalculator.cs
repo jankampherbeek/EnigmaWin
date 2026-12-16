@@ -101,7 +101,10 @@ public static class SecondaryCuspsCalculator
             return new ProgressivePosition(Normalize(tropicalLongitude - ayanamshaOffset), declination);
         }
 
-        var cusps = houses.Cusps.Skip(1).Select(Position).ToArray();
+        // With house system 'No houses' only the ascendant and MC are progressed: no cusps.
+        ProgressivePosition[] cusps = calculationConfig.HouseSystem == HouseSystems.NoHouses
+            ? []
+            : houses.Cusps.Skip(1).Select(Position).ToArray();
         return new SecondaryCuspPositions(method, cusps, Position(houses.Ascmc[0]), Position(houses.Ascmc[1]));
     }
 

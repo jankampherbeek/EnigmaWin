@@ -15,6 +15,8 @@
 "positions.header.decl"           = "Décl";
 "positions.header.dist"           = "Dist";
 "positions.header.cuspnumber"     = "#";
+"positions.cusp.ascendant"        = "Asc";
+"positions.cusp.mc"               = "MC";
 
 // État vide
 "positions.empty"                 = "Aucun thème radix calculé.";

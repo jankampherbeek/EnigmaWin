@@ -24,6 +24,9 @@ public static class HouseWheelPlotDataBuilder
         var ascLong = chart.HousePositions.Ascendant.Longitude;
         var mcLong  = chart.HousePositions.Midheaven.Longitude;
         var cusps   = Array.ConvertAll(chart.HousePositions.Cusps, c => c.Longitude);
+        // Without cusps (house system 'No houses') the house-based wheel is drawn as a sign-based wheel.
+        if (cusps.Length < 12)
+            return WheelPlotDataBuilder.Build(chart, config) with { CuspLongitudes = [], AspectItems = [] };
 
         var calcConfig = config?.CalculationConfig ?? CalculationConfig.Default;
         var items      = new List<WheelPlotItem>();

@@ -183,7 +183,11 @@ public static class CompositeOrchestrator
                     FullCuspPosition Position(double tropicalLongitude) =>
                         CuspPosition(Zodiacal(tropicalLongitude, ayanamshaOffset), geo);
 
-                    var cusps = Enumerable.Range(1, rawCusps.Length - 1).Select(i => Position(rawCusps[i])).ToArray();
+                    // Charts calculated with 'No houses' have no cusps; the composite then has no cusps either.
+                    var withoutCusps = charts.Any(c => c.HousePositions.Cusps.Length == 0);
+                    FullCuspPosition[] cusps = withoutCusps
+                        ? []
+                        : Enumerable.Range(1, rawCusps.Length - 1).Select(i => Position(rawCusps[i])).ToArray();
                     return new HousePositions(
                         Cusps:      cusps,
                         Ascendant:  Position(ascmc[0]),

@@ -58,6 +58,12 @@ public class HouseWheelCanvas : FrameworkElement
                               WheelPlotData data, WheelTheme theme, bool showAspects = false)
     {
         var cusps = data.CuspLongitudes;
+        // Without cusps (house system 'No houses') the house-based wheel is drawn as a sign-based wheel.
+        if (cusps.Length < 12)
+        {
+            ZodiacWheelCanvas.Render(ctx, center, outerRadius, data, theme, showAspects);
+            return;
+        }
 
         DrawHouseCircles(ctx, center, outerRadius, theme);
 

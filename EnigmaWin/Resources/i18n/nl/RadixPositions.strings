@@ -15,6 +15,8 @@
 "positions.header.decl"           = "Decl";
 "positions.header.dist"           = "Afst";
 "positions.header.cuspnumber"     = "#";
+"positions.cusp.ascendant"        = "Asc";
+"positions.cusp.mc"               = "MC";
 
 // Lege toestand
 "positions.empty"                 = "Nog geen berekende radix horoscoop.";

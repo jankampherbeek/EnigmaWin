@@ -28,7 +28,8 @@ public static class WheelProjection
     public static double LongitudeToAngle(DrawingTypes type, double longitude, double asc, double[] cusps) =>
         type switch
         {
-            DrawingTypes.HouseBased => HouseWheelPlotDataBuilder.EclipticToHouseAngle(longitude, cusps),
+            // Without cusps (house system 'No houses') the house-based wheel is drawn as a sign-based wheel.
+            DrawingTypes.HouseBased when cusps.Length >= 12 => HouseWheelPlotDataBuilder.EclipticToHouseAngle(longitude, cusps),
             DrawingTypes.Dial360    => WheelGeometry.Normalise(longitude),
             DrawingTypes.Dial90     => WheelGeometry.Normalise(longitude) % 90.0 * 4.0,
             DrawingTypes.Dial45     => WheelGeometry.Normalise(longitude) % 45.0 * 8.0,

@@ -28,7 +28,7 @@
             <Separator Margin="0,12"/>
 
             <TextBlock Text="{Binding LabelOptions}" FontWeight="SemiBold" Margin="0,0,0,6"/>
-            <CheckBox Content="{Binding LabelIncludeHouses}" IsChecked="{Binding IncludeHouses}"   Margin="0,2"/>
+            <CheckBox Content="{Binding LabelIncludeHouses}" IsChecked="{Binding IncludeHouses}" IsEnabled="{Binding HasHouses}" Margin="0,2"/>
             <CheckBox Content="{Binding LabelCountPluto}"    IsChecked="{Binding CountPlutoTwice}" Margin="0,2"/>
             <CheckBox Content="{Binding LabelUseUpdated}"    IsChecked="{Binding UseUpdated}"      Margin="0,2"/>
         </StackPanel>
