@@ -43,8 +43,8 @@
                             <shared:ChartNameHeader/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
-                            <Button Style="{StaticResource FactsheetButton}" ToolTip="Factsheet" Click="OnFactsheetClicked" Margin="0,0,4,0"/>
-                            <Button Style="{StaticResource HelpButton}" ToolTip="{Binding LabelResultsHelp}" Click="OnHelpClicked"/>
+                            <Button Style="{StaticResource HelpButton}" Margin="0,0,4,0" ToolTip="{Binding LabelResultsHelp}" Click="OnHelpClicked"/>
+                            <Button Style="{StaticResource FactsheetButton}" ToolTip="Factsheet" Click="OnFactsheetClicked"/>
                         </StackPanel>
                     </Grid>
 

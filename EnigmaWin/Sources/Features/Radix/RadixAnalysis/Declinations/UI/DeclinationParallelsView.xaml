@@ -15,8 +15,8 @@
 
             <layout:ButtonWrapPanel Grid.Row="0" Margin="8,6">
                 <TextBlock Text="{Binding LabelTitle}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Margin="0,0,6,0"/>
                 <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}"      Click="OnHelpClicked"         Margin="0,0,6,0"/>
+                <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Margin="0,0,6,0"/>
             </layout:ButtonWrapPanel>
 
             <ListView Grid.Row="1" ItemsSource="{Binding Rows}" BorderThickness="0">

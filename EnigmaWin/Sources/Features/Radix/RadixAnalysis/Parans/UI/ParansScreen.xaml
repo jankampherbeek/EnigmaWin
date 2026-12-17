@@ -25,10 +25,9 @@
                 <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
                 <shared:ChartNameHeader/>
             </StackPanel>
-            <Button Style="{StaticResource FactsheetButton}" Grid.Column="1" ToolTip="{Binding TooltipFactsheet}"
-                    Margin="0,0,4,0" Click="OnFactsheetClicked"/>
-            <Button Style="{StaticResource HelpButton}" Grid.Column="2" ToolTip="{Binding TooltipHelp}"
+            <Button Style="{StaticResource HelpButton}" Margin="0,0,4,0" Grid.Column="1" ToolTip="{Binding TooltipHelp}"
                     Click="OnHelpClicked"/>
+            <Button Style="{StaticResource FactsheetButton}" Grid.Column="2" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked"/>
         </Grid>
 
         <!-- Status / no-data message -->

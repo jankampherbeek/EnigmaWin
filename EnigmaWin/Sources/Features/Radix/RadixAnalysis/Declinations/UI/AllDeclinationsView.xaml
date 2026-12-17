@@ -23,8 +23,8 @@
                         Margin="0,0,6,0" ToolTip="{Binding LabelBtnBlackWhite}" Tag="{Binding IsBlackWhite}"/>
                 <Button Style="{StaticResource ExportButton}" Click="OnExportClicked"
                         Margin="0,0,6,0" ToolTip="{Binding LabelBtnExport}"/>
-                <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Margin="0,0,6,0"/>
                 <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked" Margin="0,0,6,0"/>
+                <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Margin="0,0,6,0"/>
             </layout:ButtonWrapPanel>
 
             <!-- Strip canvas + table side-by-side -->

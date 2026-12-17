@@ -41,9 +41,8 @@
                             ToolTip="{Binding LabelBtnAspects}" Margin="0,0,4,0" Tag="{Binding AspectsHidden}"/>
                     <Button Style="{StaticResource ExportButton}" ToolTip="{Binding LabelBtnExport}"
                             Margin="0,0,4,0" Click="OnExportClicked"/>
-                    <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
-                            Margin="0,0,4,0" Click="OnFactsheetClicked"/>
-                    <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
+                    <Button Style="{StaticResource HelpButton}" Margin="0,0,4,0" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
+                    <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked"/>
                 </layout:ButtonWrapPanel>
             </Grid>
         </Border>

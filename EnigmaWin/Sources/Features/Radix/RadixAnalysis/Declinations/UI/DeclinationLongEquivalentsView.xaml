@@ -26,8 +26,8 @@
                 <Button Content="{Binding LabelDial45}"     Tag="45"  Click="OnDialTypeClicked" Margin="0,0,6,0"/>
                 <Button Style="{StaticResource ExportButton}"     Click="OnExportClicked"                     Margin="0,0,6,0" ToolTip="{Binding LabelExportImage}"/>
                 <Button Style="{StaticResource ExportListButton}" Click="OnExportListClicked"                 Margin="0,0,6,0" ToolTip="{Binding LabelExportList}"/>
-                <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Margin="0,0,6,0"/>
                 <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}"      Click="OnHelpClicked"         Margin="0,0,6,0"/>
+                <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Margin="0,0,6,0"/>
             </layout:ButtonWrapPanel>
 
             <!-- Wheel area — one canvas per wheel type, switched by visibility -->

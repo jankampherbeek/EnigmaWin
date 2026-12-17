@@ -23,10 +23,10 @@
                     <TextBlock Text="{Binding LabelResultsTitle}" FontSize="18" FontWeight="SemiBold"/>
                     <shared:ChartNameHeader/>
                 </StackPanel>
-                <Button Style="{StaticResource FactsheetButton}" Grid.Column="1" ToolTip="{Binding LabelResultsHelp}"
-                        Click="OnFactsheetClicked" Margin="0,0,4,0"/>
-                <Button Style="{StaticResource HelpButton}" Grid.Column="2" ToolTip="{Binding LabelResultsHelp}"
+                <Button Style="{StaticResource HelpButton}" Margin="0,0,4,0" Grid.Column="1" ToolTip="{Binding LabelResultsHelp}"
                         Click="OnHelpClicked"/>
+                <Button Style="{StaticResource FactsheetButton}" Grid.Column="2" ToolTip="{Binding LabelResultsHelp}"
+                        Click="OnFactsheetClicked"/>
             </Grid>
 
             <!-- Content -->

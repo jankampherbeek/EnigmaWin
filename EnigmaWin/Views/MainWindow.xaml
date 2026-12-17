@@ -215,15 +215,22 @@
         </Menu>
 
         <!-- Main content area -->
+        <!-- Each pane gets the width its screen needs when that screen is opened (InputColumn, as in the Apple
+             version); the splitters can always change these widths. -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220" MinWidth="100"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*" MinWidth="250"/>
             </Grid.ColumnDefinitions>
 
             <!-- Navigation sidebar: all work modes, then the sub-items of the active mode.
-                 Can be hidden and shown with the toggle button, as in the Apple version. -->
-            <Border Grid.Column="0" Width="220" BorderThickness="0,0,1,0" Padding="8,12"
+                 Can be hidden and shown with the toggle button, as in the Apple version.
+                 Its width fits its items; it is fitted again when another mode is activated. -->
+            <Border Grid.Column="0" BorderThickness="0,0,1,0" Padding="8,12"
+                    layout:InputColumn.FitsInputRows="True"
+                    layout:InputColumn.MeasuresContent="True"
+                    layout:InputColumn.FitKey="{Binding SidebarSectionsTitle}"
                     Visibility="{Binding IsSidebarVisible, Converter={StaticResource BoolToVisibility}}"
                     BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
@@ -243,16 +250,26 @@
                 </ScrollViewer>
             </Border>
 
+            <!-- Splitter between the sidebar and the panes; the border of the sidebar shows where it is. -->
+            <GridSplitter Grid.Column="1"
+                          Width="5"
+                          Background="Transparent"
+                          ResizeDirection="Columns"
+                          ShowsPreview="False"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          Visibility="{Binding IsSidebarVisible, Converter={StaticResource BoolToVisibility}}"/>
+
             <!-- Right area: single pane or split pane -->
-            <Grid Grid.Column="1">
+            <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*" MinWidth="120"/>
                     <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*" MinWidth="120"/>
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal"
@@ -277,11 +294,12 @@
                 </StackPanel>
 
                 <!-- Main view -->
-                <!-- Both panes are at least as wide as their widest input row (InputColumn), as in the Apple version. -->
-                <!-- The main (input) pane also gets the natural width of each screen that is opened in it. -->
+                <!-- The main (input) pane gets the natural width of each screen that is opened in it; the detail pane
+                     keeps room for its input rows (InputColumn, as in the Apple version). -->
                 <Border Grid.Row="1" Grid.Column="0"
                         layout:InputColumn.FitsInputRows="True"
                         layout:InputColumn.MeasuresContent="True"
+                        layout:InputColumn.FitKey="{Binding CurrentMainViewModel}"
                         Grid.ColumnSpan="{Binding MainViewColumnSpan}"
                         Margin="12,12,6,12"
                         BorderThickness="1"
@@ -310,6 +328,7 @@
 
                 <Border Grid.Row="1" Grid.Column="2"
                         layout:InputColumn.FitsInputRows="True"
+                        layout:InputColumn.FitKey="{Binding CurrentDetailViewModel}"
                         Margin="6,12,12,12"
                         BorderThickness="1"
                         Padding="12"

@@ -26,9 +26,8 @@
                 <TextBlock Text="{Binding LabelHeaderTitle}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
                 <shared:ChartNameHeader/>
             </StackPanel>
-            <Button Style="{StaticResource FactsheetButton}" Grid.Column="1" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked"
-                    Margin="0,0,4,0" VerticalAlignment="Top"/>
-            <Button Style="{StaticResource HelpButton}" Grid.Column="2" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked" VerticalAlignment="Top"/>
+            <Button Style="{StaticResource HelpButton}" Margin="0,0,4,0" Grid.Column="1" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked" VerticalAlignment="Top"/>
+            <Button Style="{StaticResource FactsheetButton}" Grid.Column="2" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" VerticalAlignment="Top"/>
         </Grid>
 
         <!-- Options -->

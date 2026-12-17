@@ -23,12 +23,11 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <layout:ButtonWrapPanel Grid.Column="1" VerticalAlignment="Center">
-                    <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
-                            Margin="0,0,4,0"
-                            Click="OnFactsheetClicked"/>
-                    <Button Style="{StaticResource HelpButton}"
+                    <Button Style="{StaticResource HelpButton}" Margin="0,0,4,0"
                             ToolTip="{Binding TooltipHelp}"
                             Click="OnHelpClicked"/>
+                    <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"
+                            Click="OnFactsheetClicked"/>
                 </layout:ButtonWrapPanel>
             </Grid>
         </Border>
