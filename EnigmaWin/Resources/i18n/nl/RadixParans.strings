@@ -18,11 +18,11 @@
 "view.parans.col.culmination"   = "Culminatie";
 "view.parans.col.anticulm"      = "Anti-culm.";
 
-"view.parans.col.body1"         = "Ster/Factor 1";
+"view.parans.col.body1"         = "Factor 1";
 "view.parans.col.type1"         = "Aard";
-"view.parans.col.body2"         = "Factor 2";
+"view.parans.col.body2"         = "Factor/Ster 2";
 "view.parans.col.type2"         = "Aard";
-"view.parans.col.time"          = "Tijdstip (UT)";
+"view.parans.col.time"          = "Tijdstip";
 "view.parans.col.orb"           = "Orb";
 
 "view.parans.type.rising"       = "Opkomst";
@@ -36,4 +36,4 @@
 "view.parans.tooltip.factsheet" = "Open de factsheet voor paranen.";
 "view.parans.tooltip.help"      = "Open de help voor dit scherm.";
 "view.parans.help.input"        = "De orb is in tijd en conform de orb die je hebt opgegeven in de configuratie.\n\nAls je met een andere orb wilt werken vul je de minuten en seconden in en klik je op 'Berekenen'.";
-"view.parans.help.results"      = "Je ziet twee tabs: 'Posities' en 'Treffers'.\n\nOnder 'Posities' zie je een tabel met alle factoren en vaste sterren die je hebt geselecteerd in de configuratie met de tijden van opkomst, ondergang, culminatie en anti-culminatie. De getoonde tijden zijn in UT.\n\nDe tab 'Treffers' toont een tabel van de gevormde paranen. Links zie je vaste sterren of factoren, de soort paraan en het tijdstip. Daarna een factor met opnieuw de soort paraan en het tijdstip en tot slot de orb in minuten en seconden. Ook hier zijn de tijdstippen in UT.";
+"view.parans.help.results"      = "Je ziet twee tabs: 'Posities' en 'Treffers'.\n\nOnder 'Posities' zie je een tabel met alle factoren en vaste sterren die je hebt geselecteerd in de configuratie met de tijden van opkomst, ondergang, culminatie en anti-culminatie. De getoonde tijden zijn in de tijdsoort die is gebruikt bij de berekening van de horoscoop (standaardtijd, zomertijd, LMT of UT).\n\nDe tab 'Treffers' toont een tabel van de gevormde paranen. Links zie je een factor, de soort paraan en het tijdstip. Daarna een factor of vaste ster met opnieuw de soort paraan en het tijdstip en tot slot de orb in minuten en seconden. Elke combinatie wordt maar één keer getoond. Ook hier zijn de tijdstippen in de tijdsoort van de horoscoop.";

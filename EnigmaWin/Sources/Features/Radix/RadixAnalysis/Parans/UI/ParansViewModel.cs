@@ -120,6 +120,7 @@ public sealed class ParansViewModel : INotifyPropertyChanged
                 return;
             }
 
+            var offsetHours = selected.TimeZoneOffsetHours;
             var posIndex = 0;
             foreach (var entry in result.AllTimes)
             {
@@ -127,10 +128,10 @@ public sealed class ParansViewModel : INotifyPropertyChanged
                     BodyGlyph:       entry.Kind == ParanBodyKind.Factor && entry.Factor.HasValue
                                          ? GlyphSelector.GetGlyphForFactor(entry.Factor.Value) : string.Empty,
                     BodyName:        entry.DisplayName,
-                    Rising:          FormatTime(entry.Rising),
-                    Setting:         FormatTime(entry.Setting),
-                    Culmination:     FormatTime(entry.Culmination),
-                    AntiCulmination: FormatTime(entry.AntiCulmination),
+                    Rising:          FormatTime(entry.Rising, offsetHours),
+                    Setting:         FormatTime(entry.Setting, offsetHours),
+                    Culmination:     FormatTime(entry.Culmination, offsetHours),
+                    AntiCulmination: FormatTime(entry.AntiCulmination, offsetHours),
                     IsEvenRow:       posIndex++ % 2 == 0));
             }
 
@@ -142,12 +143,12 @@ public sealed class ParansViewModel : INotifyPropertyChanged
                                     ? GlyphSelector.GetGlyphForFactor(match.Body1.Factor.Value) : string.Empty,
                     Body1Name:  match.Body1.DisplayName,
                     Type1:      TypeLabel(match.Type1),
-                    Time1:      FormatTime(match.Time1),
+                    Time1:      FormatTime(match.Time1, offsetHours),
                     Body2Glyph: match.Body2.Kind == ParanBodyKind.Factor && match.Body2.Factor.HasValue
                                     ? GlyphSelector.GetGlyphForFactor(match.Body2.Factor.Value) : string.Empty,
                     Body2Name:  match.Body2.DisplayName,
                     Type2:      TypeLabel(match.Type2),
-                    Time2:      FormatTime(match.Time2),
+                    Time2:      FormatTime(match.Time2, offsetHours),
                     Orb:        FormatOrb(match.OrbMinutes),
                     IsEvenRow:  matchIndex++ % 2 == 0));
             }
@@ -172,17 +173,17 @@ public sealed class ParansViewModel : INotifyPropertyChanged
         _                         => string.Empty
     };
 
-    private static string FormatTime(double? jd)
-    {
-        if (jd is null) return "—";
-        var dt = SEWrapper.DateFromJulianDay(jd.Value, true);
-        return $"{dt.Time.Hour:D2}:{dt.Time.Minute:D2}:{dt.Time.Second:D2}";
-    }
+    private static string FormatTime(double? jd, double offsetHours)
+        => jd is null ? "—" : FormatTime(jd.Value, offsetHours);
 
-    private static string FormatTime(double jd)
+    /// <summary>Formats a JD (UT) as a time of day in the time type that was used to calculate the chart:
+    /// the UT Julian Day corrected with the chart's offset from UT, rounded to whole seconds.</summary>
+    private static string FormatTime(double jd, double offsetHours)
     {
-        var dt = SEWrapper.DateFromJulianDay(jd, true);
-        return $"{dt.Time.Hour:D2}:{dt.Time.Minute:D2}:{dt.Time.Second:D2}";
+        var localJulianDay = jd + offsetHours / 24.0;
+        var dayFraction = localJulianDay + 0.5 - Math.Floor(localJulianDay + 0.5);
+        var totalSeconds = (int)Math.Round(dayFraction * 86400.0) % 86400;
+        return $"{totalSeconds / 3600:D2}:{totalSeconds % 3600 / 60:D2}:{totalSeconds % 60:D2}";
     }
 
     private static string FormatOrb(double minutes)

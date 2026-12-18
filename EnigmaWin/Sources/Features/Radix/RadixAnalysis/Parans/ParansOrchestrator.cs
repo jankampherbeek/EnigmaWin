@@ -43,7 +43,7 @@ public static class ParansOrchestrator
 
         var allTimes = factorTimes.Concat(starTimes).ToList();
         var orbDays  = paranTimeOrbMinutes / 1440.0;
-        var matches  = FindMatches(allTimes, factorTimes, orbDays);
+        var matches  = FindMatches(factorTimes, starTimes, orbDays);
 
         return new ParansResult(allTimes, matches);
     }
@@ -95,18 +95,20 @@ public static class ParansOrchestrator
             AntiCulmination: Calc(ParanType.AntiCulmination));
     }
 
+    /// <summary>Finds paran matches: factor+factor or factor+star pairs whose transit times for any combination
+    /// of event types differ by no more than orbDays. Every pair is checked once: the first body is always a factor,
+    /// the second body is a factor that comes later in the list, or a fixed star. Star+star combinations are excluded.</summary>
     private static List<ParanMatch> FindMatches(
-        List<ParanTimesForBody> allTimes,
         List<ParanTimesForBody> factorTimes,
+        List<ParanTimesForBody> starTimes,
         double orbDays)
     {
         var matches = new List<ParanMatch>();
-        foreach (var b1 in allTimes)
+        for (var index = 0; index < factorTimes.Count; index++)
         {
-            foreach (var b2 in factorTimes)
+            var b1 = factorTimes[index];
+            foreach (var b2 in factorTimes.Skip(index + 1).Concat(starTimes))
             {
-                if (b1 == b2) continue;
-                if (b1.Kind == ParanBodyKind.Star && b2.Kind == ParanBodyKind.Star) continue;
 
                 foreach (var t1 in ParanTypeExtensions.All)
                 {
