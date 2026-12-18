@@ -3,9 +3,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              mc:Ignorable="d">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+    <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
         <StackPanel>
             <TextBlock Text="{Binding LabelDispositorsTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10">
@@ -24,7 +25,7 @@
                             <ColumnDefinition Width="55"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="{Binding LabelColRulers}" FontWeight="SemiBold"/>
-                        <TextBlock Grid.Column="1" Text="{Binding LabelColCombined}" FontWeight="SemiBold" TextAlignment="Right"/>
+                        <TextBlock Grid.Column="1" Text="{Binding LabelColSplit}" FontWeight="SemiBold" TextAlignment="Right"/>
                         <TextBlock Grid.Column="2" Text="{Binding LabelColMain}" FontWeight="SemiBold" TextAlignment="Right"/>
                         <TextBlock Grid.Column="3" Text="{Binding LabelColIndirect}" FontWeight="SemiBold" TextAlignment="Right"/>
                         <TextBlock Grid.Column="4" Text="{Binding LabelColSum}" FontWeight="SemiBold" TextAlignment="Right"/>
@@ -73,7 +74,8 @@
                 </StackPanel>
             </Border>
             <Grid Name="DispositorsPiePanel" Height="220" Margin="0,12,0,0" Background="White"/>
-            <WrapPanel Name="DispositorsLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            <!-- The legend wraps over several lines below the donut instead of one long line, as in EnigmaApl. -->
+            <WrapPanel Name="DispositorsLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" MaxWidth="360" Margin="0,4,0,0"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

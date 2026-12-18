@@ -12,30 +12,34 @@
             <!-- Options -->
             <Border BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
                 <StackPanel>
+                    <!-- Explanation and options in the same order and with the same texts as in EnigmaApl. -->
+                    <TextBlock Text="{Binding LabelExplanation}" TextWrapping="Wrap" Opacity="0.7" Margin="0,0,0,8"/>
                     <Grid Margin="0,0,0,4">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="180"/>
-                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="260"/>
                         </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding LabelHouseSystem}" VerticalAlignment="Center" Margin="0,4"/>
-                        <ComboBox Grid.Row="0" Grid.Column="1" Margin="8,4,0,4"
+                        <TextBlock Grid.Column="0" Text="{Binding LabelHouseSystem}" VerticalAlignment="Center" Margin="0,4"/>
+                        <ComboBox Grid.Column="1" Margin="8,4,0,4"
                                   ItemsSource="{Binding HouseSystemNames}"
                                   SelectedIndex="{Binding HouseSystemIndex, Mode=TwoWay}"
                                   HorizontalAlignment="Stretch"/>
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding LabelCorrectionType}" VerticalAlignment="Center" Margin="0,4"/>
-                        <ComboBox Grid.Row="1" Grid.Column="1" Margin="8,4,0,4"
+                    </Grid>
+                    <CheckBox Content="{Binding LabelUseChiron}"    IsChecked="{Binding UseChiron}"    Margin="0,4"/>
+                    <CheckBox Content="{Binding LabelUseCeres}"     IsChecked="{Binding UseCeres}"     Margin="0,4"/>
+                    <CheckBox Content="{Binding LabelUseDecanates}" IsChecked="{Binding UseDecanates}" Margin="0,4"/>
+                    <CheckBox Content="{Binding LabelUseTrueNode}"  IsChecked="{Binding UseTrueNode}"  Margin="0,4"/>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="260"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding LabelCorrectionType}" VerticalAlignment="Center" Margin="0,4"/>
+                        <ComboBox Grid.Column="1" Margin="8,4,0,4"
                                   ItemsSource="{Binding CorrectionTypeNames}"
                                   SelectedIndex="{Binding CorrectionTypeIndex, Mode=TwoWay}"
                                   HorizontalAlignment="Stretch"/>
                     </Grid>
-                    <CheckBox Content="{Binding LabelUseTrueNode}"  IsChecked="{Binding UseTrueNode}"  Margin="0,4"/>
-                    <CheckBox Content="{Binding LabelUseChiron}"    IsChecked="{Binding UseChiron}"    Margin="0,4"/>
-                    <CheckBox Content="{Binding LabelUseCeres}"     IsChecked="{Binding UseCeres}"     Margin="0,4"/>
-                    <CheckBox Content="{Binding LabelUseDecanates}" IsChecked="{Binding UseDecanates}" Margin="0,4"/>
                 </StackPanel>
             </Border>
 
@@ -78,7 +82,7 @@
                                         <TextBlock Grid.Column="2" Text="{Binding PositionText}" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="3" Text="{Binding SignGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="4" Text="{Binding House}" TextAlignment="Right" VerticalAlignment="Center"/>
-                                        <TextBlock Grid.Column="5" Text="{Binding Decanate}" TextAlignment="Right" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="5" Text="{Binding DecanateGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                             </DataTemplate>
@@ -118,7 +122,7 @@
                                         <TextBlock Grid.Column="0" Text="{Binding Number}" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="{Binding PositionText}" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="2" Text="{Binding SignGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        <TextBlock Grid.Column="3" Text="{Binding Decanate}" TextAlignment="Right" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding DecanateGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                             </DataTemplate>

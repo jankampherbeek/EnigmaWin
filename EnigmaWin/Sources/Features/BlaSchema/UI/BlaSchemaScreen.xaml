@@ -47,12 +47,13 @@
 
             <!-- Section buttons -->
             <layout:ButtonWrapPanel Grid.Row="0" Margin="0,0,0,8">
-                <Button Content="{Binding LabelSectionConfigPositions}" Command="{Binding ShowConfigPositionsCommand}" Padding="12,4" Margin="0,0,4,4"/>
-                <Button Content="{Binding LabelSectionCounts}" Command="{Binding ShowCountsCommand}" Padding="12,4" Margin="0,0,4,4"/>
-                <Button Content="{Binding LabelSectionDispositors}" Command="{Binding ShowDispositorsCommand}" Padding="12,4" Margin="0,0,4,4"/>
-                <Button Content="{Binding LabelSectionDetailsCycles}" Command="{Binding ShowDetailsCyclesCommand}" Padding="12,4" Margin="0,0,4,4"/>
-                <Button Content="{Binding LabelSectionReinforcements}" Command="{Binding ShowReinforcementsCommand}" Padding="12,4" Margin="0,0,4,4"/>
-                <Button Content="{Binding LabelSectionReceptions}" Command="{Binding ShowReceptionsCommand}" Padding="12,4" Margin="0,0,4,4"/>
+                <!-- Toggle buttons: the active section is shown as checked, as the segmented picker in EnigmaApl. -->
+                <ToggleButton Content="{Binding LabelSectionConfigPositions}" Command="{Binding ShowConfigPositionsCommand}" IsChecked="{Binding ShowConfigPositions, Mode=OneWay}" Padding="12,4" Margin="0,0,4,4"/>
+                <ToggleButton Content="{Binding LabelSectionCounts}" Command="{Binding ShowCountsCommand}" IsChecked="{Binding ShowCounts, Mode=OneWay}" Padding="12,4" Margin="0,0,4,4"/>
+                <ToggleButton Content="{Binding LabelSectionDispositors}" Command="{Binding ShowDispositorsCommand}" IsChecked="{Binding ShowDispositors, Mode=OneWay}" Padding="12,4" Margin="0,0,4,4"/>
+                <ToggleButton Content="{Binding LabelSectionDetailsCycles}" Command="{Binding ShowDetailsCyclesCommand}" IsChecked="{Binding ShowDetailsCycles, Mode=OneWay}" Padding="12,4" Margin="0,0,4,4"/>
+                <ToggleButton Content="{Binding LabelSectionReinforcements}" Command="{Binding ShowReinforcementsCommand}" IsChecked="{Binding ShowReinforcements, Mode=OneWay}" Padding="12,4" Margin="0,0,4,4"/>
+                <ToggleButton Content="{Binding LabelSectionReceptions}" Command="{Binding ShowReceptionsCommand}" IsChecked="{Binding ShowReceptions, Mode=OneWay}" Padding="12,4" Margin="0,0,4,4"/>
             </layout:ButtonWrapPanel>
 
             <!-- Section content -->

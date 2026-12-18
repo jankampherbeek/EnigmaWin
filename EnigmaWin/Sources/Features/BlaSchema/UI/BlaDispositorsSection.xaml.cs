@@ -33,7 +33,7 @@ public partial class BlaDispositorsSection : UserControl
 
     private void OnVmPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(BlaSchemaViewModel.HasData)) RenderPie();
+        if (e.PropertyName is nameof(BlaSchemaViewModel.HasData) or nameof(BlaSchemaViewModel.ResultsVersion)) RenderPie();
     }
 
     private void RenderPie()

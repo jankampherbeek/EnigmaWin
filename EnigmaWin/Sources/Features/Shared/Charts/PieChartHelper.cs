@@ -38,6 +38,10 @@ public static class PieChartHelper
     /// such as the traditional element/modality colors).</summary>
     public static void RenderWithColors(WpfPlot plot, Panel legendPanel, IReadOnlyList<(string Label, double Value, WpfColor Color)> data)
     {
+        // A pie is a static picture: without this, ScottPlot's mouse handling zooms/pans it (the mouse wheel
+        // while scrolling the screen, or a click/drag) until it shrinks and disappears. Ignoring hit tests also
+        // lets the mouse wheel reach the surrounding ScrollViewer.
+        plot.IsHitTestVisible = false;
         plot.Plot.Clear();
         legendPanel.Children.Clear();
 

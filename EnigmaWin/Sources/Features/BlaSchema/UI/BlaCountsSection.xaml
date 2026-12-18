@@ -7,6 +7,7 @@
              mc:Ignorable="d">
 
     <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
+        <!-- Legends have a MaxWidth, so they wrap over several lines below the donut instead of one long line, as in EnigmaApl. -->
         <StackPanel>
 
             <!-- Elements -->
@@ -57,7 +58,7 @@
                 </StackPanel>
             </Border>
             <Grid Name="ElementsPiePanel" Height="200" Background="White"/>
-            <WrapPanel Name="ElementsLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,12"/>
+            <WrapPanel Name="ElementsLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" MaxWidth="360" Margin="0,4,0,12"/>
 
             <!-- Crosses -->
             <TextBlock Text="{Binding LabelCrossesTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
@@ -107,7 +108,7 @@
                 </StackPanel>
             </Border>
             <Grid Name="CrossesPiePanel" Height="200" Background="White"/>
-            <WrapPanel Name="CrossesLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,12"/>
+            <WrapPanel Name="CrossesLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" MaxWidth="360" Margin="0,4,0,12"/>
 
             <!-- Quadrants -->
             <TextBlock Text="{Binding LabelQuadrantsTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
@@ -141,7 +142,43 @@
                 </StackPanel>
             </Border>
             <Grid Name="QuadrantsPiePanel" Height="200" Margin="0,12,0,0" Background="White"/>
-            <WrapPanel Name="QuadrantsLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            <WrapPanel Name="QuadrantsLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" MaxWidth="360" Margin="0,4,0,0"/>
+
+            <!-- Decanates: only when decanates are used, as in EnigmaApl -->
+            <StackPanel Margin="0,12,0,0" Visibility="{Binding UseDecanates, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{Binding LabelDecanatesTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <Border BorderThickness="1" CornerRadius="4" Padding="10">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="60"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="1" Text="{Binding LabelColCount}" FontWeight="SemiBold" TextAlignment="Right"/>
+                        </Grid>
+                        <Separator Margin="0,0,0,2"/>
+                        <ItemsControl ItemsSource="{Binding DecanateCounts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
+                                        <Grid Margin="0,2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="120"/>
+                                                <ColumnDefinition Width="60"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding RulerGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Count}" TextAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Grid Name="DecanatesPiePanel" Height="200" Margin="0,12,0,0" Background="White"/>
+                <WrapPanel Name="DecanatesLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" MaxWidth="360" Margin="0,4,0,0"/>
+            </StackPanel>
 
         </StackPanel>
     </ScrollViewer>

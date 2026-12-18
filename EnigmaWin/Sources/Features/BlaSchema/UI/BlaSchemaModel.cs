@@ -18,17 +18,20 @@ namespace EnigmaWin.Sources.Features.BlaSchema.UI;
 /// calculation engine's output into rows ready for grid binding.</summary>
 public sealed class BlaSchemaModel
 {
-    public sealed record PositionRow(string FactorGlyph, string FactorName, string PositionText, string SignGlyph, int House, int Decanate, bool IsEvenRow);
+    /// <summary>DecanateGlyph is the glyph of the decanate's Chaldean ruler, as in EnigmaApl.</summary>
+    public sealed record PositionRow(string FactorGlyph, string FactorName, string PositionText, string SignGlyph, int House, string DecanateGlyph, bool IsEvenRow);
 
-    public sealed record HousePositionRow(int Number, string PositionText, string SignGlyph, int Decanate, bool IsEvenRow);
+    public sealed record HousePositionRow(int Number, string PositionText, string SignGlyph, string DecanateGlyph, bool IsEvenRow);
 
     public sealed record CountRow(string Name, int Sign, int House, int Sum, int HCusp, int Total, bool IsEvenRow);
 
     public sealed record QuadrantRow(string Name, int Count, bool IsEvenRow);
 
+    public sealed record DecanateRow(Factors Ruler, string RulerGlyph, string RulerName, int Count, bool IsEvenRow);
+
     public sealed record DispositorRow(
         string MainRulerGlyph, string SubRulerGlyph, string RulerPairName,
-        int SignSplit, int SignMain, int SignIndirect, int SignSum,
+        string SignSplit, int SignMain, int SignIndirect, int SignSum,
         int HouseMain, int HouseIndirect, int HouseSum,
         int DecanateDirect, int Total, bool IsEvenRow);
 
@@ -36,7 +39,7 @@ public sealed class BlaSchemaModel
 
     public sealed record CycleRow(string ElemCross, string Description, bool IsEvenRow);
 
-    public sealed record ReinforcementRow(string FactorGlyph, string Description, string PositionText, bool IsEvenRow);
+    public sealed record ReinforcementRow(string FactorGlyph, string PositionText, bool IsEvenRow);
 
     public sealed record PairAnalogRow(string Factor1Glyph, string SignGlyph, string Factor2Glyph, int House, bool IsEvenRow);
 
@@ -48,6 +51,7 @@ public sealed class BlaSchemaModel
         List<CountRow> ElementsCounts,
         List<CountRow> CrossesCounts,
         List<QuadrantRow> QuadrantCounts,
+        List<DecanateRow> DecanateCounts,
         List<DispositorRow> Dispositors,
         List<DetailRow> Details,
         List<CycleRow> Cycles,
@@ -63,7 +67,6 @@ public sealed class BlaSchemaModel
 
     public Result Calculate(
         NamedChart namedChart,
-        IConfigContext configContext,
         IRosetta rosetta,
         HouseSystems houseSystem,
         BlaApogeeCorrectionType correctionType,
@@ -75,12 +78,13 @@ public sealed class BlaSchemaModel
         var northNode = Factors.NorthNode;
         var southNode = Factors.SouthNode;
 
-        var requestedFactors = BlaSchemaDomain.BuildRequestedFactors(useTrueNode, useChiron, useCeres, correctionType);
-        var baseCalcConfig = configContext.ActiveConfig.CalculationConfig;
-        var calcConfig = baseCalcConfig with
+        var requestedFactors = BlaSchemaDomain.BuildRequestedFactors(useChiron, useCeres, correctionType);
+        // As in EnigmaApl: always calculate with the default configuration (tropical, geocentric, lots with sect),
+        // never with the user's active configuration, so the BLA schema does not depend on e.g. a sidereal zodiac.
+        var calcConfig = CalculationConfig.Default with
         {
             HouseSystem = houseSystem,
-            // The schema's own node choice (mean/true) overrides the configured lunar node type.
+            // The schema's own node choice (mean/true); mean is the default, as in EnigmaApl.
             LunarNodeType = useTrueNode ? LunarNodeTypes.TrueNode : LunarNodeTypes.MeanNode
         };
 
@@ -114,7 +118,7 @@ public sealed class BlaSchemaModel
         }
 
         var chartLongitudes = new BlaChartLongitudes(points, cusps);
-        var orchestrator = new BlaSchemaOrchestrator(chartLongitudes, useDecanates, northNode, southNode);
+        var orchestrator = new BlaSchemaOrchestrator(chartLongitudes, useDecanates, northNode, southNode, correctionType);
 
         var signCounts = orchestrator.GetSignCounts();
         var houseCounts = orchestrator.GetHouseCounts();
@@ -128,14 +132,15 @@ public sealed class BlaSchemaModel
             ElementsCounts: BuildCountRows(elements, ["fire", "earth", "air", "water"], rosetta),
             CrossesCounts: BuildCountRows(crosses, ["cardinal", "fixed", "mutable"], rosetta),
             QuadrantCounts: BuildQuadrantRows(orchestrator.GetQuadrantCounts(), rosetta),
+            DecanateCounts: BuildDecanateRows(orchestrator.GetDecanateCounts(), rosetta),
             Dispositors: BuildDispositorRows(orchestrator.GetDispositors(useDecanates), rosetta),
             Details: BuildDetailRows(orchestrator.GetDetails(), rosetta),
-            Cycles: BuildCycleRows(orchestrator.GetCycles(), rosetta),
-            ShortenedCycles: BuildCycleRows(orchestrator.GetShortenedCycles(), rosetta),
-            FactorsInOwnSigns: BuildReinforcementRows(orchestrator.GetPointsInOwnSign(), rosetta, isHouse: false),
-            FactorsInOwnHouses: BuildReinforcementRows(orchestrator.GetPointsInOwnHouse(), rosetta, isHouse: true),
-            FactorsInOwnMundaneHouses: BuildReinforcementRows(orchestrator.GetPointsInOwnMundaneHouse(), rosetta, isHouse: true),
-            HouseLordsInAnalogSigns: BuildReinforcementRows(orchestrator.GetRulersInHouseAsSign(), rosetta, isHouse: false),
+            Cycles: BuildCycleRows(orchestrator.GetCycles(), rosetta, CycleDescription),
+            ShortenedCycles: BuildCycleRows(orchestrator.GetShortenedCycles(), rosetta, ShortenedCycleDescription),
+            FactorsInOwnSigns: BuildReinforcementRows(orchestrator.GetPointsInOwnSign(), isHouse: false, correctionType),
+            FactorsInOwnHouses: BuildReinforcementRows(orchestrator.GetPointsInOwnHouse(), isHouse: true, correctionType),
+            FactorsInOwnMundaneHouses: BuildReinforcementRows(orchestrator.GetPointsInOwnMundaneHouse(), isHouse: true, correctionType),
+            HouseLordsInAnalogSigns: BuildReinforcementRows(orchestrator.GetRulersInHouseAsSign(), isHouse: false, correctionType),
             PairsAnalogHouseSign: BuildPairAnalogRows(orchestrator.GetFactorPairsAnalogHouseSigns()),
             ReceptionsInSigns: BuildReceptionRows(orchestrator.GetReceptionsInSigns(), isHouse: false),
             ReceptionsInHouses: BuildReceptionRows(orchestrator.GetReceptionsInHouses(), isHouse: true),
@@ -145,6 +150,13 @@ public sealed class BlaSchemaModel
     private static string FactorName(Factors factor, IRosetta rosetta) => rosetta.GetText(RbFile.Localizable, factor.LocalizedName());
 
     private static string SignGlyph(int signIndex) => GlyphSelector.GetGlyphForSign((Signs)signIndex);
+
+    /// <summary>Glyph of the Chaldean ruler of a decanate (1..7), as shown in EnigmaApl.</summary>
+    private static string DecanateGlyph(int decanate)
+    {
+        var ruler = BlaSchemaDomain.DecanateRulers().Find(r => r.Decan == decanate);
+        return ruler is null ? " " : GlyphSelector.GetGlyphForFactor(ruler.Ruler);
+    }
 
     private static string PositionText(double longitude) => PositionInDegreesConversion.DoubleToDms(longitude % 30.0);
 
@@ -160,7 +172,7 @@ public sealed class BlaSchemaModel
                 PositionText(detail.Longitude),
                 SignGlyph(detail.Sign),
                 detail.House,
-                detail.Decanate,
+                DecanateGlyph(detail.Decanate),
                 i++ % 2 == 0));
         }
         return rows;
@@ -176,7 +188,7 @@ public sealed class BlaSchemaModel
                 detail.HouseNr,
                 PositionText(detail.Longitude),
                 SignGlyph(detail.SignOnCusp),
-                detail.Decanate,
+                DecanateGlyph(detail.Decanate),
                 i++ % 2 == 0));
         }
         return rows;
@@ -212,6 +224,22 @@ public sealed class BlaSchemaModel
         return rows;
     }
 
+    private static List<DecanateRow> BuildDecanateRows(Dictionary<Factors, int> counts, IRosetta rosetta)
+    {
+        var rows = new List<DecanateRow>();
+        var i = 0;
+        foreach (var decanateRuler in BlaSchemaDomain.DecanateRulers())
+        {
+            rows.Add(new DecanateRow(
+                decanateRuler.Ruler,
+                GlyphSelector.GetGlyphForFactor(decanateRuler.Ruler),
+                FactorName(decanateRuler.Ruler, rosetta),
+                counts.GetValueOrDefault(decanateRuler.Ruler, 0),
+                i++ % 2 == 0));
+        }
+        return rows;
+    }
+
     private static List<DispositorRow> BuildDispositorRows(List<BlaDispositorLine> lines, IRosetta rosetta)
     {
         var rows = new List<DispositorRow>();
@@ -222,7 +250,7 @@ public sealed class BlaSchemaModel
                 GlyphSelector.GetGlyphForFactor(line.MainRuler),
                 GlyphSelector.GetGlyphForFactor(line.SubRuler),
                 $"{FactorName(line.MainRuler, rosetta)}/{FactorName(line.SubRuler, rosetta)}",
-                line.MainRulerSignCount + line.SubRulerSignCount,
+                $"{line.MainRulerSignCount}/{line.SubRulerSignCount}",
                 line.SumRulerSignCount,
                 line.IndirectRulerSignCount,
                 line.TotalRulerSignCount,
@@ -242,16 +270,16 @@ public sealed class BlaSchemaModel
         var rows = new List<DetailRow>
         {
             new(T("blaschema.details.sistersignasc"), SignGlyph(details.SisterSignAsc), true),
-            new(T("blaschema.details.clampedhouses"), string.Join(", ", details.ClampedHouses), false),
+            new(T("blaschema.details.clampedhouses"), string.Join(" - ", details.ClampedHouses), false),
             new(T("blaschema.details.interceptedsigns"), string.Join(" ", details.InterceptedSigns.ConvertAll(s => SignGlyph(s))), true),
-            new(T("blaschema.details.groundnote"), string.Join(", ", details.GroundNote), false),
-            new(T("blaschema.details.lordascinhouses"), string.Join(", ", details.LordAscInHouses), true),
+            new(T("blaschema.details.groundnote"), string.Join(" - ", details.GroundNote), false),
+            new(T("blaschema.details.lordascinhouses"), string.Join(" - ", details.LordAscInHouses), true),
             new(T("blaschema.details.mooninhouse"), details.MoonInHouse.ToString(), false)
         };
         return rows;
     }
 
-    private static List<CycleRow> BuildCycleRows(BlaCyclesData cycles, IRosetta rosetta)
+    private static List<CycleRow> BuildCycleRows(BlaCyclesData cycles, IRosetta rosetta, System.Func<List<(int, int)>, string> describe)
     {
         string T(string key) => rosetta.GetText(RbFile.RadixBlaSchema, key);
         var groups = new (string Key, List<(int, int)> Items)[]
@@ -264,23 +292,54 @@ public sealed class BlaSchemaModel
         var i = 0;
         foreach (var (key, items) in groups)
         {
-            var description = items.Count == 0
-                ? "—"
-                : string.Join(", ", items.ConvertAll(pair => $"{pair.Item1}→{pair.Item2}"));
+            var description = items.Count == 0 ? "—" : describe(items);
             rows.Add(new CycleRow(T($"blaschema.label.{key}"), description, i++ % 2 == 0));
         }
         return rows;
     }
 
-    private static List<ReinforcementRow> BuildReinforcementRows(Dictionary<Factors, int> factors, IRosetta rosetta, bool isHouse)
+    /// <summary>Cycle description as in EnigmaApl: "a>>b"; a pair that occurs more than once is shown once, with an asterisk.</summary>
+    private static string CycleDescription(List<(int, int)> cycles)
+    {
+        var doubleValues = new List<(int, int)>();
+        for (var i = 0; i < cycles.Count; i++)
+        {
+            for (var j = i + 1; j < cycles.Count; j++)
+            {
+                if (cycles[i] == cycles[j]) doubleValues.Add(cycles[i]);
+            }
+        }
+
+        var handled = new List<(int, int)>();
+        var parts = new List<string>();
+        foreach (var cycle in cycles)
+        {
+            var asterisk = "";
+            if (doubleValues.Contains(cycle))
+            {
+                if (handled.Contains(cycle)) continue;
+                asterisk = "*";
+                handled.Add(cycle);
+            }
+            parts.Add($"{cycle.Item1}>>{cycle.Item2}{asterisk}");
+        }
+        return string.Join(", ", parts);
+    }
+
+    /// <summary>Shortened cycle description as in EnigmaApl: "L.a = L.b".</summary>
+    private static string ShortenedCycleDescription(List<(int, int)> cycles) =>
+        string.Join(", ", cycles.ConvertAll(c => $"L.{c.Item1} = L.{c.Item2}"));
+
+    private static List<ReinforcementRow> BuildReinforcementRows(Dictionary<Factors, int> factors, bool isHouse,
+        BlaApogeeCorrectionType correctionType)
     {
         var rows = new List<ReinforcementRow>();
         var i = 0;
-        foreach (var (factor, value) in factors)
+        foreach (var factor in BlaSchemaDomain.OrderPoints(factors.Keys, correctionType))
         {
+            var value = factors[factor];
             rows.Add(new ReinforcementRow(
                 GlyphSelector.GetGlyphForFactor(factor),
-                FactorName(factor, rosetta),
                 isHouse ? value.ToString() : SignGlyph(value),
                 i++ % 2 == 0));
         }

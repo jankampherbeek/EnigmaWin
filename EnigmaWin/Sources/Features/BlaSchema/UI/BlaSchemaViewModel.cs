@@ -29,13 +29,11 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
     private bool _hasData;
     private string _chartName = "";
 
+    // As in EnigmaApl: every house system except 'No houses' (the BLA schema needs house cusps), in enum order.
     private static readonly HouseSystems[] HouseSystemOptions =
-    [
-        HouseSystems.Alcabitius, HouseSystems.Campanus, HouseSystems.Koch, HouseSystems.Krusinski,
-        HouseSystems.Placidus, HouseSystems.Porphyri, HouseSystems.Regiomontanus, HouseSystems.TopoCentric
-    ];
-    private int _houseSystemIndex = 4; // Placidus
-    private int _correctionTypeIndex; // Koch/"Corrected SE"
+        Array.FindAll(Enum.GetValues<HouseSystems>(), hs => hs != HouseSystems.NoHouses);
+    private int _houseSystemIndex = Array.IndexOf(HouseSystemOptions, HouseSystems.Placidus);
+    private int _correctionTypeIndex; // Duval, the default in EnigmaApl
     private bool _useTrueNode;
     private bool _useChiron;
     private bool _useCeres;
@@ -100,7 +98,8 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
 
     private void SetSection(Section section)
     {
-        if (_activeSection == section) return;
+        // Always notify, also when the section does not change: the section buttons are toggle buttons whose
+        // IsChecked is bound one-way, so clicking the active one would otherwise leave it unchecked.
         _activeSection = section;
         OnPropertyChanged(nameof(ShowConfigPositions));
         OnPropertyChanged(nameof(ShowCounts));
@@ -112,7 +111,8 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
 
     // ── Options ─────────────────────────────────────────────────────────────
 
-    public List<string> HouseSystemNames { get; } = BuildHouseSystemNames();
+    public List<string> HouseSystemNames => [.. Array.ConvertAll(HouseSystemOptions,
+        hs => _rosetta.GetText(RbFile.Localizable, hs.LocalizedName()))];
 
     public int HouseSystemIndex
     {
@@ -120,7 +120,13 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
         set { if (_houseSystemIndex == value) return; _houseSystemIndex = value; OnPropertyChanged(); Recalculate(); }
     }
 
-    public List<string> CorrectionTypeNames => [LabelCorrectionKoch, LabelCorrectionDuval, LabelCorrectionInterpolated];
+    // Order matches BlaApogeeCorrectionType (Duval, Koch/Swiss Ephemeris, Interpolated), with the same names as in EnigmaApl.
+    public List<string> CorrectionTypeNames =>
+    [
+        _rosetta.GetText(RbFile.Localizable, BlackMoonCorrectionTypes.Duval.LocalizedName()),
+        _rosetta.GetText(RbFile.Localizable, BlackMoonCorrectionTypes.Swisseph.LocalizedName()),
+        _rosetta.GetText(RbFile.Localizable, BlackMoonCorrectionTypes.Interpolated.LocalizedName())
+    ];
 
     public int CorrectionTypeIndex
     {
@@ -156,6 +162,10 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
 
     public bool HasData { get => _hasData; private set { if (_hasData == value) return; _hasData = value; OnPropertyChanged(); OnPropertyChanged(nameof(HasNoData)); } }
     public bool HasNoData => !HasData;
+    /// <summary>Incremented after every recalculation, so code-behind pie charts can re-render even when
+    /// HasData does not change (e.g. after an option change).</summary>
+    public int ResultsVersion { get; private set; }
+
     public string ChartName { get => _chartName; private set { if (_chartName == value) return; _chartName = value; OnPropertyChanged(); } }
 
     // ── Results ─────────────────────────────────────────────────────────────
@@ -165,6 +175,7 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
     public ObservableCollection<BlaSchemaModel.CountRow> ElementsCounts { get; } = [];
     public ObservableCollection<BlaSchemaModel.CountRow> CrossesCounts { get; } = [];
     public ObservableCollection<BlaSchemaModel.QuadrantRow> QuadrantCounts { get; } = [];
+    public ObservableCollection<BlaSchemaModel.DecanateRow> DecanateCounts { get; } = [];
     public ObservableCollection<BlaSchemaModel.DispositorRow> Dispositors { get; } = [];
     public ObservableCollection<BlaSchemaModel.DetailRow> Details { get; } = [];
     public ObservableCollection<BlaSchemaModel.CycleRow> Cycles { get; } = [];
@@ -194,6 +205,7 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
         ElementsCounts.Clear();
         CrossesCounts.Clear();
         QuadrantCounts.Clear();
+        DecanateCounts.Clear();
         Dispositors.Clear();
         Details.Clear();
         Cycles.Clear();
@@ -215,7 +227,7 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
             var houseSystem = HouseSystemOptions[_houseSystemIndex];
 
             var result = _model.Calculate(
-                _currentChart, _configContext, _rosetta, houseSystem, correctionType,
+                _currentChart, _rosetta, houseSystem, correctionType,
                 _useTrueNode, _useChiron, _useCeres, _useDecanates);
 
             foreach (var row in result.Positions) Positions.Add(row);
@@ -223,6 +235,7 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
             foreach (var row in result.ElementsCounts) ElementsCounts.Add(row);
             foreach (var row in result.CrossesCounts) CrossesCounts.Add(row);
             foreach (var row in result.QuadrantCounts) QuadrantCounts.Add(row);
+            foreach (var row in result.DecanateCounts) DecanateCounts.Add(row);
             foreach (var row in result.Dispositors) Dispositors.Add(row);
             foreach (var row in result.Details) Details.Add(row);
             foreach (var row in result.Cycles) Cycles.Add(row);
@@ -243,10 +256,9 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
             Log.Warning(ex, "BLA schema calculation failed.");
             HasData = false;
         }
+        ResultsVersion++;
+        OnPropertyChanged(nameof(ResultsVersion));
     }
-
-    private static List<string> BuildHouseSystemNames() =>
-        [.. Array.ConvertAll(HouseSystemOptions, hs => hs.ToString())];
 
     // ── Labels ──────────────────────────────────────────────────────────────
 
@@ -261,11 +273,9 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
     public string LabelSectionReinforcements => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.section.reinforcements");
     public string LabelSectionReceptions => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.section.receptions");
 
+    public string LabelExplanation => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.explanation");
     public string LabelHouseSystem => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.housesystem");
     public string LabelCorrectionType => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.correctiontype");
-    public string LabelCorrectionKoch => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.correction.koch");
-    public string LabelCorrectionDuval => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.correction.duval");
-    public string LabelCorrectionInterpolated => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.correction.interpolated");
     public string LabelUseTrueNode => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.usetruenode");
     public string LabelUseChiron => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.usechiron");
     public string LabelUseCeres => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.useceres");
@@ -282,6 +292,7 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
 
     public string LabelElementsTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.elements");
     public string LabelCrossesTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.crosses");
+    public string LabelDecanatesTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.decanates");
     public string LabelQuadrantsTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.quadrants");
     public string LabelColSum => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.col.sum");
     public string LabelColHCusp => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.col.hcusp");
@@ -290,7 +301,7 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
 
     public string LabelDispositorsTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.dispositors");
     public string LabelColRulers => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.col.rulers");
-    public string LabelColCombined => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.col.combined");
+    public string LabelColSplit => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.col.split");
     public string LabelColIndirect => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.col.indirect");
     public string LabelColMain => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.col.main");
     public string LabelColDecanateShort => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.col.decanateshort");

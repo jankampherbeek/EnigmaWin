@@ -3,16 +3,18 @@
 // Created by Jan Kampherbeek 2026.
 
 using System.Collections.Generic;
+using System.Linq;
 using EnigmaWin.Sources.Domain;
 
 namespace EnigmaWin.Sources.Features.BlaSchema;
 
-/// <summary>Correction method for the "corrected" Black Moon (Apogee) and Priapus points shown alongside the mean position in the BLA schema.</summary>
+/// <summary>Correction method for the "corrected" Black Moon (Apogee) and Priapus points shown alongside the mean position in the BLA schema.
+/// The order (and default Duval) matches EnigmaApl's BlackMoonCorrectionType.</summary>
 public enum BlaApogeeCorrectionType
 {
-    Koch,
-    Duval,
-    Interpolated
+    Duval = 0,
+    Koch = 1,
+    Interpolated = 2
 }
 
 /// <summary>Extension methods for <see cref="BlaApogeeCorrectionType"/>.</summary>
@@ -120,35 +122,46 @@ public sealed record DecanateRuler(Factors Ruler, int Decan);
 /// </summary>
 public static class BlaSchemaDomain
 {
-    /// <summary>The fixed BLA point set requested from AstronCalcOrchestrator (Ascendant/Mc come from house positions instead).</summary>
-    public static List<Factors> BuildRequestedFactors(bool useTrueNode, bool useChiron, bool useCeres, BlaApogeeCorrectionType correctionType)
+    /// <summary>The canonical BLA point order, identical to EnigmaApl's BlaSchemaDomain.standardSequence. Every BLA
+    /// list built from a Dictionary&lt;Factors,...&gt; is ordered against this sequence.</summary>
+    public static List<Factors> StandardSequence(BlaApogeeCorrectionType correctionType)
     {
-        var factors = new List<Factors>
-        {
+        return
+        [
             Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus, Factors.Mars,
             Factors.Jupiter, Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto,
-            Factors.NorthNode,
-            Factors.SouthNode,
+            Factors.NorthNode, Factors.SouthNode,
             Factors.PersephoneCarteret, Factors.VulcanusCarteret,
             Factors.ApogeeMean, correctionType.ApogeeFactor(),
             Factors.BlackSun, Factors.Diamond,
             Factors.Priapus, correctionType.PriapusFactor(),
             Factors.Dragon, Factors.Beast,
-            Factors.FortunaNoSect
-        };
+            // Pars Fortuna with sect, as in EnigmaApl (parsfortuna with the default lots type 'sect').
+            Factors.FortunaSect,
+            Factors.Chiron, Factors.Ceres, Factors.Ascendant, Factors.Mc
+        ];
+    }
+
+    /// <summary>The fixed BLA point set requested from AstronCalcOrchestrator: the standard sequence without
+    /// Chiron/Ceres (appended when toggled on) and Ascendant/Mc (taken from the house positions).</summary>
+    public static List<Factors> BuildRequestedFactors(bool useChiron, bool useCeres, BlaApogeeCorrectionType correctionType)
+    {
+        var factors = StandardSequence(correctionType)
+            .Where(f => f is not (Factors.Chiron or Factors.Ceres or Factors.Ascendant or Factors.Mc))
+            .ToList();
         if (useChiron) factors.Add(Factors.Chiron);
         if (useCeres) factors.Add(Factors.Ceres);
         return factors;
     }
 
-    /// <summary>The canonical BLA point order (requested factors, plus Ascendant/Mc at the end) used to keep
-    /// every list built from a Dictionary&lt;Factors,...&gt; in a stable, reproducible order.</summary>
-    public static List<Factors> BuildCanonicalPointOrder(bool useTrueNode, bool useChiron, bool useCeres, BlaApogeeCorrectionType correctionType)
+    /// <summary>Orders points against <see cref="StandardSequence"/>; points not in the sequence follow, sorted by id.</summary>
+    public static List<Factors> OrderPoints(IEnumerable<Factors> points, BlaApogeeCorrectionType correctionType)
     {
-        var factors = BuildRequestedFactors(useTrueNode, useChiron, useCeres, correctionType);
-        factors.Add(Factors.Ascendant);
-        factors.Add(Factors.Mc);
-        return factors;
+        var sequence = StandardSequence(correctionType);
+        var pointList = points.ToList();
+        var known = sequence.Where(pointList.Contains);
+        var extra = pointList.Where(p => !sequence.Contains(p)).OrderBy(p => (int)p);
+        return [.. known, .. extra];
     }
 
     /// <summary>True for the two angle-type factors that can appear in a BLA chart's point set

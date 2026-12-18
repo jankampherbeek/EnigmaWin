@@ -106,7 +106,7 @@ public static class HouseSystemsExtensions
             HouseSystems.SunShineTreindl => "enum.housesystem.sunshine_treindl",
             HouseSystems.PullenSd => "enum.housesystem.pullen_sin_diff",
             HouseSystems.PullenSr => "enum.housesystem.pullen_sin_ratio",
-            HouseSystems.Sripati => "enum.housesys.sripati",
+            HouseSystems.Sripati => "enum.housesystem.sripati",
             _ => string.Empty
         };
     }

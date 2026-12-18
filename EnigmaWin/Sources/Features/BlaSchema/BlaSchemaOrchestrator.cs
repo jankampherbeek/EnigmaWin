@@ -24,15 +24,15 @@ public sealed class BlaSchemaOrchestrator
     private readonly Factors _northNode;
     private readonly Factors _southNode;
 
-    public BlaSchemaOrchestrator(BlaChartLongitudes chart, bool useDecanates, Factors northNode, Factors southNode)
+    public BlaSchemaOrchestrator(BlaChartLongitudes chart, bool useDecanates, Factors northNode, Factors southNode,
+        BlaApogeeCorrectionType correctionType)
     {
         _northNode = northNode;
         _southNode = southNode;
 
-        // Iterate the canonical order (not chart.Points directly) so results are reproducible regardless
-        // of Dictionary iteration order.
-        _pointDetails = chart.Points.Keys
-            .OrderBy(p => (int)p)
+        // Iterate the canonical BLA sequence (same as EnigmaApl), not chart.Points directly, so results are
+        // reproducible regardless of Dictionary iteration order.
+        _pointDetails = BlaSchemaDomain.OrderPoints(chart.Points.Keys, correctionType)
             .Select(point => BlaDetailsFactory.CreateBlaPointDetails(point, chart))
             .ToList();
 
@@ -76,6 +76,18 @@ public sealed class BlaSchemaOrchestrator
         => CrossElementCounts.CreateCrossesElementsCounts(_signCounts, _houseCounts, _houseDetails);
 
     public Dictionary<int, int> GetQuadrantCounts() => QuadrantPositions.DefineQuadrants(_houseDetails);
+
+    /// <summary>Count of points per decanate ruler (Chaldean order), keyed by the ruling factor. Empty counts
+    /// (all zero) when decanates are not used, as in EnigmaApl.</summary>
+    public Dictionary<Factors, int> GetDecanateCounts()
+    {
+        var counts = new Dictionary<Factors, int>();
+        foreach (var decanateRuler in BlaSchemaDomain.DecanateRulers())
+        {
+            counts[decanateRuler.Ruler] = _planetsInDecanates.Values.Count(d => d == decanateRuler.Decan);
+        }
+        return counts;
+    }
 
     public List<BlaDispositorLine> GetDispositors(bool useDecanates) => Dispositors.CreateDispositors(
         _signCounts, _houseCounts, _signsOnCusps, _planetsInSigns, _planetsInHouses, _planetsInDecanates, useDecanates);

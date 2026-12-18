@@ -11,12 +11,10 @@
                 <Grid Margin="0,2">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="30"/>
-                        <ColumnDefinition Width="160"/>
-                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="40"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="{Binding FactorGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16"/>
-                    <TextBlock Grid.Column="1" Text="{Binding Description}"/>
-                    <TextBlock Grid.Column="2" Text="{Binding PositionText}" FontFamily="{StaticResource GlyphFont}" TextAlignment="Right"/>
+                    <TextBlock Grid.Column="1" Text="{Binding PositionText}" FontFamily="{StaticResource GlyphFont}" TextAlignment="Right"/>
                 </Grid>
             </Border>
         </DataTemplate>

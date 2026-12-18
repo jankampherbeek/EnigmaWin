@@ -3,13 +3,23 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Chart Wheel Help"
         Width="520"
-        SizeToContent="Height"
-        ResizeMode="NoResize"
+        Height="480"
+        ResizeMode="CanResize"
         WindowStartupLocation="CenterOwner">
 
-    <StackPanel Margin="20">
-        <TextBlock Text="{Binding HelpText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
-        <Button Content="{Binding LabelClose}" HorizontalAlignment="Right"
+    <!-- A fixed initial height with a scroller instead of SizeToContent: with SizeToContent the window
+         sometimes stayed empty when it was opened. -->
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <TextBlock Text="{Binding HelpText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            </StackPanel>
+        </ScrollViewer>
+        <Button Grid.Row="1" Content="{Binding LabelClose}" HorizontalAlignment="Right"
                 Click="OnCloseClicked" />
-    </StackPanel>
+    </Grid>
 </Window>
