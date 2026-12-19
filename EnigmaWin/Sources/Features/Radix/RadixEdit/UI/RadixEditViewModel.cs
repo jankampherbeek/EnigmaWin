@@ -4,11 +4,13 @@
 
 using System;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Data.Horoscope;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Radix.RadixInput.UI;
 using EnigmaWin.Sources.Features.Shared.I18n;
@@ -163,18 +165,97 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
         var preferredDateTime = horoscope.DateTimes.FirstOrDefault(dt => dt.IsPreferred)
                                 ?? horoscope.DateTimes.FirstOrDefault();
 
-        if (preferredDateTime?.OriginalInput is { } input)
-            ParseOriginalInput(input);
+        if (preferredDateTime is null) return;
+        var jd = preferredDateTime.JulianDate;
+        if (preferredDateTime.OriginalInput is not { } input ||
+            (!ParseOriginalInput(input) && !ParseLegacyInput(input, jd)))
+            ApplyFromJulianDay(jd);
+    }
+
+    private static readonly Regex LegacyInputPattern = new(
+        @"^\[(\w{3})\]\s*(-?\d+),\s*(\d{1,2})\s*\[([gj])\]\s*(\d{1,2}):(\d{2}):(\d{2})\s*\[([+-]?[\d.]+)\s*([^\]]*)\]",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    private static readonly string[] LegacyMonths =
+        ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+    /// <summary>
+    /// Parses the original input in the legacy format of older Enigma versions,
+    /// e.g. "[jun] 1953, 22 [g] 01:30:00 [1 No DST]": month, year, day, calendar (g/j), time, offset in hours and DST.
+    /// The offset is derived from the Julian Day (local Julian Day minus UT Julian Day, rounded to whole minutes,
+    /// DST taken off), the same way as EnigmaApl does. Returns false, without changing any field, when not readable.
+    /// </summary>
+    private bool ParseLegacyInput(string originalInput, double julianDay)
+    {
+        var match = LegacyInputPattern.Match(originalInput.Trim());
+        if (!match.Success) return false;
+        var monthIndex = Array.IndexOf(LegacyMonths, match.Groups[1].Value.ToLowerInvariant());
+        if (monthIndex < 0 ||
+            !int.TryParse(match.Groups[2].Value, out var year) ||
+            !int.TryParse(match.Groups[3].Value, out var day) ||
+            !int.TryParse(match.Groups[5].Value, out var hour) ||
+            !int.TryParse(match.Groups[6].Value, out var minute) ||
+            !int.TryParse(match.Groups[7].Value, out var second))
+            return false;
+
+        var gregorian = !match.Groups[4].Value.Equals("j", StringComparison.OrdinalIgnoreCase);
+        var dstText   = match.Groups[9].Value.ToLowerInvariant();
+        var dst       = dstText.Contains("dst") && !dstText.Contains("no");
+
+        var localJd       = SEWrapper.JulianDay(new AstronomicalDate(year, monthIndex + 1, day, gregorian),
+                                                new AstronomicalTime(hour, minute, second));
+        var totalMinutes  = (int)Math.Round((localJd - julianDay) * 24.0 * 60.0);
+        var standardMin   = totalMinutes - (dst ? 60 : 0);
+
+        YearCount       = YearCountValues.First(v => v.Value == (year > 0 ? Domain.YearCount.CE : Domain.YearCount.Astronomical));
+        Year            = year.ToString();
+        Month           = monthIndex + 1;
+        Day             = day;
+        Hour            = hour;
+        Minute          = minute;
+        Second          = second;
+        OffsetHour      = Math.Abs(standardMin) / 60;
+        OffsetMinute    = Math.Abs(standardMin) % 60;
+        OffsetSecond    = 0;
+        OffsetDirection = OffsetDirectionValues.First(v => v.Value == (standardMin >= 0 ? UTOffsetDirection.Later : UTOffsetDirection.Earlier));
+        Dst             = DstValues.First(v => v.Value == (dst ? DSTOption.DST : DSTOption.NoDST));
+        Calendar        = CalendarValues.First(v => v.Value == (gregorian ? CalendarStyle.Gregorian : CalendarStyle.Julian));
+        return true;
+    }
+
+    /// <summary>
+    /// Fallback for an original input that cannot be read (for instance from an older Enigma version):
+    /// date and time from the Julian Day as UT, offset 0, without DST, Gregorian calendar.
+    /// Without this fallback the fields would keep their defaults, and applying would overwrite the birth moment.
+    /// </summary>
+    private void ApplyFromJulianDay(double julianDay)
+    {
+        var dt = SEWrapper.DateFromJulianDay(julianDay, true);
+        YearCount       = YearCountValues.First(v => v.Value == (dt.Date.Year > 0 ? Domain.YearCount.CE : Domain.YearCount.Astronomical));
+        Year            = dt.Date.Year.ToString();
+        Month           = dt.Date.Month;
+        Day             = dt.Date.Day;
+        Hour            = dt.Time.Hour;
+        Minute          = dt.Time.Minute;
+        Second          = dt.Time.Second;
+        OffsetHour      = 0;
+        OffsetMinute    = 0;
+        OffsetSecond    = 0;
+        OffsetDirection = OffsetDirectionValues.First(v => v.Value == UTOffsetDirection.Later);
+        Dst             = DstValues.First(v => v.Value == DSTOption.NoDST);
+        Calendar        = CalendarValues.First(v => v.Value == CalendarStyle.Gregorian);
     }
 
     /// <summary>
     /// Parses the original input: "yyyy-mm-dd hh:mm:ss +hh:mm:ss[ DST][ Greg.|Jul.]".
     /// Older entries have no DST and calendar marks: they are read as without DST, Gregorian calendar.
+    /// Returns false, without changing any field, when date, time or offset cannot be read.
     /// </summary>
-    private void ParseOriginalInput(string originalInput)
+    private bool ParseOriginalInput(string originalInput)
     {
         var parts = originalInput.Split(' ');
-        if (parts.Length < 3) return;
+        if (parts.Length < 3) return false;
+        if (!IsReadable(parts)) return false;
 
         var marks = parts.Skip(3).ToList();
         Dst      = DstValues.First(v => v.Value == (marks.Contains("DST") ? DSTOption.DST : DSTOption.NoDST));
@@ -221,6 +302,20 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
                 OffsetSecond = os;
             }
         }
+        return true;
+    }
+
+    /// <summary>True when the date, time and offset parts of the original input can all be read.</summary>
+    private static bool IsReadable(string[] parts)
+    {
+        var dateParts   = parts[0].Split('-');
+        var timeParts   = parts[1].Split(':');
+        var offsetStr   = parts[2];
+        var offsetParts = offsetStr.Length > 1 ? offsetStr.Substring(1).Split(':') : [];
+        return dateParts.Length == 3 && dateParts.All(p => int.TryParse(p, out _)) &&
+               timeParts.Length == 3 && timeParts.All(p => int.TryParse(p, out _)) &&
+               (offsetStr.StartsWith('+') || offsetStr.StartsWith('-')) &&
+               offsetParts.Length == 3 && offsetParts.All(p => int.TryParse(p, out _));
     }
 
     private static (int deg, int min, int sec, bool negative) DecomposeDegrees(double value)
