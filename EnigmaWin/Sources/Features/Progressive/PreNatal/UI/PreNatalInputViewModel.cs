@@ -13,6 +13,7 @@ using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Data.Horoscope;
 using EnigmaWin.Sources.Features.Progressive.Events;
+using EnigmaWin.Sources.Features.Shared.Glyphs;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Progressive.PreNatal.UI;
@@ -288,11 +289,13 @@ public partial class PreNatalInputViewModel : ObservableObject
     internal Factors[] GetSelectedFactors() => _selectedFactors;
     internal Aspects[] GetSelectedAspects() => _selectedAspects;
 
+    /// <summary>Glyphs of the selected factors, shown next to the selection button.</summary>
     private void UpdateFactorsText()
-        => SelectedFactorsText = $"{_selectedFactors.Length} factors";
+        => SelectedFactorsText = string.Concat(_selectedFactors.Select(GlyphSelector.GetGlyphForFactor));
 
+    /// <summary>Glyphs of the selected aspects, shown next to the selection button.</summary>
     private void UpdateAspectsText()
-        => SelectedAspectsText = $"{_selectedAspects.Length} aspects";
+        => SelectedAspectsText = string.Concat(_selectedAspects.Select(GlyphSelector.GetGlyphForAspect));
 
     private void UpdateConceptionDate()
     {

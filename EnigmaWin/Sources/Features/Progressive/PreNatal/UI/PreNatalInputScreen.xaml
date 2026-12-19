@@ -76,7 +76,8 @@
                     <Button Content="{Binding LabelFactorsBtn}" Click="OnSelectFactorsClicked"
                             MinWidth="140" Margin="0,0,8,0"/>
                     <TextBlock Text="{Binding SelectedFactorsText}" VerticalAlignment="Center"
-                               Opacity="0.7" FontSize="12"/>
+                               FontFamily="{StaticResource GlyphFont}" FontSize="18"
+                               TextWrapping="Wrap" MaxWidth="260"/>
                 </StackPanel>
 
                 <!-- Aspect selection -->
@@ -85,7 +86,8 @@
                     <Button Content="{Binding LabelAspectsBtn}" Click="OnSelectAspectsClicked"
                             MinWidth="140" Margin="0,0,8,0"/>
                     <TextBlock Text="{Binding SelectedAspectsText}" VerticalAlignment="Center"
-                               Opacity="0.7" FontSize="12"/>
+                               FontFamily="{StaticResource GlyphFont}" FontSize="18"
+                               TextWrapping="Wrap" MaxWidth="260"/>
                 </StackPanel>
 
                 <!-- Calculate button -->
