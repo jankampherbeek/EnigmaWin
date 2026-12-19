@@ -268,7 +268,7 @@
 "enum.primarymethod.regiomontanus" = "Regiomontanus";
 // Primaire directies benaderingen
 "enum.primaryapproach.mundane"     = "Mundaan";
-"enum.primaryapproach.ecliptical"  = "Eclipticaal";
+"enum.primaryapproach.ecliptical"  = "Zodiakaal";
 // Primaire directies tijdsleutels
 "enum.primarytimekey.placidus"     = "Placidus";
 "enum.primarytimekey.naibod"       = "Naibod";

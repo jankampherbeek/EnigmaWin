@@ -38,6 +38,6 @@
 
 "view.primdir.error.invalidstartdate"       = "Invalid start date. Use the format yyyy/mm/dd.";
 "view.primdir.error.invalidenddate"         = "Invalid end date. Use the format yyyy/mm/dd.";
-"view.primdir.error.startbeforebirth"       = "The start date must be after the birth date.";
+"view.primdir.error.startbeforebirth"       = "The start date cannot be before the birth date.";
 "view.primdir.error.endbeforestart"         = "The end date must be after the start date.";
 "view.primdir.error.noeventselected"        = "Select an event.";

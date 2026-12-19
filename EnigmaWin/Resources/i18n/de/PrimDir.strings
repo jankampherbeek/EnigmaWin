@@ -38,6 +38,6 @@
 
 "view.primdir.error.invalidstartdate"       = "Ungültiges Startdatum. Verwenden Sie das Format jjjj/mm/tt.";
 "view.primdir.error.invalidenddate"         = "Ungültiges Enddatum. Verwenden Sie das Format jjjj/mm/tt.";
-"view.primdir.error.startbeforebirth"       = "Das Startdatum muss nach dem Geburtsdatum liegen.";
+"view.primdir.error.startbeforebirth"       = "Das Startdatum darf nicht vor dem Geburtsdatum liegen.";
 "view.primdir.error.endbeforestart"         = "Das Enddatum muss nach dem Startdatum liegen.";
 "view.primdir.error.noeventselected"        = "Bitte wählen Sie ein Ereignis aus.";

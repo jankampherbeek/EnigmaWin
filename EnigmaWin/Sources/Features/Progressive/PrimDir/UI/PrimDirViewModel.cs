@@ -241,7 +241,10 @@ public partial class PrimDirViewModel : ObservableObject
                     HasError     = true;
                     return;
                 }
-                if (startJD <= natalJD)
+                // The start date is entered without a time (0h UT), so the birth date itself lies before the birth
+                // moment. Accept every start date that can be the birth date in any time zone: up to two days before
+                // the birth moment in UT. No direction can be exact before birth, so this adds no extra hits.
+                if (startJD <= natalJD - BirthDateMargin)
                 {
                     ErrorMessage = _rosetta.GetText(RbFile.PrimDir, "view.primdir.error.startbeforebirth");
                     HasError     = true;
@@ -330,6 +333,9 @@ public partial class PrimDirViewModel : ObservableObject
         $"{_rosetta.GetText(RbFile.Localizable, c.Method.LocalizedName())} · " +
         $"{_rosetta.GetText(RbFile.Localizable, c.Approach.LocalizedName())} · " +
         $"{_rosetta.GetText(RbFile.Localizable, c.TimeKey.LocalizedName())}";
+
+    /// <summary>Margin in days before the birth moment (UT) within which a start date still counts as the birth date.</summary>
+    private const double BirthDateMargin = 2.0;
 
     private static bool TryParseDate(string text, out double jd)
     {

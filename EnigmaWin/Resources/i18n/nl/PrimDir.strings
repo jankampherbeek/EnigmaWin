@@ -38,6 +38,6 @@
 
 "view.primdir.error.invalidstartdate"       = "Ongeldige begindatum. Gebruik het formaat jjjj/mm/dd.";
 "view.primdir.error.invalidenddate"         = "Ongeldige einddatum. Gebruik het formaat jjjj/mm/dd.";
-"view.primdir.error.startbeforebirth"       = "De begindatum moet na de geboortedatum liggen.";
+"view.primdir.error.startbeforebirth"       = "De begindatum mag niet vóór de geboortedatum liggen.";
 "view.primdir.error.endbeforestart"         = "De einddatum moet na de begindatum liggen.";
 "view.primdir.error.noeventselected"        = "Selecteer een gebeurtenis.";

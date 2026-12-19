@@ -38,6 +38,6 @@
 
 "view.primdir.error.invalidstartdate"       = "Date de début invalide. Utilisez le format aaaa/mm/jj.";
 "view.primdir.error.invalidenddate"         = "Date de fin invalide. Utilisez le format aaaa/mm/jj.";
-"view.primdir.error.startbeforebirth"       = "La date de début doit être postérieure à la date de naissance.";
+"view.primdir.error.startbeforebirth"       = "La date de début ne peut pas être antérieure à la date de naissance.";
 "view.primdir.error.endbeforestart"         = "La date de fin doit être postérieure à la date de début.";
 "view.primdir.error.noeventselected"        = "Sélectionnez un événement.";
