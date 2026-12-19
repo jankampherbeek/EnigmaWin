@@ -284,8 +284,7 @@
 "enum.solarmethod.siderealnoparallax"  = "Siderisch ohne Parallaxe";
 // Solarrevolution Orte
 "enum.solarlocation.birth"             = "Geburtsort";
-"enum.solarlocation.relocatebirthday"  = "Keine Ortsveränderung";
-"enum.solarlocation.relocateresidence" = "Verlagerung zum Wohnort";
+"enum.solarlocation.relocateresidence" = "Relokation zum Wohnort";
 // Geschwindigkeitstypen
 "enum.speedtype.direct"               = "Direkt";
 "enum.speedtype.retrograde"           = "Retrograd";

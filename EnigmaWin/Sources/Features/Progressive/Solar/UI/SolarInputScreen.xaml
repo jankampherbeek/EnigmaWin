@@ -60,6 +60,12 @@
                           Margin="0,0,0,12"
                           Visibility="{Binding HasCharts, Converter={StaticResource BoolToVisibility}}"/>
 
+                <!-- Parallax toggle -->
+                <CheckBox Content="{Binding LabelParallax}"
+                          IsChecked="{Binding UseParallax, Mode=TwoWay}"
+                          Margin="0,0,0,12"
+                          Visibility="{Binding HasCharts, Converter={StaticResource BoolToVisibility}}"/>
+
                 <!-- Relocation group (optional — leave blank to use birth location) -->
                 <GroupBox Margin="0,0,0,12"
                           Visibility="{Binding HasCharts, Converter={StaticResource BoolToVisibility}}">
@@ -89,6 +95,11 @@
 
                     </StackPanel>
                 </GroupBox>
+
+                <!-- No home location set while the configuration asks for the residence -->
+                <TextBlock Text="{Binding LabelResidenceMissing}" TextWrapping="Wrap" FontSize="12" Opacity="0.7"
+                           Margin="0,0,0,12"
+                           Visibility="{Binding ResidenceMissing, Converter={StaticResource BoolToVisibility}}"/>
 
                 <!-- Calculate button -->
                 <Button Content="{Binding LabelCalculate}"

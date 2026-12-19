@@ -22,6 +22,7 @@ public static class SolarReturnOrchestrator
     private const int    SeSun             = 0;
     private const int    SeFlagsTropical   = 2 + 256;           // SEFLG_SWIEPH | SEFLG_SPEED
     private const int    SeFlagsSidereal   = 2 + 256 + 65536;   // + SEFLG_SIDEREAL
+    private const int    SeFlagTopocentric = 32768;             // SEFLG_TOPOCTR
     private const int    FaganAyanamshaId  = 0;
     private const int    MaxIterations     = 1000;
     private const double TargetPrecision   = 1e-8;
@@ -37,6 +38,11 @@ public static class SolarReturnOrchestrator
 
     /// <summary>
     /// Calculates the solar return for the given birth JD, age, and location.
+    /// With useParallax the return is searched with the topocentric Sun (corrected for parallax): the Sun at birth
+    /// as seen from the birth location, the Sun at the return as seen from the location of the solar return
+    /// (geoLon, geoLat).
+    /// With useSidereal the moment is searched with the sidereal Sun (Fagan) at birth and at the return; the
+    /// positions at that moment still follow the configuration: tropical, unless the configuration is sidereal.
     /// </summary>
     public static Result Calculate(
         double            birthJd,
@@ -44,18 +50,30 @@ public static class SolarReturnOrchestrator
         bool              useSidereal,
         double            geoLon,
         double            geoLat,
-        UserConfiguration userConfig)
+        UserConfiguration userConfig,
+        bool              useParallax = false,
+        double            birthLon    = 0.0,
+        double            birthLat    = 0.0,
+        double            birthHeight = 0.0)
     {
         if (useSidereal)
             SEWrapper.SetAyanamsha(FaganAyanamshaId);
 
-        var flags        = useSidereal ? SeFlagsSidereal : SeFlagsTropical;
+        var flags = useSidereal ? SeFlagsSidereal : SeFlagsTropical;
+        if (useParallax)
+        {
+            flags |= SeFlagTopocentric;
+            SEWrapper.SetTopocentric(birthLon, birthLat, birthHeight);
+        }
         var radixSunLong = SEWrapper.CalculateFactorPosition(birthJd, SeSun, flags)?.MainPos ?? 0.0;
+
+        if (useParallax)
+            SEWrapper.SetTopocentric(geoLon, geoLat, 0.0);
         var estimatedJd  = birthJd + age * TropicalYearInDays;
         var solarJd      = FindSolarReturnJd(estimatedJd, radixSunLong, flags);
         var solarSunLong = SEWrapper.CalculateFactorPosition(solarJd, SeSun, flags)?.MainPos ?? 0.0;
 
-        var (positions, solarFullChart) = CalculatePositions(solarJd, geoLon, geoLat, userConfig, useSidereal);
+        var (positions, solarFullChart) = CalculatePositions(solarJd, geoLon, geoLat, userConfig);
 
         var dt       = SEWrapper.DateFromJulianDay(solarJd, true);
         var dateText = $"{dt.Date.Year:D4}/{dt.Date.Month:D2}/{dt.Date.Day:D2} " +
@@ -110,12 +128,11 @@ public static class SolarReturnOrchestrator
         double            solarJd,
         double            geoLon,
         double            geoLat,
-        UserConfiguration userConfig,
-        bool              useSidereal)
+        UserConfiguration userConfig)
     {
-        var calcConfig = useSidereal
-            ? userConfig.CalculationConfig with { Ayanamsha = Ayanamshas.Fagan }
-            : userConfig.CalculationConfig;
+        // The positions follow the calculation config (tropical unless the config is sidereal),
+        // also for a sidereal return: only the moment of the return is based on the sidereal Sun.
+        var calcConfig = userConfig.CalculationConfig;
 
         var factors = userConfig.FactorConfig.Settings
             .Where(f => f.IsUsed)

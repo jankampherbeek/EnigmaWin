@@ -286,7 +286,6 @@
 "enum.solarmethod.siderealnoparallax"  = "Sidereal without parallax";
 // Solar return locations
 "enum.solarlocation.birth"             = "Birth location";
-"enum.solarlocation.relocatebirthday"  = "No relocation";
 "enum.solarlocation.relocateresidence" = "Relocation to residence";
 // Speed types
 "enum.speedtype.direct"               = "Direct";

@@ -30,6 +30,9 @@ public partial class SolarViewModel : ObservableObject
     private string _ageText = string.Empty;
 
     [ObservableProperty] private bool _useSidereal = false;
+    [ObservableProperty] private bool _useParallax = false;
+    /// <summary>True when the configuration asks for the residence, but no home location is set.</summary>
+    [ObservableProperty] private bool _residenceMissing = false;
     [ObservableProperty] private string _geoLonText  = string.Empty;
     [ObservableProperty] private string _geoLatText  = string.Empty;
     [ObservableProperty][NotifyPropertyChangedFor(nameof(LonDirectionWest))]
@@ -80,6 +83,7 @@ public partial class SolarViewModel : ObservableObject
     [ObservableProperty] private string _radixSunText    = string.Empty;
     [ObservableProperty] private string _solarSunText    = string.Empty;
     [ObservableProperty] private bool   _showSidereal    = false;
+    [ObservableProperty] private bool   _showParallax    = false;
 
     private Dictionary<Factors, ProgressivePosition> _results = [];
     private FullChart?  _solarFullChart;
@@ -106,6 +110,8 @@ public partial class SolarViewModel : ObservableObject
     public string LabelAgeLabel         => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.age.label");
     public string LabelAgePlaceholder   => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.age.placeholder");
     public string LabelSidereal         => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.sidereal.label");
+    public string LabelParallax         => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.parallax.label");
+    public string LabelResidenceMissing => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.residence.missing");
     public string LabelRelocationHeader => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.relocation.header");
     public string LabelLongitude        => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.longitude.label");
     public string LabelLatitude         => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.latitude.label");
@@ -144,6 +150,7 @@ public partial class SolarViewModel : ObservableObject
     public string LabelDetailsSolarSun     => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.solar.sun");
     public string LabelDetailsSolarLocation => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.solar.location");
     public string LabelDetailsSidereal     => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.sidereal");
+    public string LabelDetailsParallax     => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.parallax");
     public string LabelResultsHelp         => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.results.help");
 
     // Labels — wheel toolbar
@@ -170,6 +177,43 @@ public partial class SolarViewModel : ObservableObject
                     SelectedChart = _chartSession.Selected;
             }
         };
+    }
+
+    /// <summary>Sets the input fields from the solar return configuration: method (sidereal, parallax) and location.
+    /// With 'relocation to residence' the relocation fields get the home location from the calculation
+    /// configuration. The fields can still be changed for each calculation.</summary>
+    public void ApplyConfigDefaults()
+    {
+        var config      = _configContext.ActiveConfig;
+        var solarConfig = config.ProgressionsConfig.SolarReturn;
+        UseSidereal      = solarConfig.Method.IsSidereal();
+        // Parallax only makes sense with topocentric positions: default it on only when the configuration uses them.
+        UseParallax      = solarConfig.Method.UsesParallax()
+                           && config.CalculationConfig.ObserverPosition == ObserverPositions.Topocentric;
+        ResidenceMissing = false;
+        GeoLonText       = string.Empty;
+        GeoLatText       = string.Empty;
+        LonDirectionEast  = true;
+        LatDirectionNorth = true;
+        if (solarConfig.Location != SolarLocations.RelocateResidence) return;
+
+        var calc = config.CalculationConfig;
+        if (string.IsNullOrWhiteSpace(calc.HomeLocationName) && calc.HomeLatitude == 0.0 && calc.HomeLongitude == 0.0)
+        {
+            ResidenceMissing = true;
+            return;
+        }
+        GeoLonText        = FormatDms(Math.Abs(calc.HomeLongitude));
+        GeoLatText        = FormatDms(Math.Abs(calc.HomeLatitude));
+        LonDirectionEast  = calc.HomeLongitude >= 0.0;
+        LatDirectionNorth = calc.HomeLatitude  >= 0.0;
+    }
+
+    /// <summary>Formats a positive decimal value as "d:mm:ss", the format of the relocation fields.</summary>
+    private static string FormatDms(double value)
+    {
+        var totalSeconds = (int)Math.Round(value * 3600.0);
+        return $"{totalSeconds / 3600}:{totalSeconds % 3600 / 60:D2}:{totalSeconds % 60:D2}";
     }
 
     partial void OnSelectedChartChanged(NamedChart? value)
@@ -206,14 +250,9 @@ public partial class SolarViewModel : ObservableObject
 
             if (lonEmpty && latEmpty)
             {
-                geoLon = _chartSession.SelectedChart?.HousePositions?.Ascendant?.Longitude != null
-                    ? _configContext.ActiveConfig.CalculationConfig.HomeLongitude
-                    : 0.0;
-                geoLat = _configContext.ActiveConfig.CalculationConfig.HomeLatitude;
-
-                // Use the birth chart location from Horoscope stored data (best effort)
-                geoLon = _configContext.ActiveConfig.CalculationConfig.HomeLongitude;
-                geoLat = _configContext.ActiveConfig.CalculationConfig.HomeLatitude;
+                // No relocation: use the birth location of the chart (same as the Apple version).
+                geoLon = SelectedChart.Longitude;
+                geoLat = SelectedChart.Latitude;
             }
             else
             {
@@ -238,7 +277,11 @@ public partial class SolarViewModel : ObservableObject
                 useSidereal: UseSidereal,
                 geoLon:     geoLon,
                 geoLat:     geoLat,
-                userConfig: userConfig);
+                userConfig: userConfig,
+                useParallax: UseParallax,
+                birthLon:    SelectedChart.Longitude,
+                birthLat:    SelectedChart.Latitude,
+                birthHeight: SelectedChart.Height);
 
             _results       = result.Positions;
             _solarFullChart = result.SolarFullChart;
@@ -298,6 +341,7 @@ public partial class SolarViewModel : ObservableObject
         RadixSunText    = string.Empty;
         SolarSunText    = string.Empty;
         ShowSidereal    = false;
+        ShowParallax    = false;
     }
 
     private void BuildPositionRows()
@@ -373,6 +417,7 @@ public partial class SolarViewModel : ObservableObject
         SolarJdText   = DecimalFormat.Fixed(result.SolarJd, 6);
         SolarSunText  = PositionInDegreesConversion.DoubleToDms(result.SolarSunLongitude);
         ShowSidereal  = UseSidereal;
+        ShowParallax  = UseParallax;
 
         var lonAbs = Math.Abs(_usedGeoLon);
         var latAbs = Math.Abs(_usedGeoLat);

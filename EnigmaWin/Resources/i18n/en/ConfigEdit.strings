@@ -71,7 +71,7 @@
 "view.configedit.calc.homelocation.minutes"  = "'";
 "view.configedit.calc.homelocation.seconds"  = "\"";
 "view.configedit.calc.homelocation.direction"= "Dir";
-"view.configedit.calc.homelocation.footer"   = "Used for the startup chart when the current location is not available.";
+"view.configedit.calc.homelocation.footer"   = "Used for the startup chart when the current location is not available, and as the place of residence for the solar return with 'Relocation to residence'.";
 
 // Help
 "view.configedit.help.title"   = "Help";

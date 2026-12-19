@@ -368,6 +368,8 @@
                             <TextBlock Grid.Column="0" Text="{Binding LabelDetailsSidereal}" Opacity="0.65"/>
                             <TextBlock Grid.Column="1" Text="Fagan-Bradley"/>
                         </Grid>
+                        <TextBlock Margin="0,0,0,4" Text="{Binding LabelDetailsParallax}" Opacity="0.65"
+                                   Visibility="{Binding ShowParallax, Converter={StaticResource BoolToVisibility}}"/>
 
                     </StackPanel>
                 </ScrollViewer>

@@ -4,7 +4,9 @@
 "view.solarreturn.nochart"                  = "Bereken of selecteer een horoscoop om een solaar te berekenen.";
 "view.solarreturn.age.label"                = "Leeftijd";
 "view.solarreturn.age.placeholder"          = "Leeftijd (heel getal)";
-"view.solarreturn.sidereal.label"           = "Siderische solaar";
+"view.solarreturn.sidereal.label"           = "Siderische return";
+"view.solarreturn.parallax.label"           = "Met parallax (topocentrische Zon)";
+"view.solarreturn.residence.missing"        = "Er is geen thuislocatie ingesteld in de configuratie; de solaar wordt berekend voor de geboorteplaats.";
 "view.solarreturn.relocation.header"        = "Relocatie (optioneel)";
 "view.solarreturn.longitude.label"          = "Longitude (ddd:mm:ss)";
 "view.solarreturn.latitude.label"           = "Latitude (dd:mm:ss)";
@@ -13,7 +15,7 @@
 "view.solarreturn.direction.north"          = "Noord";
 "view.solarreturn.direction.south"          = "Zuid";
 "view.solarreturn.calculate"                = "Bereken";
-"view.solarreturn.help"                     = "Geef de leeftijd op in hele jaren.\n\nAls je een siderische return wilt berekenen kun je dat aangeven.\n\nStandaard berekent Enigma de solaar voor de geboorteplaats. Als je relocatie wilt toepassen kun je de coördinaten van de verblijfplaats opgeven.";
+"view.solarreturn.help"                     = "Geef de leeftijd op in hele jaren.\n\nDe methode en de locatie uit de configuratie worden als standaard ingevuld; je kunt ze hier per berekening aanpassen.\n\nAls je een siderische return wilt berekenen kun je dat aangeven. Met parallax wordt het moment van de solaar gezocht met de topocentrische Zon: de Zon bij de geboorte gezien vanaf de geboorteplaats en de Zon bij de solaar gezien vanaf de plaats van de solaar.\n\nStandaard berekent Enigma de solaar voor de geboorteplaats. Als je relocatie wilt toepassen kun je de coördinaten van de verblijfplaats opgeven. Staat in de configuratie 'Relocatie naar woonplaats', dan zijn de coördinaten van de thuislocatie uit de configuratie al ingevuld.";
 "view.solarreturn.help.title"               = "Solaar - Hulp";
 "view.solarreturn.help.close"               = "Sluiten";
 "view.solarreturn.factsheet.title"          = "Factsheet: Solaar";
@@ -45,6 +47,7 @@
 "view.solarreturn.details.solar.sun"        = "Zonpositie";
 "view.solarreturn.details.solar.location"   = "Locatie";
 "view.solarreturn.details.sidereal"         = "Siderisch (Fagan)";
+"view.solarreturn.details.parallax"         = "Met parallax (topocentrische Zon)";
 
 "view.solarreturn.results.help"             = "Je ziet vijf tabs. Via de eerste tab, 'Solaar' zie je de horoscooptekening van de berekende solaar. De tab 'Radix met solaar' geeft de radix met de standen uit de solaar in de buitenste extra ring. Via 'Posities' krijg je een tabel met alle standen en via 'Aspecten met radix' een tabel met de gevormde aspecten tussen de solaar standen en de radix. De laatste tab 'Details' geeft informatie over de gebruikte berekening.\n\nDe horoscoopfiguren kun je wisselen tussen kleur en zwart-wit, je kunt de aspectlijnen weglaten en je kunt de figuur exporteren.";
 

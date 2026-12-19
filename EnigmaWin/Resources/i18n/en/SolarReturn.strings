@@ -5,6 +5,8 @@
 "view.solarreturn.age.label"                = "Age";
 "view.solarreturn.age.placeholder"          = "Age (whole number)";
 "view.solarreturn.sidereal.label"           = "Sidereal return";
+"view.solarreturn.parallax.label"           = "With parallax (topocentric Sun)";
+"view.solarreturn.residence.missing"        = "No home location has been set in the configuration; the solar return is calculated for the birth location.";
 "view.solarreturn.relocation.header"        = "Relocation (optional)";
 "view.solarreturn.longitude.label"          = "Longitude (ddd:mm:ss)";
 "view.solarreturn.latitude.label"           = "Latitude (dd:mm:ss)";
@@ -13,7 +15,7 @@
 "view.solarreturn.direction.north"          = "North";
 "view.solarreturn.direction.south"          = "South";
 "view.solarreturn.calculate"                = "Calculate";
-"view.solarreturn.help"                     = "Enter the age in whole years.\n\nIf you want to calculate a sidereal return, you can indicate this.\n\nBy default, Enigma calculates the solar return for the birth location. If you want to apply relocation, you can enter the coordinates of the place of residence.";
+"view.solarreturn.help"                     = "Enter the age in whole years.\n\nThe method and location from the configuration are filled in as defaults; you can change them here for each calculation.\n\nIf you want to calculate a sidereal return, you can indicate this. With parallax, the moment of the solar return is searched with the topocentric Sun: the Sun at birth as seen from the birth location and the Sun at the return as seen from the location of the solar return.\n\nBy default, Enigma calculates the solar return for the birth location. If you want to apply relocation, you can enter the coordinates of the place of residence. If the configuration is set to 'Relocation to residence', the coordinates of the home location from the configuration are already filled in.";
 "view.solarreturn.help.title"               = "Solar Return - Help";
 "view.solarreturn.help.close"               = "Close";
 "view.solarreturn.factsheet.title"          = "Factsheet: Solar Return";
@@ -45,6 +47,7 @@
 "view.solarreturn.details.solar.sun"        = "Sun longitude";
 "view.solarreturn.details.solar.location"   = "Location";
 "view.solarreturn.details.sidereal"         = "Sidereal (Fagan)";
+"view.solarreturn.details.parallax"         = "With parallax (topocentric Sun)";
 
 "view.solarreturn.results.help"             = "You see five tabs. The first tab, 'Solar Chart', shows the horoscope drawing of the calculated solar return. The tab 'Combined Chart' shows the radix with the solar return positions in the outer extra ring. Via 'Positions' you get a table with all positions and via 'Aspects with Radix' a table with the aspects formed between the solar return positions and the radix. The last tab 'Details' provides information about the calculation used.\n\nThe horoscope charts can be switched between colour and black-and-white, you can hide the aspect lines, and you can export the chart.";
 

@@ -286,8 +286,7 @@
 "enum.solarmethod.siderealnoparallax"  = "Siderisch zonder parallax";
 // Solaar locaties
 "enum.solarlocation.birth"             = "Geboorteplaats";
-"enum.solarlocation.relocatebirthday"  = "Geen verplaatsing";
-"enum.solarlocation.relocateresidence" = "Verplaatsen naar woonplaats";
+"enum.solarlocation.relocateresidence" = "Relocatie naar woonplaats";
 // Snelheidstypen
 "enum.speedtype.direct"               = "Direct";
 "enum.speedtype.retrograde"           = "Retrograde";

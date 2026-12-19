@@ -5,7 +5,9 @@
 "view.solarreturn.age.label"                = "Alter";
 "view.solarreturn.age.placeholder"          = "Alter (ganze Zahl)";
 "view.solarreturn.sidereal.label"           = "Siderische Rückkehr";
-"view.solarreturn.relocation.header"        = "Verlegung (optional)";
+"view.solarreturn.parallax.label"           = "Mit Parallaxe (topozentrische Sonne)";
+"view.solarreturn.residence.missing"        = "In der Konfiguration ist kein Heimatort festgelegt; das Solar wird für den Geburtsort berechnet.";
+"view.solarreturn.relocation.header"        = "Relokation (optional)";
 "view.solarreturn.longitude.label"          = "Längengrad (ddd:mm:ss)";
 "view.solarreturn.latitude.label"           = "Breitengrad (dd:mm:ss)";
 "view.solarreturn.direction.east"           = "Ost";
@@ -13,7 +15,7 @@
 "view.solarreturn.direction.north"          = "Nord";
 "view.solarreturn.direction.south"          = "Süd";
 "view.solarreturn.calculate"                = "Berechnen";
-"view.solarreturn.help"                     = "Geben Sie das Alter in ganzen Jahren ein.\n\nWenn Sie eine siderische Rückkehr berechnen möchten, können Sie dies angeben.\n\nStandardmäßig berechnet Enigma die Sonnenrückkehr für den Geburtsort. Wenn Sie eine Verlegung anwenden möchten, können Sie die Koordinaten des Aufenthaltsorts eingeben.";
+"view.solarreturn.help"                     = "Geben Sie das Alter in ganzen Jahren ein.\n\nMethode und Ort aus der Konfiguration werden als Standard eingetragen; Sie können sie hier für jede Berechnung ändern.\n\nWenn Sie eine siderische Rückkehr berechnen möchten, können Sie dies angeben. Mit Parallaxe wird der Zeitpunkt des Solars mit der topozentrischen Sonne gesucht: die Sonne bei der Geburt vom Geburtsort aus gesehen und die Sonne beim Solar vom Ort des Solars aus gesehen.\n\nStandardmäßig berechnet Enigma das Solar für den Geburtsort. Wenn Sie eine Relokation anwenden möchten, können Sie die Koordinaten des Aufenthaltsortes eingeben. Ist in der Konfiguration 'Relokation zum Wohnort' eingestellt, sind die Koordinaten des Heimatortes aus der Konfiguration bereits eingetragen.";
 "view.solarreturn.help.title"               = "Sonnenrückkehr - Hilfe";
 "view.solarreturn.help.close"               = "Schließen";
 "view.solarreturn.factsheet.title"          = "Merkblatt: Sonnenrückkehr";
@@ -45,6 +47,7 @@
 "view.solarreturn.details.solar.sun"        = "Sonnenposition";
 "view.solarreturn.details.solar.location"   = "Ort";
 "view.solarreturn.details.sidereal"         = "Siderisch (Fagan)";
+"view.solarreturn.details.parallax"         = "Mit Parallaxe (topozentrische Sonne)";
 
 "view.solarreturn.results.help"             = "Sie sehen fünf Reiter. Über den ersten Reiter, 'Sonnenrückkehr-Karte', sehen Sie die Horoskopzeichnung der berechneten Sonnenrückkehr. Der Reiter 'Kombinierte Karte' zeigt das Radix mit den Positionen der Sonnenrückkehr im äußeren Zusatzring. Über 'Positionen' erhalten Sie eine Tabelle mit allen Positionen und über 'Aspekte mit Radix' eine Tabelle mit den gebildeten Aspekten zwischen den Sonnenrückkehr-Positionen und dem Radix. Der letzte Reiter 'Details' gibt Informationen über die verwendete Berechnung.\n\nDie Horoskopfiguren können zwischen Farbe und Schwarz-Weiß umgeschaltet werden, Sie können die Aspektlinien ausblenden und Sie können die Figur exportieren.";
 

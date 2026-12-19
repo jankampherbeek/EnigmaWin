@@ -12,10 +12,11 @@ public enum SolarMethods
     SiderealNoParallax  = 3
 }
 
+/// <summary>Default location for a solar return. Value 1 (formerly 'relocate birthday', identical to the birth
+/// location) is no longer used; a stored configuration with that value is handled as Birth.</summary>
 public enum SolarLocations
 {
     Birth              = 0,
-    RelocateBirthDay   = 1,
     RelocateResidence  = 2
 }
 
@@ -29,6 +30,14 @@ public static class SolarMethodsExtensions
         SolarMethods.SiderealNoParallax => "enum.solarmethod.siderealnoparallax",
         _                               => string.Empty
     };
+
+    /// <summary>True for a sidereal return (Fagan ayanamsha).</summary>
+    public static bool IsSidereal(this SolarMethods m) =>
+        m is SolarMethods.SiderealParallax or SolarMethods.SiderealNoParallax;
+
+    /// <summary>True when the return is searched with the topocentric Sun (corrected for parallax).</summary>
+    public static bool UsesParallax(this SolarMethods m) =>
+        m is SolarMethods.TropicalParallax or SolarMethods.SiderealParallax;
 }
 
 public static class SolarLocationsExtensions
@@ -36,7 +45,6 @@ public static class SolarLocationsExtensions
     public static string LocalizedName(this SolarLocations l) => l switch
     {
         SolarLocations.Birth             => "enum.solarlocation.birth",
-        SolarLocations.RelocateBirthDay  => "enum.solarlocation.relocatebirthday",
         SolarLocations.RelocateResidence => "enum.solarlocation.relocateresidence",
         _                                => string.Empty
     };

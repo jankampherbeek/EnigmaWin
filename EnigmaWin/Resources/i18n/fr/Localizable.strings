@@ -286,8 +286,7 @@
 "enum.solarmethod.siderealnoparallax"  = "Sidéral sans parallaxe";
 // Lieux de retour solaire
 "enum.solarlocation.birth"             = "Lieu de naissance";
-"enum.solarlocation.relocatebirthday"  = "Sans déplacement";
-"enum.solarlocation.relocateresidence" = "Déplacement vers la résidence";
+"enum.solarlocation.relocateresidence" = "Relocation au lieu de résidence";
 // Types de vitesse
 "enum.speedtype.direct"               = "Direct";
 "enum.speedtype.retrograde"           = "Rétrograde";

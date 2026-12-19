@@ -5,7 +5,9 @@
 "view.solarreturn.age.label"                = "Âge";
 "view.solarreturn.age.placeholder"          = "Âge (nombre entier)";
 "view.solarreturn.sidereal.label"           = "Retour sidéral";
-"view.solarreturn.relocation.header"        = "Délocalisation (optionnel)";
+"view.solarreturn.parallax.label"           = "Avec parallaxe (Soleil topocentrique)";
+"view.solarreturn.residence.missing"        = "Aucun lieu de résidence n'est défini dans la configuration ; la révolution solaire est calculée pour le lieu de naissance.";
+"view.solarreturn.relocation.header"        = "Relocation (optionnel)";
 "view.solarreturn.longitude.label"          = "Longitude (ddd:mm:ss)";
 "view.solarreturn.latitude.label"           = "Latitude (dd:mm:ss)";
 "view.solarreturn.direction.east"           = "Est";
@@ -13,7 +15,7 @@
 "view.solarreturn.direction.north"          = "Nord";
 "view.solarreturn.direction.south"          = "Sud";
 "view.solarreturn.calculate"                = "Calculer";
-"view.solarreturn.help"                     = "Saisissez l'âge en années entières.\n\nSi vous souhaitez calculer un retour sidéral, vous pouvez l'indiquer.\n\nPar défaut, Enigma calcule le retour solaire pour le lieu de naissance. Si vous souhaitez appliquer une délocalisation, vous pouvez saisir les coordonnées du lieu de résidence.";
+"view.solarreturn.help"                     = "Saisissez l'âge en années entières.\n\nLa méthode et le lieu de la configuration sont remplis par défaut ; vous pouvez les modifier ici pour chaque calcul.\n\nSi vous souhaitez calculer un retour sidéral, vous pouvez l'indiquer. Avec parallaxe, le moment de la révolution solaire est recherché avec le Soleil topocentrique : le Soleil à la naissance vu depuis le lieu de naissance et le Soleil à la révolution vu depuis le lieu de la révolution solaire.\n\nPar défaut, Enigma calcule la révolution solaire pour le lieu de naissance. Si vous souhaitez appliquer une relocalisation, vous pouvez saisir les coordonnées du lieu de séjour. Si la configuration indique 'Relocation au lieu de résidence', les coordonnées du lieu de résidence de la configuration sont déjà remplies.";
 "view.solarreturn.help.title"               = "Retour solaire - Aide";
 "view.solarreturn.help.close"               = "Fermer";
 "view.solarreturn.factsheet.title"          = "Fiche : Retour solaire";
@@ -45,6 +47,7 @@
 "view.solarreturn.details.solar.sun"        = "Position du Soleil";
 "view.solarreturn.details.solar.location"   = "Lieu";
 "view.solarreturn.details.sidereal"         = "Sidéral (Fagan)";
+"view.solarreturn.details.parallax"         = "Avec parallaxe (Soleil topocentrique)";
 
 "view.solarreturn.results.help"             = "Vous voyez cinq onglets. Le premier onglet, 'Carte solaire', affiche le dessin de l'horoscope du retour solaire calculé. L'onglet 'Carte combinée' affiche le radix avec les positions du retour solaire dans l'anneau extérieur supplémentaire. Via 'Positions', vous obtenez un tableau de toutes les positions et via 'Aspects avec le radix', un tableau des aspects formés entre les positions du retour solaire et le radix. Le dernier onglet 'Détails' fournit des informations sur le calcul utilisé.\n\nLes figures horoscopiques peuvent être basculées entre couleur et noir et blanc, vous pouvez masquer les lignes d'aspects et vous pouvez exporter la figure.";
 
