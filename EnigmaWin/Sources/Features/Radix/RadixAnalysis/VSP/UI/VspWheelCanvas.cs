@@ -100,8 +100,9 @@ public sealed class VspWheelCanvas : FrameworkElement
                 // The French wheel has its zodiac ring at 0.36–0.60, so the pentagram goes inside it.
                 var fraction = type == DrawingTypes.French ? 0.28 : WheelMetrics.Vsp;
                 double AngleFor(double lon) => WheelProjection.LongitudeToAngle(type, lon, asc, cusps);
-                DrawVspPentagram(ctx, center, outerRadius, positions, AngleFor, fraction);
+                DrawVspPentagram(ctx, center, outerRadius, positions, AngleFor, fraction, theme);
                 DrawVspPoints(ctx, center, outerRadius, positions, AngleFor, fraction, theme);
+                DrawVspTexts(ctx, center, outerRadius, positions, AngleFor, fraction, theme);
             }
             return;
         }
@@ -142,8 +143,9 @@ public sealed class VspWheelCanvas : FrameworkElement
         if (positions != null && positions.Count > 0)
         {
             double AngleFor(double lon) => WheelGeometry.MundaneAngle(lon, rotAsc);
-            DrawVspPentagram(ctx, center, outerRadius, positions, AngleFor, WheelMetrics.Vsp);
+            DrawVspPentagram(ctx, center, outerRadius, positions, AngleFor, WheelMetrics.Vsp, theme);
             DrawVspPoints(ctx, center, outerRadius, positions, AngleFor, WheelMetrics.Vsp, theme);
+            DrawVspTexts(ctx, center, outerRadius, positions, AngleFor, WheelMetrics.Vsp, theme);
         }
 
         if (data.HasTime)
@@ -243,12 +245,15 @@ public sealed class VspWheelCanvas : FrameworkElement
     // ── VSP pentagram ───────────────────────────────────────────────────────────
 
     private static void DrawVspPentagram(DrawingContext ctx, Point center, double outerRadius,
-        IReadOnlyList<PresentableVspPosition> positions, Func<double, double> angleFor, double radiusFraction)
+        IReadOnlyList<PresentableVspPosition> positions, Func<double, double> angleFor, double radiusFraction,
+        WheelTheme theme)
     {
         var vspRadius  = WheelMetrics.Radius(radiusFraction, outerRadius);
         var lineRadius = vspRadius * 0.9;
-        var lightBlue  = Color.FromArgb(160, 100, 180, 230);
-        var pen        = new Pen(new SolidColorBrush(lightBlue), Math.Max(1.0, outerRadius * 0.010));
+        var lineColor  = theme.IsBlackWhite
+            ? Color.FromArgb(153, 128, 128, 128)    // gray, 60% opacity (as Apple)
+            : Color.FromArgb(160, 100, 180, 230);
+        var pen        = new Pen(new SolidColorBrush(lineColor), Math.Max(1.0, outerRadius * 0.010));
 
         var sorted = positions.OrderBy(p => p.SequenceId).ToList();
         var pts    = new Dictionary<int, Point>();
@@ -275,9 +280,11 @@ public sealed class VspWheelCanvas : FrameworkElement
         var fontSize  = WheelMetrics.FontSize(WheelMetrics.VspTextFraction, outerRadius);
         var circR     = fontSize * 1.1;
 
-        var headBrush  = new SolidColorBrush(Color.FromRgb(210, 60,  60));
-        var otherBrush = new SolidColorBrush(Color.FromRgb(100, 160, 220));
-        var textBrush  = Brushes.White;
+        var bw         = theme.IsBlackWhite;
+        var grayBrush  = new SolidColorBrush(Color.FromArgb(102, 128, 128, 128));   // gray, 40% opacity (as Apple)
+        var headBrush  = bw ? grayBrush : new SolidColorBrush(Color.FromRgb(210, 60,  60));
+        var otherBrush = bw ? grayBrush : new SolidColorBrush(Color.FromRgb(100, 160, 220));
+        var textBrush  = bw ? Brushes.Black : Brushes.White;
 
         var typeface = new Typeface("Segoe UI");
         var sorted   = positions.OrderBy(p => p.SequenceId).ToList();
@@ -297,5 +304,48 @@ public sealed class VspWheelCanvas : FrameworkElement
                 typeface, fontSize * 0.9, textBrush, 1.0);
             ctx.DrawText(ft, new Point(pt.X - ft.Width / 2, pt.Y - ft.Height / 2));
         }
+    }
+
+    /// <summary>
+    /// Draws the position within the sign ("15°23'") of each VSP point, radially inward from its circle,
+    /// between the two pentagram lines that meet at the point.
+    /// </summary>
+    private static void DrawVspTexts(DrawingContext ctx, Point center, double outerRadius,
+        IReadOnlyList<PresentableVspPosition> positions, Func<double, double> angleFor, double radiusFraction,
+        WheelTheme theme)
+    {
+        var circR    = WheelMetrics.FontSize(WheelMetrics.VspTextFraction, outerRadius) * 1.1;
+        var r        = WheelMetrics.Radius(radiusFraction, outerRadius) - circR - outerRadius * 0.02;
+        var fontSize = WheelMetrics.FontSize(WheelMetrics.PositionTextFraction, outerRadius);
+        var brush    = new SolidColorBrush(theme.PlanetText);
+        var typeface = new Typeface("Segoe UI");
+
+        foreach (var vsp in positions)
+        {
+            var pa = angleFor(vsp.Longitude);
+            var pt = WheelGeometry.PointOnCircle(pa, r, center);
+            var ft = new FormattedText(PositionDms(vsp.Longitude),
+                CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                typeface, fontSize, brush, 1.0);
+
+            // Same orientation as the planet position texts. Angles run counterclockwise from the top,
+            // so pa < 180 is the left half: there the text must start at pt to run inward.
+            var inLeftHalf  = pa < 180.0;
+            var rotDeg      = inLeftHalf ? 90.0 - pa : 270.0 - pa;
+            var radians     = rotDeg * Math.PI / 180.0;
+            var cos         = Math.Cos(radians);
+            var sin         = Math.Sin(radians);
+            ctx.PushTransform(new MatrixTransform(new Matrix(cos, sin, -sin, cos, pt.X, pt.Y)));
+            ctx.DrawText(ft, new Point(inLeftHalf ? 0.0 : -ft.Width, -ft.Height / 2));
+            ctx.Pop();
+        }
+    }
+
+    /// <summary>Degrees and minutes within the current sign: "15°23'".</summary>
+    private static string PositionDms(double longitude)
+    {
+        var inSign   = longitude % 30.0;
+        var totalMin = (int)(Math.Abs(inSign) * 60);
+        return $"{totalMin / 60}°{totalMin % 60:D2}'";
     }
 }

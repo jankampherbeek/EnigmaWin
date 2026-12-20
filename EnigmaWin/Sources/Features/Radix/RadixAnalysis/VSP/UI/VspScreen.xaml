@@ -24,6 +24,23 @@
                 <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
                 <shared:ChartNameHeader/>
             </StackPanel>
+            <layout:ButtonWrapPanel Grid.Column="1" VerticalAlignment="Center">
+                <Button Style="{StaticResource BlackWhiteButton}"
+                        ToolTip="{Binding LabelBlackWhite}"
+                        Command="{Binding ToggleBlackWhiteCommand}"
+                        IsEnabled="{Binding HasData}"
+                        Margin="2,0" Tag="{Binding IsBlackWhite}"/>
+                <Button Style="{StaticResource TimeButton}"
+                        ToolTip="{Binding LabelTime}"
+                        Command="{Binding ToggleTimeCommand}"
+                        IsEnabled="{Binding HasData}"
+                        Margin="2,0" Tag="{Binding HideTime}"/>
+                <Button Style="{StaticResource ExportButton}"
+                        ToolTip="{Binding LabelExport}"
+                        Click="OnExportClicked"
+                        IsEnabled="{Binding HasData}"
+                        Margin="2,0"/>
+            </layout:ButtonWrapPanel>
         </Grid>
 
         <!-- No chart message -->
@@ -41,6 +58,7 @@
                            VspPositions="{Binding VspPositions}"
                            HeadLongitude="{Binding HeadLongitude}"
                            OriginalAscLongitude="{Binding OriginalAscLongitude}"
+                           Theme="{Binding Theme}"
                            Visibility="{Binding HasData, Converter={StaticResource BoolToVisibility}}"
                            HorizontalAlignment="Stretch"
                            VerticalAlignment="Stretch"/>

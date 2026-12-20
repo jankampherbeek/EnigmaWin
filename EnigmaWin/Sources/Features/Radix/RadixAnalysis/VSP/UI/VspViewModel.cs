@@ -8,8 +8,10 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using CommunityToolkit.Mvvm.Input;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.ChartDrawing.UI;
 using EnigmaWin.Sources.Features.ChartDrawing.WheelDrawing;
 using EnigmaWin.Sources.Features.Config;
@@ -37,8 +39,46 @@ public sealed class VspViewModel : INotifyPropertyChanged
     // The real Ascendant longitude before VSP rotation — so A/D/M/I draw at their actual zodiacal positions
     public double OriginalAscLongitude { get; private set; }
 
-    // WheelPlotData for the canvas
-    public WheelPlotData PlotData { get; private set; } = WheelPlotData.Empty;
+    // WheelPlotData for the canvas, as calculated (with time).
+    private WheelPlotData _rawPlotData = WheelPlotData.Empty;
+
+    /// <summary>WheelPlotData for the canvas. When HideTime is active, HasTime is false so cusps,
+    /// cardinal lines and house numbers are not drawn (same as the Apple VspDiagramView).</summary>
+    public WheelPlotData PlotData => _hideTime ? _rawPlotData with { HasTime = false } : _rawPlotData;
+
+    private bool _hideTime;
+    public bool HideTime
+    {
+        get => _hideTime;
+        set
+        {
+            if (_hideTime == value) return;
+            _hideTime = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(PlotData));
+            OnPropertyChanged(nameof(LabelTime));
+        }
+    }
+
+    private bool _isBlackWhite;
+    public bool IsBlackWhite
+    {
+        get => _isBlackWhite;
+        set
+        {
+            if (_isBlackWhite == value) return;
+            _isBlackWhite = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(Theme));
+            OnPropertyChanged(nameof(LabelBlackWhite));
+        }
+    }
+
+    /// <summary>Theme of the wheel; also used for the export.</summary>
+    public WheelTheme Theme => _isBlackWhite ? WheelTheme.BlackWhite : WheelTheme.Color;
+
+    public IRelayCommand ToggleTimeCommand       { get; }
+    public IRelayCommand ToggleBlackWhiteCommand { get; }
 
     /// <summary>Drawing type of the chart wheel: the configured type, limited to the types this wheel supports.</summary>
     public DrawingTypes DrawingType => WheelRenderer.Specialised(_configContext.ActiveConfig.DisplayConfig.DrawingType);
@@ -49,6 +89,8 @@ public sealed class VspViewModel : INotifyPropertyChanged
         _configContext = configContext;
         _chartSession  = chartSession;
         _currentChart  = chartSession.SelectedChart;
+        ToggleTimeCommand       = new RelayCommand(() => HideTime = !HideTime);
+        ToggleBlackWhiteCommand = new RelayCommand(() => IsBlackWhite = !IsBlackWhite);
 
         if (chartSession is INotifyPropertyChanged notify)
             notify.PropertyChanged += (_, e) =>
@@ -70,14 +112,15 @@ public sealed class VspViewModel : INotifyPropertyChanged
     private void Recalculate()
     {
         VspPositions.Clear();
-        PlotData    = WheelPlotData.Empty;
-        HasData     = false;
+        _rawPlotData = WheelPlotData.Empty;
+        OnPropertyChanged(nameof(PlotData));
+        HasData      = false;
 
         if (_currentChart == null) return;
 
         try
         {
-            PlotData = WheelPlotDataBuilder.Build(_currentChart, _configContext.ActiveConfig);
+            _rawPlotData = WheelPlotDataBuilder.Build(_currentChart, _configContext.ActiveConfig);
             OnPropertyChanged(nameof(DrawingType));
             OnPropertyChanged(nameof(PlotData));
 
@@ -85,7 +128,7 @@ public sealed class VspViewModel : INotifyPropertyChanged
             foreach (var pos in positions)
                 VspPositions.Add(new PresentableVspPosition(pos));
 
-            OriginalAscLongitude = PlotData.AscendantLongitude;
+            OriginalAscLongitude = _rawPlotData.AscendantLongitude;
             OnPropertyChanged(nameof(OriginalAscLongitude));
 
             var head     = VspPositions.FirstOrDefault(p => p.SequenceId == 3);
@@ -115,6 +158,11 @@ public sealed class VspViewModel : INotifyPropertyChanged
     public string LabelColLon      => _rosetta.GetText(RbFile.RadixVsp, "vsp.col.longitude");
     public string TooltipHelp      => _rosetta.GetText(RbFile.RadixVsp, "vsp.help.tooltip");
     public string TooltipFactsheet => _rosetta.GetText(RbFile.RadixVsp, "vsp.factsheet.tooltip");
+    public string LabelBlackWhite  => _rosetta.GetText(RbFile.ChartWheel,
+                                          IsBlackWhite ? ChartWheelKeys.ColorButton : ChartWheelKeys.BlackWhiteButton);
+    public string LabelTime        => _rosetta.GetText(RbFile.ChartWheel,
+                                          HideTime ? ChartWheelKeys.WithTimeButton : ChartWheelKeys.NoTimeButton);
+    public string LabelExport      => _rosetta.GetText(RbFile.ChartWheel, ChartWheelKeys.ExportButton);
 
     public event PropertyChangedEventHandler? PropertyChanged;
     private void OnPropertyChanged([CallerMemberName] string? name = null)

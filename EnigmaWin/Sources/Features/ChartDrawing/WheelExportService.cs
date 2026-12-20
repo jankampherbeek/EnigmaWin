@@ -3,6 +3,7 @@
 // Created by Jan Kampherbeek 2026.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
@@ -15,6 +16,8 @@ using EnigmaWin.Sources.Features.ChartDrawing.WheelDrawing;
 using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Progressive.DualWheel;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Harmonics.UI;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.VSP;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.VSP.UI;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.ZodiacDivisions.UI;
 
 namespace EnigmaWin.Sources.Features.ChartDrawing;
@@ -113,6 +116,28 @@ public static class WheelExportService
         return Task.CompletedTask;
     }
 
+    /// <summary>Exports the Venus Star Point wheel (chart wheel with pentagram overlay) as PNG.</summary>
+    public static Task ExportVspToPngAsync(WheelPlotData plotData, IReadOnlyList<PresentableVspPosition> positions,
+                                           double headLongitude, double originalAscLongitude,
+                                           DrawingTypes drawingType, WheelTheme theme, string filePath)
+    {
+        File.WriteAllBytes(filePath,
+            RenderVspToPngBytes(plotData, positions, headLongitude, originalAscLongitude, drawingType, theme));
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Exports the Venus Star Point wheel (chart wheel with pentagram overlay) as PDF.</summary>
+    public static Task ExportVspToPdfAsync(WheelPlotData plotData, IReadOnlyList<PresentableVspPosition> positions,
+                                           double headLongitude, double originalAscLongitude,
+                                           DrawingTypes drawingType, WheelTheme theme, string filePath)
+    {
+        var pngBytes  = RenderVspToPngBytes(plotData, positions, headLongitude, originalAscLongitude,
+                                            drawingType, theme);
+        var rgbPixels = ExtractRgbPixelsFromPng(pngBytes, out var imgWidth, out var imgHeight);
+        File.WriteAllBytes(filePath, BuildMinimalPdf(rgbPixels, imgWidth, imgHeight));
+        return Task.CompletedTask;
+    }
+
     /// <summary>Extracts raw RGB pixels from a PNG byte array. Used by non-wheel PDF exports.</summary>
     public static byte[] ExtractRgbPixels(byte[] pngBytes, out int width, out int height)
         => ExtractRgbPixelsFromPng(pngBytes, out width, out height);
@@ -136,6 +161,35 @@ public static class WheelExportService
             ShowAspects        = showAspects,
             InterChartAspects  = interChartAspects ?? [],
             RingCuspLongitudes = ringCuspLongitudes ?? []
+        };
+
+        canvas.Measure(new Size(ExportSize, ExportSize));
+        canvas.Arrange(new Rect(0, 0, ExportSize, ExportSize));
+        canvas.UpdateLayout();
+
+        var bitmap = new RenderTargetBitmap(ExportSize, ExportSize, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(canvas);
+
+        using var ms = new MemoryStream();
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        encoder.Save(ms);
+        return ms.ToArray();
+    }
+
+    private static byte[] RenderVspToPngBytes(WheelPlotData plotData,
+                                              IReadOnlyList<PresentableVspPosition> positions,
+                                              double headLongitude, double originalAscLongitude,
+                                              DrawingTypes drawingType, WheelTheme theme)
+    {
+        var canvas = new VspWheelCanvas
+        {
+            DrawingType          = drawingType,
+            RadixData            = plotData,
+            VspPositions         = positions,
+            HeadLongitude        = headLongitude,
+            OriginalAscLongitude = originalAscLongitude,
+            Theme                = theme
         };
 
         canvas.Measure(new Size(ExportSize, ExportSize));
