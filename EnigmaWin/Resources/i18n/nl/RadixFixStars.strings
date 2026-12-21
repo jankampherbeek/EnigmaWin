@@ -10,8 +10,8 @@
 "view.fixstar.tab.positions"    = "Posities";
 "view.fixstar.tab.matches"      = "Overeenkomsten";
 "view.fixstar.col.name"         = "Naam";
-"view.fixstar.col.longitude"    = "Lengtegraad";
-"view.fixstar.col.latitude"     = "Breedtegraad";
+"view.fixstar.col.longitude"    = "Lengte";
+"view.fixstar.col.latitude"     = "Breedte";
 "view.fixstar.col.declination"  = "Declinatie";
 "view.fixstar.col.factor"       = "Factor";
 "view.fixstar.col.type"         = "Type";
