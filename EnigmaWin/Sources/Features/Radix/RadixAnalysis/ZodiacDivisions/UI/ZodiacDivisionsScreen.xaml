@@ -33,14 +33,6 @@
                             Command="{Binding ShowFigureCommand}"/>
                 </layout:ButtonWrapPanel>
                 <layout:ButtonWrapPanel Grid.Column="1" VerticalAlignment="Center">
-                    <Button Style="{StaticResource BlackWhiteButton}"
-                            Command="{Binding ToggleBlackWhiteCommand}"
-                            ToolTip="{Binding LabelBtnBlackWhite}" Margin="0,0,4,0" Tag="{Binding IsBlackWhite}"/>
-                    <Button Style="{StaticResource AspectsButton}"
-                            Command="{Binding ToggleAspectsCommand}"
-                            ToolTip="{Binding LabelBtnAspects}" Margin="0,0,4,0" Tag="{Binding AspectsHidden}"/>
-                    <Button Style="{StaticResource ExportButton}" ToolTip="{Binding LabelBtnExport}"
-                            Margin="0,0,4,0" Click="OnExportClicked"/>
                     <Button Style="{StaticResource HelpButton}" Margin="0,0,4,0" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
                     <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked"/>
                 </layout:ButtonWrapPanel>
@@ -106,16 +98,32 @@
                 </ScrollViewer>
             </Grid>
 
-            <!-- Figure tab -->
-            <ui:ZodiacDivisionsWheelCanvas
-                Visibility="{Binding ShowFigure, Converter={StaticResource BoolToVisibility}}"
-                DrawingType="{Binding DrawingType}"
-                PlotData="{Binding PlotData}"
-                Marks="{Binding Marks}"
-                Theme="{Binding Theme}"
-                ShowAspects="{Binding ShowAspects}"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"/>
+            <!-- Figure tab: the buttons for the drawing are only shown here -->
+            <Grid Visibility="{Binding ShowFigure, Converter={StaticResource BoolToVisibility}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <layout:ButtonWrapPanel Grid.Row="0" Margin="8,8,8,0">
+                    <Button Style="{StaticResource BlackWhiteButton}"
+                            Command="{Binding ToggleBlackWhiteCommand}"
+                            ToolTip="{Binding LabelBtnBlackWhite}" Margin="0,0,4,0" Tag="{Binding IsBlackWhite}"/>
+                    <Button Style="{StaticResource AspectsButton}"
+                            Command="{Binding ToggleAspectsCommand}"
+                            ToolTip="{Binding LabelBtnAspects}" Margin="0,0,4,0" Tag="{Binding AspectsHidden}"/>
+                    <Button Style="{StaticResource ExportButton}" ToolTip="{Binding LabelBtnExport}"
+                            Click="OnExportClicked"/>
+                </layout:ButtonWrapPanel>
+                <ui:ZodiacDivisionsWheelCanvas
+                    Grid.Row="1"
+                    DrawingType="{Binding DrawingType}"
+                    PlotData="{Binding PlotData}"
+                    Marks="{Binding Marks}"
+                    Theme="{Binding Theme}"
+                    ShowAspects="{Binding ShowAspects}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+            </Grid>
 
         </Grid>
     </Grid>
