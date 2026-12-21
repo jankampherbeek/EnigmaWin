@@ -24,6 +24,12 @@ public partial class SynastryInputScreen : UserControl
             Vm?.AddFromSearch(row);
     }
 
+    private void OnSessionRowClicked(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: SynastrySessionRow row })
+            Vm?.AddFromSession(row);
+    }
+
     private void OnRemoveClicked(object sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: NamedChart chart })

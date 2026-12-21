@@ -122,6 +122,49 @@ public class MidpointMatchFinderTests
         Assert.That(Math.Abs(match!.ActualOrb - 1.0), Is.LessThan(Delta));
     }
 
+    // MARK: - Dial360: antipodal midpoint (180° from primary)
+
+    /// <summary>Saturn exactly on antipodal (280°) of Sun/Moon midpoint (100°) → orb 0°.</summary>
+    [Test]
+    public void TestDial360ExactMatchAtAntipodal()
+    {
+        var positions = new List<(Factors, double)>(BasePositions) { (Factors.Saturn, 280.0) };
+        var mids = MidpointsCalculator.Calculate(positions);
+        var results = MidpointMatchFinder.Find(mids, positions, MidpointDialType.Dial360, Orb);
+        var match = results.Find(m => m.MatchingFactor == Factors.Saturn
+                                   && m.Factor1 == Factors.Sun
+                                   && m.Factor2 == Factors.Moon);
+        Assert.That(match, Is.Not.Null);
+        Assert.That(Math.Abs(match!.ActualOrb - 0.0), Is.LessThan(Delta));
+    }
+
+    /// <summary>Saturn 1° before antipodal (279°) → orb 1°, within 1.6°.</summary>
+    [Test]
+    public void TestDial360WithinOrbAtAntipodal()
+    {
+        var positions = new List<(Factors, double)>(BasePositions) { (Factors.Saturn, 279.0) };
+        var mids = MidpointsCalculator.Calculate(positions);
+        var results = MidpointMatchFinder.Find(mids, positions, MidpointDialType.Dial360, Orb);
+        var match = results.Find(m => m.MatchingFactor == Factors.Saturn
+                                   && m.Factor1 == Factors.Sun
+                                   && m.Factor2 == Factors.Moon);
+        Assert.That(match, Is.Not.Null);
+        Assert.That(Math.Abs(match!.ActualOrb - 1.0), Is.LessThan(Delta));
+    }
+
+    /// <summary>Saturn 2° before antipodal (278°) → orb 2°, outside 1.6° → no match.</summary>
+    [Test]
+    public void TestDial360OutsideOrbAtAntipodal()
+    {
+        var positions = new List<(Factors, double)>(BasePositions) { (Factors.Saturn, 278.0) };
+        var mids = MidpointsCalculator.Calculate(positions);
+        var results = MidpointMatchFinder.Find(mids, positions, MidpointDialType.Dial360, Orb);
+        var match = results.Find(m => m.MatchingFactor == Factors.Saturn
+                                   && m.Factor1 == Factors.Sun
+                                   && m.Factor2 == Factors.Moon);
+        Assert.That(match, Is.Null);
+    }
+
     // MARK: - Dial360: result properties
 
     /// <summary>Result list must be sorted by ActualOrb ascending.</summary>

@@ -200,4 +200,18 @@ public class DeclMidpointsCalculatorTests
 
         Assert.That(pairs, Is.Empty);
     }
+
+    /// <summary>0° Aries (zodiac-fixed) counts for declination midpoints when it is selected.</summary>
+    [Test]
+    public void TestActivePairsIncludesZeroAries()
+    {
+        var chart  = MakeChart([(Factors.Sun, 20.0), (Factors.ZeroAries, 0.0)]);
+        var config = MakeConfig([Factors.Sun, Factors.ZeroAries]);
+        var pairs  = DeclMidpointsCalculator.ActivePairs(chart, config);
+
+        Assert.That(pairs.Any(p => p.Factor == Factors.ZeroAries), Is.True);
+        var mids = DeclMidpointsCalculator.BaseMidpoints(chart, config);
+        Assert.That(mids.Count, Is.EqualTo(1));
+        Assert.That(Math.Abs(mids[0].Position - 10.0), Is.LessThan(Delta));
+    }
 }

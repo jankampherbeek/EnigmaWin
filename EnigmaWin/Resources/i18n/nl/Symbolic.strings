@@ -1,7 +1,7 @@
 // Symbolic.strings - Nederlands
 
 // SymbolicScreen (invoer)
-"view.symbolicscreen.help"               = "Enigma berekent symbolische directies voor de horoscoop die je het laatst hebt geselecteerd. Als meerdere horoscopen actief zijn kun je een andere keuze maken.\n\nJe kunt een keuze maken uit drie tijdsleutels: Eén graad per jaar, De ware zonneboog en de gemiddelde zonneboog.\n\nOm een symbolische directie te berekenen moet je een gebeurtenis selecteren. Zo nodig kun je een gebeurtenis opnieuw aanmaken.\n\nKlik op de knop 'Bereken' en je ziet de symbolische directies in het middelste schermdeel. Om symbolische directies voor een andere gebeurtenis te berekenen kies je een andere gebeurtenis en klik je opnieuw op 'Bereken'.";
+"view.symbolicscreen.help"               = "Enigma berekent symbolische directies voor de horoscoop die je het laatst hebt geselecteerd. Als meerdere horoscopen actief zijn kun je een andere keuze maken.\n\nJe kunt een keuze maken uit drie tijdsleutels: Eén graad per jaar, De ware zonneboog en de gemiddelde zonneboog.\n\nOm een symbolische directie te berekenen moet je een gebeurtenis selecteren. Zo nodig kun je een gebeurtenis opnieuw aanmaken.\n\nKlik op de knop 'Bereken' en je ziet de symbolische directies in het rechter schermdeel. Om symbolische directies voor een andere gebeurtenis te berekenen kies je een andere gebeurtenis en klik je opnieuw op 'Bereken'.";
 "view.symbolicscreen.title"              = "Symbolische Richtingen";
 "view.symbolicscreen.nochart"            = "Bereken of selecteer eerst een horoscoop.";
 "view.symbolicscreen.nosession"          = "Bereken of selecteer eerst een horoscoop.";

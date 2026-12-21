@@ -1,7 +1,7 @@
 // Transit.strings - Nederlands
 
 // TransitScreen (invoer)
-"view.transitscreen.help"               = "Enigma berekent transits voor de horoscoop die je het laatst hebt geselecteerd. Als meerdere horoscopen actief zijn kun je een andere keuze maken.\n\nOm een transit te berekenen moet je een gebeurtenis selecteren. Zo nodig kun je een gebeurtenis opnieuw aanmaken.\n\nKlik op de knop 'Bereken' en je ziet de transits in het middelste schermdeel. Om transits voor een andere gebeurtenis te berekenen kies je een andere gebeurtenis en klik je opnieuw op 'Bereken'.";
+"view.transitscreen.help"               = "Enigma berekent transits voor de horoscoop die je het laatst hebt geselecteerd. Als meerdere horoscopen actief zijn kun je een andere keuze maken.\n\nOm een transit te berekenen moet je een gebeurtenis selecteren. Zo nodig kun je een gebeurtenis opnieuw aanmaken.\n\nKlik op de knop 'Bereken' en je ziet de transits in het rechter schermdeel. Om transits voor een andere gebeurtenis te berekenen kies je een andere gebeurtenis en klik je opnieuw op 'Bereken'.";
 "view.transitscreen.title"              = "Transits";
 "view.transitscreen.nochart"            = "Bereken of selecteer eerst een horoscoop.";
 "view.transitscreen.nosession"          = "Bereken of selecteer eerst een horoscoop.";

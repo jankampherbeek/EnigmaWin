@@ -114,8 +114,8 @@ public sealed class OccupiedMidpointsViewModel : INotifyPropertyChanged
 
     private static string OrbText(double orb)
     {
-        var totalMin = (int)(Math.Abs(orb) * 60);
-        return $"{totalMin / 60}°{(totalMin % 60):D2}'";
+        var totalSec = (int)(Math.Abs(orb) * 3600);
+        return $"{totalSec / 3600}°{totalSec % 3600 / 60:D2}'{totalSec % 60:D2}\"";
     }
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)

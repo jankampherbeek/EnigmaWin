@@ -3,6 +3,7 @@
 // Created by Jan Kampherbeek 2026.
 
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -23,6 +24,7 @@ public sealed partial class SynastryInputViewModel : ObservableObject
     private readonly INavigationService   _navigationService;
     private readonly SynastryModel        _synastryModel;
     private readonly IConfigContext       _configContext;
+    private readonly IChartSession        _chartSession;
     private readonly IRosetta             _rosetta;
 
     [ObservableProperty]
@@ -37,6 +39,11 @@ public sealed partial class SynastryInputViewModel : ObservableObject
     public ObservableCollection<NamedChart> SelectedCharts { get; } = [];
 
     public bool HasNoSelectedCharts => SelectedCharts.Count == 0;
+
+    /// <summary>Charts already available in the chart session, offered for quick selection.</summary>
+    public ObservableCollection<SynastrySessionRow> SessionCharts { get; } = [];
+
+    public bool HasNoSessionCharts => SessionCharts.Count == 0;
     public bool HasExactlyTwo       => _synastryModel.HasExactlyTwo;
     public bool HasTwoOrMore        => _synastryModel.HasTwoOrMore;
 
@@ -45,16 +52,19 @@ public sealed partial class SynastryInputViewModel : ObservableObject
         INavigationService   navigationService,
         SynastryModel        synastryModel,
         IConfigContext       configContext,
+        IChartSession        chartSession,
         IRosetta             rosetta)
     {
         _repository        = repository;
         _navigationService = navigationService;
         _synastryModel      = synastryModel;
         _configContext      = configContext;
+        _chartSession       = chartSession;
         _rosetta            = rosetta;
 
         foreach (var chart in _synastryModel.SelectedCharts)
             SelectedCharts.Add(chart);
+        RefreshSessionCharts();
     }
 
     // ── Labels ────────────────────────────────────────────────────────────────
@@ -64,6 +74,8 @@ public sealed partial class SynastryInputViewModel : ObservableObject
     public string LabelSelectedEmpty    => T("view.synastry.selected.empty");
     public string LabelSelectedMinHint  => T("view.synastry.selected.minhint");
     public string LabelRemove           => T("view.synastry.selected.remove");
+    public string LabelSessionHeader    => T("view.synastry.session.header");
+    public string LabelSessionEmpty     => T("view.synastry.session.empty");
     public string LabelSearchHeader     => T("view.synastry.search.header");
     public string LabelPartOfName       => T("view.synastry.search.partofname");
     public string LabelSearchButton     => T("view.synastry.search.button");
@@ -89,12 +101,36 @@ public sealed partial class SynastryInputViewModel : ObservableObject
         OnPropertyChanged(nameof(HasNoSearchResults));
     }
 
+    /// <summary>Calculates the chart for a search result, adds it to the chart session (the overview) and to the
+    /// selection. A chart that is already in the session (same name and Julian Day) is reused, so it stays
+    /// available after removal from the selection. The chart that is selected in the session does not change.</summary>
     public void AddFromSearch(HoroscopeSearchRow row)
     {
         var factorConfig = _configContext.ActiveConfig.FactorConfig;
         var calcConfig   = _configContext.ActiveConfig.CalculationConfig;
         var chart = RadixSearchModel.CalculateChart(row, factorConfig, calcConfig);
-        AddChart(new NamedChart(row.HoroscopeId, row.Name, chart, row.Latitude, row.Longitude, 0.0), new GeoLocation(row.Latitude, row.Longitude));
+
+        var sessionChart = _chartSession.Charts.FirstOrDefault(c =>
+            c.Name == row.Name && c.Chart.JulianDay == chart.JulianDay);
+        if (sessionChart is null)
+        {
+            var previousSelection = _chartSession.Selected;
+            _chartSession.Add(row.Name, chart, row.Latitude, row.Longitude, 0.0, row.HoroscopeId,
+                              timeZoneOffsetHours: row.TimeZoneOffsetHours, gregorian: row.Gregorian);
+            if (previousSelection is not null) _chartSession.Select(previousSelection);
+            sessionChart = _chartSession.Charts[^1];
+        }
+
+        AddChart(sessionChart, new GeoLocation(sessionChart.Latitude, sessionChart.Longitude));
+        RefreshSessionCharts();
+    }
+
+    /// <summary>Adds an already-calculated chart from the chart session. Already selected charts are ignored.</summary>
+    public void AddFromSession(SynastrySessionRow row)
+    {
+        if (row.IsSelected) return;
+        var chart = row.Chart;
+        AddChart(chart, new GeoLocation(chart.Latitude, chart.Longitude));
     }
 
     public void RemoveChart(NamedChart chart)
@@ -119,6 +155,20 @@ public sealed partial class SynastryInputViewModel : ObservableObject
         OnPropertyChanged(nameof(HasNoSelectedCharts));
         OnPropertyChanged(nameof(HasExactlyTwo));
         OnPropertyChanged(nameof(HasTwoOrMore));
+        RefreshSessionCharts();
+    }
+
+    /// <summary>Rebuilds the session list, marking charts that are already selected (same name and Julian Day).</summary>
+    private void RefreshSessionCharts()
+    {
+        SessionCharts.Clear();
+        foreach (var chart in _chartSession.Charts)
+        {
+            var isSelected = _synastryModel.SelectedCharts.Any(c =>
+                c.Name == chart.Name && c.Chart.JulianDay == chart.Chart.JulianDay);
+            SessionCharts.Add(new SynastrySessionRow(chart, isSelected));
+        }
+        OnPropertyChanged(nameof(HasNoSessionCharts));
     }
 
     // ── Navigation ────────────────────────────────────────────────────────────

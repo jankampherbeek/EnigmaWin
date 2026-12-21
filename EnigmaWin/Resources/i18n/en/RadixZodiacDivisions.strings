@@ -27,4 +27,4 @@
 "zodiacdivisions.help.title"                 = "Help";
 "zodiacdivisions.help.close"                 = "Close";
 "zodiacdivisions.help.tooltip"               = "Open help for this screen.";
-"zodiacdivisions.help"                       = "This screen shows for each point in the horoscope the sign, the decan, dodecatemorium and the bound.\n\nOn the left you can select which variant to use for decans (decanates), dodecatemoria (dwads) and bounds (terms). When you change one of the options, the result updates automatically.\n\nSee the Factsheet for an explanation of the different variants.";
+"zodiacdivisions.help"                       = "This screen shows for each point in the horoscope the sign, the decan, dodecatemorium and the bound.\n\nOn the left you can select which variant to use for decans (decanates), dodecatemoria (dwads) and bounds (terms). The result is shown in the right part of the screen. When you change one of the options, the result updates automatically.\n\nSee the Factsheet for an explanation of the different variants.";

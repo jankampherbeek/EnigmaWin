@@ -1,7 +1,7 @@
 // Transit.strings - Deutsch
 
 // TransitScreen (Eingabe)
-"view.transitscreen.help"               = "Enigma berechnet Transite für das zuletzt ausgewählte Horoskop. Wenn mehrere Horoskope aktiv sind, kannst du eine andere Auswahl treffen.\n\nUm einen Transit zu berechnen, musst du ein Ereignis auswählen. Bei Bedarf kannst du ein neues Ereignis erstellen.\n\nKlicke auf die Schaltfläche 'Berechnen' und du siehst die Transite im mittleren Bildschirmbereich. Um Transite für ein anderes Ereignis zu berechnen, wählst du ein anderes Ereignis und klickst erneut auf 'Berechnen'.";
+"view.transitscreen.help"               = "Enigma berechnet Transite für das zuletzt ausgewählte Horoskop. Wenn mehrere Horoskope aktiv sind, kannst du eine andere Auswahl treffen.\n\nUm einen Transit zu berechnen, musst du ein Ereignis auswählen. Bei Bedarf kannst du ein neues Ereignis erstellen.\n\nKlicke auf die Schaltfläche 'Berechnen' und du siehst die Transite im rechten Bildschirmbereich. Um Transite für ein anderes Ereignis zu berechnen, wählst du ein anderes Ereignis und klickst erneut auf 'Berechnen'.";
 "view.transitscreen.title"              = "Transite";
 "view.transitscreen.nochart"            = "Bitte zuerst ein Horoskop berechnen oder auswählen.";
 "view.transitscreen.nosession"          = "Bitte zuerst ein Horoskop berechnen oder auswählen.";

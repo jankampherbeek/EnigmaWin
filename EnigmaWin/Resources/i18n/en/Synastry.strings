@@ -5,6 +5,8 @@
 "view.synastry.selected.empty"              = "No charts selected yet.";
 "view.synastry.selected.minhint"            = "Select at least two charts to start a comparison.";
 "view.synastry.selected.remove"             = "Remove";
+"view.synastry.session.header"              = "Charts available in this session";
+"view.synastry.session.empty"               = "No charts available in this session.";
 "view.synastry.search.header"               = "Search chart";
 "view.synastry.search.partofname"           = "Part of the name";
 "view.synastry.search.button"               = "Search";

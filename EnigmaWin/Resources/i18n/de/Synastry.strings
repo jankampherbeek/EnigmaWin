@@ -5,6 +5,8 @@
 "view.synastry.selected.empty"              = "Noch keine Horoskope ausgewählt.";
 "view.synastry.selected.minhint"            = "Wähle mindestens zwei Horoskope aus, um einen Vergleich zu starten.";
 "view.synastry.selected.remove"             = "Entfernen";
+"view.synastry.session.header"              = "Verfügbare Horoskope in dieser Sitzung";
+"view.synastry.session.empty"               = "Keine Horoskope in dieser Sitzung verfügbar.";
 "view.synastry.search.header"               = "Horoskop suchen";
 "view.synastry.search.partofname"           = "Teil des Namens";
 "view.synastry.search.button"               = "Suchen";

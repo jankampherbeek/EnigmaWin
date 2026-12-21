@@ -49,8 +49,6 @@ public static class DeclMidpointsCalculator
     public static double? GetDeclination(Factors factor, FullChart chart)
     {
         var calcType = factor.CalculationType();
-        if (calcType == CalculationTypes.ZodiacFixed) return null;
-
         if (calcType == CalculationTypes.Mundane)
         {
             FullCuspPosition? cusp = factor switch

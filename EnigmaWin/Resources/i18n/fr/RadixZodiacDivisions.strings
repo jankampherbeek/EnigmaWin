@@ -27,4 +27,4 @@
 "zodiacdivisions.help.title"                 = "Aide";
 "zodiacdivisions.help.close"                 = "Fermer";
 "zodiacdivisions.help.tooltip"               = "Ouvrir l'aide pour cet écran.";
-"zodiacdivisions.help"                       = "Cet écran affiche pour chaque point du thème le signe, le décan, le dodécatémorion et le terme.\n\nÀ gauche, vous pouvez choisir la variante à utiliser pour les décans (décanats), la dodécatémorie (dwads) et les termes. Lorsque vous modifiez l'une des options, le résultat se met à jour automatiquement.\n\nConsultez la fiche descriptive pour une explication des différentes variantes.";
+"zodiacdivisions.help"                       = "Cet écran affiche pour chaque point du thème le signe, le décan, le dodécatémorion et le terme.\n\nÀ gauche, vous pouvez choisir la variante à utiliser pour les décans (décanats), la dodécatémorie (dwads) et les termes. Le résultat s'affiche dans la partie droite de l'écran. Lorsque vous modifiez l'une des options, le résultat se met à jour automatiquement.\n\nConsultez la fiche descriptive pour une explication des différentes variantes.";

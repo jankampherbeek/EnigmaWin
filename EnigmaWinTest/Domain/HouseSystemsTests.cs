@@ -210,7 +210,7 @@ public class HouseSystemsTests
     [Test]
     public void TestLocalizedNameSripati()
     {
-        Assert.That(HouseSystems.Sripati.LocalizedName(), Is.EqualTo("enum.housesys.sripati"));
+        Assert.That(HouseSystems.Sripati.LocalizedName(), Is.EqualTo("enum.housesystem.sripati"));
     }
 
     [Test]

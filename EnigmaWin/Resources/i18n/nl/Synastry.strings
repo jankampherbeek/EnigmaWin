@@ -5,6 +5,8 @@
 "view.synastry.selected.empty"              = "Nog geen horoscopen geselecteerd.";
 "view.synastry.selected.minhint"            = "Selecteer minimaal twee horoscopen om een vergelijking te starten.";
 "view.synastry.selected.remove"             = "Verwijder";
+"view.synastry.session.header"              = "Beschikbare horoscopen in deze sessie";
+"view.synastry.session.empty"               = "Geen horoscopen beschikbaar in deze sessie.";
 "view.synastry.search.header"               = "Zoek horoscoop";
 "view.synastry.search.partofname"           = "Deel van de naam";
 "view.synastry.search.button"               = "Zoek";

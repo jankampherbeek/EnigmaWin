@@ -411,8 +411,8 @@ public partial class TransitViewModel : ObservableObject
         {
             var (dms, sign, ok) = PositionInDegreesConversion.DoubleToDmsSign(m.MidpointPosition);
             var signGlyph = ok && sign.HasValue ? GlyphSelector.GetGlyphForSign(sign.Value) : "";
-            var totalMin  = (int)(Math.Abs(m.ActualOrb) * 60);
-            var orbText   = $"{totalMin / 60}°{totalMin % 60:D2}'";
+            var totalSec  = (int)(Math.Abs(m.ActualOrb) * 3600);
+            var orbText   = $"{totalSec / 3600}°{totalSec % 3600 / 60:D2}'{totalSec % 60:D2}\"";
             var exactness = m.MaxOrb > 0
                 ? Math.Max(0, Math.Min(100, (int)((1.0 - m.ActualOrb / m.MaxOrb) * 100)))
                 : 100;

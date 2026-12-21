@@ -1,7 +1,7 @@
 // Transit.strings - Français
 
 // TransitScreen (saisie)
-"view.transitscreen.help"               = "Enigma calcule les transits pour l'horoscope que vous avez sélectionné en dernier. Si plusieurs horoscopes sont actifs, vous pouvez faire un autre choix.\n\nPour calculer un transit, vous devez sélectionner un événement. Si nécessaire, vous pouvez créer un nouvel événement.\n\nCliquez sur le bouton 'Calculer' et vous verrez les transits dans la partie centrale de l'écran. Pour calculer des transits pour un autre événement, choisissez un autre événement et cliquez à nouveau sur 'Calculer'.";
+"view.transitscreen.help"               = "Enigma calcule les transits pour l'horoscope que vous avez sélectionné en dernier. Si plusieurs horoscopes sont actifs, vous pouvez faire un autre choix.\n\nPour calculer un transit, vous devez sélectionner un événement. Si nécessaire, vous pouvez créer un nouvel événement.\n\nCliquez sur le bouton 'Calculer' et vous verrez les transits dans la partie droite de l'écran. Pour calculer des transits pour un autre événement, choisissez un autre événement et cliquez à nouveau sur 'Calculer'.";
 "view.transitscreen.title"              = "Transits";
 "view.transitscreen.nochart"            = "Veuillez d'abord calculer ou sélectionner un thème.";
 "view.transitscreen.nosession"          = "Veuillez d'abord calculer ou sélectionner un thème.";

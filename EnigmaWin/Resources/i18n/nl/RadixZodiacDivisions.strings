@@ -27,4 +27,4 @@
 "zodiacdivisions.help.title"                 = "Help";
 "zodiacdivisions.help.close"                 = "Sluiten";
 "zodiacdivisions.help.tooltip"               = "Open de help voor dit scherm.";
-"zodiacdivisions.help"                       = "Dit scherm laat voor elk punt in de horoscoop het teken, de decaan, dodecatemorium en de grens zien.\n\nAan de linkerkant kunt u kiezen welke variant u wilt gebruiken voor decanen (decanaten), dodecatemoria (dwads) en grenzen (termen). Als u een keuze aanpast verandert het resultaat automatisch.\n\nZie de Factsheet voor een uitleg over de verschillende varianten.";
+"zodiacdivisions.help"                       = "Dit scherm laat voor elk punt in de horoscoop het teken, de decaan, dodecatemorium en de grens zien.\n\nAan de linkerkant kunt u kiezen welke variant u wilt gebruiken voor decanen (decanaten), dodecatemoria (dwads) en grenzen (termen). Het resultaat ziet u in het rechter deel van het scherm. Als u een keuze aanpast verandert het resultaat automatisch.\n\nZie de Factsheet voor een uitleg over de verschillende varianten.";

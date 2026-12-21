@@ -1,7 +1,7 @@
 // Symbolic.strings - Français
 
 // SymbolicScreen (saisie)
-"view.symbolicscreen.help"               = "Enigma calcule les directions symboliques pour l'horoscope que vous avez sélectionné en dernier. Si plusieurs horoscopes sont actifs, vous pouvez faire un autre choix.\n\nVous pouvez choisir parmi trois clés de temps : Un degré par an, Le vrai arc solaire et L'arc solaire moyen.\n\nPour calculer une direction symbolique, vous devez sélectionner un événement. Si nécessaire, vous pouvez créer un nouvel événement.\n\nCliquez sur le bouton 'Calculer' et vous verrez les directions symboliques dans la partie centrale de l'écran. Pour calculer des directions symboliques pour un autre événement, choisissez un autre événement et cliquez à nouveau sur 'Calculer'.";
+"view.symbolicscreen.help"               = "Enigma calcule les directions symboliques pour l'horoscope que vous avez sélectionné en dernier. Si plusieurs horoscopes sont actifs, vous pouvez faire un autre choix.\n\nVous pouvez choisir parmi trois clés de temps : Un degré par an, Le vrai arc solaire et L'arc solaire moyen.\n\nPour calculer une direction symbolique, vous devez sélectionner un événement. Si nécessaire, vous pouvez créer un nouvel événement.\n\nCliquez sur le bouton 'Calculer' et vous verrez les directions symboliques dans la partie droite de l'écran. Pour calculer des directions symboliques pour un autre événement, choisissez un autre événement et cliquez à nouveau sur 'Calculer'.";
 "view.symbolicscreen.title"              = "Directions Symboliques";
 "view.symbolicscreen.nochart"            = "Veuillez d'abord calculer ou sélectionner un thème.";
 "view.symbolicscreen.nosession"          = "Veuillez d'abord calculer ou sélectionner un thème.";

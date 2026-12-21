@@ -5,6 +5,8 @@
 "view.synastry.selected.empty"              = "Aucun thème sélectionné pour l'instant.";
 "view.synastry.selected.minhint"            = "Sélectionnez au moins deux thèmes pour lancer une comparaison.";
 "view.synastry.selected.remove"             = "Supprimer";
+"view.synastry.session.header"              = "Thèmes disponibles dans cette session";
+"view.synastry.session.empty"               = "Aucun thème disponible dans cette session.";
 "view.synastry.search.header"               = "Rechercher un thème";
 "view.synastry.search.partofname"           = "Partie du nom";
 "view.synastry.search.button"               = "Rechercher";

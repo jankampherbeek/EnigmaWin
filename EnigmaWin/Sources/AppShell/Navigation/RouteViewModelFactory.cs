@@ -149,7 +149,7 @@ public sealed class RouteViewModelFactory : IRouteViewModelFactory
             [AppRoutes.RadixHarmonicOrbsInput]    = _ => new HarmonicOrbsInputViewModel(_services.GetRequiredService<HarmonicOrbsViewModel>()),
             [AppRoutes.RadixLotsInput]            = _ => new LotsInputViewModel(_services.GetRequiredService<LotsViewModel>()),
             [AppRoutes.RadixParansInput]          = _ => new ParansInputViewModel(_services.GetRequiredService<ParansViewModel>()),
-            [AppRoutes.SynastryInput]             = _ => new SynastryInputViewModel(horoscopeRepository, navigationService, synastryModel, configContext, rosetta),
+            [AppRoutes.SynastryInput]             = _ => new SynastryInputViewModel(horoscopeRepository, navigationService, synastryModel, configContext, chartSession, rosetta),
         };
 
         _detailMap = new Dictionary<string, Func<INavigationParameter?, object?>>

@@ -24,10 +24,20 @@ public static class MidpointMatchFinder
         foreach (var midpoint in baseMidpoints)
         {
             var midPos = ReduceToDial(midpoint.Position, dialSize);
+            // For Dial360, also check the antipodal (midpoint + 180°) so that
+            // oppositions are found. Smaller dials (90°, 45°) don't need this:
+            // all multiples of the dial size already reduce to the same position
+            // via ReduceToDial, so adding a dialSize/2 check would incorrectly
+            // match 45° separations in Dial90 and 22.5° separations in Dial45.
+            double? midPosAntipodal = dialType == MidpointDialType.Dial360
+                ? (midPos + 180.0) % 360.0
+                : null;
             foreach (var (factor, longitude) in positions)
             {
                 var factorPos = ReduceToDial(longitude, dialSize);
                 var deviation = ShortestDeviation(midPos, factorPos, dialSize);
+                if (midPosAntipodal is { } antipodal)
+                    deviation = Math.Min(deviation, ShortestDeviation(antipodal, factorPos, dialSize));
                 if (deviation <= orb)
                 {
                     matches.Add(new MidpointMatch(
