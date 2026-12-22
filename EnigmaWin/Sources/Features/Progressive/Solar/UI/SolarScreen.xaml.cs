@@ -5,6 +5,8 @@
 using System.Windows;
 using System.Windows.Controls;
 using EnigmaWin.Sources.Features.ChartDrawing;
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 
 namespace EnigmaWin.Sources.Features.Progressive.Solar.UI;
@@ -18,9 +20,8 @@ public partial class SolarScreen : UserControl
 
     private void OnFactsheetClicked(object sender, RoutedEventArgs e)
     {
-        if (DataContext is not SolarViewModel vm) return;
-        var window = new SolarFactsheetWindow(vm.LabelFactsheetTitle);
-        window.ShowDialog();
+        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
+        new SolarFactsheetWindow(rosetta) { Owner = Window.GetWindow(this) }.ShowDialog();
     }
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)

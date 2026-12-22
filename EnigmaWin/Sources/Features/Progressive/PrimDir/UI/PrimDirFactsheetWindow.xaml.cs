@@ -6,22 +6,23 @@ using System;
 using System.IO;
 using System.Windows;
 using EnigmaWin.Sources.Features.Shared;
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Progressive.PrimDir.UI;
 
 public partial class PrimDirFactsheetWindow : Window
 {
-    public PrimDirFactsheetWindow(string title)
+    public PrimDirFactsheetWindow(IRosetta rosetta)
     {
-        Title = title;
+        Title = rosetta.GetText(RbFile.PrimDir, "view.primdir.factsheet.title");
         InitializeComponent();
-        CloseButton.Content = "Close";
-        LoadPdf();
+        CloseButton.Content = rosetta.GetText(RbFile.PrimDir, "view.primdir.help.close");
+        LoadPdf(rosetta);
     }
 
-    private void LoadPdf()
+    private void LoadPdf(IRosetta rosetta)
     {
-        var langCode = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+        var langCode = rosetta.GetLanguage();
         var fileCode = langCode == "de" ? "ge" : langCode;
         var pdfPath  = Path.Combine(
             AppContext.BaseDirectory,
@@ -33,12 +34,12 @@ public partial class PrimDirFactsheetWindow : Window
                 "Resources", "FactSheets", "primdir_en.pdf");
 
         if (File.Exists(pdfPath))
-            Loaded += (_, _) => InitializeWebViewAsync(pdfPath);
+            Loaded += (_, _) => InitializeWebViewAsync(pdfPath, rosetta);
     }
 
-    private async void InitializeWebViewAsync(string pdfPath)
+    private async void InitializeWebViewAsync(string pdfPath, IRosetta rosetta)
     {
-        if (await WebView2Setup.EnsureInitializedAsync(WebViewControl))
+        if (await WebView2Setup.EnsureInitializedAsync(WebViewControl, rosetta))
             WebViewControl.Source = new Uri($"file:///{pdfPath.Replace('\\', '/')}");
     }
 

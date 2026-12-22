@@ -4,7 +4,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -103,10 +102,14 @@ public partial class App : Application
         Services = ConfigureServices();
         Services.GetRequiredService<DatabaseInitializer>().Initialize();
 
+        // The language must be set before the standard configuration is created: its name is localized.
+        var rosetta = Services.GetRequiredService<IRosetta>();
+        rosetta.SetLanguage(AppLanguage.Resolve(FileLocations.Current.Language));
+
         var configContext = Services.GetRequiredService<IConfigContext>();
         var configRepo    = Services.GetRequiredService<IUserConfigurationRepository>();
 
-        var activeConfig = EnsureStandardAndActiveConfig(configRepo, Services.GetRequiredService<IRosetta>());
+        var activeConfig = EnsureStandardAndActiveConfig(configRepo, rosetta);
 
         configContext.ActiveConfig = activeConfig;
 
@@ -124,12 +127,6 @@ public partial class App : Application
                 Serilog.Log.Error(ex, "Could not recalculate the session charts after a configuration change");
             }
         };
-
-        var language = string.IsNullOrEmpty(activeConfig.Language)
-            ? DetectSystemLanguage()
-            : activeConfig.Language;
-        var rosetta = Services.GetRequiredService<IRosetta>();
-        rosetta.SetLanguage(language);
 
         Exit += (_, _) => SEWrapper.CloseEphemeris();
 
@@ -158,14 +155,6 @@ public partial class App : Application
         {
             Serilog.Log.Error(ex, "Startup chart: could not calculate the chart for the current moment");
         }
-    }
-
-    private static readonly HashSet<string> SupportedLanguages = ["en", "nl", "de", "fr"];
-
-    private static string DetectSystemLanguage()
-    {
-        var twoLetter = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        return SupportedLanguages.Contains(twoLetter) ? twoLetter : "en";
     }
 
     private static string ResolveEphemerisPath()

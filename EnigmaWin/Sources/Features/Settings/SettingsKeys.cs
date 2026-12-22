@@ -8,6 +8,11 @@ namespace EnigmaWin.Sources.Features.Settings;
 public static class SettingsKeys
 {
     public const string Title               = "view.settingsscreen.title";
+    public const string SectionLanguage     = "view.settingsscreen.section.language";
+    public const string LanguageSystem      = "view.settingsscreen.language.system";
+    public const string LanguageHelp        = "view.settingsscreen.language.help";
+    public const string LanguageRestart     = "view.settingsscreen.language.restart";
+    public const string ErrorLanguage       = "view.settingsscreen.error.language";
     public const string SectionFiles        = "view.settingsscreen.section.files";
     public const string ResearchFolderLabel = "view.settingsscreen.researchfolder.label";
     public const string ResearchFolderHelp  = "view.settingsscreen.researchfolder.help";

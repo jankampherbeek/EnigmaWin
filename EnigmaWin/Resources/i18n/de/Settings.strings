@@ -2,6 +2,11 @@
 
 "view.settingsscreen.menu.item"            = "Einstellungen…";
 "view.settingsscreen.title"                = "Einstellungen";
+"view.settingsscreen.section.language"     = "Sprache";
+"view.settingsscreen.language.system"      = "Systemsprache";
+"view.settingsscreen.language.help"        = "Bei der Systemsprache folgt Enigma der Anzeigesprache von Windows. Ist diese Sprache nicht verfügbar, wird Englisch verwendet.";
+"view.settingsscreen.language.restart"     = "Starten Sie Enigma neu, um die gewählte Sprache zu verwenden.";
+"view.settingsscreen.error.language"       = "Die Sprache konnte nicht gespeichert werden. Bitte wählen Sie sie erneut.";
 "view.settingsscreen.section.files"        = "Dateien";
 "view.settingsscreen.researchfolder.label" = "Standardordner für Forschung";
 "view.settingsscreen.researchfolder.help"  = "Neue Forschungsprojekte werden standardmäßig in diesem Ordner angelegt. Für jedes Projekt kann ein anderer Ordner gewählt werden.";

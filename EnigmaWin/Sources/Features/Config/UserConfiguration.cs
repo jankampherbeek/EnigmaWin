@@ -18,7 +18,7 @@ public class UserConfiguration
     public bool   IsActive    { get; set; }
     /// <summary>The standard configuration, created at first start. It cannot be deleted.</summary>
     public bool   IsStandard  { get; set; }
-    /// <summary>BCP-47 language code (e.g. "en", "nl"). Empty string means system locale.</summary>
+    /// <summary>Not used for the user interface: the language is a setting of the application (see AppLanguage).</summary>
     public string Language    { get; set; } = string.Empty;
 
     public CalculationConfig   CalculationConfig  { get; set; } = CalculationConfig.Default;

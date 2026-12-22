@@ -9,9 +9,10 @@ using System.Text.Json;
 namespace EnigmaWin.Sources.Features.Settings;
 
 /// <summary>
-/// Machine-specific file locations: the default folder for research projects and the folder for the log file.
+/// Settings for this computer: the default folder for research projects, the folder for the log file and the
+/// language of the user interface.
 /// Stored in a settings file in the local application data folder rather than in the configuration,
-/// because a folder only exists on this computer.
+/// because a folder only exists on this computer and the language should not change with the configuration.
 /// </summary>
 public sealed class FileLocations
 {
@@ -30,7 +31,7 @@ public sealed class FileLocations
 
     public FileLocations(string settingsPath) => _settingsPath = settingsPath;
 
-    private sealed record StoredLocations(string? DefaultResearchFolder, string? LogFolder);
+    private sealed record StoredLocations(string? DefaultResearchFolder, string? LogFolder, string? Language = null);
 
     /// <summary>Default base folder for new research projects, or null if none is set or the folder no longer exists.</summary>
     public string? DefaultResearchFolder => ExistingFolder(Load().DefaultResearchFolder);
@@ -42,6 +43,15 @@ public sealed class FileLocations
     public string LogFolder => ChosenLogFolder ?? DefaultLogFolder;
 
     public string LogFilePath => Path.Combine(LogFolder, LogFileName);
+
+    /// <summary>Code of the chosen language, or null to follow the display language of Windows.
+    /// Use <see cref="AppLanguage.Resolve(string?)"/> to find the language that is actually used.</summary>
+    public string? Language => Load().Language;
+
+    /// <summary>Stores the chosen language; null follows the display language of Windows.</summary>
+    /// <exception cref="IOException">The settings could not be written.</exception>
+    public void SetLanguage(string? language) =>
+        Save(Load() with { Language = language });
 
     /// <summary>Stores the default research folder; null removes the setting.</summary>
     /// <exception cref="IOException">The settings could not be written.</exception>

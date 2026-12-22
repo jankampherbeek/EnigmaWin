@@ -2,6 +2,11 @@
 
 "view.settingsscreen.menu.item"            = "Settings…";
 "view.settingsscreen.title"                = "Settings";
+"view.settingsscreen.section.language"     = "Language";
+"view.settingsscreen.language.system"      = "System language";
+"view.settingsscreen.language.help"        = "With the system language, Enigma follows the display language of Windows. If that language is not available, English is used.";
+"view.settingsscreen.language.restart"     = "Restart Enigma to use the chosen language.";
+"view.settingsscreen.error.language"       = "The language could not be saved. Please choose it again.";
 "view.settingsscreen.section.files"        = "Files";
 "view.settingsscreen.researchfolder.label" = "Default research folder";
 "view.settingsscreen.researchfolder.help"  = "New research projects are created in this folder by default. You can choose a different folder for each project.";

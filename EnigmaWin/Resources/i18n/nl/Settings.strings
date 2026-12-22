@@ -2,6 +2,11 @@
 
 "view.settingsscreen.menu.item"            = "Instellingen…";
 "view.settingsscreen.title"                = "Instellingen";
+"view.settingsscreen.section.language"     = "Taal";
+"view.settingsscreen.language.system"      = "Systeemtaal";
+"view.settingsscreen.language.help"        = "Bij de systeemtaal volgt Enigma de weergavetaal van Windows. Is die taal niet beschikbaar, dan wordt Engels gebruikt.";
+"view.settingsscreen.language.restart"     = "Start Enigma opnieuw om de gekozen taal te gebruiken.";
+"view.settingsscreen.error.language"       = "De taal kon niet worden opgeslagen. Kies de taal opnieuw.";
 "view.settingsscreen.section.files"        = "Bestanden";
 "view.settingsscreen.researchfolder.label" = "Standaardmap voor onderzoek";
 "view.settingsscreen.researchfolder.help"  = "Nieuwe onderzoeksprojecten worden standaard in deze map aangemaakt. Per project kun je een andere map kiezen.";

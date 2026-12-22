@@ -6,22 +6,23 @@ using System;
 using System.IO;
 using System.Windows;
 using EnigmaWin.Sources.Features.Shared;
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Progressive.Solar.UI;
 
 public partial class SolarFactsheetWindow : Window
 {
-    public SolarFactsheetWindow(string title)
+    public SolarFactsheetWindow(IRosetta rosetta)
     {
-        Title = title;
+        Title = rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.factsheet.title");
         InitializeComponent();
-        CloseButton.Content = "Close";
-        LoadPdf();
+        CloseButton.Content = rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.help.close");
+        LoadPdf(rosetta);
     }
 
-    private void LoadPdf()
+    private void LoadPdf(IRosetta rosetta)
     {
-        var langCode = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+        var langCode = rosetta.GetLanguage();
         var fileCode = langCode == "de" ? "ge" : langCode;
         var pdfPath  = Path.Combine(
             AppContext.BaseDirectory,
@@ -33,12 +34,12 @@ public partial class SolarFactsheetWindow : Window
                 "Resources", "FactSheets", "solar_en.pdf");
 
         if (File.Exists(pdfPath))
-            Loaded += (_, _) => InitializeWebViewAsync(pdfPath);
+            Loaded += (_, _) => InitializeWebViewAsync(pdfPath, rosetta);
     }
 
-    private async void InitializeWebViewAsync(string pdfPath)
+    private async void InitializeWebViewAsync(string pdfPath, IRosetta rosetta)
     {
-        if (await WebView2Setup.EnsureInitializedAsync(WebViewControl))
+        if (await WebView2Setup.EnsureInitializedAsync(WebViewControl, rosetta))
             WebViewControl.Source = new Uri($"file:///{pdfPath.Replace('\\', '/')}");
     }
 
