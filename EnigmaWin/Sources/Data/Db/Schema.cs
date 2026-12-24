@@ -55,6 +55,14 @@ internal static class Schema
         ALTER TABLE ChartEvent ADD COLUMN Country TEXT;
         """;
 
+    /// <summary>
+    /// One-time clean-up: earlier versions kept the events of a deleted horoscope, without any link to a horoscope.
+    /// </summary>
+    internal const string V9 = """
+        DELETE FROM ChartEvent
+        WHERE NOT EXISTS (SELECT 1 FROM HoroscopeEvent WHERE HoroscopeEvent.EventId = ChartEvent.Id);
+        """;
+
     internal const string V1 = """
         CREATE TABLE IF NOT EXISTS Horoscope (
             Id           TEXT PRIMARY KEY,

@@ -13,6 +13,7 @@
 "view.radixoverviewscreen.delete" = "Verwijder";
 "view.radixoverviewscreen.delete.title" = "Horoscoop verwijderen";
 "view.radixoverviewscreen.delete.message" = "Weet u zeker dat u '%s' wilt verwijderen? Dit kan niet ongedaan worden gemaakt.";
+"view.radixoverviewscreen.delete.events" = "Aantal gekoppelde gebeurtenissen dat ook wordt verwijderd: %s.";
 "view.radixoverviewscreen.delete.failed" = "De horoscoop kon niet worden verwijderd.";
 "view.radixoverviewscreen.save" = "Bewaar";
 "view.radixoverviewscreen.save.failed" = "De horoscoop kon niet worden opgeslagen.";

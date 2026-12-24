@@ -19,6 +19,7 @@ public class RadixSearchViewModelTests
     private readonly Guid _secondId = Guid.NewGuid();
     private InMemoryHoroscopeRepository _repository = null!;
     private ChartSession _session = null!;
+    private readonly ProgressiveSession _progressiveSession = new();
     private NavigationService _navigation = null!;
     private RadixSearchViewModel _viewModel = null!;
 
@@ -33,7 +34,7 @@ public class RadixSearchViewModelTests
         _session.Add("Test", null!, 0.0, 0.0, 0.0, _secondId);
         var rosetta = new Rosetta();
         _navigation = new NavigationService(new UnsavedChangesGuard(rosetta));
-        _viewModel = new RadixSearchViewModel(_repository, _navigation, _session, rosetta);
+        _viewModel = new RadixSearchViewModel(_repository, _navigation, _session, rosetta, _progressiveSession);
         await _viewModel.SearchAsync();
     }
 
@@ -76,6 +77,25 @@ public class RadixSearchViewModelTests
         {
             Assert.That(_viewModel.HasErrorMessage, Is.True);
             Assert.That(_session.EditingHoroscope, Is.Null);
+        });
+    }
+
+    [Test]
+    public async Task DeleteMentionsTheEventsAndClearsADeletedSelectedEvent()
+    {
+        var row = Row(_firstId);
+        var withoutEvents = await _viewModel.DeleteMessageForAsync(row);
+        var chartEvent = new ChartEvent { Title = "Event" };
+        _repository.ExclusiveEventIds[_firstId] = [chartEvent.Id];
+        _progressiveSession.Select(chartEvent);
+
+        var withEvents = await _viewModel.DeleteMessageForAsync(row);
+        await _viewModel.DeleteAsync(row);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(withEvents, Does.StartWith(withoutEvents).And.Length.GreaterThan(withoutEvents.Length));
+            Assert.That(_progressiveSession.SelectedEvent, Is.Null);
         });
     }
 

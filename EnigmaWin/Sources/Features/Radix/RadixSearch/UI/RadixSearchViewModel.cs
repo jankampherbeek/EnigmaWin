@@ -21,6 +21,7 @@ public sealed partial class RadixSearchViewModel : ObservableObject
     private readonly INavigationService    _navigationService;
     private readonly IChartSession         _chartSession;
     private readonly IRosetta              _rosetta;
+    private readonly IProgressiveSession   _progressiveSession;
     private readonly IConfigContext?       _configContext;
 
     [ObservableProperty]
@@ -60,12 +61,14 @@ public sealed partial class RadixSearchViewModel : ObservableObject
         INavigationService   navigationService,
         IChartSession        chartSession,
         IRosetta             rosetta,
+        IProgressiveSession  progressiveSession,
         IConfigContext?      configContext = null)
     {
         _repository        = repository;
         _navigationService = navigationService;
         _chartSession      = chartSession;
         _rosetta           = rosetta;
+        _progressiveSession = progressiveSession;
         _configContext     = configContext;
     }
 
@@ -118,13 +121,26 @@ public sealed partial class RadixSearchViewModel : ObservableObject
     private NamedChart? SessionChart(HoroscopeSearchRow row) =>
         _chartSession.Charts.FirstOrDefault(c => c.HoroscopeId == row.HoroscopeId);
 
-    /// <summary>Deletes the stored horoscope and removes its charts from the session.</summary>
+    /// <summary>The confirmation text; it also mentions how many events will be deleted with the horoscope.</summary>
+    public async Task<string> DeleteMessageForAsync(HoroscopeSearchRow row)
+    {
+        var message = string.Format(LabelDeleteMessage.Replace("%s", "{0}"), row.Name);
+        var count = (await _repository.FetchExclusiveEventIdsAsync(row.HoroscopeId)).Count;
+        if (count == 0) return message;
+        var events = _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.delete.events").Replace("%s", "{0}");
+        return message + "\n\n" + string.Format(events, count);
+    }
+
+    /// <summary>Deletes the stored horoscope with its events and removes its charts from the session.</summary>
     public async Task DeleteAsync(HoroscopeSearchRow row)
     {
         ErrorMessage = null;
         try
         {
+            var eventIds = await _repository.FetchExclusiveEventIdsAsync(row.HoroscopeId);
             await _repository.DeleteAsync(row.HoroscopeId);
+            foreach (var eventId in eventIds)
+                _progressiveSession.ClearIfDeleted(eventId);
         }
         catch (Exception)
         {

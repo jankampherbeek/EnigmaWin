@@ -13,6 +13,7 @@
 "view.radixoverviewscreen.delete" = "Delete";
 "view.radixoverviewscreen.delete.title" = "Delete horoscope";
 "view.radixoverviewscreen.delete.message" = "Are you sure you want to delete '%s'? This cannot be undone.";
+"view.radixoverviewscreen.delete.events" = "Number of linked events that will also be deleted: %s.";
 "view.radixoverviewscreen.delete.failed" = "The horoscope could not be deleted.";
 "view.radixoverviewscreen.save" = "Save";
 "view.radixoverviewscreen.save.failed" = "The horoscope could not be saved.";

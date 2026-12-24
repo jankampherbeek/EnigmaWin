@@ -26,6 +26,11 @@ internal sealed class InMemoryHoroscopeRepository : IHoroscopeRepository
     }
 
     public Task UpdateAsync(Horoscope horoscope) => throw new NotSupportedException();
+    /// <summary>The events that are linked to each horoscope only.</summary>
+    public Dictionary<Guid, List<Guid>> ExclusiveEventIds { get; } = [];
+    public Task<IReadOnlyList<Guid>> FetchExclusiveEventIdsAsync(Guid id) =>
+        Task.FromResult<IReadOnlyList<Guid>>(ExclusiveEventIds.GetValueOrDefault(id, []));
+
     public Task DeleteAsync(Guid id)
     {
         _horoscopes.RemoveAll(h => h.Id == id);

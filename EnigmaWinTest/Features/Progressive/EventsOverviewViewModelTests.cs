@@ -2,12 +2,10 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
-using System.ComponentModel;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Data.Event;
 using EnigmaWin.Sources.Domain;
-using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Progressive.Events;
 using EnigmaWin.Sources.Features.Progressive.Events.UI;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
@@ -21,6 +19,8 @@ public class EventsOverviewViewModelTests
     private readonly Guid _horoscopeId = Guid.NewGuid();
     private EventStore _store = null!;
     private EventsOrchestrator _orchestrator = null!;
+    private ChartSession _charts = null!;
+    private NavigationService _navigation = null!;
     private ProgressiveSession _session = null!;
     private EventsOverviewViewModel _viewModel = null!;
 
@@ -35,8 +35,12 @@ public class EventsOverviewViewModelTests
         await _orchestrator.CreateAsync(new EventValues(Title: "Second", JulianDate: 2460000.5, TimeZoneIdentifier: "+00:00"), _horoscopeId);
         _session = new ProgressiveSession();
         var rosetta = new Rosetta();   // no language: SetLanguage changes the decimal separator for all tests
-        _viewModel = new EventsOverviewViewModel(_orchestrator, horoscopes, new OneChartSession(), _session,
-            new NavigationService(new UnsavedChangesGuard(rosetta)), rosetta);
+        _navigation = new NavigationService(new UnsavedChangesGuard(rosetta));
+        _charts = new ChartSession();
+        // Same name as the stored horoscope, but not stored itself.
+        _charts.Add("Test", null!, 0.0, 0.0, 0.0);
+        _charts.Add("Test", null!, 0.0, 0.0, 0.0, _horoscopeId);
+        _viewModel = new EventsOverviewViewModel(_orchestrator, horoscopes, _charts, _session, _navigation, rosetta);
         await _viewModel.LoadEventsAsync();
     }
 
@@ -71,6 +75,31 @@ public class EventsOverviewViewModelTests
         });
     }
 
+    [Test]
+    public void AnEventCanBeCreatedForAStoredHoroscope()
+    {
+        Assert.That(_viewModel.IsNotStored, Is.False);
+        _viewModel.NavigateToCreateEventCommand.Execute(null);
+
+        Assert.That(_navigation.CurrentDetailParameter, Is.EqualTo(new ProgressiveEventNavigationParameter(_horoscopeId)));
+    }
+
+    [Test]
+    public async Task NoEventCanBeCreatedAfterSwitchingToAChartThatIsNotStored()
+    {
+        _viewModel.SelectEvent(_viewModel.EventRows[0].Event);
+        _viewModel.SelectedChart = _charts.Charts[0];
+        await _viewModel.LoadEventsAsync();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(_viewModel.NavigateToCreateEventCommand.CanExecute(null), Is.False);
+            Assert.That(_viewModel.IsNotStored, Is.True);
+            Assert.That(_viewModel.EventRows, Is.Empty);
+            Assert.That(_session.SelectedEvent, Is.Null);
+        });
+    }
+
     private sealed class EventStore : IEventRepository
     {
         private readonly Dictionary<Guid, ChartEvent> _events = [];
@@ -84,27 +113,5 @@ public class EventsOverviewViewModelTests
         public Task DeleteAsync(Guid id)               { _events.Remove(id);                     return Task.CompletedTask; }
         public Task LinkAsync(Guid horoscopeId, Guid eventId)   => throw new NotSupportedException();
         public Task UnlinkAsync(Guid horoscopeId, Guid eventId) => throw new NotSupportedException();
-    }
-
-    private sealed class OneChartSession : IChartSession
-    {
-        private readonly NamedChart _chart = new(Guid.NewGuid(), "Test", null!, 0.0, 0.0, 0.0);
-        public event PropertyChangedEventHandler? PropertyChanged { add { } remove { } }
-        public IReadOnlyList<NamedChart> Charts => [_chart];
-        public NamedChart? Selected => _chart;
-        public FullChart? SelectedChart => null;
-        public Horoscope? EditingHoroscope { get; set; }
-        public NamedChart? EditingNamedChart { get; set; }
-        public void Add(string name, FullChart chart, double latitude, double longitude, double height, Guid? horoscopeId = null,
-                        HoroscopeSaveData? saveData = null, double timeZoneOffsetHours = 0.0, bool gregorian = true) =>
-            throw new NotSupportedException();
-        public void Select(NamedChart namedChart) { }
-        public void Replace(NamedChart old, string newName, FullChart newChart, double latitude, double longitude, double height,
-                            Guid? horoscopeId = null, double? timeZoneOffsetHours = null, bool? gregorian = null) { }
-        public void Remove(NamedChart namedChart) { }
-        public void RemoveByName(string name) { }
-        public void MarkStored(NamedChart namedChart, Guid horoscopeId) { }
-        public void Clear() { }
-        public void RecalculateAll(IReadOnlyList<Factors> factorsToUse, CalculationConfig calculationConfig) { }
     }
 }

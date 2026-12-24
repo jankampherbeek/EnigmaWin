@@ -12,7 +12,7 @@ using EnigmaWin.Sources.Domain;
 
 namespace EnigmaWin.Sources.Data.Horoscope;
 
-internal sealed class HoroscopeRepository(IDbConnectionFactory factory) : IHoroscopeRepository
+public sealed class HoroscopeRepository(IDbConnectionFactory factory) : IHoroscopeRepository
 {
     public async Task<IEnumerable<Domain.Horoscope>> FetchAllAsync()
     {
@@ -73,10 +73,25 @@ internal sealed class HoroscopeRepository(IDbConnectionFactory factory) : IHoros
             """, horoscope);
     }
 
+    private const string ExclusiveEventIds = """
+        SELECT EventId FROM HoroscopeEvent WHERE HoroscopeId = @Id
+        EXCEPT
+        SELECT EventId FROM HoroscopeEvent WHERE HoroscopeId <> @Id
+        """;
+
+    public async Task<IReadOnlyList<Guid>> FetchExclusiveEventIdsAsync(Guid id)
+    {
+        using var conn = factory.Create();
+        return (await conn.QueryAsync<Guid>(ExclusiveEventIds, new { Id = id })).ToList();
+    }
+
     public async Task DeleteAsync(Guid id)
     {
         using var conn = factory.Create();
-        await conn.ExecuteAsync("DELETE FROM Horoscope WHERE Id = @Id", new { Id = id });
+        using var tx = conn.BeginTransaction();
+        await conn.ExecuteAsync($"DELETE FROM ChartEvent WHERE Id IN ({ExclusiveEventIds})", new { Id = id }, tx);
+        await conn.ExecuteAsync("DELETE FROM Horoscope WHERE Id = @Id", new { Id = id }, tx);
+        tx.Commit();
     }
 
     public async Task AddDateTimeAsync(Guid horoscopeId, HoroscopeDateTime dateTime)

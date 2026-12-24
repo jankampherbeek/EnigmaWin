@@ -5,6 +5,7 @@
 "view.eventsoverviewscreen.nosession"            = "No charts in session. Open a chart in Radix first.";
 "view.eventsoverviewscreen.eventsheader"         = "Events for this chart";
 "view.eventsoverviewscreen.empty"                = "No events for this chart yet. Use Create to add one.";
+"view.eventsoverviewscreen.notstored"            = "This chart has not been saved. Save it first via Radix - Overview to add events.";
 "view.eventsoverviewscreen.create"               = "Create";
 "view.eventsoverviewscreen.column.title"         = "Title";
 "view.eventsoverviewscreen.column.datetime"      = "Date / Time";

@@ -13,6 +13,7 @@
 "view.radixoverviewscreen.delete" = "Supprimer";
 "view.radixoverviewscreen.delete.title" = "Supprimer l'horoscope";
 "view.radixoverviewscreen.delete.message" = "Voulez-vous vraiment supprimer '%s' ? Cette action est irréversible.";
+"view.radixoverviewscreen.delete.events" = "Nombre d'événements liés qui seront aussi supprimés : %s.";
 "view.radixoverviewscreen.delete.failed" = "L'horoscope n'a pas pu être supprimé.";
 "view.radixoverviewscreen.save" = "Enregistrer";
 "view.radixoverviewscreen.save.failed" = "L'horoscope n'a pas pu être enregistré.";

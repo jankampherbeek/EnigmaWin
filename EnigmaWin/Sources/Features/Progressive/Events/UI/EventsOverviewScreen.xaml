@@ -55,6 +55,10 @@
                         Margin="0,0,0,12"
                         Visibility="{Binding HasCharts, Converter={StaticResource BoolToVisibility}}"/>
 
+                <!-- Chart is not stored: no events possible -->
+                <TextBlock Text="{Binding LabelNotStored}" Opacity="0.6" TextWrapping="Wrap"
+                           Visibility="{Binding IsNotStored, Converter={StaticResource BoolToVisibility}}"/>
+
                 <!-- Empty message -->
                 <TextBlock Text="{Binding LabelEmpty}" Opacity="0.6" TextWrapping="Wrap">
                     <TextBlock.Style>
@@ -65,6 +69,7 @@
                                     <MultiDataTrigger.Conditions>
                                         <Condition Binding="{Binding HasCharts}" Value="True"/>
                                         <Condition Binding="{Binding HasEvents}" Value="False"/>
+                                        <Condition Binding="{Binding IsNotStored}" Value="False"/>
                                     </MultiDataTrigger.Conditions>
                                     <Setter Property="Visibility" Value="Visible"/>
                                 </MultiDataTrigger>

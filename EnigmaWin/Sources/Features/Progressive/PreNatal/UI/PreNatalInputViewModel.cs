@@ -333,9 +333,9 @@ public partial class PreNatalInputViewModel : ObservableObject
 
         try
         {
-            // NamedChart.Id is a session-only GUID; look up the DB horoscope by name
+            // NamedChart.Id is a session-only GUID; HoroscopeId is the id in the database (null when not stored)
             var allHoroscopes = await _horoscopeRepository.FetchAllAsync();
-            var horoscope = allHoroscopes.FirstOrDefault(h => h.Name == SelectedChart.Name);
+            var horoscope = allHoroscopes.FirstOrDefault(h => h.Id == SelectedChart.HoroscopeId);
             if (horoscope is null)
             {
                 Events = [];

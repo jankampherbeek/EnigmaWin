@@ -29,7 +29,8 @@ public partial class RadixSearchScreen : UserControl
         var rosetta           = app.Services.GetRequiredService<IRosetta>();
         var configContext     = app.Services.GetService<IConfigContext>();
 
-        _vm = new RadixSearchViewModel(repository, navigationService, chartSession, rosetta, configContext);
+        _vm = new RadixSearchViewModel(repository, navigationService, chartSession, rosetta,
+            app.Services.GetRequiredService<IProgressiveSession>(), configContext);
         DataContext = _vm;
     }
 
@@ -55,7 +56,7 @@ public partial class RadixSearchScreen : UserControl
     {
         if (_vm is null || sender is not FrameworkElement { Tag: HoroscopeSearchRow row }) return;
 
-        var msg = string.Format(_vm.LabelDeleteMessage.Replace("%s", "{0}"), row.Name);
+        var msg = await _vm.DeleteMessageForAsync(row);
         var result = MessageBox.Show(Window.GetWindow(this), msg, _vm.LabelDeleteTitle,
             MessageBoxButton.YesNo, MessageBoxImage.Question);
 

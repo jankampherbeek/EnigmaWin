@@ -31,10 +31,14 @@ public partial class EventsOverviewViewModel : ObservableObject
     [ObservableProperty] private ChartEvent? _selectedEvent;
     [ObservableProperty] private string _errorMessage = string.Empty;
     [ObservableProperty] private bool _hasError;
-    [ObservableProperty] private NamedChart? _selectedChart;
+    [ObservableProperty][NotifyCanExecuteChangedFor(nameof(NavigateToCreateEventCommand))]
+    private NamedChart? _selectedChart;
+    /// <summary>True when the selected chart is not stored in the database; events cannot be added to it.</summary>
+    [ObservableProperty] private bool _isNotStored;
 
     public bool HasEvents => EventRows.Count > 0;
     private List<ChartEvent> _rawEvents = [];
+    [ObservableProperty][NotifyCanExecuteChangedFor(nameof(NavigateToCreateEventCommand))]
     private Guid? _currentHoroscopeId;
 
     public IReadOnlyList<NamedChart> Charts => _chartSession.Charts;
@@ -45,6 +49,7 @@ public partial class EventsOverviewViewModel : ObservableObject
     public string LabelNoSession      => _rosetta.GetText(RbFile.EventsOverview, "view.eventsoverviewscreen.nosession");
     public string LabelEventsHeader   => _rosetta.GetText(RbFile.EventsOverview, "view.eventsoverviewscreen.eventsheader");
     public string LabelEmpty          => _rosetta.GetText(RbFile.EventsOverview, "view.eventsoverviewscreen.empty");
+    public string LabelNotStored      => _rosetta.GetText(RbFile.EventsOverview, "view.eventsoverviewscreen.notstored");
     public string LabelCreate         => _rosetta.GetText(RbFile.EventsOverview, "view.eventsoverviewscreen.create");
     public string LabelColTitle       => _rosetta.GetText(RbFile.EventsOverview, "view.eventsoverviewscreen.column.title");
     public string LabelColDateTime    => _rosetta.GetText(RbFile.EventsOverview, "view.eventsoverviewscreen.column.datetime");
@@ -102,24 +107,27 @@ public partial class EventsOverviewViewModel : ObservableObject
     partial void OnSelectedChartChanged(NamedChart? value)
     {
         if (value is null) return;
-        var wasDifferent = _currentHoroscopeId.HasValue;
+        var wasDifferent = CurrentHoroscopeId.HasValue;
         _ = LoadEventsAsync(clearSelectionIfChanged: wasDifferent);
     }
 
     public async Task LoadEventsAsync(bool clearSelectionIfChanged = false)
     {
-        if (SelectedChart is null) return;
+        if (SelectedChart is not { } chart) return;
         try
         {
             var all = await _horoscopeRepository.FetchAllAsync();
-            var horoscope = all.FirstOrDefault(h => h.Name == SelectedChart.Name);
-            if (horoscope is null) { EventRows.Clear(); _rawEvents.Clear(); return; }
+            // Match on id: a chart that is not stored has no horoscope, even if a stored horoscope has the same name.
+            var horoscope = all.FirstOrDefault(h => h.Id == chart.HoroscopeId);
+            var events = horoscope is null ? [] : await _orchestrator.EventsForHoroscopeAsync(horoscope.Id);
+            // Another chart was selected while the database was read: let that load fill the screen.
+            if (!ReferenceEquals(chart, SelectedChart)) return;
 
-            if (clearSelectionIfChanged && _currentHoroscopeId.HasValue && _currentHoroscopeId != horoscope.Id)
+            if (clearSelectionIfChanged && CurrentHoroscopeId.HasValue && CurrentHoroscopeId != horoscope?.Id)
                 _progressiveSession.ClearSelection();
 
-            _currentHoroscopeId = horoscope.Id;
-            var events = await _orchestrator.EventsForHoroscopeAsync(horoscope.Id);
+            CurrentHoroscopeId = horoscope?.Id;
+            IsNotStored = horoscope is null;
             _rawEvents = events.ToList();
             RefreshSelectedEvent();
             RebuildRows();
@@ -173,12 +181,15 @@ public partial class EventsOverviewViewModel : ObservableObject
                 LabelSelect, LabelEdit, LabelDelete)));
     }
 
-    [RelayCommand]
+    /// <summary>Events can only be added to a horoscope that is stored in the database.</summary>
+    private bool CanCreateEvent() => CurrentHoroscopeId is not null && CurrentHoroscopeId == SelectedChart?.HoroscopeId;
+
+    [RelayCommand(CanExecute = nameof(CanCreateEvent))]
     private void NavigateToCreateEvent()
     {
-        if (_currentHoroscopeId is null) return;
+        if (CurrentHoroscopeId is not { } horoscopeId) return;
         _navigationService.NavigateDetail(AppRoutes.ProgressiveEventInput,
-            new ProgressiveEventNavigationParameter(_currentHoroscopeId.Value));
+            new ProgressiveEventNavigationParameter(horoscopeId));
     }
 
     [RelayCommand]

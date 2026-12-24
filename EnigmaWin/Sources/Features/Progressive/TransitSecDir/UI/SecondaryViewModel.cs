@@ -201,7 +201,7 @@ public partial class SecondaryViewModel : ObservableObject
         try
         {
             var all       = await _horoscopeRepository.FetchAllAsync();
-            var horoscope = all.FirstOrDefault(h => h.Name == SelectedChart.Name);
+            var horoscope = all.FirstOrDefault(h => h.Id == SelectedChart.HoroscopeId);
             _natalJulianDay = horoscope?
                 .DateTimes
                 .FirstOrDefault(dt => dt.IsPreferred)?
@@ -211,8 +211,12 @@ public partial class SecondaryViewModel : ObservableObject
             {
                 var events = await _eventsOrchestrator.EventsForHoroscopeAsync(horoscope.Id);
                 _rawEvents = events.OrderBy(e => e.JulianDate).ToList();
-                RebuildRows();
             }
+            else
+            {
+                _rawEvents = [];
+            }
+            RebuildRows();
             HasError = false;
         }
         catch (Exception ex)

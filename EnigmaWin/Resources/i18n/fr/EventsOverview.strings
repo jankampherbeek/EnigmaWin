@@ -5,6 +5,7 @@
 "view.eventsoverviewscreen.nosession"            = "Aucun horoscope en session. Ouvrez d'abord un horoscope via Radix.";
 "view.eventsoverviewscreen.eventsheader"         = "Événements pour cet horoscope";
 "view.eventsoverviewscreen.empty"                = "Aucun événement pour cet horoscope. Utilisez Créer pour en ajouter un.";
+"view.eventsoverviewscreen.notstored"            = "Cet horoscope n'est pas enregistré. Enregistrez-le d'abord via Radix - Aperçu pour ajouter des événements.";
 "view.eventsoverviewscreen.create"               = "Créer";
 "view.eventsoverviewscreen.column.title"         = "Titre";
 "view.eventsoverviewscreen.column.datetime"      = "Date / Heure";

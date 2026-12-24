@@ -5,6 +5,7 @@
 "view.eventsoverviewscreen.nosession"            = "Geen horoscopen in de sessie. Open eerst een horoscoop via Radix.";
 "view.eventsoverviewscreen.eventsheader"         = "Gebeurtenissen voor deze horoscoop";
 "view.eventsoverviewscreen.empty"                = "Nog geen gebeurtenissen voor deze horoscoop. Gebruik Aanmaken om er een toe te voegen.";
+"view.eventsoverviewscreen.notstored"            = "Deze horoscoop is niet opgeslagen. Bewaar de horoscoop eerst via Radix - Overzicht om gebeurtenissen toe te voegen.";
 "view.eventsoverviewscreen.create"               = "Aanmaken";
 "view.eventsoverviewscreen.column.title"         = "Titel";
 "view.eventsoverviewscreen.column.datetime"      = "Datum / Tijd";

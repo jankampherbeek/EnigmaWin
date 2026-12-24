@@ -291,7 +291,7 @@ public partial class PrimDirViewModel : ObservableObject
         try
         {
             var all       = await _horoscopeRepository.FetchAllAsync();
-            var horoscope = all.FirstOrDefault(h => h.Name == SelectedChart.Name);
+            var horoscope = all.FirstOrDefault(h => h.Id == SelectedChart.HoroscopeId);
             _horoscope = horoscope;
             if (horoscope is null) { _rawEvents = []; RebuildEventRows(); return; }
             var events = await _eventsOrchestrator.EventsForHoroscopeAsync(horoscope.Id);

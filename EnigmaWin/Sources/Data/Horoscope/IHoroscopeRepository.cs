@@ -15,6 +15,11 @@ public interface IHoroscopeRepository
     Task<Domain.Horoscope?> FetchAsync(Guid id);
     Task AddAsync(Domain.Horoscope horoscope);
     Task UpdateAsync(Domain.Horoscope horoscope);
+
+    /// <summary>The ids of the events that are linked to this horoscope and to no other horoscope.</summary>
+    Task<IReadOnlyList<Guid>> FetchExclusiveEventIdsAsync(Guid id);
+
+    /// <summary>Deletes the horoscope, together with the events that are linked to no other horoscope.</summary>
     Task DeleteAsync(Guid id);
 
     Task AddDateTimeAsync(Guid horoscopeId, HoroscopeDateTime dateTime);

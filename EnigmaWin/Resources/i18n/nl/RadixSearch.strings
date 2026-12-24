@@ -15,6 +15,7 @@
 "view.radixsearchscreen.delete.message" = "Weet u zeker dat u '%s' wilt verwijderen?";
 "view.radixsearchscreen.delete.confirm" = "Ja, verwijder";
 "view.radixsearchscreen.delete.cancel" = "Annuleer";
+"view.radixsearchscreen.delete.events" = "Aantal gekoppelde gebeurtenissen dat ook wordt verwijderd: %s.";
 "view.radixsearchscreen.delete.failed" = "De horoscoop kon niet worden verwijderd.";
 "view.radixsearchscreen.help.title" = "Help";
 "view.radixsearchscreen.help.close" = "Sluiten";

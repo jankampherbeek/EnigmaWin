@@ -103,17 +103,4 @@ public sealed class EventsOrchestrator(IEventRepository repository)
     {
         await repository.DeleteAsync(eventId);
     }
-
-    /// <summary>
-    /// Deletes every event that is linked exclusively to the given horoscope.
-    /// Events shared with other horoscopes are left untouched.
-    /// Call this before deleting a horoscope to avoid leaving orphaned events.
-    /// </summary>
-    public async Task DeleteOrphansAsync(Guid horoscopeId)
-    {
-        var events = await EventsForHoroscopeAsync(horoscopeId);
-        var orphans = events.Where(e => e.HoroscopeIds.Count == 1);
-        foreach (var orphan in orphans)
-            await repository.DeleteAsync(orphan.Id);
-    }
 }

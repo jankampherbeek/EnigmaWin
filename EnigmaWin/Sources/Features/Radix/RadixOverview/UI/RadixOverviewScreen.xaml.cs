@@ -28,7 +28,8 @@ public partial class RadixOverviewScreen : UserControl
         var rosetta             = app.Services.GetRequiredService<IRosetta>();
         var horoscopeRepository = app.Services.GetRequiredService<IHoroscopeRepository>();
 
-        _vm = new RadixOverviewViewModel(chartSession, navigationService, rosetta, horoscopeRepository);
+        _vm = new RadixOverviewViewModel(chartSession, navigationService, rosetta, horoscopeRepository,
+            app.Services.GetRequiredService<IProgressiveSession>());
         DataContext = _vm;
     }
 
@@ -61,7 +62,7 @@ public partial class RadixOverviewScreen : UserControl
         var horoscope = await _vm.PrepareDeleteAsync(row);
         if (horoscope is null) return;
 
-        var msg = string.Format(_vm.LabelDeleteMessage.Replace("%s", "{0}"), horoscope.Name);
+        var msg = await _vm.DeleteMessageForAsync(horoscope);
         var result = MessageBox.Show(Window.GetWindow(this), msg, _vm.LabelDeleteTitle,
             MessageBoxButton.YesNo, MessageBoxImage.Question);
 

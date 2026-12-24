@@ -15,6 +15,7 @@
 "view.radixsearchscreen.delete.message" = "Are you sure you want to delete '%s'?";
 "view.radixsearchscreen.delete.confirm" = "Yes, delete";
 "view.radixsearchscreen.delete.cancel" = "Cancel";
+"view.radixsearchscreen.delete.events" = "Number of linked events that will also be deleted: %s.";
 "view.radixsearchscreen.delete.failed" = "The horoscope could not be deleted.";
 "view.radixsearchscreen.help.title" = "Help";
 "view.radixsearchscreen.help.close" = "Close";

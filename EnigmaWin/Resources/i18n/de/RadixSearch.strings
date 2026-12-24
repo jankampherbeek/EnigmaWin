@@ -15,6 +15,7 @@
 "view.radixsearchscreen.delete.message" = "Möchten Sie '%s' wirklich löschen?";
 "view.radixsearchscreen.delete.confirm" = "Ja, löschen";
 "view.radixsearchscreen.delete.cancel" = "Abbrechen";
+"view.radixsearchscreen.delete.events" = "Anzahl der verknüpften Ereignisse, die ebenfalls gelöscht werden: %s.";
 "view.radixsearchscreen.delete.failed" = "Das Horoskop konnte nicht gelöscht werden.";
 "view.radixsearchscreen.help.title" = "Hilfe";
 "view.radixsearchscreen.help.close" = "Schließen";

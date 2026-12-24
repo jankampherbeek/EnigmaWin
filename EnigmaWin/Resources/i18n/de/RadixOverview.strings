@@ -13,6 +13,7 @@
 "view.radixoverviewscreen.delete" = "Löschen";
 "view.radixoverviewscreen.delete.title" = "Horoskop löschen";
 "view.radixoverviewscreen.delete.message" = "Möchten Sie '%s' wirklich löschen? Dies kann nicht rückgängig gemacht werden.";
+"view.radixoverviewscreen.delete.events" = "Anzahl der verknüpften Ereignisse, die ebenfalls gelöscht werden: %s.";
 "view.radixoverviewscreen.delete.failed" = "Das Horoskop konnte nicht gelöscht werden.";
 "view.radixoverviewscreen.save" = "Speichern";
 "view.radixoverviewscreen.save.failed" = "Das Horoskop konnte nicht gespeichert werden.";

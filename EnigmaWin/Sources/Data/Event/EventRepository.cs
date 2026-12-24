@@ -12,7 +12,7 @@ using EnigmaWin.Sources.Domain;
 
 namespace EnigmaWin.Sources.Data.Event;
 
-internal sealed class EventRepository(IDbConnectionFactory factory) : IEventRepository
+public sealed class EventRepository(IDbConnectionFactory factory) : IEventRepository
 {
     public async Task<IEnumerable<ChartEvent>> FetchAllAsync()
     {
