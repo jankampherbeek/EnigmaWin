@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixPositions.UI;
@@ -58,13 +59,8 @@ public partial class RadixPositionsScreen : UserControl
         Application.Current.Dispatcher.BeginInvoke(() => _viewModel.LoadChart(_chartSession.SelectedChart));
     }
 
-    private void OnHelpClicked(object sender, RoutedEventArgs e)
-    {
-        new RadixPositionsHelpWindow(_viewModel.HelpText, _viewModel.LabelHelpTitle, _viewModel.LabelHelpClose)
-        {
-            Owner = Window.GetWindow(this)
-        }.ShowDialog();
-    }
+    private void OnHelpClicked(object sender, RoutedEventArgs e) =>
+        HelpWindow.ShowFor(this, RbFile.RadixPositions, "positions.help");
 
     private void ResolveChartSession()
     {

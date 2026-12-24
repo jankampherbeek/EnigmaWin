@@ -22,8 +22,6 @@
 "positions.empty"                 = "Aucun thème radix calculé.";
 
 // Aide
-"positions.help.title"            = "Aide";
-"positions.help.close"            = "Fermer";
 "positions.help.tooltip"          = "Ouvrir l'aide pour cet écran.";
 "positions.help"                  = "Ces tableaux affichent les positions en longitude, latitude, ascension droite, déclinaison, distance, azimut et hauteur. Lorsqu'un tableau ne tient pas dans la fenêtre, vous pouvez faire défiler horizontalement pour voir toutes les colonnes. Toutes les valeurs sont en degrés, minutes et secondes ; seule la distance est exprimée en UA (Unités Astronomiques, la distance moyenne entre le Soleil et la Terre).";
 "positions.warning.porphyryfallback" = "Le système de maisons choisi ne peut pas être calculé à cette latitude (à l'intérieur du cercle polaire). Les maisons ont été calculées avec Porphyre à la place.";

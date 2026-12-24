@@ -339,6 +339,8 @@
 "view.astrocycles.positions.format.dms"     = "GMS";
 "view.astrocycles.positions.format.decimal" = "Dezimal";
 "view.astrocycles.positions.export"         = "CSV exportieren";
+"view.astrocycles.help" = "Gib das Startdatum und das Enddatum ein. 'G' steht für den Gregorianischen Kalender und 'J' für den Julianischen Kalender.\n\nWähle, ob du geozentrisch oder heliozentrisch arbeiten möchtest.\n\nWähle eine der Koordinaten. Bei heliozentrischen Positionen stehen Deklination und Rektaszension nicht zur Verfügung.\n\nMit der Ayanamsha kannst du einen der siderischen Tierkreise wählen. Für den tropischen Tierkreis verwende 'Tropisch: Keine Ayanamsha'.\n\nEnigma kann mit Einzelfaktoren arbeiten. Du erhältst dann einen Zyklus von einem oder mehreren Himmelskörpern. Du kannst maximal 12 Faktoren auswählen.\n\nDu kannst auch Faktorpaare wählen. Enigma zeigt dann für jedes gewählte Paar die Differenz, gemessen in den gewählten Koordinaten. Die maximale Anzahl von Paaren ist 6. Wähle einen Faktor unter 'Faktor A' und einen unter 'Faktor B' und klicke auf 'Paar hinzufügen'. Du kannst ein Paar entfernen, indem du auf das Kreuz in der Liste 'Hinzugefügte Paare' klickst.\n\nWenn du alle Daten eingegeben hast, klicke auf 'Berechnen'. Enigma zeigt dann automatisch ein Diagramm der definierten Zyklen.\n\nBeachte, dass es je nach gewählten Faktoren eine Begrenzung der Periode gibt. Und die Intervalle sind unterschiedlich.\n\nEnigma berechnet den Mond 10-mal täglich; die Periode für den Mond ist auf 2.000 Tage begrenzt (knapp unter 5,5 Jahre).\n\nSonne, Erde, Merkur, Venus, Mars, Pallas, Juno, Vesta und der mittlere Schwarze Mond werden 1-mal täglich für maximal 20.000 Tage (etwas mehr als 54 Jahre) berechnet.\n\nJupiter, Saturn und Ceres werden alle 5 Tage berechnet und haben eine maximale Periode von 200.000 Tagen (etwas mehr als 547 Jahre).\n\nUranus, Neptun und Pluto werden alle 10 Tage für maximal 750.000 Tage (2.053 Jahre) berechnet.\n\nAlle übrigen Faktoren stehen ebenfalls alle 10 Tage für maximal 200.000 Tage zur Verfügung.\n\nWenn du mehrere Faktoren wählst, gilt die kürzeste Periode.";
+"view.astrocycles.chart.help" = "Hier siehst du das Diagramm der Zyklen, die du definiert hast. Die Faktoren oder Faktorpaare haben jeweils eine eigene Farbe. Du kannst das Diagramm über die Schaltfläche 'Exportieren' als PNG-Bild exportieren.\n\nMit der Schaltfläche 'Positionen' gelangst du zu einer Tabelle mit allen berechneten Positionen. Mit den Schaltflächen 'DMS' und 'Dezimal' kannst du angeben, ob du die Positionen in Grad, Minuten und Sekunden oder im Dezimalformat anzeigen möchtest. Du kannst die Positionen über die Schaltfläche 'Exportieren' im CSV-Format exportieren.";
 
 // Wellen Bildschirm
 "view.waves.title"                    = "Wellen";
@@ -366,6 +368,8 @@
 "view.waves.positions.format.dms"     = "GMS";
 "view.waves.positions.format.decimal" = "Dezimal";
 "view.waves.positions.export"         = "CSV exportieren";
+"view.waves.help" = "Mit diesem Bildschirm berechnest du die 'Wellen', einen Zyklus, der von Robert Doolaard definiert wurde. Für Hintergrundinformationen kannst du das Factsheet konsultieren.\n\nGib das Startdatum und das Enddatum ein. 'G' steht für den Gregorianischen Kalender und 'J' für den Julianischen Kalender.\n\nWähle, ob du geozentrisch oder heliozentrisch arbeiten möchtest.\n\nWähle eine der Koordinaten. Bei heliozentrischen Positionen stehen Deklination und Rektaszension nicht zur Verfügung.\n\nStandardmäßig verwendest du heliozentrische Positionen, du kannst aber auch geozentrisch wählen.\n\nWellen werden in Länge berechnet, aber Enigma unterstützt auch Breite und Abstand. Bei geozentrischen Positionen kannst du auch Rektaszension und Deklination betrachten.\n\nWähle einen oder mehrere der verfügbaren Zyklustypen und klicke auf 'Berechnen'.";
+"view.waves.chart.help" = "Dieser Bildschirm zeigt das Diagramm der Wellen, die du definiert hast. Jeder Zyklustyp hat eine eigene Farbe. Du kannst das Diagramm über die Schaltfläche 'Exportieren' als PNG-Bild exportieren.\n\nMit der Schaltfläche 'Positionen' gelangst du zu einer Tabelle mit allen berechneten Positionen. Mit den Schaltflächen 'DMS' und 'Dezimal' kannst du angeben, ob du die Positionen in Grad, Minuten und Sekunden oder im Dezimalformat anzeigen möchtest. Du kannst die Positionen über die Schaltfläche 'Exportieren' im CSV-Format exportieren.";
 
 // Über
 "about.title"   = "Über Enigma";
@@ -440,6 +444,8 @@
 "menu.progressive.calendar"       = "Progressiver Kalender";
 "menu.synastry"                   = "Synastrie";
 "menu.help"                       = "Hilfe";
+"help.title" = "Hilfe";
+"help.close" = "Schließen";
 "menu.sidebar.navigation"         = "Navigation";
 "menu.sidebar.workspace"          = "Arbeitsbereich";
 "menu.sidebar.actions"            = "Aktionen";

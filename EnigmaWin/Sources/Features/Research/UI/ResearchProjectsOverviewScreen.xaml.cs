@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Research.UI;
 
@@ -28,9 +29,6 @@ public partial class ResearchProjectsOverviewScreen : UserControl
     private void OnSearchProjectClicked(object sender, RoutedEventArgs e) => _vm?.SearchProject();
     private void OnAllProjectsClicked(object sender, RoutedEventArgs e)   => _vm?.ShowAllProjects();
 
-    private void OnHelpClicked(object sender, RoutedEventArgs e)
-    {
-        if (_vm is null) return;
-        MessageBox.Show(_vm.TooltipHelp, _vm.LabelTitle, MessageBoxButton.OK, MessageBoxImage.Information);
-    }
+    private void OnHelpClicked(object sender, RoutedEventArgs e) =>
+        HelpWindow.ShowFor(this, RbFile.ResearchProjects, "view.researchprojectsscreen.help");
 }

@@ -10,41 +10,44 @@
 
         <!-- Tab bar -->
         <Border Grid.Row="0" BorderThickness="0,0,0,1" Padding="8,6">
-            <layout:ButtonWrapPanel>
-                <Button Content="{Binding LabelTabChart}"     Command="{Binding ShowChartCommand}" Margin="0,0,6,0"/>
-                <Button Content="{Binding LabelTabPositions}" Command="{Binding ShowTableCommand}" Margin="0,0,6,0"/>
-                <Button Content="{Binding LabelExportPng}"   Command="{Binding ExportPngCommand}" Margin="0,0,6,0">
-                    <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding HasResults}" Value="False">
-                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding ShowTable}" Value="True">
-                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
-                <Button Content="{Binding LabelExportCsv}"   Command="{Binding ExportCsvCommand}" Margin="0,0,6,0">
-                    <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding HasResults}" Value="False">
-                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding ShowChart}" Value="True">
-                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
-                <Button Content="{Binding LabelFormatToggle}" Command="{Binding ToggleDmsCommand}"
-                        Visibility="{Binding ShowTable, Converter={StaticResource BoolToVisibility}}"
-                        Margin="0,0,6,0"/>
-            </layout:ButtonWrapPanel>
+            <DockPanel>
+                <Button Style="{StaticResource HelpButton}" DockPanel.Dock="Right" VerticalAlignment="Top" Click="OnHelpClicked"/>
+                <layout:ButtonWrapPanel>
+                    <Button Content="{Binding LabelTabChart}"     Command="{Binding ShowChartCommand}" Margin="0,0,6,0"/>
+                    <Button Content="{Binding LabelTabPositions}" Command="{Binding ShowTableCommand}" Margin="0,0,6,0"/>
+                    <Button Content="{Binding LabelExportPng}"   Command="{Binding ExportPngCommand}" Margin="0,0,6,0">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasResults}" Value="False">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ShowTable}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="{Binding LabelExportCsv}"   Command="{Binding ExportCsvCommand}" Margin="0,0,6,0">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasResults}" Value="False">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ShowChart}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="{Binding LabelFormatToggle}" Command="{Binding ToggleDmsCommand}"
+                            Visibility="{Binding ShowTable, Converter={StaticResource BoolToVisibility}}"
+                            Margin="0,0,6,0"/>
+                </layout:ButtonWrapPanel>
+            </DockPanel>
         </Border>
 
         <!-- No-results placeholder -->

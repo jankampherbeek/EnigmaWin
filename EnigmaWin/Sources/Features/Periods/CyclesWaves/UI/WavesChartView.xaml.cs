@@ -8,6 +8,8 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 using Microsoft.Win32;
 using ScottPlot.WPF;
 
@@ -84,4 +86,7 @@ public partial class WavesChartView : UserControl
         if (dlg.ShowDialog() != true) return;
         _wpfPlot.Plot.SavePng(dlg.FileName, (int)_wpfPlot.ActualWidth, (int)_wpfPlot.ActualHeight);
     }
+
+    private void OnHelpClicked(object sender, RoutedEventArgs e) =>
+        HelpWindow.ShowFor(this, RbFile.Localizable, "view.waves.chart.help");
 }

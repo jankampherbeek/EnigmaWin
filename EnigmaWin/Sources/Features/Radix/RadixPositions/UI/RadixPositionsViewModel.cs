@@ -50,9 +50,6 @@ public sealed class RadixPositionsViewModel : INotifyPropertyChanged
     public string LabelCusp           => _rosetta.GetText(RbFile.RadixPositions, "positions.header.cusp");
     public string LabelEmpty          => _rosetta.GetText(RbFile.RadixPositions, "positions.empty");
     public string TooltipHelp         => _rosetta.GetText(RbFile.RadixPositions, "positions.help.tooltip");
-    public string HelpText            => _rosetta.GetText(RbFile.RadixPositions, "positions.help");
-    public string LabelHelpTitle      => _rosetta.GetText(RbFile.RadixPositions, "positions.help.title");
-    public string LabelHelpClose      => _rosetta.GetText(RbFile.RadixPositions, "positions.help.close");
     public string LabelPorphyryFallback => _rosetta.GetText(RbFile.RadixPositions, "positions.warning.porphyryfallback");
 
     /// <summary>True when the houses were calculated with Porphyry because the house system fails at this latitude.</summary>

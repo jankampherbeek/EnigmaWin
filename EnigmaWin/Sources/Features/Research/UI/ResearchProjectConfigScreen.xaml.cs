@@ -9,6 +9,7 @@ using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Research.ResearchProjects.Persistency;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 using EnigmaWin.ViewModels.Routes;
 
 namespace EnigmaWin.Sources.Features.Research.UI;
@@ -45,9 +46,6 @@ public partial class ResearchProjectConfigScreen : UserControl
         _vm?.NotifyFactorSelectionChanged();
     }
 
-    private void OnHelpClicked(object sender, RoutedEventArgs e)
-    {
-        if (_vm is null) return;
-        MessageBox.Show(_vm.TooltipHelp, _vm.LabelTitle, MessageBoxButton.OK, MessageBoxImage.Information);
-    }
+    private void OnHelpClicked(object sender, RoutedEventArgs e) =>
+        HelpWindow.ShowFor(this, RbFile.ResearchProjects, "view.researchprojectconfigscreen.help");
 }

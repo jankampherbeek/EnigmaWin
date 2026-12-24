@@ -9,7 +9,7 @@
 "view.researchprojectsscreen.help.tooltip" = "Open help for this screen.";
 "view.researchprojectsscreen.help.title" = "Help";
 "view.researchprojectsscreen.help.close" = "Close";
-"view.researchprojectsscreen.help.text" = "Use this screen to create new research projects, search for existing ones, or view all projects. A research project defines the data set, the configuration and the type of analysis to perform.";
+"view.researchprojectsscreen.help" = "For each research you need to create a project. You do this with the 'New project' button. You can search for an existing project with the 'Search project' button, and get an overview of all projects with the 'All projects' button.\n\nAfter creating a new project, or retrieving an existing one, you get the opportunity to read in research data and analyse it according to the criteria of the project.";
 
 "view.researchprojectinputscreen.title"               = "New Research Project";
 "view.researchprojectinputscreen.label.name"          = "Name";
@@ -26,7 +26,7 @@
 "view.researchprojectinputscreen.help.tooltip"        = "Open help for this screen.";
 "view.researchprojectinputscreen.help.title"          = "Help";
 "view.researchprojectinputscreen.help.close"          = "Close";
-"view.researchprojectinputscreen.help.text"           = "Enter the name of the project; this name must not already be in use. You can also add a description, but this is not required.\n\nEnigma supports nine types of research. Make your choice from the drop-down list under 'Inquiry type'.\n\nEnigma always creates a control group. With smaller datasets it can be wise to use a multiplier for the control group. A multiplier of 10 with 2030 records gives a control group of 20300 items.\n\nUnder 'Project folder' choose a folder in which to save the results. Enigma creates a subfolder with the name of your project inside that folder.\n\nOnce you have filled in everything, click 'Next' to open the project configuration screen.";
+"view.researchprojectinputscreen.help" = "Enter the name of the project; this name must not already be in use by an existing project. You can also add a description, but this is not required.\n\nEnigma supports nine types of research. Make your choice from the drop-down list under 'Inquiry type'.\n\nEnigma always creates a control group. Especially with smaller datasets it can be wise to use a multiplier for the control group. If your multiplier is 10 and your dataset contains 2030 items, you get a control group of 20300 items. You can set a multiplier of up to 1000, but for large data files this is not necessary and it will take a very long time to calculate all the horoscopes in the control group.\n\nUnder 'Project folder' you choose a folder in which to save the results. Enigma creates a subfolder with the name of your project inside that folder.\n\nOnce you have filled in everything, the 'Next' button appears, which opens a screen where you can enter detailed information about your project.";
 
 "view.researchprojectconfigscreen.title"                    = "Project Configuration";
 "view.researchprojectconfigscreen.section.factors"          = "Factors";
@@ -70,8 +70,8 @@
 "view.researchprojectlistscreen.help.tooltip"           = "Open help for this screen.";
 "view.researchprojectlistscreen.help.title"             = "Help";
 "view.researchprojectlistscreen.help.close"             = "Close";
-"view.researchprojectlistscreen.help.text.all"          = "This screen lists all research projects. You can delete a project using the Delete button on each row.";
-"view.researchprojectlistscreen.help.text.search"       = "Enter part of the project name and click Search. Matching projects are shown below.";
+"view.researchprojectlistscreen.help" = "Here you see an overview of all projects. You can open a project and run it with a data file of your choice. You can also delete an existing project. If you delete the project, Enigma will also delete the data on your disk.";
+"view.researchprojectlistscreen.searchhelp" = "Type part of the project name as a search criterion. You can open a found project and run it with a dataset of your choice. You can also delete an existing project. If you delete the project, Enigma will also delete the data on your disk.";
 
 "view.researchprojectworkscreen.title"              = "Research Project";
 "view.researchprojectworkscreen.section.info"       = "Project information";
@@ -103,6 +103,7 @@
 "view.researchprojectworkscreen.button.cancel"      = "Cancel";
 "view.researchprojectworkscreen.button.back"        = "Back";
 "view.researchprojectworkscreen.help.tooltip"       = "Open help for this screen.";
+"view.researchprojectdetailscreen.help" = "Here you see a summary of your research. The screen shows relevant choices from the configuration as well as some choices you already made. To run a research you must choose a file type and a data file. Enigma supports three formats: Standard Enigma, Gauquelin and QuickChart. More information about these formats can be found in the user manual. Use the 'Select file' button to select a data file on your disk. Make sure you have selected the correct file type.\n\nAfter selecting a file, Enigma shows how many records (horoscopes) the file contains.\n\nYou can now click the 'Start research' button.\n\nYou will then see an overview of the research results, both the regular data and the control group data. For large files a progress bar shows the progress. You can choose to stop the processing with the 'Interrupt' button.\n\nIf you used a control group multiplier greater than 1, you can display the average values. This makes the results of the real data and those of the control group easier to compare.\n\nAt the bottom of the data you see an 'Export to CSV…' button. This allows you to save the results in CSV format.";
 "view.researchprojectworkscreen.phase.reading"      = "Reading data file…";
 "view.researchprojectworkscreen.phase.calculating"  = "Calculating…";
 "view.researchprojectworkscreen.phase.analysing"    = "Analysing results…";
@@ -162,4 +163,4 @@
 "enum.datafiletype.gauquelin"                       = "Gauquelin";
 "enum.datafiletype.quickchart"                      = "QuickChart";
 
-"view.researchprojectconfigscreen.help.text"                = "Select the factors to include in this research project. At least one factor must be selected.\n\nFor 'Factors in houses' you can also choose the house system to use.\n\nFor 'Aspects' select which aspects to include and optionally override the default orb from your configuration.\n\nFor 'Midpoints' select which dials to use (360°, 90°, 45°) and the orb per dial.\n\nFor 'Harmonics' enter the harmonic number (must be 2 or higher) and optionally override the default orb.\n\nFor 'Unaspected', 'Parallels', and 'Declination Midpoints' you can optionally override the default orb.\n\nWhen you have configured everything, click 'Save' to create the project.";
+"view.researchprojectconfigscreen.help" = "In this screen you can enter detailed information about your project. The content depends on the type of research. It may involve orbs, the house system, or the midpoint dial to use.\n\nIn all cases you can choose the factors to include in your research. Enigma already selects the choices you have recorded in the current configuration, but many of these choices can be adjusted.\n\nIf you want to adjust an orb, check the 'Override with fixed orb' checkbox; you will then get an input field for the orb(s).\n\nClick the 'Save' button to store the project in the database and optionally run the research.";

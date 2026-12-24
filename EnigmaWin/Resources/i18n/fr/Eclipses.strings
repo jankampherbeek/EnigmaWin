@@ -30,7 +30,5 @@
 "view.eclipses.results.type.partial"           = "Partielle";
 "view.eclipses.results.type.penumbral"         = "Pénombrale";
 "view.eclipses.exportpdf"                      = "Exporter en PDF";
-"view.eclipses.help.title"                     = "Aide";
-"view.eclipses.help.close"                     = "Fermer";
 "view.eclipses.help"                           = "Entrez une date de début et une date de fin pour la période pour laquelle vous souhaitez calculer les éclipses. Vous pouvez choisir entre Éclipses solaires, Éclipses lunaires ou Toutes les éclipses.\n\nVous pouvez entrer un lieu, mais c'est optionnel. Sans lieu, Enigma calcule la date, l'heure et la longitude des éclipses dans la période. Si vous entrez un lieu, vous verrez des informations supplémentaires sur l'éclipse.";
 "view.eclipses.help.results"                   = "Le tableau des résultats a deux variantes. Si vous n'entrez pas de lieu, vous voyez la date et l'heure de l'éclipse ainsi qu'un symbole pour le type d'éclipse : Éclipse solaire ou Éclipse lunaire.\n\nSi vous entrez un lieu, vous voyez également le type de l'éclipse : Totale, Partielle, etc., une indication de la visibilité et le numéro Saros. Si l'éclipse est visible à l'endroit indiqué, vous voyez une coche verte ; si l'éclipse n'est pas visible, un tiret. Si l'éclipse n'est visible qu'en partie, vous voyez une croix dans un cercle.";

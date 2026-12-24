@@ -15,9 +15,16 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <!-- Title -->
-            <TextBlock Grid.Row="0" Text="{Binding LabelTitle}"
-                       FontSize="22" FontWeight="SemiBold" Margin="0,0,0,16"/>
+            <!-- Title + help button -->
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="22" FontWeight="SemiBold"/>
+                <Button Style="{StaticResource HelpButton}" Grid.Column="1" VerticalAlignment="Top"
+                        ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
+            </Grid>
 
             <!-- Project info section -->
             <Border Grid.Row="1" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,16">
@@ -477,7 +484,7 @@
                                         Click="OnResultExportClicked"/>
                                 <Button Style="{StaticResource HelpButton}" Grid.Column="3"
                                         ToolTip="{Binding TooltipHelp}"
-                                        Click="OnResultHelpClicked"/>
+                                        Click="OnHelpClicked"/>
                             </Grid>
 
                             <!-- Project name + inquiry -->

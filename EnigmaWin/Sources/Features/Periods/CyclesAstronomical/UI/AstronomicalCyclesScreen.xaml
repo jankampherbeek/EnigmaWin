@@ -6,8 +6,15 @@
     <ScrollViewer layout:AdaptiveScroll.IsEnabled="True">
         <StackPanel Margin="16">
 
-            <!-- Title -->
-            <TextBlock Text="{Binding LabelTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+            <!-- Title row with help button -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button Style="{StaticResource HelpButton}" Grid.Column="1" Click="OnHelpClicked"/>
+            </Grid>
 
             <!-- Start date -->
             <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,12">

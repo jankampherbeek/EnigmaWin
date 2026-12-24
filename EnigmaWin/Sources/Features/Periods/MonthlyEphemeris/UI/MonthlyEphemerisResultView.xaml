@@ -15,64 +15,67 @@
 
         <!-- Tab bar -->
         <Border Grid.Row="0" BorderThickness="0,0,0,1" Padding="8,6">
-            <layout:ButtonWrapPanel>
-                <Button Content="{Binding LabelTabTabular}" Click="OnTabTabularClick" Margin="0,0,6,0"/>
-                <Button Content="{Binding LabelTabGraphic}" Click="OnTabGraphicClick"  Margin="0,0,6,0"/>
+            <DockPanel>
+                <Button Style="{StaticResource HelpButton}" DockPanel.Dock="Right" VerticalAlignment="Top" Click="OnHelpClicked"/>
+                <layout:ButtonWrapPanel>
+                    <Button Content="{Binding LabelTabTabular}" Click="OnTabTabularClick" Margin="0,0,6,0"/>
+                    <Button Content="{Binding LabelTabGraphic}" Click="OnTabGraphicClick"  Margin="0,0,6,0"/>
 
-                <!-- Table: Export PDF button (visible only when tabular + hasResults) -->
-                <Button Content="{Binding LabelExportPdf}" Click="OnExportTablePdfClick" Margin="0,0,6,0">
-                    <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Style.Triggers>
-                                <MultiDataTrigger>
-                                    <MultiDataTrigger.Conditions>
-                                        <Condition Binding="{Binding ShowTabular}" Value="True"/>
-                                        <Condition Binding="{Binding HasResults}"  Value="True"/>
-                                    </MultiDataTrigger.Conditions>
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </MultiDataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
+                    <!-- Table: Export PDF button (visible only when tabular + hasResults) -->
+                    <Button Content="{Binding LabelExportPdf}" Click="OnExportTablePdfClick" Margin="0,0,6,0">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding ShowTabular}" Value="True"/>
+                                            <Condition Binding="{Binding HasResults}"  Value="True"/>
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
 
-                <!-- Chart: Export PDF button (visible only when graphic + hasResults) -->
-                <Button Content="{Binding LabelExportPdf}" Click="OnExportChartPdfClick" Margin="0,0,6,0">
-                    <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Style.Triggers>
-                                <MultiDataTrigger>
-                                    <MultiDataTrigger.Conditions>
-                                        <Condition Binding="{Binding ShowGraphic}" Value="True"/>
-                                        <Condition Binding="{Binding HasResults}"  Value="True"/>
-                                    </MultiDataTrigger.Conditions>
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </MultiDataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
+                    <!-- Chart: Export PDF button (visible only when graphic + hasResults) -->
+                    <Button Content="{Binding LabelExportPdf}" Click="OnExportChartPdfClick" Margin="0,0,6,0">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding ShowGraphic}" Value="True"/>
+                                            <Condition Binding="{Binding HasResults}"  Value="True"/>
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
 
-                <!-- Chart: Export PNG button (visible only when graphic + hasResults) -->
-                <Button Content="{Binding LabelExportPng}" Click="OnExportChartPngClick" Margin="0,0,6,0">
-                    <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Style.Triggers>
-                                <MultiDataTrigger>
-                                    <MultiDataTrigger.Conditions>
-                                        <Condition Binding="{Binding ShowGraphic}" Value="True"/>
-                                        <Condition Binding="{Binding HasResults}"  Value="True"/>
-                                    </MultiDataTrigger.Conditions>
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </MultiDataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
-            </layout:ButtonWrapPanel>
+                    <!-- Chart: Export PNG button (visible only when graphic + hasResults) -->
+                    <Button Content="{Binding LabelExportPng}" Click="OnExportChartPngClick" Margin="0,0,6,0">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding ShowGraphic}" Value="True"/>
+                                            <Condition Binding="{Binding HasResults}"  Value="True"/>
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </layout:ButtonWrapPanel>
+            </DockPanel>
         </Border>
 
         <!-- No-results placeholder -->

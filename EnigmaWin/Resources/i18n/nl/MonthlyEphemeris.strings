@@ -30,3 +30,5 @@
 "view.ephemeris.col.dist"               = "Afst";
 "view.ephemeris.col.vlon"               = "sn.Len";
 "view.ephemeris.col.vdec"               = "sn.Dec";
+
+"view.ephemeris.help" = "In het linker deel van het scherm geef je een maand en een jaar op.\n\nJe kunt aangeven of je geocentrische of heliocentrische standen wilt en of je de siderische of tropische zodiak wilt gebruiken, en je kunt uit meerdere coördinaten en snelheden kiezen.\n\nVan de planeten die Enigma toont in de ephemeris zijn de planeten die je in de configuratie hebt opgegeven al geselecteerd. Deze selectie kun je aanpassen.\n\nBij elke aanpassing past het programma automatisch de resultaten aan.\n\nIn de tabel zie je de standen, afhankelijk van de keuzes die je hebt gemaakt. Via de tab 'Grafiek' krijg je een diagram met de standen.\n\nDe tabel kun je exporteren naar PDF en de grafiek naar PNG of PDF.";

@@ -43,6 +43,7 @@ using EnigmaWin.Sources.Features.Research.ResearchProjects.Persistency;
 using EnigmaWin.Sources.Features.Settings;
 using EnigmaWin.Sources.Features.Shared;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 using EnigmaWin.ViewModels;
 using EnigmaWin.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -86,6 +87,8 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        SoftwareRenderedDialogs.Register();
 
         AppLogging.Configure(FileLocations.Current.LogFolder);
 

@@ -30,3 +30,5 @@
 "view.ephemeris.col.dist"               = "Dist";
 "view.ephemeris.col.vlon"               = "v.Long";
 "view.ephemeris.col.vdec"               = "v.Décl";
+
+"view.ephemeris.help" = "Dans la partie gauche de l’écran, vous saisissez un mois et une année.\n\nVous pouvez indiquer si vous souhaitez des positions géocentriques ou héliocentriques, et si vous souhaitez utiliser le zodiaque sidéral ou tropical. Vous pouvez également choisir parmi plusieurs coordonnées et vitesses.\n\nParmi les planètes qu’Enigma affiche dans l’éphéméride, les planètes que vous avez indiquées dans la configuration sont déjà sélectionnées. Vous pouvez ajuster cette sélection.\n\nÀ chaque modification, le programme met automatiquement à jour les résultats.\n\nDans le tableau, vous pouvez voir les positions selon les choix effectués. Via l’onglet 'Graphique', vous obtenez un diagramme avec les positions.\n\nLe tableau peut être exporté au format PDF et le graphique au format PNG ou PDF.";

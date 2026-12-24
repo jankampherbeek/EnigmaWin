@@ -10,6 +10,8 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using EnigmaWin.Sources.Features.ChartDrawing;
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 using Microsoft.Win32;
 using ScottPlot.WPF;
 
@@ -178,4 +180,7 @@ public partial class MonthlyEphemerisResultView : UserControl
         enc.Save(ms);
         return ms.ToArray();
     }
+
+    private void OnHelpClicked(object sender, RoutedEventArgs e) =>
+        HelpWindow.ShowFor(this, RbFile.MonthlyEphemeris, "view.ephemeris.help");
 }

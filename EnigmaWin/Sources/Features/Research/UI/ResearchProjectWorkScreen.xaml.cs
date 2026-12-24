@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 using EnigmaWin.ViewModels.Routes;
 
 namespace EnigmaWin.Sources.Features.Research.UI;
@@ -122,26 +123,6 @@ public partial class ResearchProjectWorkScreen : UserControl
         }
     }
 
-    private void OnResultHelpClicked(object sender, RoutedEventArgs e)
-    {
-        var resultVm = _vm?.InlineResult;
-        if (resultVm is null) return;
-        var owner = Window.GetWindow(this);
-        var dialog = new Window
-        {
-            Title                 = resultVm.LabelTitle,
-            Width                 = 420,
-            Height                = 200,
-            ResizeMode            = ResizeMode.NoResize,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Owner                 = owner,
-            Content               = new TextBlock
-            {
-                Text         = resultVm.TooltipHelp,
-                Margin       = new Thickness(16),
-                TextWrapping = TextWrapping.Wrap
-            }
-        };
-        dialog.ShowDialog();
-    }
+    private void OnHelpClicked(object sender, RoutedEventArgs e) =>
+        HelpWindow.ShowFor(this, RbFile.ResearchProjects, "view.researchprojectdetailscreen.help");
 }

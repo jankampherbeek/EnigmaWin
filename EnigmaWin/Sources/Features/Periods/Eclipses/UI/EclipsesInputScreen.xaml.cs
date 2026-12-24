@@ -5,7 +5,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
-using Microsoft.Extensions.DependencyInjection;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Periods.Eclipses.UI;
 
@@ -13,9 +13,6 @@ public partial class EclipsesInputScreen : UserControl
 {
     public EclipsesInputScreen() => InitializeComponent();
 
-    private void OnHelpClicked(object sender, RoutedEventArgs e)
-    {
-        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
-        new EclipsesHelpWindow(rosetta, "view.eclipses.help") { Owner = Window.GetWindow(this) }.ShowDialog();
-    }
+    private void OnHelpClicked(object sender, RoutedEventArgs e) =>
+        HelpWindow.ShowFor(this, RbFile.Eclipses, "view.eclipses.help");
 }

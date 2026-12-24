@@ -9,7 +9,7 @@
 "view.researchprojectsscreen.help.tooltip" = "Open help voor dit scherm.";
 "view.researchprojectsscreen.help.title" = "Help";
 "view.researchprojectsscreen.help.close" = "Sluiten";
-"view.researchprojectsscreen.help.text" = "Gebruik dit scherm om nieuwe onderzoeksprojecten aan te maken, bestaande te zoeken, of alle projecten te bekijken. Een onderzoeksproject definieert de dataset, de configuratie en het type analyse dat uitgevoerd moet worden.";
+"view.researchprojectsscreen.help" = "Voor elk onderzoek moet je een project aanmaken. Dat doe je met de knop 'Nieuw project'. Een bestaand project kun je zoeken via de knop 'Zoek project' en een overzicht van alle projecten krijg je via de knop 'Alle projecten'.\n\nNa het maken van een nieuw project, of het ophalen van een bestaand project, krijg je de mogelijkheid onderzoeksdata in te lezen en volgens de criteria van het project te analyseren.";
 
 "view.researchprojectinputscreen.title"               = "Nieuw onderzoeksproject";
 "view.researchprojectinputscreen.label.name"          = "Naam";
@@ -26,7 +26,7 @@
 "view.researchprojectinputscreen.help.tooltip"        = "Open help voor dit scherm.";
 "view.researchprojectinputscreen.help.title"          = "Help";
 "view.researchprojectinputscreen.help.close"          = "Sluiten";
-"view.researchprojectinputscreen.help.text"           = "Voer de naam van het project in; die naam mag nog niet in gebruik zijn. Je kunt ook een omschrijving toevoegen maar dat is niet verplicht.\n\nEnigma ondersteunt negen typen onderzoek. Maak je keuze in de scroll-down list onder 'Type onderzoek'.\n\nEnigma maakt altijd een controlegroep aan. Zeker bij kleinere datasets kan het verstandig zijn een vermenigvuldiger te gebruiken. Een vermenigvuldiger van 10 met 2030 records geeft een controlegroep van 20300 items.\n\nOnder 'Projectmap' kies je een map om de resultaten op te slaan. Enigma maakt daarin een submap aan met de naam van je project.\n\nAls je alles hebt ingevuld klik je op 'Volgende' om het projectconfiguratiescherm te openen.";
+"view.researchprojectinputscreen.help" = "Voer de naam van het project in, die naam mag nog niet in gebruik zijn bij een bestaand project. Je kunt ook een omschrijving toevoegen maar dat is niet verplicht.\n\nEnigma ondersteunt negen typen onderzoek, maak je keuze in de scroll-down list onder 'Type onderzoek'.\n\nEnigma maakt altijd een controlegroep aan. Zeker bij kleinere datasets kan het verstandig zijn een vermenigvuldiger te gebruiken voor de controle groep. Als je vermenigvuldiger 10 is, en je dataset telt 2030 items, dan krijg je een controlegroep met 20300 items. Je kunt een vermenigvuldiger instellen van maximaal 1000 maar bij grote data-bestanden is dat niet nodig en zal het erg veel tijd kosten alle horoscopen in de controlegroep te berekenen.\n\nOnder 'Projectmap' kies je een folder waarin je de resultaten op wilt slaan. Enigma maakt in die folder een subfolder aan met de naam van je project.\n\nAls je alles hebt ingevuld zie je de knop 'Volgende', daarmee open je een scherm waar je detail informatie over je project op kunt geven.";
 
 "view.researchprojectlistscreen.title.all"              = "Alle onderzoeksprojecten";
 "view.researchprojectlistscreen.title.search"           = "Zoek onderzoeksprojecten";
@@ -47,8 +47,8 @@
 "view.researchprojectlistscreen.help.tooltip"           = "Open help voor dit scherm.";
 "view.researchprojectlistscreen.help.title"             = "Help";
 "view.researchprojectlistscreen.help.close"             = "Sluiten";
-"view.researchprojectlistscreen.help.text.all"          = "Dit scherm toont alle onderzoeksprojecten. Je kunt een project verwijderen via de knop Verwijderen in de rij.";
-"view.researchprojectlistscreen.help.text.search"       = "Voer een deel van de projectnaam in en klik op Zoeken. Overeenkomende projecten worden hieronder getoond.";
+"view.researchprojectlistscreen.help" = "Hier zie je een overzicht van alle projecten. Je kunt een project openen en met een databestand van jouw keuze uitvoeren. Een bestaand project kun je ook verwijderen. Als je het project verwijdert zal Enigma ook de data op je schijf verwijderen.";
+"view.researchprojectlistscreen.searchhelp" = "Type een deel van de tekst van de projectnaam als zoekcriterium. Je kunt een gevonden project openen en met een dataset naar jouw keuze uitvoeren. Een bestaand project kun je ook verwijderen. Als je het project verwijdert zal Enigma ook de data op je schijf verwijderen.";
 
 "view.researchprojectworkscreen.title"              = "Onderzoeksproject";
 "view.researchprojectworkscreen.section.info"       = "Projectinformatie";
@@ -80,6 +80,7 @@
 "view.researchprojectworkscreen.button.back"        = "Terug";
 "view.researchprojectworkscreen.button.cancel"      = "Annuleren";
 "view.researchprojectworkscreen.help.tooltip"       = "Open help voor dit scherm.";
+"view.researchprojectdetailscreen.help" = "Hier zie je een opsomming van je onderzoek. Het scherm toont relevante keuzes uit de configuratie evenals enkele keuzes die je al maakte. Om een onderzoek uit te voeren moet je een bestandstype en een databestand kiezen. Enigma ondersteunt drie formaten: Standaard Enigma, Gauquelin en QuickChart. Meer informatie over deze formaten vind je in de gebruikershandleiding. Via de knop 'Kies bestand' kun je een databestand op je schijf selecteren. Zorg ervoor dat je het juiste bestandstype hebt geselecteerd.\n\nNa keuze van een bestand geeft Enigma aan hoeveel records (horoscopen) er in het bestand staan.\n\nJe kunt nu de knop 'Start onderzoek' aanklikken.\n\nJe krijgt dan een overzicht van de resultaten van het onderzoek, zowel de gewone data als de controlegroep data. Als het om grote bestanden gaat zie je een progressiebalk die de voortgang toont. Je kunt besluiten de verwerking stop te zetten met de knop 'Onderbreek'.\n\nAls je een grotere vermenigvuldiger voor de controlegroep dan 1 hebt gebruikt kun je de gemiddelde waarden weergeven. Daardoor zijn de resultaten van de echte data en die van de controlegroep gemakkelijker te vergelijken.\n\nOnderaan de gegevens zie je een knop 'Exporteren naar CSV…'. Hiermee kun je de resultaten in csv-formaat opslaan.";
 "view.researchprojectworkscreen.phase.reading"      = "Gegevensbestand inlezen…";
 "view.researchprojectworkscreen.phase.calculating"  = "Berekenen…";
 "view.researchprojectworkscreen.phase.analysing"    = "Resultaten analyseren…";
@@ -161,4 +162,4 @@
 "view.researchprojectconfigscreen.help.tooltip"             = "Open help voor dit scherm.";
 "view.researchprojectconfigscreen.help.title"               = "Help";
 "view.researchprojectconfigscreen.help.close"               = "Sluiten";
-"view.researchprojectconfigscreen.help.text"                = "Selecteer de factoren voor dit onderzoeksproject. Er moet ten minste één factor geselecteerd zijn.\n\nBij 'Factoren in huizen' kies je ook het te gebruiken huizensysteem.\n\nBij 'Aspecten' selecteer je welke aspecten worden meegenomen en kun je de standaard orb overschrijven.\n\nBij 'Middelpunten' kies je welke wijzerplaten (360°, 90°, 45°) en de orb per wijzerplaat.\n\nBij 'Harmonics' voer je het harmonic getal in (minimaal 2) en kun je de standaard orb overschrijven.\n\nBij 'Ongeaspecteerd', 'Parallellen' en 'Declinatie-middelpunten' kun je de standaard orb overschrijven.\n\nAls je alles hebt ingesteld, klik op 'Opslaan' om het project aan te maken.";
+"view.researchprojectconfigscreen.help" = "In dit scherm kun je detail informatie over je project opgeven. De inhoud is afhankelijk van het type onderzoek. Het kan gaan om orbs, het huizensysteem of de te gebruiken middelpunt schijf.\n\nIn alle gevallen kun je de factoren kiezen die je mee wilt nemen in je onderzoek. Enigma selecteert al de keuzes die je hebt vastgelegd in de huidige configuratie. Maar veel van die keuzes kun je aanpassen.\n\nAls je een orb wilt aanpassen markeer je de checkbox 'Overschrijf met vaste orb', je krijgt dan een invoerveld voor de orb(s).\n\nKlik op de knop 'Opslaan' om het project vast te leggen in de database en eventueel het onderzoek uit te voeren.";
