@@ -9,6 +9,7 @@
 "view.radixsearchscreen.column.datetime" = "Date/time";
 "view.radixsearchscreen.column.location" = "Location";
 "view.radixsearchscreen.select" = "Select";
+"view.radixsearchscreen.edit" = "Edit";
 "view.radixsearchscreen.delete" = "Delete";
 "view.radixsearchscreen.delete.title" = "Delete horoscope";
 "view.radixsearchscreen.delete.message" = "Are you sure you want to delete '%s'?";

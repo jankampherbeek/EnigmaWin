@@ -21,7 +21,8 @@
         </Grid>
 
         <!-- Search row -->
-        <Border Grid.Row="1" BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,8">
+        <StackPanel Grid.Row="1">
+        <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,8">
             <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True">
                 <TextBlock Text="{Binding LabelPartOfName}" VerticalAlignment="Center" MinWidth="120" Margin="0,0,8,0"/>
                 <TextBox Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -29,6 +30,9 @@
                 <Button Content="{Binding LabelSearch}" Click="OnSearchClicked"/>
             </StackPanel>
         </Border>
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,8"
+                   Visibility="{Binding HasErrorMessage, Converter={StaticResource BoolToVisibility}}"/>
+        </StackPanel>
 
         <!-- Results -->
         <Grid Grid.Row="2">
@@ -37,47 +41,54 @@
                        Opacity="0.7"
                        Visibility="{Binding HasNoResults, Converter={StaticResource BoolToVisibility}}"/>
 
-            <ScrollViewer Visibility="{Binding HasResults, Converter={StaticResource BoolToVisibility}}"
-                          VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Auto">
+            <!-- No horizontal scrolling. Each row docks its buttons to the right, so they always stay visible; the horoscope
+                 information gets the remaining width and continues on a next line when there is not enough room. -->
+            <ScrollViewer layout:AdaptiveScroll.IsEnabled="True"
+                          Visibility="{Binding HasResults, Converter={StaticResource BoolToVisibility}}"
+                          VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <Border BorderThickness="0,0,0,1" Padding="4,0,4,6">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="200"/>
-                                <ColumnDefinition Width="180"/>
-                                <ColumnDefinition Width="140"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="{Binding LabelColName}"     FontWeight="SemiBold"/>
-                            <TextBlock Grid.Column="1" Text="{Binding LabelColDateTime}" FontWeight="SemiBold"/>
-                            <TextBlock Grid.Column="2" Text="{Binding LabelColLocation}" FontWeight="SemiBold"/>
-                        </Grid>
+                    <Border BorderThickness="0,0,0,1" Padding="0,0,0,6">
+                        <DockPanel>
+                            <!-- Invisible copy of the row buttons, so the header columns line up with the rows. -->
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,4,0" Visibility="Hidden">
+                                <Button Content="{Binding LabelEdit}"   Padding="8,2" Margin="0,0,6,0" Focusable="False"/>
+                                <Button Content="{Binding LabelDelete}" Padding="8,2" Focusable="False"/>
+                            </StackPanel>
+                            <WrapPanel VerticalAlignment="Bottom">
+                                <TextBlock Width="192" Margin="4,0" Text="{Binding LabelColName}"     FontWeight="SemiBold"/>
+                                <TextBlock Width="172" Margin="4,0" Text="{Binding LabelColDateTime}" FontWeight="SemiBold"/>
+                                <TextBlock Width="132" Margin="4,0" Text="{Binding LabelColLocation}" FontWeight="SemiBold"/>
+                            </WrapPanel>
+                        </DockPanel>
                     </Border>
 
                     <ItemsControl ItemsSource="{Binding SearchResults}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type ui:HoroscopeSearchRow}">
-                                <Grid Margin="0,2" Cursor="Hand" Background="Transparent"
-                                      MouseLeftButtonUp="OnRowClicked">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="200"/>
-                                        <ColumnDefinition Width="180"/>
-                                        <ColumnDefinition Width="140"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Grid.ContextMenu>
+                                <DockPanel Margin="0,2">
+                                    <DockPanel.ContextMenu>
                                         <ContextMenu>
-                                            <MenuItem Header="{Binding LabelDelete}"
-                                                      Tag="{Binding}"
-                                                      Click="OnDeleteMenuClicked"/>
+                                            <MenuItem Header="{Binding LabelEdit}"   Tag="{Binding}" Click="OnEditClicked"/>
+                                            <MenuItem Header="{Binding LabelDelete}" Tag="{Binding}" Click="OnDeleteClicked"/>
                                         </ContextMenu>
-                                    </Grid.ContextMenu>
-                                    <TextBlock Grid.Column="0" Text="{Binding Name}"
-                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="4,4"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding DisplayDateTime}"
-                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="4,4"/>
-                                    <TextBlock Grid.Column="2" Text="{Binding DisplayLocation}"
-                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="4,4"/>
-                                </Grid>
+                                    </DockPanel.ContextMenu>
+
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                                                VerticalAlignment="Center" Margin="8,0,4,0">
+                                        <Button Content="{Binding LabelEdit}" Tag="{Binding}" Click="OnEditClicked"
+                                                Padding="8,2" Margin="0,0,6,0"/>
+                                        <Button Content="{Binding LabelDelete}" Tag="{Binding}" Click="OnDeleteClicked"
+                                                Padding="8,2"/>
+                                    </StackPanel>
+
+                                    <!-- Horoscope information: clicking it selects the horoscope -->
+                                    <WrapPanel Cursor="Hand" Background="Transparent" VerticalAlignment="Center"
+                                               MouseLeftButtonUp="OnRowClicked">
+                                        <TextBlock Width="192" Margin="4" Text="{Binding Name}"            TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Width="172" Margin="4" Text="{Binding DisplayDateTime}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Width="132" Margin="4" Text="{Binding DisplayLocation}" TextTrimming="CharacterEllipsis"/>
+                                    </WrapPanel>
+                                </DockPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

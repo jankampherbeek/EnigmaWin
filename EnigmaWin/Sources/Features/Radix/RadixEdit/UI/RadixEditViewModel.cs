@@ -115,6 +115,13 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
                 RadixInputModel.TimeZoneOffsetHours(inputData), inputData.Calendar == CalendarStyle.Gregorian);
             _chartSession.EditingNamedChart = null;
         }
+        else if (editingHoroscope is not null)
+        {
+            // Edited from the search screen while the horoscope was not open in the session: open it now.
+            _chartSession.Add(ChartName, chart, request.Latitude, request.Longitude, request.Height, horoscopeId,
+                timeZoneOffsetHours: RadixInputModel.TimeZoneOffsetHours(inputData),
+                gregorian: inputData.Calendar == CalendarStyle.Gregorian);
+        }
 
         _navigationService.NavigateMain(AppRoutes.RadixOverview);
         _navigationService.NavigateDetail(AppRoutes.RadixChart);

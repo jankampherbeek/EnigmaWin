@@ -2,12 +2,15 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Data.Horoscope;
+using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixSearch.UI;
@@ -24,6 +27,12 @@ public sealed partial class RadixSearchViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasResults), nameof(HasNoResults))]
     private string _searchText = string.Empty;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasErrorMessage))]
+    private string? _errorMessage;
+
+    public bool HasErrorMessage => !string.IsNullOrEmpty(ErrorMessage);
+
     public ObservableCollection<HoroscopeSearchRow> SearchResults { get; } = [];
 
     public bool HasResults   => SearchResults.Count > 0;
@@ -36,6 +45,8 @@ public sealed partial class RadixSearchViewModel : ObservableObject
     public string LabelColName     => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.column.name");
     public string LabelColDateTime => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.column.datetime");
     public string LabelColLocation => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.column.location");
+    public string LabelEdit          => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.edit");
+    public string LabelDelete        => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.delete");
     public string LabelDeleteTitle   => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.delete.title");
     public string LabelDeleteMessage => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.delete.message");
     public string LabelDeleteConfirm => _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.delete.confirm");
@@ -58,8 +69,9 @@ public sealed partial class RadixSearchViewModel : ObservableObject
         _configContext     = configContext;
     }
 
-    internal async Task SearchAsync()
+    public async Task SearchAsync()
     {
+        ErrorMessage = null;
         var rows = await RadixSearchModel.SearchAsync(SearchText, _repository, _rosetta);
         SearchResults.Clear();
         foreach (var row in rows)
@@ -80,9 +92,47 @@ public sealed partial class RadixSearchViewModel : ObservableObject
         _navigationService.NavigateDetail(AppRoutes.RadixPositions);
     }
 
-    internal async Task DeleteAsync(HoroscopeSearchRow row)
+    /// <summary>
+    /// Opens the edit screen for the stored horoscope. If the horoscope is also open in the session,
+    /// that session chart is updated when the changes are saved.
+    /// </summary>
+    public async Task EditAsync(HoroscopeSearchRow row)
     {
-        await _repository.DeleteAsync(row.HoroscopeId);
+        ErrorMessage = null;
+        var horoscope = await _repository.FetchAsync(row.HoroscopeId);
+        if (horoscope is null)
+        {
+            ErrorMessage = string.Format(
+                _rosetta.GetText(RbFile.RadixOverview, "view.radixoverviewscreen.notfound").Replace("%s", "{0}"), row.Name);
+            return;
+        }
+
+        _chartSession.EditingHoroscope  = horoscope;
+        _chartSession.EditingNamedChart = SessionChart(row);
+        _navigationService.NavigateMain(_chartSession.SelectedChart is not null
+            ? AppRoutes.RadixChart
+            : AppRoutes.MainRadixHome);
+        _navigationService.NavigateDetail(AppRoutes.RadixEdit);
+    }
+
+    private NamedChart? SessionChart(HoroscopeSearchRow row) =>
+        _chartSession.Charts.FirstOrDefault(c => c.HoroscopeId == row.HoroscopeId);
+
+    /// <summary>Deletes the stored horoscope and removes its charts from the session.</summary>
+    public async Task DeleteAsync(HoroscopeSearchRow row)
+    {
+        ErrorMessage = null;
+        try
+        {
+            await _repository.DeleteAsync(row.HoroscopeId);
+        }
+        catch (Exception)
+        {
+            ErrorMessage = _rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.delete.failed");
+            return;
+        }
+        if (SessionChart(row) is { } sessionChart)
+            _chartSession.Remove(sessionChart);
         SearchResults.Remove(row);
         OnPropertyChanged(nameof(HasResults));
         OnPropertyChanged(nameof(HasNoResults));

@@ -9,6 +9,7 @@
 "view.radixsearchscreen.column.datetime" = "Date/heure";
 "view.radixsearchscreen.column.location" = "Lieu";
 "view.radixsearchscreen.select" = "Sélectionner";
+"view.radixsearchscreen.edit" = "Modifier";
 "view.radixsearchscreen.delete" = "Supprimer";
 "view.radixsearchscreen.delete.title" = "Supprimer l'horoscope";
 "view.radixsearchscreen.delete.message" = "Êtes-vous sûr de vouloir supprimer '%s' ?";

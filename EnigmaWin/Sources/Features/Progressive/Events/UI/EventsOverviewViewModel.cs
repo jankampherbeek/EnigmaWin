@@ -121,6 +121,7 @@ public partial class EventsOverviewViewModel : ObservableObject
             _currentHoroscopeId = horoscope.Id;
             var events = await _orchestrator.EventsForHoroscopeAsync(horoscope.Id);
             _rawEvents = events.ToList();
+            RefreshSelectedEvent();
             RebuildRows();
             HasError = false;
         }
@@ -129,6 +130,17 @@ public partial class EventsOverviewViewModel : ObservableObject
             ErrorMessage = ex.Message;
             HasError = true;
         }
+    }
+
+    /// <summary>Selects the event again when its values were edited, so calculations use the new values.</summary>
+    private void RefreshSelectedEvent()
+    {
+        var selected = _progressiveSession.SelectedEvent;
+        var stored = _rawEvents.FirstOrDefault(e => e.Id == selected?.Id);
+        if (selected is null || stored is null) return;
+        // The list of horoscope ids is a new instance after each fetch; compare the other values.
+        if (stored with { HoroscopeIds = selected.HoroscopeIds } != selected)
+            _progressiveSession.Select(stored);
     }
 
     public void SelectEvent(ChartEvent chartEvent)

@@ -25,6 +25,7 @@ public sealed record HoroscopeSearchRow(
     double TimeZoneOffsetHours,
     bool   Gregorian,
     string LabelSelect,
+    string LabelEdit,
     string LabelDelete);
 
 public static class RadixSearchModel
@@ -41,6 +42,7 @@ public static class RadixSearchModel
             : all.Where(h => h.Name.Contains(nameFragment, StringComparison.OrdinalIgnoreCase));
 
         var labelSelect = rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.select");
+        var labelEdit   = rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.edit");
         var labelDelete = rosetta.GetText(RbFile.RadixSearch, "view.radixsearchscreen.delete");
 
         var rows = new List<HoroscopeSearchRow>();
@@ -63,6 +65,7 @@ public static class RadixSearchModel
                 TimeZoneOffsetHours: ParseTimeZoneOffset(preferred?.TimeZoneIdentifier),
                 Gregorian:       IsGregorian(preferred?.OriginalInput),
                 LabelSelect:     labelSelect,
+                LabelEdit:       labelEdit,
                 LabelDelete:     labelDelete));
         }
         return rows;

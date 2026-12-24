@@ -26,7 +26,11 @@ internal sealed class InMemoryHoroscopeRepository : IHoroscopeRepository
     }
 
     public Task UpdateAsync(Horoscope horoscope) => throw new NotSupportedException();
-    public Task DeleteAsync(Guid id) => throw new NotSupportedException();
+    public Task DeleteAsync(Guid id)
+    {
+        _horoscopes.RemoveAll(h => h.Id == id);
+        return Task.CompletedTask;
+    }
 
     public Task AddDateTimeAsync(Guid horoscopeId, HoroscopeDateTime dateTime)
     {

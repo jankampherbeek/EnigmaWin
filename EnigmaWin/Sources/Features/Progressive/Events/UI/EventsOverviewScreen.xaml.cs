@@ -22,19 +22,19 @@ public partial class EventsOverviewScreen : UserControl
 
     private void OnRowClicked(object sender, MouseButtonEventArgs e)
     {
-        if (sender is Grid { DataContext: EventRow row })
+        if (sender is FrameworkElement { DataContext: EventRow row })
             Vm.SelectEvent(row.Event);
     }
 
-    private void OnEditMenuClicked(object sender, RoutedEventArgs e)
+    private void OnEditClicked(object sender, RoutedEventArgs e)
     {
-        if (sender is MenuItem { Tag: EventRow row })
+        if (sender is FrameworkElement { Tag: EventRow row })
             Vm.NavigateToEditEventCommand.Execute(row.Event);
     }
 
-    private void OnDeleteMenuClicked(object sender, RoutedEventArgs e)
+    private void OnDeleteClicked(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuItem { Tag: EventRow row }) return;
+        if (sender is not FrameworkElement { Tag: EventRow row }) return;
         var message = Vm.DeleteMessageFor(row.Event);
         var result  = MessageBox.Show(message, Vm.LabelDeleteTitle,
                           MessageBoxButton.YesNo, MessageBoxImage.Warning);

@@ -56,15 +56,18 @@
                         Visibility="{Binding HasCharts, Converter={StaticResource BoolToVisibility}}"/>
 
                 <!-- Empty message -->
-                <TextBlock Text="{Binding LabelEmpty}" Opacity="0.6"
-                           Visibility="{Binding HasCharts, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{Binding LabelEmpty}" Opacity="0.6" TextWrapping="Wrap">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
                             <Setter Property="Visibility" Value="Collapsed"/>
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding HasEvents}" Value="False">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding HasCharts}" Value="True"/>
+                                        <Condition Binding="{Binding HasEvents}" Value="False"/>
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="Visibility" Value="Visible"/>
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </TextBlock.Style>
@@ -73,59 +76,68 @@
                 <!-- Events table -->
                 <GroupBox Header="{Binding LabelEventsHeader}" Padding="8"
                           Visibility="{Binding HasEvents, Converter={StaticResource BoolToVisibility}}">
-                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                        <StackPanel>
-                            <!-- Column headers -->
-                            <Border BorderThickness="0,0,0,1" BorderBrush="LightGray" Padding="4,0,4,4" Margin="0,0,0,4">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="200"/>
-                                        <ColumnDefinition Width="180"/>
-                                        <ColumnDefinition Width="130"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{Binding LabelColTitle}"    FontWeight="SemiBold" FontSize="11" Opacity="0.65"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding LabelColDateTime}" FontWeight="SemiBold" FontSize="11" Opacity="0.65"/>
-                                    <TextBlock Grid.Column="2" Text="{Binding LabelColLocation}" FontWeight="SemiBold" FontSize="11" Opacity="0.65"/>
-                                </Grid>
-                            </Border>
-                            <!-- Rows -->
-                            <ItemsControl ItemsSource="{Binding EventRows}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type ui:EventRow}">
-                                        <Grid Margin="0,1" Cursor="Hand"
-                                              Background="{Binding IsOddRow, Converter={StaticResource BoolToRowBgConverter}}"
-                                              MouseLeftButtonUp="OnRowClicked">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="200"/>
-                                                <ColumnDefinition Width="180"/>
-                                                <ColumnDefinition Width="130"/>
-                                            </Grid.ColumnDefinitions>
-                                            <Grid.ContextMenu>
-                                                <ContextMenu>
-                                                    <MenuItem Header="{Binding LabelEdit}"
-                                                              Tag="{Binding}"
-                                                              Click="OnEditMenuClicked"/>
-                                                    <MenuItem Header="{Binding LabelDelete}"
-                                                              Tag="{Binding}"
-                                                              Click="OnDeleteMenuClicked"
-                                                              Foreground="Red"/>
-                                                </ContextMenu>
-                                            </Grid.ContextMenu>
-                                            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="4,4,4,4">
+                    <!-- Each row docks its buttons to the right, so they always stay visible; the event information gets
+                         the remaining width and continues on a next line when there is not enough room. -->
+                    <StackPanel>
+                        <!-- Column headers -->
+                        <Border BorderThickness="0,0,0,1" BorderBrush="LightGray" Padding="0,0,0,4" Margin="0,0,0,4">
+                            <DockPanel>
+                                <!-- Invisible copy of the row buttons, so the header columns line up with the rows. -->
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,4,0" Visibility="Hidden">
+                                    <Button Content="{Binding LabelEdit}"   Padding="8,2" Margin="0,0,6,0" Focusable="False"/>
+                                    <Button Content="{Binding LabelDelete}" Padding="8,2" Focusable="False"/>
+                                </StackPanel>
+                                <WrapPanel VerticalAlignment="Bottom">
+                                    <TextBlock Width="192" Margin="4,0" Text="{Binding LabelColTitle}"    FontWeight="SemiBold" FontSize="11" Opacity="0.65"/>
+                                    <TextBlock Width="172" Margin="4,0" Text="{Binding LabelColDateTime}" FontWeight="SemiBold" FontSize="11" Opacity="0.65"/>
+                                    <TextBlock Width="122" Margin="4,0" Text="{Binding LabelColLocation}" FontWeight="SemiBold" FontSize="11" Opacity="0.65"/>
+                                </WrapPanel>
+                            </DockPanel>
+                        </Border>
+                        <!-- Rows -->
+                        <ItemsControl ItemsSource="{Binding EventRows}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type ui:EventRow}">
+                                    <DockPanel Margin="0,1"
+                                               Background="{Binding IsOddRow, Converter={StaticResource BoolToRowBgConverter}}">
+                                        <DockPanel.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="{Binding LabelEdit}"
+                                                          Tag="{Binding}"
+                                                          Click="OnEditClicked"/>
+                                                <MenuItem Header="{Binding LabelDelete}"
+                                                          Tag="{Binding}"
+                                                          Click="OnDeleteClicked"
+                                                          Foreground="Red"/>
+                                            </ContextMenu>
+                                        </DockPanel.ContextMenu>
+
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                                                    VerticalAlignment="Center" Margin="8,2,4,2">
+                                            <Button Content="{Binding LabelEdit}" Tag="{Binding}" Click="OnEditClicked"
+                                                    Padding="8,2" Margin="0,0,6,0"/>
+                                            <Button Content="{Binding LabelDelete}" Tag="{Binding}" Click="OnDeleteClicked"
+                                                    Padding="8,2"/>
+                                        </StackPanel>
+
+                                        <!-- Event information: clicking it selects the event -->
+                                        <WrapPanel Cursor="Hand" Background="Transparent" VerticalAlignment="Center"
+                                                   MouseLeftButtonUp="OnRowClicked">
+                                            <DockPanel Width="192" Margin="4">
                                                 <TextBlock Text="✓ " Foreground="CornflowerBlue"
                                                            Visibility="{Binding IsSelected, Converter={StaticResource BoolToVisibility}}"/>
-                                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                            <TextBlock Grid.Column="1" Text="{Binding DisplayDateTime}"
-                                                       TextTrimming="CharacterEllipsis" Opacity="0.7" Margin="4,4,4,4" VerticalAlignment="Center"/>
-                                            <TextBlock Grid.Column="2" Text="{Binding DisplayLocation}"
-                                                       TextTrimming="CharacterEllipsis" Opacity="0.7" Margin="4,4,4,4" VerticalAlignment="Center"/>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </ScrollViewer>
+                                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+                                            </DockPanel>
+                                            <TextBlock Width="172" Margin="4" Text="{Binding DisplayDateTime}"
+                                                       TextTrimming="CharacterEllipsis" Opacity="0.7"/>
+                                            <TextBlock Width="122" Margin="4" Text="{Binding DisplayLocation}"
+                                                       TextTrimming="CharacterEllipsis" Opacity="0.7"/>
+                                        </WrapPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                 </GroupBox>
 
             </StackPanel>
