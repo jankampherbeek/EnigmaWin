@@ -36,7 +36,7 @@
 
 // Leerer Zustand
 "view.configedit.empty.title"              = "Keine Konfiguration ausgewählt";
-"view.configedit.empty.description"        = "Wähle eine Konfiguration aus der Liste oder erstelle eine neue.";
+"view.configedit.empty.description"        = "Wählen Sie eine Konfiguration aus der Liste oder erstellen Sie eine neue.";
 
 // Konfigurationsabschnitte
 "view.configedit.section.calculation"      = "Berechnung";
@@ -77,8 +77,8 @@
 "view.configedit.help.title"   = "Hilfe";
 "view.configedit.help.close"   = "Schließen";
 "view.configedit.help.tooltip" = "Hilfe zu Konfigurationen";
-"view.configedit.help.line1"   = "Wähle eine Konfiguration oder füge eine neue hinzu. Du kannst die Einstellungen jeder Konfiguration über die Optionen im rechten Bereich bearbeiten.";
-"view.configedit.help.line2"   = "Verwende den Schalter 'Aktive Konfiguration', um die gewünschte Konfiguration auszuwählen. Die aktive Konfiguration ist auch in der Liste markiert.";
+"view.configedit.help.line1"   = "Wählen Sie eine Konfiguration oder fügen Sie eine neue hinzu. Sie können die Einstellungen jeder Konfiguration über die Optionen im rechten Bereich bearbeiten.";
+"view.configedit.help.line2"   = "Verwenden Sie den Schalter 'Aktive Konfiguration', um die gewünschte Konfiguration auszuwählen. Die aktive Konfiguration ist auch in der Liste markiert.";
 
 // Anzeigeeditor
 "view.configedit.display.section.drawing"    = "Zeichenstil";
@@ -147,27 +147,27 @@
 // Hilfe-Texte
 "view.configedit.calc.help.tooltip"  = "Hilfe zur Berechnung";
 "view.configedit.calc.help.groupbox" = "Berechnung";
-"view.configedit.calc.help.line1"    = "Gib an, was du für die Berechnung verwenden möchtest.";
-"view.configedit.calc.help.line2"    = "Wenn du Parallaxe verwenden möchtest, wähle bei 'Beobachter' Topozentrisch.";
-"view.configedit.calc.help.line3"    = "Lasse den Projektionstyp auf 'Standard: zweidimensional'.";
-"view.configedit.calc.help.line5"    = "Wähle 'Mit Sekte', wenn du für Lots zwischen Tag und Nacht unterscheiden möchtest.";
-"view.configedit.calc.help.line6"    = "Gib die Koordinaten deines Standardwohnorts ein. Enigma verwendet diese, um das aktuelle Horoskop zu berechnen, das beim Start angezeigt wird.";
-"view.configedit.calc.help.line7"    = "Mit 'Stationär' und 'Langsam' gibst du an, bei welchem Prozentsatz ein Planet als stationär oder langsam gilt.";
-"view.configedit.calc.help.line8"    = "Klicke auf 'Speichern', um deine Änderungen zu speichern.";
-"view.configedit.calc.help.line9"    = "Klicke auf 'Zur Übersicht', um zur Konfigurationsübersicht zurückzukehren.";
+"view.configedit.calc.help.line1"    = "Geben Sie an, was Sie für die Berechnung verwenden möchten.";
+"view.configedit.calc.help.line2"    = "Wenn Sie Parallaxe verwenden möchten, wählen Sie bei 'Beobachter' Topozentrisch.";
+"view.configedit.calc.help.line3"    = "Lassen Sie den Projektionstyp auf 'Standard: zweidimensional'.";
+"view.configedit.calc.help.line5"    = "Wählen Sie 'Mit Sekte', wenn Sie für Lots zwischen Tag und Nacht unterscheiden möchten.";
+"view.configedit.calc.help.line6"    = "Geben Sie die Koordinaten Ihres Standardwohnorts ein. Enigma verwendet diese, um das aktuelle Horoskop zu berechnen, das beim Start angezeigt wird.";
+"view.configedit.calc.help.line7"    = "Mit 'Stationär' und 'Langsam' geben Sie an, bei welchem Prozentsatz ein Planet als stationär oder langsam gilt.";
+"view.configedit.calc.help.line8"    = "Klicken Sie auf 'Speichern', um Ihre Änderungen zu speichern.";
+"view.configedit.calc.help.line9"    = "Klicken Sie auf 'Zur Übersicht', um zur Konfigurationsübersicht zurückzukehren.";
 
 "view.configedit.factor.help.tooltip"  = "Hilfe zu Faktoren";
 "view.configedit.factor.help.groupbox" = "Faktoren";
-"view.configedit.factor.help.line1"    = "Gib für jeden Faktor an, ob er verwendet und gezeichnet werden soll.";
+"view.configedit.factor.help.line1"    = "Geben Sie für jeden Faktor an, ob er verwendet und gezeichnet werden soll.";
 "view.configedit.factor.help.line2"    = "Der Orb-Prozentsatz gibt an, welcher Anteil des Basis-Orbs für diesen Faktor verwendet wird.";
-"view.configedit.factor.help.line3"    = "Mit 'Standard wiederherstellen' setzt du alle Faktoren auf die Standardwerte zurück.";
+"view.configedit.factor.help.line3"    = "Mit 'Standard wiederherstellen' setzen Sie alle Faktoren auf die Standardwerte zurück.";
 
 "view.configedit.aspect.help.tooltip"  = "Hilfe zu Aspekten";
 "view.configedit.aspect.help.groupbox" = "Aspekte";
-"view.configedit.aspect.help.line1"    = "Gib für jeden Aspekt an, ob er verwendet und gezeichnet werden soll.";
+"view.configedit.aspect.help.line1"    = "Geben Sie für jeden Aspekt an, ob er verwendet und gezeichnet werden soll.";
 "view.configedit.aspect.help.line2"    = "Der Orb-Prozentsatz gibt an, welcher Anteil des Basis-Orbs für diesen Aspekt verwendet wird.";
-"view.configedit.aspect.help.line3"    = "Mit 'Standard wiederherstellen' setzt du alle Aspekte auf die Standardwerte zurück.";
-"view.configedit.aspect.help.line4"    = "Die Farbe der Aspektlinie wählst du über die Option 'Farbe'.";
+"view.configedit.aspect.help.line3"    = "Mit 'Standard wiederherstellen' setzen Sie alle Aspekte auf die Standardwerte zurück.";
+"view.configedit.aspect.help.line4"    = "Die Farbe der Aspektlinie wählen Sie über die Option 'Farbe'.";
 
 "view.configedit.orb.help.tooltip"    = "Hilfe zu Orben";
 "view.configedit.orb.help.groupbox"   = "Orben";
@@ -176,51 +176,51 @@
 
 "view.configedit.glyphs.help.tooltip"  = "Hilfe zu Glyphen";
 "view.configedit.glyphs.help.groupbox" = "Glyphen";
-"view.configedit.glyphs.help.line1"    = "Für Zeichen und Faktoren mit mehreren Glyphen kannst du wählen, welche du verwenden möchtest.";
-"view.configedit.glyphs.help.line2"    = "Klicke auf eine Glyphe, um sie auszuwählen.";
-"view.configedit.glyphs.help.line3"    = "Mit 'Standard wiederherstellen' setzt du alle Glyphen auf die ursprünglichen Werte zurück.";
+"view.configedit.glyphs.help.line1"    = "Für Zeichen und Faktoren mit mehreren Glyphen können Sie wählen, welche Sie verwenden möchten.";
+"view.configedit.glyphs.help.line2"    = "Klicken Sie auf eine Glyphe, um sie auszuwählen.";
+"view.configedit.glyphs.help.line3"    = "Mit 'Standard wiederherstellen' setzen Sie alle Glyphen auf die ursprünglichen Werte zurück.";
 
 "view.configedit.display.help.tooltip"  = "Hilfe zur Anzeige";
 "view.configedit.display.help.groupbox" = "Anzeige";
-"view.configedit.display.help.line1"    = "Gib an, wie das Horoskop gezeichnet werden soll.";
-"view.configedit.display.help.line2"    = "Mit 'Zeichenstil' wählst du, ob die Abstände auf Zeichen oder auf Häusern basieren.";
-"view.configedit.display.help.line3"    = "Verwende 'Französisch' für den Zeichenstil der französischen Astrologie.";
-"view.configedit.display.help.line4"    = "Wähle die Farbe neben dem Zeichen aus, um sie zu ändern.";
+"view.configedit.display.help.line1"    = "Geben Sie an, wie das Horoskop gezeichnet werden soll.";
+"view.configedit.display.help.line2"    = "Mit 'Zeichenstil' wählen Sie, ob die Abstände auf Zeichen oder auf Häusern basieren.";
+"view.configedit.display.help.line3"    = "Verwenden Sie 'Französisch' für den Zeichenstil der französischen Astrologie.";
+"view.configedit.display.help.line4"    = "Wählen Sie die Farbe neben dem Zeichen aus, um sie zu ändern.";
 
 "view.configedit.prog.primary.help.tooltip"  = "Hilfe zu primären Direktionen";
 "view.configedit.prog.primary.help.groupbox" = "Primäre Direktionen";
-"view.configedit.prog.primary.help.line1"    = "Wähle die Faktoren, die du als Promissoren verwenden möchtest.";
-"view.configedit.prog.primary.help.line2"    = "Wähle die Faktoren, die du als Significatoren verwenden möchtest.";
-"view.configedit.prog.primary.help.line3"    = "Wähle Methode, Ansatz und Zeitschlüssel für die Berechnung primärer Direktionen.";
+"view.configedit.prog.primary.help.line1"    = "Wählen Sie die Faktoren, die Sie als Promissoren verwenden möchten.";
+"view.configedit.prog.primary.help.line2"    = "Wählen Sie die Faktoren, die Sie als Significatoren verwenden möchten.";
+"view.configedit.prog.primary.help.line3"    = "Wählen Sie Methode, Ansatz und Zeitschlüssel für die Berechnung primärer Direktionen.";
 
 "view.configedit.prog.transits.help.tooltip"  = "Hilfe zu Transiten";
 "view.configedit.prog.transits.help.groupbox" = "Transite";
-"view.configedit.prog.transits.help.line1"    = "Wähle die Faktoren, die du für Transite verwenden möchtest.";
-"view.configedit.prog.transits.help.line2"    = "Stelle den Orb für die Transitberechnung ein.";
+"view.configedit.prog.transits.help.line1"    = "Wählen Sie die Faktoren, die Sie für Transite verwenden möchten.";
+"view.configedit.prog.transits.help.line2"    = "Stellen Sie den Orb für die Transitberechnung ein.";
 
 "view.configedit.prog.secondary.help.tooltip"  = "Hilfe zu sekundären Direktionen";
 "view.configedit.prog.secondary.help.groupbox" = "Sekundäre Direktionen";
-"view.configedit.prog.secondary.help.line1"    = "Wähle die Faktoren für sekundäre Direktionen.";
-"view.configedit.prog.secondary.help.line2"    = "Stelle den Orb für die Berechnung ein.";
+"view.configedit.prog.secondary.help.line1"    = "Wählen Sie die Faktoren für sekundäre Direktionen.";
+"view.configedit.prog.secondary.help.line2"    = "Stellen Sie den Orb für die Berechnung ein.";
 
 "view.configedit.prog.symbolic.help.tooltip"  = "Hilfe zu symbolischen Direktionen";
 "view.configedit.prog.symbolic.help.groupbox" = "Symbolische Direktionen";
-"view.configedit.prog.symbolic.help.line1"    = "Wähle die Faktoren für symbolische Direktionen.";
-"view.configedit.prog.symbolic.help.line2"    = "Wähle den Zeitschlüssel und stelle den Orb ein.";
+"view.configedit.prog.symbolic.help.line1"    = "Wählen Sie die Faktoren für symbolische Direktionen.";
+"view.configedit.prog.symbolic.help.line2"    = "Wählen Sie den Zeitschlüssel und stellen Sie den Orb ein.";
 
 "view.configedit.prog.solar.help.tooltip"  = "Hilfe zum Sonnenwendepunkt";
 "view.configedit.prog.solar.help.groupbox" = "Sonnenwendepunkt";
-"view.configedit.prog.solar.help.line1"    = "Wähle Methode und Ort für die Berechnung des Sonnenwendepunkts.";
-"view.configedit.prog.solar.help.line2"    = "Stelle den Orb für die Berechnung ein.";
+"view.configedit.prog.solar.help.line1"    = "Wählen Sie Methode und Ort für die Berechnung des Sonnenwendepunkts.";
+"view.configedit.prog.solar.help.line2"    = "Stellen Sie den Orb für die Berechnung ein.";
 
 // Fixed stars help
 "view.configedit.fixstar.help.tooltip"        = "Hilfe für Fixsterne";
 "view.configedit.fixstar.help.groupbox"       = "Fixsterne";
-"view.configedit.fixstar.help.line1"          = "Gib an, welche Fixsterne du für die Übersicht der Fixsterne und für die Berechnung von Parans verwenden möchtest. Du siehst den Namen der Sterne, ggf. einen oder mehrere Aliasnamen sowie, in Klammern, die astronomische Bezeichnung.";
-"view.configedit.fixstar.help.line2"          = "Du kannst aus Sets wählen, wie sie von Bernadette Brady, Vivian Robson oder Claudius Ptolemaeus vorgeschlagen wurden. Du kannst auch angeben, dass du Sterne ab einer bestimmten Magnitude einbeziehen möchtest, oder dass du die Sterne selbst definieren möchtest.";
-"view.configedit.fixstar.help.line3"          = "Wenn du Magnitude wählst, erscheint eine Option zur Angabe der Mindestmagnitude. Beachte, dass eine Magnitude mit einem niedrigen Wert heller ist als eine Magnitude mit einem hohen Wert.";
-"view.configedit.fixstar.help.line4"          = "Du kannst die Orben für Fixsterne anpassen. Für Parans verwendest du Zeitorben: Minuten und Sekunden.";
-"view.configedit.fixstar.help.line5"          = "Mit 'Auswahl löschen' schaltest du alle Sterne aus und die Auswahl wird 'Selbst definiert'. Danach kannst du die Sterne, die du verwenden möchtest, selbst einschalten.";
+"view.configedit.fixstar.help.line1"          = "Geben Sie an, welche Fixsterne Sie für die Übersicht der Fixsterne und für die Berechnung von Parans verwenden möchten. Sie sehen den Namen der Sterne, ggf. einen oder mehrere Aliasnamen sowie, in Klammern, die astronomische Bezeichnung.";
+"view.configedit.fixstar.help.line2"          = "Sie können aus Sets wählen, wie sie von Bernadette Brady, Vivian Robson oder Claudius Ptolemaeus vorgeschlagen wurden. Sie können auch angeben, dass Sie Sterne ab einer bestimmten Magnitude einbeziehen möchten, oder dass Sie die Sterne selbst definieren möchten.";
+"view.configedit.fixstar.help.line3"          = "Wenn Sie Magnitude wählen, erscheint eine Option zur Angabe der Mindestmagnitude. Beachten Sie, dass eine Magnitude mit einem niedrigen Wert heller ist als eine Magnitude mit einem hohen Wert.";
+"view.configedit.fixstar.help.line4"          = "Sie können die Orben für Fixsterne anpassen. Für Parans verwenden Sie Zeitorben: Minuten und Sekunden.";
+"view.configedit.fixstar.help.line5"          = "Mit 'Auswahl löschen' schalten Sie alle Sterne aus und die Auswahl wird 'Selbst definiert'. Danach können Sie die Sterne, die Sie verwenden möchten, selbst einschalten.";
 "view.configedit.fixstar.clearselection"       = "Auswahl löschen";
 
 // Fixed stars labels

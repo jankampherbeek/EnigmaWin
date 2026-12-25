@@ -15,7 +15,7 @@
 "view.eclipses.day"                            = "Tag";
 "view.eclipses.calendar"                       = "Kalender";
 "view.eclipses.yearcount"                      = "Jahreszählung";
-"view.eclipses.validation.invalidyear"         = "Gib ein gültiges Jahr für die gewählte Jahreszählung ein";
+"view.eclipses.validation.invalidyear"         = "Geben Sie ein gültiges Jahr für die gewählte Jahreszählung ein";
 "view.eclipses.validation.enddateorder"        = "Das Enddatum muss nach dem Startdatum liegen";
 "view.eclipses.results.title"                  = "Ergebnisse";
 "view.eclipses.results.noresults"              = "Noch keine Ergebnisse. Start- und Enddatum eingeben und Berechnen klicken.";
@@ -30,5 +30,5 @@
 "view.eclipses.results.type.partial"           = "Partiell";
 "view.eclipses.results.type.penumbral"         = "Halbschatten";
 "view.eclipses.exportpdf"                      = "PDF exportieren";
-"view.eclipses.help"                           = "Gib ein Startdatum und ein Enddatum für den Zeitraum ein, für den du Finsternisse berechnen möchtest. Du kannst zwischen Sonnenfinsternisse, Mondfinsternisse oder Alle Finsternisse wählen.\n\nDu kannst einen Ort angeben, aber das ist optional. Ohne Ort berechnet Enigma Datum, Uhrzeit und Länge der Finsternisse im Zeitraum. Wenn du einen Ort angibst, siehst du zusätzliche Informationen zur Finsternis.";
-"view.eclipses.help.results"                   = "Die Ergebnistabelle hat zwei Varianten. Wenn du keinen Ort angibst, siehst du Datum und Uhrzeit der Finsternis sowie ein Symbol für die Art der Finsternis: Sonnenfinsternis oder Mondfinsternis.\n\nWenn du einen Ort angibst, siehst du außerdem den Typ der Finsternis: Total, Partiell usw., eine Angabe zur Sichtbarkeit und die Saros-Nummer. Wenn die Finsternis am angegebenen Ort sichtbar ist, siehst du ein grünes Häkchen; wenn die Finsternis nicht sichtbar ist, einen Strich. Wenn die Finsternis für einen Teil der Zeit sichtbar ist, siehst du ein Kreuz in einem Kreis.";
+"view.eclipses.help"                           = "Geben Sie ein Startdatum und ein Enddatum für den Zeitraum ein, für den Sie Finsternisse berechnen möchten. Sie können zwischen Sonnenfinsternisse, Mondfinsternisse oder Alle Finsternisse wählen.\n\nSie können einen Ort angeben, aber das ist optional. Ohne Ort berechnet Enigma Datum, Uhrzeit und Länge der Finsternisse im Zeitraum. Wenn Sie einen Ort angeben, sehen Sie zusätzliche Informationen zur Finsternis.";
+"view.eclipses.help.results"                   = "Die Ergebnistabelle hat zwei Varianten. Wenn Sie keinen Ort angeben, sehen Sie Datum und Uhrzeit der Finsternis sowie ein Symbol für die Art der Finsternis: Sonnenfinsternis oder Mondfinsternis.\n\nWenn Sie einen Ort angeben, sehen Sie außerdem den Typ der Finsternis: Total, Partiell usw., eine Angabe zur Sichtbarkeit und die Saros-Nummer. Wenn die Finsternis am angegebenen Ort sichtbar ist, sehen Sie ein grünes Häkchen; wenn die Finsternis nicht sichtbar ist, einen Strich. Wenn die Finsternis für einen Teil der Zeit sichtbar ist, sehen Sie ein Kreuz in einem Kreis.";

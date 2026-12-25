@@ -12,7 +12,7 @@
 "view.radixsearchscreen.edit" = "Wijzig";
 "view.radixsearchscreen.delete" = "Verwijder";
 "view.radixsearchscreen.delete.title" = "Horoscoop verwijderen";
-"view.radixsearchscreen.delete.message" = "Weet u zeker dat u '%s' wilt verwijderen?";
+"view.radixsearchscreen.delete.message" = "Weet je zeker dat je '%s' wilt verwijderen?";
 "view.radixsearchscreen.delete.confirm" = "Ja, verwijder";
 "view.radixsearchscreen.delete.cancel" = "Annuleer";
 "view.radixsearchscreen.delete.events" = "Aantal gekoppelde gebeurtenissen dat ook wordt verwijderd: %s.";

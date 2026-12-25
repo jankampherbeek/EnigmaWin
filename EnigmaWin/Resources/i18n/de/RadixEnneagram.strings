@@ -1,7 +1,7 @@
 /* RadixEnneagram.strings — Deutsch */
 
 "enneagram.title"                  = "Enneagramm";
-"enneagram.nochart"                = "Berechne oder wähle ein Horoskop, um das Enneagramm zu sehen.";
+"enneagram.nochart"                = "Berechnen oder wählen Sie ein Horoskop, um das Enneagramm zu sehen.";
 "enneagram.tab.overview"           = "Übersicht";
 "enneagram.tab.details"            = "Details";
 "enneagram.label.chartpoints"      = "Faktoren";

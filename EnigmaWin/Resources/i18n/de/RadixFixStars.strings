@@ -23,5 +23,5 @@
 "view.fixstar.help.title"       = "Hilfe";
 "view.fixstar.tooltip.factsheet"= "Factsheet für Fixsterne öffnen.";
 "view.fixstar.tooltip.help"     = "Hilfe für diesen Bildschirm öffnen.";
-"view.fixstar.help.input"       = "Passe ggf. den Orb an und klicke auf 'Berechnen'.";
-"view.fixstar.help.results"     = "Du siehst zwei Reiter: Positionen und Übereinstimmungen.\n\nIm Reiter Positionen siehst du die Positionen der Sterne, die du in der Konfiguration ausgewählt hast. Du siehst den Namen der Sterne, ggf. einen oder mehrere Aliasnamen sowie, in Klammern, die astronomische Bezeichnung.\n\nDie Positionen sind in Länge, Breite und Deklination.\n\nDer Reiter Übereinstimmungen zeigt, welche Fixsterne eine Konjunktion oder einen Parallel mit einem Punkt im Radix bilden.";
+"view.fixstar.help.input"       = "Passen Sie ggf. den Orb an und klicken Sie auf 'Berechnen'.";
+"view.fixstar.help.results"     = "Sie sehen zwei Reiter: Positionen und Übereinstimmungen.\n\nIm Reiter Positionen sehen Sie die Positionen der Sterne, die Sie in der Konfiguration ausgewählt haben. Sie sehen den Namen der Sterne, ggf. einen oder mehrere Aliasnamen sowie, in Klammern, die astronomische Bezeichnung.\n\nDie Positionen sind in Länge, Breite und Deklination.\n\nDer Reiter Übereinstimmungen zeigt, welche Fixsterne eine Konjunktion oder einen Parallel mit einem Punkt im Radix bilden.";
