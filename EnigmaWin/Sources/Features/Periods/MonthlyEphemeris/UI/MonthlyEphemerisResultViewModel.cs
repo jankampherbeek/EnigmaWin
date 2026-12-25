@@ -161,8 +161,11 @@ public sealed class MonthlyEphemerisResultViewModel : INotifyPropertyChanged
 
             foreach (var f in factors)
             {
-                var xs    = rows.Select(r => (double)r.Day).ToArray();
-                var ys    = rows.Select(r => r.Positions.TryGetValue(f, out var p) ? GetValue(p, coord) : 0.0).ToArray();
+                // Days without a position (outside the calculable period of the factor) are left out.
+                var known = rows.Where(r => r.Positions.ContainsKey(f)).ToList();
+                if (known.Count == 0) { colorIdx++; continue; }
+                var xs    = known.Select(r => (double)r.Day).ToArray();
+                var ys    = known.Select(r => GetValue(r.Positions[f], coord)).ToArray();
                 var glyph = GlyphSelector.GetGlyphForFactor(f);
                 factorData.Add((f, xs, ys, glyph));
 

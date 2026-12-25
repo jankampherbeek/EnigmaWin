@@ -37,6 +37,8 @@ public partial class SynastryAspectComparisonScreen : UserControl
             Title:      vm.LabelTitle,
             ChartAName: vm.ChartAName,
             ChartBName: vm.ChartBName,
+            ColPartner1: vm.LabelColPartner1,
+            ColPartner2: vm.LabelColPartner2,
             ColOrb:     vm.LabelColOrb);
 
         SynastryAspectComparisonPdfExporter.Export(dlg.FileName, labels, vm.RowsFromA, vm.RowsFromB);

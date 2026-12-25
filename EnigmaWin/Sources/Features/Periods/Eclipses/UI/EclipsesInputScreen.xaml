@@ -31,10 +31,10 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,4">
                         <ComboBox ItemsSource="{Binding AllCalendarStyles}"
-                                  SelectedItem="{Binding StartCalendar, Mode=TwoWay}"
+                                  SelectedValue="{Binding StartCalendar, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="110" Margin="0,0,8,0"/>
                         <ComboBox ItemsSource="{Binding AllYearCounts}"
-                                  SelectedItem="{Binding StartYearCount, Mode=TwoWay}"
+                                  SelectedValue="{Binding StartYearCount, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="130"/>
                     </StackPanel>
                     <TextBlock Text="{Binding StartDateError}" Foreground="Red" FontSize="12"
@@ -58,10 +58,10 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,4">
                         <ComboBox ItemsSource="{Binding AllCalendarStyles}"
-                                  SelectedItem="{Binding EndCalendar, Mode=TwoWay}"
+                                  SelectedValue="{Binding EndCalendar, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="110" Margin="0,0,8,0"/>
                         <ComboBox ItemsSource="{Binding AllYearCounts}"
-                                  SelectedItem="{Binding EndYearCount, Mode=TwoWay}"
+                                  SelectedValue="{Binding EndYearCount, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="130"/>
                     </StackPanel>
                     <TextBlock Text="{Binding EndDateError}" Foreground="Red" FontSize="12"
@@ -78,14 +78,8 @@
                 <StackPanel>
                     <TextBlock Text="{Binding LabelEclipseType}" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <ComboBox ItemsSource="{Binding AllEclipseSearchTypes}"
-                              SelectedItem="{Binding EclipseSearchType, Mode=TwoWay}"
-                              Width="200" HorizontalAlignment="Left">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
+                              SelectedValue="{Binding EclipseSearchType, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
+                              Width="200" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
 
@@ -100,7 +94,7 @@
                         <TextBox Text="{Binding LatitudeMinutes, Mode=TwoWay}" Width="35" Margin="0,0,2,0"/>
                         <TextBox Text="{Binding LatitudeSeconds, Mode=TwoWay}" Width="35" Margin="0,0,8,0"/>
                         <ComboBox ItemsSource="{Binding AllLatitudeHemispheres}"
-                                  SelectedItem="{Binding LatHemi, Mode=TwoWay}" Width="70"/>
+                                  SelectedValue="{Binding LatHemi, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText" Width="70"/>
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,6">
@@ -109,7 +103,7 @@
                         <TextBox Text="{Binding LongitudeMinutes, Mode=TwoWay}" Width="35" Margin="0,0,2,0"/>
                         <TextBox Text="{Binding LongitudeSeconds, Mode=TwoWay}" Width="35" Margin="0,0,8,0"/>
                         <ComboBox ItemsSource="{Binding AllLongitudeHemispheres}"
-                                  SelectedItem="{Binding LonHemi, Mode=TwoWay}" Width="70"/>
+                                  SelectedValue="{Binding LonHemi, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText" Width="70"/>
                     </StackPanel>
 
                     <TextBlock Text="{Binding LabelCoordinates}" FontSize="11" Foreground="Gray" Margin="0,4,0,2"

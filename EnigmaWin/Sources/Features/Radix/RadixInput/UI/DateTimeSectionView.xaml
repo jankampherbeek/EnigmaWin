@@ -31,7 +31,7 @@
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding LabelCalendarYearCount}" VerticalAlignment="Center" Margin="0,4,4,4"/>
                 <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,4,4,4"
                           ItemsSource="{Binding CalendarValues}" SelectedItem="{Binding Calendar, Mode=TwoWay}"/>
-                <TextBlock Grid.Row="1" Grid.Column="2" Text="Year count" VerticalAlignment="Center" Margin="0,4,4,4"/>
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding LabelYearCount}" VerticalAlignment="Center" Margin="0,4,4,4"/>
                 <ComboBox Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,4,4,4"
                           ItemsSource="{Binding YearCountValues}" SelectedItem="{Binding YearCount, Mode=TwoWay}"/>
 

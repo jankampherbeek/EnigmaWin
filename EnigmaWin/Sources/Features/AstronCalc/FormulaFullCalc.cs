@@ -86,7 +86,7 @@ public static class FormulaFullCalc
                     if (nodeRaPos >= 360.0) nodeRaPos -= 360.0;
                     var nodeRaSpeed = eqFirst.MainPosSpeed;
                     var nodeDeclPos = -eqFirst.Deviation;
-                    var nodeDeclSpeed = eqFirst.DeviationSpeed;
+                    var nodeDeclSpeed = -eqFirst.DeviationSpeed;
 
                     var raPosSpeed = new MainAstronomicalPosition(
                         MainPos: nodeRaPos,
@@ -129,13 +129,13 @@ public static class FormulaFullCalc
                         var longitude = apogeeCalc.CalcApogeeDuval(julianDay, seWrapper);
                         var longitudePrevious = apogeeCalc.CalcApogeeDuval(julianDayPrevious, seWrapper);
                         var longitudeNext = apogeeCalc.CalcApogeeDuval(julianDayNext, seWrapper);
-                        var longitudeSpeed = longitudeNext - longitudePrevious;
+                        var longitudeSpeed = RangeUtil.ValueToRange(longitudeNext - longitudePrevious, -180.0, 180.0);
 
                         var zeroPos = new MainAstronomicalPosition(0.0, 0.0, 0.0);
                         var zeroHor = new HorizontalPosition(0.0, 0.0);
 
                         var eclPos = new MainAstronomicalPosition(
-                            MainPos: RangeUtil.ValueToRange(longitude - ayanamshaOffset, 0.0, 360.0),
+                            MainPos: longitude, // tropical: the ayanamsha is subtracted below
                             Deviation: 0.0,
                             Distance: 0.0,
                             MainPosSpeed: longitudeSpeed,
@@ -183,7 +183,7 @@ public static class FormulaFullCalc
                         Deviation: -eclFirst.Deviation,
                         Distance: 0.0,
                         MainPosSpeed: eclFirst.MainPosSpeed,
-                        DeviationSpeed: eclFirst.DeviationSpeed,
+                        DeviationSpeed: -eclFirst.DeviationSpeed,
                         DistanceSpeed: 0.0
                     );
 
@@ -195,7 +195,7 @@ public static class FormulaFullCalc
                         Deviation: -eqFirst.Deviation,
                         Distance: 0.0,
                         MainPosSpeed: eqFirst.MainPosSpeed,
-                        DeviationSpeed: eqFirst.DeviationSpeed,
+                        DeviationSpeed: -eqFirst.DeviationSpeed,
                         DistanceSpeed: 0.0
                     );
 
@@ -249,11 +249,11 @@ public static class FormulaFullCalc
                     if (longitude >= 360.0) longitude -= 360.0;
                     if (longitude < 0.0) longitude += 360.0;
 
-                    var previousLong = eclLongNode - longSpeedNode / 2.0;
-                    var nextLong = eclLongNode + longSpeedNode / 2.0;
+                    var previousLong = longitude - longSpeedNode / 2.0;
+                    var nextLong = longitude + longSpeedNode / 2.0;
 
                     var (rightAscension, declination) = seWrapper.EclipticToEquatorial(
-                        [eclLongNode, latitude],
+                        [longitude, latitude],
                         obliquity);
                     var (previousRightAscension, previousDeclination) = seWrapper.EclipticToEquatorial(
                         [previousLong, latitude],
@@ -262,7 +262,7 @@ public static class FormulaFullCalc
                         [nextLong, latitude],
                         obliquity);
 
-                    var raSpeed = nextRightAscension - previousRightAscension;
+                    var raSpeed = RangeUtil.ValueToRange(nextRightAscension - previousRightAscension, -180.0, 180.0);
                     var declinationSpeed = nextDeclination - previousDeclination;
 
                     var distanceSpeed = eclFirst.DistanceSpeed;

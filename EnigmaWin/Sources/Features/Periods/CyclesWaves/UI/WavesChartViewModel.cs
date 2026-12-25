@@ -74,7 +74,7 @@ public sealed class WavesChartViewModel : INotifyPropertyChanged
     public bool ShowChart
     {
         get => _showChart;
-        set { _showChart = value; OnPropertyChanged(); OnPropertyChanged(nameof(ShowTable)); }
+        set { _showChart = value; OnPropertyChanged(); OnPropertyChanged(nameof(ShowTable)); OnPropertyChanged(nameof(TableRows)); }
     }
 
     public bool ShowTable => !_showChart;
@@ -142,28 +142,28 @@ public sealed class WavesChartViewModel : INotifyPropertyChanged
             .Select(f => _rosetta.GetText(RbFile.Localizable, f.LocalizedName()))
             .ToList();
 
-    public List<WavesTableRow> TableRows
+    /// <summary>The rows of the table; empty while the chart is shown, so they are only built when needed.</summary>
+    public List<WavesTableRow> TableRows => _showChart ? [] : BuildTableRows();
+
+    private List<WavesTableRow> BuildTableRows()
     {
-        get
+        if (_model.AllResults.Count == 0) return [];
+
+        var allJds = _model.AllResults.Values
+            .SelectMany(s => s.Select(p => p.JulianDay))
+            .Distinct().OrderBy(j => j).ToList();
+
+        var lookup = _model.AllResults.ToDictionary(
+            kv => kv.Key,
+            kv => kv.Value.ToDictionary(p => p.JulianDay, p => p.WaveValue));
+
+        return allJds.Select(jd =>
         {
-            if (_model.AllResults.Count == 0) return [];
-
-            var allJds = _model.AllResults.Values
-                .SelectMany(s => s.Select(p => p.JulianDay))
-                .Distinct().OrderBy(j => j).ToList();
-
-            var lookup = _model.AllResults.ToDictionary(
-                kv => kv.Key,
-                kv => kv.Value.ToDictionary(p => p.JulianDay, p => p.WaveValue));
-
-            return allJds.Select(jd =>
-            {
-                var values = _model.SelectedFactors
-                    .Select(f => lookup.TryGetValue(f, out var d) && d.TryGetValue(jd, out var v) ? v : (double?)null)
-                    .ToList();
-                return new WavesTableRow(JdToDateString(jd), jd, values, _showDms);
-            }).ToList();
-        }
+            var values = _model.SelectedFactors
+                .Select(f => lookup.TryGetValue(f, out var d) && d.TryGetValue(jd, out var v) ? v : (double?)null)
+                .ToList();
+            return new WavesTableRow(JdToDateString(jd), jd, values, _showDms);
+        }).ToList();
     }
 
     public string LabelTabChart     => T("view.waves.tab.chart");
@@ -173,13 +173,14 @@ public sealed class WavesChartViewModel : INotifyPropertyChanged
     public string LabelExportCsv    => T("view.waves.positions.export");
     public string LabelDate         => T("view.waves.chart.date");
     public string LabelJulianDay    => T("view.waves.positions.julianday");
+    public string LabelFactsheet    => T("shared.btn.factsheet");
     public string LabelFormatToggle => _showDms
         ? T("view.waves.positions.format.decimal")
         : T("view.waves.positions.format.dms");
 
     public string BuildCsv()
     {
-        var rows    = TableRows;
+        var rows    = BuildTableRows();
         var headers = ColumnHeaders;
         var sb      = new StringBuilder();
         sb.Append(CsvEscape(LabelDate)).Append(',').Append(CsvEscape(LabelJulianDay));

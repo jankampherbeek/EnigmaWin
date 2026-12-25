@@ -6,6 +6,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Aspects;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
@@ -23,14 +25,19 @@ public sealed class SynastryAspectComparisonViewModel : INotifyPropertyChanged
 
     private List<FoundAspect> _foundAspects = [];
 
-    public SynastryAspectComparisonViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext)
+    public SynastryAspectComparisonViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext,
+        INavigationService navigationService)
     {
         _rosetta       = rosetta;
         _synastryModel = synastryModel;
         _configContext = configContext;
+        CloseCommand   = new RelayCommand(() => navigationService.NavigateDetail(AppRoutes.None));
 
         Rebuild();
     }
+
+    /// <summary>Closes this screen; the detail pane becomes empty.</summary>
+    public IRelayCommand CloseCommand { get; }
 
     public bool HasTwoCharts => _synastryModel.HasExactlyTwo;
     public bool HasAspects   => _foundAspects.Count > 0;
@@ -48,8 +55,11 @@ public sealed class SynastryAspectComparisonViewModel : INotifyPropertyChanged
     public string LabelTitle    => T("view.synastry.results.title.aspectcomparison");
     public string LabelNoAspects => T("view.synastry.aspectcomparison.noaspects");
     public string LabelColOrb   => T("view.synastry.aspectcomparison.colorb");
+    public string LabelColPartner1 => T("view.synastry.aspectcomparison.col.partner1");
+    public string LabelColPartner2 => T("view.synastry.aspectcomparison.col.partner2");
     public string LabelHelp     => T("view.synastry.help.aspectcomparison");
     public string LabelExportPdf => T("view.synastry.exportpdf");
+    public string LabelClose    => T("view.synastry.results.close");
 
     private void Rebuild()
     {
@@ -71,20 +81,24 @@ public sealed class SynastryAspectComparisonViewModel : INotifyPropertyChanged
         _foundAspects = SynastryAspectsOrchestrator.Calculate(
             chartA.Chart, chartB.Chart, config.FactorConfig, config.AspectConfig, config.OrbConfig);
 
-        RowsFromA = _foundAspects.Select((f, i) => new SynastryAspectRow(
-            GlyphSelector.GetGlyphForFactor(f.Factor1),
-            GlyphSelector.GetGlyphForAspect(f.Aspect),
-            GlyphSelector.GetGlyphForFactor(f.Factor2),
-            OrbText(f.Orb), i)).ToList();
-
-        RowsFromB = _foundAspects.Select((f, i) => new SynastryAspectRow(
-            GlyphSelector.GetGlyphForFactor(f.Factor2),
-            GlyphSelector.GetGlyphForAspect(f.Aspect),
-            GlyphSelector.GetGlyphForFactor(f.Factor1),
-            OrbText(f.Orb), i)).ToList();
+        RowsFromA = BuildRows(_foundAspects);
+        RowsFromB = BuildRows(_foundAspects.Select(f => f with { Factor1 = f.Factor2, Factor2 = f.Factor1 }));
 
         NotifyAll();
     }
+
+    /// <summary>Rows in the standard order of the factors: by the own factor (Factor1), then by the factor of
+    /// the other chart (Factor2).</summary>
+    public static List<SynastryAspectRow> BuildRows(IEnumerable<FoundAspect> aspects) =>
+        aspects
+            .OrderBy(f => (int)f.Factor1)
+            .ThenBy(f => (int)f.Factor2)
+            .Select((f, i) => new SynastryAspectRow(
+                GlyphSelector.GetGlyphForFactor(f.Factor1),
+                GlyphSelector.GetGlyphForAspect(f.Aspect),
+                GlyphSelector.GetGlyphForFactor(f.Factor2),
+                OrbText(f.Orb), i))
+            .ToList();
 
     private static string OrbText(double orb)
     {

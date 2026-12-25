@@ -6,6 +6,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using EnigmaWin.Sources.Domain;
 using Serilog;
 
@@ -18,6 +19,13 @@ public class SEWrapper
     private static bool _isInitialized = false;
 
     /// <summary>
+    /// The Swiss Ephemeris keeps its state (open ephemeris files, topocentric position, sidereal mode) in global
+    /// variables and is not thread-safe: simultaneous calls corrupt the memory and crash the application.
+    /// Every call to the library must hold this lock.
+    /// </summary>
+    private static readonly Lock SeLock = new();
+
+    /// <summary>
     /// Initializer for the Swiss Ephemeris. Check the comments for the methods as they are partly required to run before using the CommonSE.
     /// </summary>
     [SuppressMessage("Interoperability",
@@ -28,7 +36,7 @@ public class SEWrapper
         if (path == null) return;
         try
         {
-            ext_swe_set_ephe_path(path);
+            lock (SeLock) ext_swe_set_ephe_path(path);
             _isInitialized = true;
         }
         catch (DllNotFoundException ex)
@@ -69,7 +77,7 @@ public class SEWrapper
 
     public static void SetTopocentric(double geoLong, double geoLat, double altitudeMeters)
     {
-        ext_swe_set_topo(geoLong, geoLat, altitudeMeters);
+        lock (SeLock) ext_swe_set_topo(geoLong, geoLat, altitudeMeters);
     }
 
     [DllImport("swedll64.dll", CharSet = CharSet.Ansi, EntryPoint = "swe_set_topo")]
@@ -79,7 +87,7 @@ public class SEWrapper
     /// <remarks>Use ony at end of application or test. To reuse, call SetEphePath().</remarks>
     public static void CloseEphemeris()
     {
-        ext_swe_close();
+        lock (SeLock) ext_swe_close();
         _isInitialized = false;
     }
 
@@ -94,19 +102,20 @@ public class SEWrapper
     {
         if (idAyanamsha is >= -1 and <= 39)
         {
-            ext_swe_set_sid_mode(idAyanamsha, 0, 0);
+            lock (SeLock) ext_swe_set_sid_mode(idAyanamsha, 0, 0);
         }
     }
 
     [DllImport("swedll64.dll", CharSet = CharSet.Ansi, EntryPoint = "swe_set_sid_mode")]
-    private static extern void ext_swe_set_sid_mode(int idAyanamsha, int t0, int t1);
+    private static extern void ext_swe_set_sid_mode(int idAyanamsha, double t0, double t1);
     
     public static double GetAyanamshaOffset(double jdUt)
     {
         const int epheFlag = 2;    // Value not parameterized as Enigma always uses this approach for calculations.
         var ayanamshaValue = 0.0;
         StringBuilder serr = new(256);
-        long result = ext_swe_get_ayanamsa_ex_ut(jdUt, epheFlag, ref ayanamshaValue, serr);
+        long result;
+        lock (SeLock) result = ext_swe_get_ayanamsa_ex_ut(jdUt, epheFlag, ref ayanamshaValue, serr);
         if (result >= 0) return ayanamshaValue;
         Log.Error("SEWrapper.GetAyanamsha(). Error {Result} when calculating ayanamsha for jdUt {JdUt}. Errormessage from SE: {Serr}",
             result, jdUt, serr);
@@ -125,7 +134,8 @@ public class SEWrapper
     {
         const int flag = 2;
         StringBuilder serr = new(256);
-        var deltaTDays = ext_swe_deltat_ex(jdUt, flag, serr);
+        double deltaTDays;
+        lock (SeLock) deltaTDays = ext_swe_deltat_ex(jdUt, flag, serr);
         if (serr.Length > 0)
             Log.Error("SEWrapper.CalculateDeltaT(). Error when calculating DeltaT for jdUt {JdUt}. Errormessage from SE: {Serr}",
                 jdUt, serr);
@@ -144,7 +154,7 @@ public class SEWrapper
     public static double JulianDay(AstronomicalDate date, AstronomicalTime time)
     {
         var gregFlag = date.Gregorian ? 1 : 0;
-        return ext_swe_julday(date.Year, date.Month, date.Day, time.HourDecimal, gregFlag);
+        lock (SeLock) return ext_swe_julday(date.Year, date.Month, date.Day, time.HourDecimal, gregFlag);
     }
 
     /// <summary>Retrieve date and time from Julian Day number.</summary>
@@ -155,7 +165,7 @@ public class SEWrapper
         var month = 0;
         var day = 0;
         var hour = 0.0;
-        ext_swe_revjul(julianDay, gregFlag, ref year, ref month, ref day, ref hour);
+        lock (SeLock) ext_swe_revjul(julianDay, gregFlag, ref year, ref month, ref day, ref hour);
         var date = new AstronomicalDate(year, month, day, gregorian);
         var time = new AstronomicalTime(hour);
         return new AstronomicalDateTime(date, time);
@@ -186,13 +196,13 @@ public class SEWrapper
         var errorText = new StringBuilder(256);
         int returnCode;
         if (string.IsNullOrEmpty(starName))
-            returnCode = ext_swe_rise_trans(jdUt, ipl, null, 2, rsmi, geoPos, 0.0, 0.0, ref tret, errorText);
+            lock (SeLock) returnCode = ext_swe_rise_trans(jdUt, ipl, null, 2, rsmi, geoPos, 0.0, 0.0, ref tret, errorText);
         else
         {
             // swe_rise_trans writes the full star name back into starname: it needs a writable buffer
             // (like the Apple version), not an immutable string, or the native code overruns it.
             var starBuffer = new StringBuilder(starName, 256);
-            returnCode = ext_swe_rise_trans(jdUt, 0, starBuffer, 2, rsmi, geoPos, 0.0, 0.0, ref tret, errorText);
+            lock (SeLock) returnCode = ext_swe_rise_trans(jdUt, 0, starBuffer, 2, rsmi, geoPos, 0.0, 0.0, ref tret, errorText);
         }
         return returnCode >= 0 ? tret : null;
     }
@@ -208,7 +218,8 @@ public class SEWrapper
         if (!_isInitialized) throw new Exception("Swiss Ephemeris is not initialized. Call SeInitializer() first.");
         StringBuilder errorText = new(256);
         var positions = new double[6];
-        var returnCode = ext_swe_calc_ut(julianDay, planet, flags, positions, errorText);
+        int returnCode;
+        lock (SeLock) returnCode = ext_swe_calc_ut(julianDay, planet, flags, positions, errorText);
         // TODO create correct exception
         if (returnCode >= 0)
             return new MainAstronomicalPosition(
@@ -292,7 +303,8 @@ public class SEWrapper
     {
         var cusps = new double[houseSystem == 'G' ? 37 : 13];
         var mundanePoints = new double[10];
-        var code = ext_swe_houses_ex(jdUt, flags, geoLat, geoLon, houseSystem, cusps, mundanePoints);
+        int code;
+        lock (SeLock) code = ext_swe_houses_ex(jdUt, flags, geoLat, geoLon, houseSystem, cusps, mundanePoints);
         return (code, cusps, mundanePoints);
     }
     
@@ -341,7 +353,8 @@ public class SEWrapper
     {
         var cusps = new double[houseSystem == 'G' ? 37 : 13];
         var mundanePoints = new double[10];
-        var code = ext_swe_houses_armc(armc, geoLat, obliquity, houseSystem, cusps, mundanePoints);
+        int code;
+        lock (SeLock) code = ext_swe_houses_armc(armc, geoLat, obliquity, houseSystem, cusps, mundanePoints);
         return (code, cusps, mundanePoints);
     }
 
@@ -364,7 +377,8 @@ public class SEWrapper
         double[] geoPos = [observerLongitude, observerLatitude, height];
         double[] equCoordinates = [rightAscension, declination, 0.0];
         var horizontalCoordinates = new double[3];  // at index 2 the apparent altitude is given, which is ignored.
-        var result = ext_swe_azalt(julianDayUt, flag, geoPos, 0, 0, equCoordinates, horizontalCoordinates);
+        int result;
+        lock (SeLock) result = ext_swe_azalt(julianDayUt, flag, geoPos, 0, 0, equCoordinates, horizontalCoordinates);
         if (result < 0)
         {
             Log.Error("AzimuthAndAltitude in SEWrappeer returns a negative result {Result}", result);
@@ -401,7 +415,7 @@ public class SEWrapper
         const double distance = 1.0;   // ignore distance as it won't change
         double[] allEclipticCoordinates = [eclipticCoordinates[0], eclipticCoordinates[1], distance];
         var equCoordinates = new double[3];
-        ext_swe_cotrans(allEclipticCoordinates, equCoordinates, negativeObliquity);
+        lock (SeLock) ext_swe_cotrans(allEclipticCoordinates, equCoordinates, negativeObliquity);
         var ra = equCoordinates[0];
         var dec = equCoordinates[1];
         return (ra, dec);
@@ -417,7 +431,7 @@ public class SEWrapper
     /// <returns>Sidereal time in degrees.</returns>
     public static double SiderealTime(double julianDay)
     {
-        return ext_swe_sidtime(julianDay);
+        lock (SeLock) return ext_swe_sidtime(julianDay);
     }
     
     [DllImport("swedll64.dll", CharSet = CharSet.Ansi, EntryPoint = "swe_sidtime")]
@@ -428,7 +442,7 @@ public class SEWrapper
     {
         var result = new double[17]; 
         StringBuilder resultValue = new(256);
-        _ = ext_swe_get_orbital_elements(jd, seId, flags, result, resultValue);
+        lock (SeLock) _ = ext_swe_get_orbital_elements(jd, seId, flags, result, resultValue);
         return new OrbitalElements(result[0], result[1], result[2], result[3], result[4], 
             result[5], result[6], result[7], result[8], result[9], 
             result[10], result[11]);
@@ -455,7 +469,8 @@ public class SEWrapper
         var perihPositions = new double[6];
         var aphPositions = new double[6];
         
-        var returnCode = ext_swe_nod_aps_ut(julianDay, planet, flags, method, ascNodePositions, descNodePositions,
+        int returnCode;
+        lock (SeLock) returnCode = ext_swe_nod_aps_ut(julianDay, planet, flags, method, ascNodePositions, descNodePositions,
             perihPositions, aphPositions, resultValue);
         
         if (returnCode < 0)
@@ -488,7 +503,8 @@ public class SEWrapper
     {
         double[] tret = new double[10];
         StringBuilder serr = new(256);
-        int rc = ext_swe_sol_eclipse_when_glob(afterJD, 2, 0, tret, 0, serr);
+        int rc;
+        lock (SeLock) rc = ext_swe_sol_eclipse_when_glob(afterJD, 2, 0, tret, 0, serr);
         if (rc < 0) return null;
         return tret[0];
     }
@@ -501,7 +517,8 @@ public class SEWrapper
     {
         double[] tret = new double[10];
         StringBuilder serr = new(256);
-        int rc = ext_swe_lun_eclipse_when(afterJD, 2, 0, tret, 0, serr);
+        int rc;
+        lock (SeLock) rc = ext_swe_lun_eclipse_when(afterJD, 2, 0, tret, 0, serr);
         if (rc < 0) return null;
         return tret[0];
     }
@@ -536,7 +553,8 @@ public class SEWrapper
         var tret = new double[10];
         var attr = new double[20];
         StringBuilder serr = new(256);
-        var returnCode = ext_swe_sol_eclipse_when_loc(afterJd, 2, geoPos, tret, attr, backward ? 1 : 0, serr);
+        int returnCode;
+        lock (SeLock) returnCode = ext_swe_sol_eclipse_when_loc(afterJd, 2, geoPos, tret, attr, backward ? 1 : 0, serr);
         if (returnCode < 0)
         {
             Log.Error("SEWrapper.SolEclipseLocal(). Error calculating local solar eclipse: {Serr}", serr);
@@ -580,7 +598,8 @@ public class SEWrapper
         var tret = new double[10];
         var attr = new double[20];
         StringBuilder serr = new(256);
-        var returnCode = ext_swe_lun_eclipse_when_loc(afterJd, 2, geoPos, tret, attr, backward ? 1 : 0, serr);
+        int returnCode;
+        lock (SeLock) returnCode = ext_swe_lun_eclipse_when_loc(afterJd, 2, geoPos, tret, attr, backward ? 1 : 0, serr);
         if (returnCode < 0)
         {
             Log.Error("SEWrapper.LunEclipseLocal(). Error calculating local lunar eclipse: {Serr}", serr);
@@ -612,7 +631,8 @@ public class SEWrapper
         if (!_isInitialized) return null;
         var tret = new double[10];
         StringBuilder serr = new(256);
-        var returnCode = ext_swe_sol_eclipse_when_glob(afterJd, 2, 0, tret, backward ? 1 : 0, serr);
+        int returnCode;
+        lock (SeLock) returnCode = ext_swe_sol_eclipse_when_glob(afterJd, 2, 0, tret, backward ? 1 : 0, serr);
         if (returnCode < 0) return null;
         return new SolarEclipseGlobalResult(
             IsTotal: (returnCode & SeEclTotal) != 0,
@@ -632,7 +652,8 @@ public class SEWrapper
         if (!_isInitialized) return null;
         var tret = new double[10];
         StringBuilder serr = new(256);
-        var returnCode = ext_swe_lun_eclipse_when(afterJd, 2, 0, tret, backward ? 1 : 0, serr);
+        int returnCode;
+        lock (SeLock) returnCode = ext_swe_lun_eclipse_when(afterJd, 2, 0, tret, backward ? 1 : 0, serr);
         if (returnCode < 0) return null;
         return new LunarEclipseGlobalResult(
             IsTotal: (returnCode & SeEclTotal) != 0,
@@ -647,17 +668,18 @@ public class SEWrapper
     public static (double SarosNumber, double SarosMemberNumber)? SolEclipseSaros(double jd)
     {
         if (!_isInitialized) return null;
-        var geoPos = new double[3];
+        var geoPos = new double[10];    // the library clears 10 values, although only 2 are used
         var attr = new double[20];
         StringBuilder serr = new(256);
-        var returnCode = ext_swe_sol_eclipse_where(jd, 2, geoPos, attr, serr);
+        int returnCode;
+        lock (SeLock) returnCode = ext_swe_sol_eclipse_where(jd, 2, geoPos, attr, serr);
         if (returnCode <= 0) return null;
         return (attr[9], attr[10]);
     }
 
     [DllImport("swedll64.dll", CharSet = CharSet.Ansi, EntryPoint = "swe_sol_eclipse_where")]
     private static extern int ext_swe_sol_eclipse_where(double tjd, int ifl,
-        [MarshalAs(UnmanagedType.LPArray, SizeConst = 3)] double[] geoPos,
+        [MarshalAs(UnmanagedType.LPArray, SizeConst = 10)] double[] geoPos,
         [MarshalAs(UnmanagedType.LPArray, SizeConst = 20)] double[] attr, StringBuilder serr);
 
     /// <summary>Returns Saros series and member numbers for a lunar eclipse at the given JD.
@@ -672,7 +694,8 @@ public class SEWrapper
             var geoPos = new[] { tryLon, 0.0, 0.0 };
             var attr = new double[20];
             StringBuilder serr = new(256);
-            var returnCode = ext_swe_lun_eclipse_how(jd, 2, geoPos, attr, serr);
+            int returnCode;
+            lock (SeLock) returnCode = ext_swe_lun_eclipse_how(jd, 2, geoPos, attr, serr);
             if (returnCode > 0) return (attr[9], attr[10]);
         }
         return null;
@@ -689,7 +712,8 @@ public class SEWrapper
         var starBuffer = new StringBuilder(starName, 256);
         var positions = new double[6];
         StringBuilder serr = new(256);
-        var returnCode = ext_swe_fixstar2_ut(starBuffer, jdUt, flags, positions, serr);
+        int returnCode;
+        lock (SeLock) returnCode = ext_swe_fixstar2_ut(starBuffer, jdUt, flags, positions, serr);
         if (returnCode >= 0)
             return new MainAstronomicalPosition(MainPos: positions[0], Deviation: positions[1], Distance: positions[2],
                 MainPosSpeed: positions[3], DeviationSpeed: positions[4], DistanceSpeed: positions[5]);
@@ -707,7 +731,8 @@ public class SEWrapper
         var starBuffer = new StringBuilder(starName, 256);
         var magnitude = 0.0;
         StringBuilder serr = new(256);
-        var returnCode = ext_swe_fixstar2_mag(starBuffer, ref magnitude, serr);
+        int returnCode;
+        lock (SeLock) returnCode = ext_swe_fixstar2_mag(starBuffer, ref magnitude, serr);
         if (returnCode >= 0) return magnitude;
         Log.Error("CalculateFixStarMagnitude failed for '{Star}': {Error}", starName, serr);
         return null;

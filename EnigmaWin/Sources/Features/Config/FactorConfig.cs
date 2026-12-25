@@ -39,6 +39,10 @@ public readonly record struct FactorConfig(IReadOnlyList<FactorSettings> Setting
         return new FactorConfig(settings);
     }
 
+    /// <summary>Factors that are shown in a chart wheel: both used and drawn.</summary>
+    public HashSet<Factors> DrawnFactors() =>
+        Settings.Where(s => s.IsUsed && s.IsDrawn).Select(s => s.Factor).ToHashSet();
+
     /// <summary>Default western tropical configuration: classic planets active, all others inactive.</summary>
     public static IReadOnlyList<FactorSettings> DefaultSettings =>
         Enum.GetValues<Factors>().Select(f => f switch

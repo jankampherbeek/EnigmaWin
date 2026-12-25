@@ -6,6 +6,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Progressive;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
@@ -28,14 +30,19 @@ public sealed class SynastryDeclinationComparisonViewModel : INotifyPropertyChan
 
     private List<FoundParallel> _foundParallels = [];
 
-    public SynastryDeclinationComparisonViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext)
+    public SynastryDeclinationComparisonViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext,
+        INavigationService navigationService)
     {
         _rosetta       = rosetta;
         _synastryModel = synastryModel;
         _configContext = configContext;
+        CloseCommand   = new RelayCommand(() => navigationService.NavigateDetail(AppRoutes.None));
 
         Rebuild();
     }
+
+    /// <summary>Closes this screen; the detail pane becomes empty.</summary>
+    public IRelayCommand CloseCommand { get; }
 
     public bool HasTwoCharts => _synastryModel.HasExactlyTwo;
     public bool HasMatches   => _foundParallels.Count > 0;
@@ -49,8 +56,11 @@ public sealed class SynastryDeclinationComparisonViewModel : INotifyPropertyChan
     // ── Labels ────────────────────────────────────────────────────────────────
 
     public string LabelTitle     => T("view.synastry.results.title.declinationcomparison");
+    public string LabelClose => T("view.synastry.results.close");
     public string LabelNoMatches => T("view.synastry.declinationcomparison.nomatches");
     public string LabelColOrb    => T("view.synastry.declinationcomparison.colorb");
+    public string LabelColPartner1 => T("view.synastry.declinationcomparison.col.partner1");
+    public string LabelColPartner2 => T("view.synastry.declinationcomparison.col.partner2");
     public string LabelHelp      => T("view.synastry.help.declinationcomparison");
     public string LabelExportPdf => T("view.synastry.exportpdf");
 
@@ -74,20 +84,24 @@ public sealed class SynastryDeclinationComparisonViewModel : INotifyPropertyChan
         _foundParallels = SynastryDeclinationOrchestrator.Calculate(
             chartA.Chart, chartB.Chart, config.FactorConfig, config.OrbConfig.ParallelOrb);
 
-        RowsFromA = _foundParallels.Select((p, i) => new SynastryDeclinationRow(
-            GlyphSelector.GetGlyphForFactor(p.Factor1),
-            p.IsContraParallel ? ContraParallelGlyph : ParallelGlyph,
-            GlyphSelector.GetGlyphForFactor(p.Factor2),
-            OrbText(p.Orb), i)).ToList();
-
-        RowsFromB = _foundParallels.Select((p, i) => new SynastryDeclinationRow(
-            GlyphSelector.GetGlyphForFactor(p.Factor2),
-            p.IsContraParallel ? ContraParallelGlyph : ParallelGlyph,
-            GlyphSelector.GetGlyphForFactor(p.Factor1),
-            OrbText(p.Orb), i)).ToList();
+        RowsFromA = BuildRows(_foundParallels);
+        RowsFromB = BuildRows(_foundParallels.Select(p => p with { Factor1 = p.Factor2, Factor2 = p.Factor1 }));
 
         NotifyAll();
     }
+
+    /// <summary>Rows in the standard order of the factors: by the own factor (Factor1), then by the factor of
+    /// the other chart (Factor2).</summary>
+    public static List<SynastryDeclinationRow> BuildRows(IEnumerable<FoundParallel> parallels) =>
+        parallels
+            .OrderBy(p => (int)p.Factor1)
+            .ThenBy(p => (int)p.Factor2)
+            .Select((p, i) => new SynastryDeclinationRow(
+                GlyphSelector.GetGlyphForFactor(p.Factor1),
+                p.IsContraParallel ? ContraParallelGlyph : ParallelGlyph,
+                GlyphSelector.GetGlyphForFactor(p.Factor2),
+                OrbText(p.Orb), i))
+            .ToList();
 
     private static string OrbText(double orb)
     {

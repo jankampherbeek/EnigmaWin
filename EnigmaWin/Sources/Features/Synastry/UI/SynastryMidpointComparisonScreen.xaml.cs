@@ -37,8 +37,11 @@ public partial class SynastryMidpointComparisonScreen : UserControl
             Title:      vm.LabelTitle,
             ChartAName: vm.ChartAName,
             ChartBName: vm.ChartBName,
-            ColOrb:     vm.LabelColOrb,
-            ColExactness: vm.LabelColExactness);
+            ColFactor1: vm.LabelColPartner1,
+            ColFactor2: vm.LabelColPartner2,
+            ColMidpoint: vm.LabelColMidpoint,
+            ColRadix:   vm.LabelColRadix,
+            ColOrb:     vm.LabelColOrb);
 
         SynastryMidpointComparisonPdfExporter.Export(dlg.FileName, labels, vm.RowsA, vm.RowsB);
     }

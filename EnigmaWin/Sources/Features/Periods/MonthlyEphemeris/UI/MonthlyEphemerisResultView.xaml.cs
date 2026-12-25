@@ -182,5 +182,5 @@ public partial class MonthlyEphemerisResultView : UserControl
     }
 
     private void OnHelpClicked(object sender, RoutedEventArgs e) =>
-        HelpWindow.ShowFor(this, RbFile.MonthlyEphemeris, "view.ephemeris.help");
+        HelpWindow.ShowFor(this, RbFile.MonthlyEphemeris, "view.ephemeris.help.results");
 }

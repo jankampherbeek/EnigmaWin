@@ -6,11 +6,13 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.ChartDrawing.WheelDrawing;
 using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Progressive.DualWheel;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
@@ -28,11 +30,13 @@ public sealed class SynastryCompareViewModel : INotifyPropertyChanged
     private bool _isBlackWhite;
     private bool _hideAspects;
 
-    public SynastryCompareViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext)
+    public SynastryCompareViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext,
+        INavigationService navigationService)
     {
         _rosetta       = rosetta;
         _synastryModel = synastryModel;
         _configContext = configContext;
+        CloseCommand   = new RelayCommand(() => navigationService.NavigateDetail(AppRoutes.None));
 
         ToggleBlackWhiteCommand = new RelayCommand(() => IsBlackWhite = !IsBlackWhite);
         ToggleAspectsCommand    = new RelayCommand(() => HideAspects  = !HideAspects);
@@ -44,6 +48,9 @@ public sealed class SynastryCompareViewModel : INotifyPropertyChanged
     public IRelayCommand ToggleBlackWhiteCommand { get; }
     public IRelayCommand ToggleAspectsCommand { get; }
     public IRelayCommand SwapCommand { get; }
+
+    /// <summary>Closes this screen; the detail pane becomes empty.</summary>
+    public IRelayCommand CloseCommand { get; }
 
     public bool HasTwoCharts => _synastryModel.HasExactlyTwo;
 
@@ -86,12 +93,16 @@ public sealed class SynastryCompareViewModel : INotifyPropertyChanged
     public WheelPlotData RadixPlotData { get; private set; } = WheelPlotData.Empty;
     public WheelPlotItem[] OuterPlotItems { get; private set; } = [];
 
+    /// <summary>Cusps, Ascendant and MC of the outer chart, shown in the ring.</summary>
+    public RingHouses? OuterHouses { get; private set; }
+
     public string InnerChartName { get; private set; } = string.Empty;
     public string OuterChartName { get; private set; } = string.Empty;
 
     // ── Labels ────────────────────────────────────────────────────────────────
 
     public string LabelTitle      => T("view.synastry.results.title.compare");
+    public string LabelClose => T("view.synastry.results.close");
     public string LabelInnerLabel => T("view.synastry.compare.innerlabel");
     public string LabelOuterLabel => T("view.synastry.compare.outerlabel");
     public string LabelSwap       => T("view.synastry.compare.swap");
@@ -111,8 +122,10 @@ public sealed class SynastryCompareViewModel : INotifyPropertyChanged
         {
             RadixPlotData     = WheelPlotData.Empty;
             OuterPlotItems    = [];
+            OuterHouses       = null;
             OnPropertyChanged(nameof(RadixPlotData));
             OnPropertyChanged(nameof(OuterPlotItems));
+            OnPropertyChanged(nameof(OuterHouses));
             OnPropertyChanged(nameof(HasTwoCharts));
             return;
         }
@@ -128,9 +141,12 @@ public sealed class SynastryCompareViewModel : INotifyPropertyChanged
         RadixPlotData = WheelPlotDataBuilder.Build(inner.Chart, config);
 
         var ascLong = inner.Chart.HousePositions.Ascendant.Longitude;
-        var outerFactors = config.FactorConfig.Settings.Where(s => s.IsUsed).Select(s => s.Factor).ToHashSet();
+        var outerFactors = config.FactorConfig.DrawnFactors();
 
+        OuterHouses = RingHouses.FromChart(outer.Chart);
+        // Ascendant and MC are shown with the cusps, not as factors.
         OuterPlotItems = outer.Chart.Coordinates
+            .Where(kvp => kvp.Key.CalculationType() != CalculationTypes.Mundane)
             .Where(kvp => outerFactors.Contains(kvp.Key) && kvp.Value.Ecliptical.Length > 0)
             .Select(kvp =>
             {
@@ -152,6 +168,7 @@ public sealed class SynastryCompareViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(DrawingType));
         OnPropertyChanged(nameof(RadixPlotData));
         OnPropertyChanged(nameof(OuterPlotItems));
+        OnPropertyChanged(nameof(OuterHouses));
         OnPropertyChanged(nameof(InnerChartName));
         OnPropertyChanged(nameof(OuterChartName));
         OnPropertyChanged(nameof(HasTwoCharts));

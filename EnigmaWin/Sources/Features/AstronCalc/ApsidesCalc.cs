@@ -4,6 +4,7 @@
 
 using System.Collections.Generic;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.AstronCalc;
 
@@ -19,7 +20,7 @@ public static class ApsidesCalc
     /// <param name="calcRequest">The CalcRequest containing calculation parameters.</param>
     /// <param name="obliquity">Obliquity of the ecliptic in degrees.</param>
     /// <param name="ayanamshaOffset">Ayanamsha offset in degrees.</param>
-    /// <param name="flags">SE flags for ecliptical calculations.</param>
+    /// <param name="flags">SE flags for tropical ecliptical calculations.</param>
     /// <param name="seWrapper">SEWrapper instance for calculations.</param>
     /// <returns>Dictionary of factor positions.</returns>
     public static Dictionary<Factors, FullFactorPosition> CalculateApsidesFactors(
@@ -71,7 +72,8 @@ public static class ApsidesCalc
 
             var fullPosition = CreateFullPositionFromLongitude(
                 seWrapper,
-                longitude - ayanamshaOffset,
+                longitude,
+                ayanamshaOffset,
                 julianDay,
                 calcRequest.Latitude,
                 calcRequest.Longitude,
@@ -86,12 +88,13 @@ public static class ApsidesCalc
     }
 
     /// <summary>
-    /// Create full position from ecliptical longitude and latitude.
+    /// Create full position from tropical ecliptical longitude and latitude. The ayanamsha is only subtracted from the longitude.
     /// Shared helper mirroring Swift FullPositionFromLongitude.
     /// </summary>
     private static FullFactorPosition CreateFullPositionFromLongitude(
         SEWrapper seWrapper,
         double longitude,
+        double ayanamshaOffset,
         double julianDay,
         double observerLatitude,
         double observerLongitude,
@@ -100,7 +103,7 @@ public static class ApsidesCalc
     {
         // Ecliptical position
         var eclipticalPos = new MainAstronomicalPosition(
-            MainPos: longitude,
+            MainPos: RangeUtil.ValueToRange(longitude - ayanamshaOffset, 0.0, 360.0),
             Deviation: eclipticalLatitude,
             Distance: 0.0,
             MainPosSpeed: 0.0,

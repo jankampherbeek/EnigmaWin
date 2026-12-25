@@ -43,7 +43,7 @@
 "view.solarreturn.details.radix.sun"        = "Zonpositie";
 "view.solarreturn.details.solar.header"     = "Solaar";
 "view.solarreturn.details.solar.date"       = "Datum / tijd (UT)";
-"view.solarreturn.details.solar.jd"         = "Juliaanse Dag";
+"view.solarreturn.details.solar.jd"         = "Juliaanse dag";
 "view.solarreturn.details.solar.sun"        = "Zonpositie";
 "view.solarreturn.details.solar.location"   = "Locatie";
 "view.solarreturn.details.sidereal"         = "Siderisch (Fagan)";

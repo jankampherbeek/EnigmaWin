@@ -7,6 +7,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Midpoints;
 using EnigmaWin.Sources.Features.Shared.Conversion;
@@ -15,8 +17,8 @@ using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
 
-/// <summary>Cross-chart midpoints between two selected charts: chart A's own midpoints
-/// occupied by chart B's factors, and vice versa.</summary>
+/// <summary>Cross-chart midpoints between two selected charts: for chart A the midpoints
+/// of chart B that are occupied by chart A's own factors, and vice versa.</summary>
 public sealed class SynastryMidpointComparisonViewModel : INotifyPropertyChanged
 {
     private readonly IRosetta _rosetta;
@@ -25,14 +27,19 @@ public sealed class SynastryMidpointComparisonViewModel : INotifyPropertyChanged
 
     private MidpointDialType _dialType = MidpointDialType.Dial360;
 
-    public SynastryMidpointComparisonViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext)
+    public SynastryMidpointComparisonViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext,
+        INavigationService navigationService)
     {
         _rosetta       = rosetta;
         _synastryModel = synastryModel;
         _configContext = configContext;
+        CloseCommand   = new RelayCommand(() => navigationService.NavigateDetail(AppRoutes.None));
 
         Rebuild();
     }
+
+    /// <summary>Closes this screen; the detail pane becomes empty.</summary>
+    public IRelayCommand CloseCommand { get; }
 
     public bool HasTwoCharts => _synastryModel.HasExactlyTwo;
 
@@ -56,6 +63,7 @@ public sealed class SynastryMidpointComparisonViewModel : INotifyPropertyChanged
     // ── Labels ────────────────────────────────────────────────────────────────
 
     public string LabelTitle       => T("view.synastry.results.title.midpointcomparison");
+    public string LabelClose => T("view.synastry.results.close");
     public string LabelNoMatches   => T("view.synastry.midpointcomparison.nomatches");
     public string LabelColPartner1 => T("view.synastry.midpointcomparison.col.partner1");
     public string LabelColPartner2 => T("view.synastry.midpointcomparison.col.partner2");
@@ -63,8 +71,8 @@ public sealed class SynastryMidpointComparisonViewModel : INotifyPropertyChanged
     public string LabelDial360     => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.dial.360");
     public string LabelDial90      => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.dial.90");
     public string LabelDial45      => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.dial.45");
+    public string LabelColMidpoint => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.col.midpoint");
     public string LabelColOrb      => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.col.orb");
-    public string LabelColExactness => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.col.exactness");
     public string LabelHelp        => T("view.synastry.help.midpointcomparison");
     public string LabelExportPdf   => T("view.synastry.exportpdf");
 
@@ -88,9 +96,9 @@ public sealed class SynastryMidpointComparisonViewModel : INotifyPropertyChanged
         var config = _configContext.ActiveConfig;
 
         MatchesA = SynastryMidpointsOrchestrator.Midpoints(
-            chartA.Chart, chartB.Chart, config.FactorConfig, config.OrbConfig, _dialType);
-        MatchesB = SynastryMidpointsOrchestrator.Midpoints(
             chartB.Chart, chartA.Chart, config.FactorConfig, config.OrbConfig, _dialType);
+        MatchesB = SynastryMidpointsOrchestrator.Midpoints(
+            chartA.Chart, chartB.Chart, config.FactorConfig, config.OrbConfig, _dialType);
 
         RowsA = BuildRows(MatchesA);
         RowsB = BuildRows(MatchesB);
@@ -98,25 +106,29 @@ public sealed class SynastryMidpointComparisonViewModel : INotifyPropertyChanged
         NotifyAll();
     }
 
-    private List<SynastryMidpointRow> BuildRows(IReadOnlyList<MidpointMatch> matches)
+    /// <summary>Rows in the standard order of the factors: by the two factors that form the midpoint, then by the
+    /// factor that occupies it.</summary>
+    public static List<SynastryMidpointRow> BuildRows(IEnumerable<MidpointMatch> matches)
     {
         var rows = new List<SynastryMidpointRow>();
         var i = 0;
-        foreach (var m in matches)
+        var ordered = matches
+            .Select(m => m.Factor1 <= m.Factor2 ? m : m with { Factor1 = m.Factor2, Factor2 = m.Factor1 })
+            .OrderBy(m => (int)m.Factor1)
+            .ThenBy(m => (int)m.Factor2)
+            .ThenBy(m => (int)m.MatchingFactor);
+        foreach (var m in ordered)
         {
             var (dms, sign, ok) = PositionInDegreesConversion.DoubleToDmsSign(m.MidpointPosition);
             var signGlyph = ok && sign.HasValue ? GlyphSelector.GetGlyphForSign(sign.Value) : "";
             var totalSec  = (int)(Math.Abs(m.ActualOrb) * 3600);
             var orbText   = $"{totalSec / 3600}°{totalSec % 3600 / 60:D2}'{totalSec % 60:D2}\"";
-            var exactness = m.MaxOrb > 0
-                ? Math.Max(0, Math.Min(100, (int)((1.0 - m.ActualOrb / m.MaxOrb) * 100)))
-                : 100;
             rows.Add(new SynastryMidpointRow(
                 GlyphSelector.GetGlyphForFactor(m.Factor1),
                 GlyphSelector.GetGlyphForFactor(m.Factor2),
                 dms, signGlyph,
                 GlyphSelector.GetGlyphForFactor(m.MatchingFactor),
-                orbText, $"{exactness}%", i++ % 2 == 0));
+                orbText, i++ % 2 == 0));
         }
         return rows;
     }

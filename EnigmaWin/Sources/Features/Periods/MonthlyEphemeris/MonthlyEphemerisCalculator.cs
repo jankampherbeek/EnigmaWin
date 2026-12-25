@@ -4,9 +4,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Periods.MonthlyEphemeris;
 
@@ -76,8 +78,6 @@ public static class MonthlyEphemerisCalculator
         if (ayanamsha != Ayanamshas.Tropical)
             SEWrapper.SetAyanamsha(ayanamsha.SeId());
 
-        var seWrapper = new SEWrapper();
-
         for (var day = 1; day <= daysInMonth; day++)
         {
             var jd = SEWrapper.JulianDay(
@@ -86,9 +86,10 @@ public static class MonthlyEphemerisCalculator
 
             var posDict = new Dictionary<Factors, EphemerisPositions>();
 
-            foreach (var factor in factors)
+            // Factors without ephemeris data for this date are left out.
+            foreach (var factor in factors.Where(f => f.IsCalculable(jd)))
             {
-                posDict[factor] = CalculateOneDay(factor, jd, config, seWrapper, ayanamsha);
+                posDict[factor] = CalculateOneDay(factor, jd, config);
             }
 
             rows.Add(new EphemerisRow(jd, year, month, day, posDict));
@@ -98,12 +99,8 @@ public static class MonthlyEphemerisCalculator
     }
 
     private static EphemerisPositions CalculateOneDay(
-        Factors factor, double jd, CalculationConfig config, SEWrapper seWrapper, Ayanamshas ayanamsha)
+        Factors factor, double jd, CalculationConfig config)
     {
-        var ayanamshaOffset = 0.0;
-        if (ayanamsha != Ayanamshas.Tropical)
-            ayanamshaOffset = SEWrapper.GetAyanamshaOffset(jd);
-
         var calcRequest = new CalcRequest(jd, [factor], (int)HouseSystems.NoHouses.SeId(),
             0, 0.0, 0.0, 0.0, config);
 
@@ -120,7 +117,8 @@ public static class MonthlyEphemerisCalculator
                 var eqPos  = SEWrapper.CalculateFactorPosition(jd, factor.SeId(), eqFlags);
                 if (eclPos is not null)
                 {
-                    lon      = eclPos.MainPos - ayanamshaOffset;
+                    // The flags already take the ayanamsha into account: do not subtract it again.
+                    lon      = eclPos.MainPos;
                     lat      = eclPos.Deviation;
                     dist     = eclPos.Distance;
                     speedLon = eclPos.MainPosSpeed;
@@ -146,7 +144,8 @@ public static class MonthlyEphemerisCalculator
                     0, 0.0, 0.0, 0.0, config);
                 var lonNext = AstronCalcOrchestrator.PerformSingleCoordinateCalculation(nextCalcRequest, Coordinates.Longitude).Position;
                 var decNext = AstronCalcOrchestrator.PerformSingleCoordinateCalculation(nextCalcRequest, Coordinates.Declination).Position;
-                speedLon = lonNext - lon;
+                // Smallest difference: the longitude can pass 0 degrees between both moments.
+                speedLon = RangeUtil.ValueToRange(lonNext - lon + 180.0, 0.0, 360.0) - 180.0;
                 speedDec = decNext - dec;
                 break;
             }

@@ -64,6 +64,9 @@ public static class PreNatalOrchestrator
         var baseConceptionJD = natalJD - ConceptionPeriod;
         var endJD = baseConceptionJD + MaxLifetimeInPrenatalDays;
 
+        // Leave out factors that cannot be calculated for the whole period
+        selectedFactors = selectedFactors.Where(f => f.IsCalculable(startJD) && f.IsCalculable(endJD)).ToArray();
+
         var moments = new List<PreNatalMoment>();
 
         if (useEclipses)

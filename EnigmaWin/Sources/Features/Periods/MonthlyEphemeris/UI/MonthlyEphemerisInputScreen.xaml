@@ -39,7 +39,7 @@
             <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,10">
                 <TextBlock Text="{Binding LabelAyanamsha}" VerticalAlignment="Center" Width="80"/>
                 <ComboBox ItemsSource="{Binding AllAyanamshas}"
-                          SelectedItem="{Binding Ayanamsha, Mode=TwoWay}"
+                          SelectedValue="{Binding Ayanamsha, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                           Width="240"/>
             </StackPanel>
 

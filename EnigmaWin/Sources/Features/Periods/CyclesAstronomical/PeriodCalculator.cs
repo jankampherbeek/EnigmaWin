@@ -16,7 +16,7 @@ public static class PeriodCalculator
     /// <param name="request">The PeriodCalculatorRequest describing the factor, interval, time range,
     /// and coordinate to calculate.</param>
     /// <returns>A list of (JulianDay, Position) tuples in chronological order, one entry per step
-    /// from JdStart up to and including JdEnd.</returns>
+    /// from JdStart up to and including JdEnd. Dates outside the calculable period of the factor are left out.</returns>
     public static List<(double JulianDay, double Position)> PerformCalculation(
         PeriodCalculatorRequest request)
     {
@@ -33,6 +33,13 @@ public static class PeriodCalculator
 
         while (jd <= request.JdEnd)
         {
+            // Leave out the dates for which this factor cannot be calculated
+            if (!request.Factor.IsCalculable(jd))
+            {
+                jd += request.Interval;
+                continue;
+            }
+
             var calcRequest = new CalcRequest(
                 jd,
                 [request.Factor],

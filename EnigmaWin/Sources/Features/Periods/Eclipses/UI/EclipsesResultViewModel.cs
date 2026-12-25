@@ -92,6 +92,7 @@ public sealed class EclipsesResultViewModel : INotifyPropertyChanged
     public string LabelColType      => T("view.eclipses.results.col.type");
     public string LabelColVisible   => T("view.eclipses.results.col.visible");
     public string LabelColSaros     => T("view.eclipses.results.col.saros");
+    public string LabelFactsheet    => _rosetta.GetText(RbFile.Localizable, "shared.btn.factsheet");
 
     private string T(string key) => _rosetta.GetText(RbFile.Eclipses, key);
 

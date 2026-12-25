@@ -6,8 +6,15 @@
     <ScrollViewer layout:AdaptiveScroll.IsEnabled="True">
         <StackPanel Margin="16">
 
-            <!-- Title row -->
-            <TextBlock Text="{Binding LabelTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+            <!-- Title row with help button -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button Style="{StaticResource HelpButton}" Grid.Column="1" Click="OnHelpClicked"/>
+            </Grid>
 
             <!-- Start date -->
             <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,12">
@@ -25,10 +32,10 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,4">
                         <ComboBox ItemsSource="{Binding AllCalendarStyles}"
-                                  SelectedItem="{Binding StartCalendar, Mode=TwoWay}"
+                                  SelectedValue="{Binding StartCalendar, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="110" Margin="0,0,8,0"/>
                         <ComboBox ItemsSource="{Binding AllYearCounts}"
-                                  SelectedItem="{Binding StartYearCount, Mode=TwoWay}"
+                                  SelectedValue="{Binding StartYearCount, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="130"/>
                     </StackPanel>
                     <TextBlock Text="{Binding StartDateError}" Foreground="Red" FontSize="12"
@@ -52,10 +59,10 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,4">
                         <ComboBox ItemsSource="{Binding AllCalendarStyles}"
-                                  SelectedItem="{Binding EndCalendar, Mode=TwoWay}"
+                                  SelectedValue="{Binding EndCalendar, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="110" Margin="0,0,8,0"/>
                         <ComboBox ItemsSource="{Binding AllYearCounts}"
-                                  SelectedItem="{Binding EndYearCount, Mode=TwoWay}"
+                                  SelectedValue="{Binding EndYearCount, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="130"/>
                     </StackPanel>
                     <TextBlock Text="{Binding EndDateError}" Foreground="Red" FontSize="12"
@@ -87,14 +94,8 @@
                 <StackPanel>
                     <TextBlock Text="{Binding LabelObserverPosition}" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <ComboBox ItemsSource="{Binding AllObserverPositions}"
-                              SelectedItem="{Binding ObserverPosition, Mode=TwoWay}"
-                              Width="200" HorizontalAlignment="Left">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
+                              SelectedValue="{Binding ObserverPosition, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
+                              Width="200" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
 
@@ -103,7 +104,7 @@
                 <StackPanel>
                     <TextBlock Text="{Binding LabelAyanamsha}" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <ComboBox ItemsSource="{Binding AllAyanamshas}"
-                              SelectedItem="{Binding Ayanamsha, Mode=TwoWay}"
+                              SelectedValue="{Binding Ayanamsha, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                               Width="240" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
@@ -113,14 +114,8 @@
                 <StackPanel>
                     <TextBlock Text="{Binding LabelCoordinate}" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <ComboBox ItemsSource="{Binding AllCoordinates}"
-                              SelectedItem="{Binding SelectedCoordinate, Mode=TwoWay}"
-                              Width="200" HorizontalAlignment="Left">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
+                              SelectedValue="{Binding SelectedCoordinate, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
+                              Width="200" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
 

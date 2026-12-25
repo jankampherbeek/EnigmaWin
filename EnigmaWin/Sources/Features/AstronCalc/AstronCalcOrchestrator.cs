@@ -33,7 +33,7 @@ public static class AstronCalcOrchestrator
     public static readonly IReadOnlySet<Factors> HeliocentricOnlyFactors = new HashSet<Factors> { Factors.Earth };
 
     /// <summary>Factors without a meaningful position for the given observer position.</summary>
-    private static IReadOnlySet<Factors> NotApplicableFactors(ObserverPositions observerPosition) =>
+    public static IReadOnlySet<Factors> NotApplicableFactors(ObserverPositions observerPosition) =>
         observerPosition == ObserverPositions.Heliocentric ? GeocentricOnlyFactors : HeliocentricOnlyFactors;
 
     /// <summary>
@@ -90,15 +90,18 @@ public static class AstronCalcOrchestrator
             ? request.FactorsToUse.Where(notApplicable.Contains).Distinct().ToList()
             : [];
 
+        // Factors without ephemeris data for this date are left out of the chart and reported as omitted
+        var applicableFactors = request.FactorsToUse.Where(factor => !notApplicable.Contains(factor)).ToList();
+        var omittedFactors = applicableFactors.Where(factor => !factor.IsCalculable(julianDay)).ToList();
+
         // Group factors by calculation type
-        var factorsByType = request.FactorsToUse
-            .Where(factor => !notApplicable.Contains(factor))
+        var factorsByType = applicableFactors
+            .Where(factor => factor.IsCalculable(julianDay))
             .GroupBy(factor => factor.CalculationType())
             .ToDictionary(g => g.Key, g => g.ToList());
 
         // Calculate factors for each calculation type
         var allCoordinates = new Dictionary<Factors, FullFactorPosition>();
-        var omittedFactors = new List<Factors>();
 
         // Handle CommonSe factors
         var longitudeSun = -1.0;
@@ -335,7 +338,7 @@ public static class AstronCalcOrchestrator
                 apsidesRequest,
                 obliquity,
                 ayanamshaOffset,
-                seFlagsEcliptical,
+                seFlagsEcliptical & ~SEWrapper.SeFlagSidereal,
                 seWrapper
             );
 
@@ -461,6 +464,7 @@ public static class AstronCalcOrchestrator
     /// <returns>
     /// A tuple of (JulianDay, Position) where Position is the value for the requested coordinate
     /// in degrees (or AU for Distance). Returns (JulianDay, 0.0) when FactorsToUse is empty,
+    /// the date is outside the calculable period of the factor,
     /// the calculation type is unsupported, or the underlying calculation fails.
     /// </returns>
     public static (double JulianDay, double Position) PerformSingleCoordinateCalculation(
@@ -473,7 +477,7 @@ public static class AstronCalcOrchestrator
             return (julianDay, 0.0);
 
         var factor = request.FactorsToUse[0];
-        if (NotApplicableFactors(request.ConfigData.ObserverPosition).Contains(factor))
+        if (NotApplicableFactors(request.ConfigData.ObserverPosition).Contains(factor) || !factor.IsCalculable(julianDay))
             return (julianDay, 0.0);
 
         var seWrapper = new SEWrapper();
@@ -536,7 +540,7 @@ public static class AstronCalcOrchestrator
             {
                 var obliquity = CalculateObliquity(julianDay);
                 var seFlagsEcliptical = SEFlags.DefineFlags(request.ConfigData, CoordinateSystems.Ecliptical);
-                var results = ApsidesCalc.CalculateApsidesFactors(request, obliquity, ayanamshaOffset, seFlagsEcliptical, seWrapper);
+                var results = ApsidesCalc.CalculateApsidesFactors(request, obliquity, ayanamshaOffset, seFlagsEcliptical & ~SEWrapper.SeFlagSidereal, seWrapper);
                 results.TryGetValue(factor, out var pos);
                 return (julianDay, ExtractCoordinateFromFullPosition(coordinate, pos));
             }

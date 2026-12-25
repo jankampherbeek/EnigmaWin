@@ -8,28 +8,18 @@ using System.Linq;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Periods.LongTimeEphemeris;
 
 public static class LongTimeEphemerisCalculator
 {
-    private static readonly HashSet<Factors> HelioExcluded =
-    [
-        Factors.Sun, Factors.Moon, Factors.NorthNode, Factors.ApogeeMean,
-        Factors.ApogeeKoch, Factors.ApogeeDuval, Factors.ApogeeInterpolated,
-        Factors.Priapus, Factors.PriapusKoch,
-        Factors.PriapusDuval, Factors.PriapusInterpolated, Factors.Dragon,
-        Factors.Beast, Factors.SouthNode, Factors.BlackSun, Factors.Diamond
-    ];
-
     private static readonly HashSet<Factors> AlwaysExcluded = [Factors.LogTimeScale, Factors.AgePoint];
 
     /// <summary>Factors that can meaningfully be shown for the given observer position, excluding non-positional factors.</summary>
     public static IReadOnlyList<Factors> AvailableFactors(ObserverPositions observerPosition)
     {
-        var positionExcluded = observerPosition == ObserverPositions.Heliocentric
-            ? HelioExcluded
-            : [Factors.Earth];
+        var positionExcluded = AstronCalcOrchestrator.NotApplicableFactors(observerPosition);
 
         return Enum.GetValues<Factors>().Where(f =>
         {
@@ -41,15 +31,13 @@ public static class LongTimeEphemerisCalculator
         }).ToList();
     }
 
-    /// <summary>Calculates one row (all selected factors, one coordinate) for a single Julian Day.</summary>
+    /// <summary>Calculates one row (all selected factors, one coordinate) for a single Julian Day.
+    /// For a sidereal zodiac the ayanamsha must have been set with SEWrapper.SetAyanamsha.
+    /// Factors without a position for this date are left out.</summary>
     public static Dictionary<Factors, double> CalculateRow(
         double jd, IReadOnlyList<Factors> factors, LongTimeEphemerisCoordinate coordinate,
-        CalculationConfig config, SEWrapper seWrapper, Ayanamshas ayanamsha)
+        CalculationConfig config)
     {
-        var ayanamshaOffset = 0.0;
-        if (ayanamsha != Ayanamshas.Tropical)
-            ayanamshaOffset = SEWrapper.GetAyanamshaOffset(jd);
-
         var eclFlags = SEFlags.DefineFlags(config, CoordinateSystems.Ecliptical);
         var eqFlags  = SEFlags.DefineFlags(config, CoordinateSystems.Equatorial);
 
@@ -57,17 +45,30 @@ public static class LongTimeEphemerisCalculator
 
         foreach (var factor in factors)
         {
+            if (!factor.IsCalculable(jd)) continue;
+
             double lon = 0, lat = 0, ra = 0, dec = 0, dist = 0, speedLon = 0, speedDec = 0;
 
             switch (factor.CalculationType())
             {
                 case CalculationTypes.CommonSe:
                 {
-                    var eclPos = SEWrapper.CalculateFactorPosition(jd, factor.SeId(), eclFlags);
-                    var eqPos  = SEWrapper.CalculateFactorPosition(jd, factor.SeId(), eqFlags);
+                    MainAstronomicalPosition? eclPos;
+                    MainAstronomicalPosition? eqPos;
+                    try
+                    {
+                        eclPos = SEWrapper.CalculateFactorPosition(jd, factor.SeId(), eclFlags);
+                        eqPos  = SEWrapper.CalculateFactorPosition(jd, factor.SeId(), eqFlags);
+                    }
+                    catch (Exception)
+                    {
+                        // No ephemeris data available, e.g. a missing file: leave the value out.
+                        continue;
+                    }
                     if (eclPos is not null)
                     {
-                        lon      = eclPos.MainPos - ayanamshaOffset;
+                        // The flags already take the ayanamsha into account: do not subtract it again.
+                        lon      = eclPos.MainPos;
                         lat      = eclPos.Deviation;
                         dist     = eclPos.Distance;
                         speedLon = eclPos.MainPosSpeed;
@@ -95,7 +96,8 @@ public static class LongTimeEphemerisCalculator
                         0, 0.0, 0.0, 0.0, config);
                     var lonNext = AstronCalcOrchestrator.PerformSingleCoordinateCalculation(nextCalcRequest, Coordinates.Longitude).Position;
                     var decNext = AstronCalcOrchestrator.PerformSingleCoordinateCalculation(nextCalcRequest, Coordinates.Declination).Position;
-                    speedLon = lonNext - lon;
+                    // Smallest difference: the longitude can pass 0 degrees between both moments.
+                    speedLon = RangeUtil.ValueToRange(lonNext - lon + 180.0, 0.0, 360.0) - 180.0;
                     speedDec = decNext - dec;
                     break;
                 }

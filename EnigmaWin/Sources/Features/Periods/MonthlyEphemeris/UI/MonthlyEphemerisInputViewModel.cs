@@ -10,6 +10,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Periods.LongTimeEphemeris;
+using EnigmaWin.Sources.Features.Shared.I18n;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Periods.MonthlyEphemeris.UI;
@@ -44,7 +46,7 @@ public sealed class MonthlyEphemerisInputViewModel : INotifyPropertyChanged
     public ObservableCollection<EphemerisFactorItem> FactorItems => _factorItems;
 
     public static List<int> MonthValues { get; } = Enumerable.Range(1, 12).ToList();
-    public IEnumerable<Ayanamshas> AllAyanamshas => Enum.GetValues<Ayanamshas>();
+    public IReadOnlyList<DisplayItem<Ayanamshas>> AllAyanamshas => DisplayItems.All<Ayanamshas>(LocalizedName);
 
     // ── Input properties ──────────────────────────────────────────────────────
 
@@ -80,7 +82,7 @@ public sealed class MonthlyEphemerisInputViewModel : INotifyPropertyChanged
         get => !_model.IsHeliocentric;
         set
         {
-            if (value) { _model.IsHeliocentric = false; OnPropertyChanged(); OnPropertyChanged(nameof(IsHeliocentric)); Recalculate(); }
+            if (value) { _model.IsHeliocentric = false; OnPropertyChanged(); OnPropertyChanged(nameof(IsHeliocentric)); RebuildFactorList(); Recalculate(); }
         }
     }
 
@@ -89,7 +91,7 @@ public sealed class MonthlyEphemerisInputViewModel : INotifyPropertyChanged
         get => _model.IsHeliocentric;
         set
         {
-            if (value) { _model.IsHeliocentric = true; OnPropertyChanged(); OnPropertyChanged(nameof(IsGeocentric)); Recalculate(); }
+            if (value) { _model.IsHeliocentric = true; OnPropertyChanged(); OnPropertyChanged(nameof(IsGeocentric)); RebuildFactorList(); Recalculate(); }
         }
     }
 
@@ -187,6 +189,8 @@ public sealed class MonthlyEphemerisInputViewModel : INotifyPropertyChanged
 
     // ── Private ───────────────────────────────────────────────────────────────
 
+    /// <summary>Shows the factors that apply to the observer position. The selection is kept as far as possible;
+    /// the first time the factors from the configuration are selected.</summary>
     private void RebuildFactorList()
     {
         var configured = _configContext.ActiveConfig.FactorConfig.Settings
@@ -194,14 +198,14 @@ public sealed class MonthlyEphemerisInputViewModel : INotifyPropertyChanged
             .Select(s => s.Factor)
             .ToHashSet();
 
-        _factorItems.Clear();
-        foreach (var f in FactorsExtensions.SelectableFactors)
-        {
-            var ct = f.CalculationType();
-            if (ct is CalculationTypes.Mundane or CalculationTypes.Lots
-                    or CalculationTypes.ZodiacFixed or CalculationTypes.Unknown) continue;
+        var isFirstBuild = _factorItems.Count == 0;
+        var previouslySelected = _factorItems.Where(f => f.IsSelected).Select(f => f.Factor).ToHashSet();
+        var observerPosition = _model.IsHeliocentric ? ObserverPositions.Heliocentric : ObserverPositions.Geocentric;
 
-            var isSelected = configured.Contains(f);
+        _factorItems.Clear();
+        foreach (var f in LongTimeEphemerisCalculator.AvailableFactors(observerPosition))
+        {
+            var isSelected = isFirstBuild ? configured.Contains(f) : previouslySelected.Contains(f);
             _factorItems.Add(new EphemerisFactorItem(
                 f, _rosetta.GetText(RbFile.Localizable, f.LocalizedName()), isSelected, this));
         }

@@ -28,12 +28,17 @@
 "view.synastry.compare.swap"                = "Swap inner and outer chart";
 "view.synastry.aspectcomparison.noaspects"  = "No aspects found.";
 "view.synastry.aspectcomparison.colorb"     = "Orb";
+"view.synastry.aspectcomparison.col.partner1" = "Partner 1";
+"view.synastry.aspectcomparison.col.partner2" = "Partner 2";
 "view.synastry.midpointcomparison.nomatches" = "No midpoints found.";
-"view.synastry.midpointcomparison.col.partner1" = "Partner 1";
-"view.synastry.midpointcomparison.col.partner2" = "Partner 2";
+"view.synastry.midpointcomparison.col.partner1" = "Factor 1";
+"view.synastry.midpointcomparison.col.partner2" = "Factor 2";
 "view.synastry.midpointcomparison.col.radix" = "Radix";
 "view.synastry.declinationcomparison.nomatches" = "No parallels found.";
 "view.synastry.declinationcomparison.colorb" = "Orb";
+"view.synastry.declinationcomparison.col.partner1" = "Partner 1";
+"view.synastry.declinationcomparison.col.partner2" = "Partner 2";
+"view.synastry.results.close"               = "Close";
 "view.synastry.exportpdf"                   = "Export to PDF";
 "view.synastry.composite.methodlabel"       = "Method";
 "view.synastry.composite.method.midpointsonly" = "Midpoints only";
@@ -62,6 +67,6 @@
 "view.synastry.help.composite"              = "You can choose between two forms of the composite: a calculation using midpoints only, including for the cusps, or a calculation using a reference location.\n\nKeep in mind that a composite chart can contain configurations that are astronomically impossible - for example, Sun opposite Venus.";
 "view.synastry.help.combine"                = "Here you have four options: Simplified, Original, Reference location and Spherical midpoint.\n\nSimplified uses the arithmetic mean of the birth times and locations. Original solves the time so the resulting chart's Midheaven matches the mean of the natal Midheavens. Reference location keeps the mean time but lets you choose the location. Spherical midpoint uses the true geographic midpoint between the locations.";
 "view.synastry.help.aspectcomparison"       = "Here you see the aspects between the factors of both charts. There are two tables, one for each chart. The aspects in both tables are the same but grouped differently.\n\nYou can export the results to PDF.";
-"view.synastry.help.midpointcomparison"     = "This screen shows the midpoints graphically and as a table, separately for both charts: each chart's own factor-pair midpoints, tested against the other chart's factors as occupants.\n\nUse the 360/90/45 dial selector to change how strict the matches are. You can export the results to PDF.";
+"view.synastry.help.midpointcomparison"     = "This screen shows the midpoints graphically and as a table, separately for both charts: for each chart you see the midpoints of the other chart that are occupied by one of its own factors.\n\nFactor 1 and Factor 2 are the two factors of the other chart that form the midpoint. Radix is the factor of the chart named above the table.\n\nUse the 360/90/45 dial selector to change how strict the matches are. You can export the results to PDF.";
 "view.synastry.help.declinationcomparison"  = "Here you see, for both charts, a table with parallels and contra-parallels and the orb. The content of both tables is the same but ordered differently.\n\nYou can export the results to PDF.";
 "view.synastry.composite.porphyryfallback" = "The selected house system cannot be calculated at this latitude (within the polar circle). The houses have been calculated with Porphyry instead.";

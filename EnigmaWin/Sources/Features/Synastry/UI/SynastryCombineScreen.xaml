@@ -17,10 +17,12 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" Text="{Binding LabelTitle}" FontSize="18" FontWeight="SemiBold"/>
             <Button Style="{StaticResource HelpButton}" Margin="0,0,4,0" Grid.Column="1" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
             <Button Style="{StaticResource FactsheetButton}" Grid.Column="2" ToolTip="{Binding LabelFactsheet}" Click="OnFactsheetClicked"/>
+            <Button Content="{Binding LabelClose}" Grid.Column="3" Command="{Binding CloseCommand}" Margin="10,0,0,0"/>
         </Grid>
 
         <!-- Method + calculate -->

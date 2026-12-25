@@ -13,11 +13,12 @@ namespace EnigmaWin.Sources.Features.Synastry.UI;
 
 /// <summary>Column labels for the synastry midpoint comparison PDF export header rows.</summary>
 public sealed record SynastryMidpointComparisonPdfLabels(
-    string Title, string ChartAName, string ChartBName, string ColOrb, string ColExactness);
+    string Title, string ChartAName, string ChartBName, string ColFactor1, string ColFactor2,
+    string ColMidpoint, string ColRadix, string ColOrb);
 
 /// <summary>
 /// Builds the Synastry midpoint comparison PDF as real vector text. Renders both tables
-/// (chart A's own midpoints occupied by chart B, and vice versa) one below the other.
+/// (chart B's midpoints occupied by chart A's own factors, and vice versa) one below the other.
 /// </summary>
 public static class SynastryMidpointComparisonPdfExporter
 {
@@ -31,10 +32,10 @@ public static class SynastryMidpointComparisonPdfExporter
     private const double GlyphSize  = 13;
     private const double RowHeight  = 16;
 
-    private const double ColGlyph    = 22;
+    private const double ColFactor   = 56;
     private const double ColMidpoint = 90;
+    private const double ColRadix    = 50;
     private const double ColOrb      = 60;
-    private const double ColExactness = 60;
 
     static SynastryMidpointComparisonPdfExporter()
     {
@@ -79,12 +80,15 @@ public static class SynastryMidpointComparisonPdfExporter
             gfx.DrawString(chartName, headerFont, XBrushes.Black, new XPoint(x, y));
             y += RowHeight;
 
-            double cx = x + ColGlyph * 3 + ColMidpoint + ColGlyph;
-            gfx.DrawString(labels.ColOrb, headerFont, XBrushes.Black, new XPoint(cx, y)); cx += ColOrb;
-            gfx.DrawString(labels.ColExactness, headerFont, XBrushes.Black, new XPoint(cx, y));
-            y += RowHeight;
-            gfx.DrawLine(XPens.Gray, x, y, x + ColGlyph * 3 + ColMidpoint + ColGlyph + ColOrb + ColExactness, y);
-            y += 8;
+            double cx = x;
+            gfx.DrawString(labels.ColFactor1, headerFont, XBrushes.Black, new XPoint(cx, y)); cx += ColFactor;
+            gfx.DrawString(labels.ColFactor2, headerFont, XBrushes.Black, new XPoint(cx, y)); cx += ColFactor;
+            gfx.DrawString(labels.ColMidpoint, headerFont, XBrushes.Black, new XPoint(cx, y)); cx += ColMidpoint;
+            gfx.DrawString(labels.ColRadix, headerFont, XBrushes.Black, new XPoint(cx, y)); cx += ColRadix;
+            gfx.DrawString(labels.ColOrb, headerFont, XBrushes.Black, new XPoint(cx, y));
+            y += 6;
+            gfx.DrawLine(XPens.Gray, x, y, x + ColFactor * 2 + ColMidpoint + ColRadix + ColOrb, y);
+            y += 18;
 
             foreach (var row in rows)
             {
@@ -98,16 +102,15 @@ public static class SynastryMidpointComparisonPdfExporter
                 }
 
                 double rx = x;
-                gfx.DrawString(row.Glyph1, glyphFont, XBrushes.Black, new XPoint(rx, y + GlyphSize - RowSize)); rx += ColGlyph;
-                gfx.DrawString(row.Glyph2, glyphFont, XBrushes.Black, new XPoint(rx, y + GlyphSize - RowSize)); rx += ColGlyph;
+                gfx.DrawString(row.Glyph1, glyphFont, XBrushes.Black, new XPoint(rx, y + GlyphSize - RowSize)); rx += ColFactor;
+                gfx.DrawString(row.Glyph2, glyphFont, XBrushes.Black, new XPoint(rx, y + GlyphSize - RowSize)); rx += ColFactor;
                 gfx.DrawString(row.MidpointDms, monoFont, XBrushes.Black, new XPoint(rx, y));
                 var midWidth = gfx.MeasureString(row.MidpointDms, monoFont).Width;
                 if (!string.IsNullOrEmpty(row.MidpointSignGlyph))
                     gfx.DrawString(row.MidpointSignGlyph, glyphFont, XBrushes.Black, new XPoint(rx + midWidth + 2, y + GlyphSize - RowSize));
                 rx += ColMidpoint;
-                gfx.DrawString(row.PartnerGlyph, glyphFont, XBrushes.Black, new XPoint(rx, y + GlyphSize - RowSize)); rx += ColGlyph;
-                gfx.DrawString(row.OrbText, monoFont, XBrushes.Black, new XPoint(rx, y)); rx += ColOrb;
-                gfx.DrawString(row.ExactnessText, monoFont, XBrushes.Black, new XPoint(rx, y));
+                gfx.DrawString(row.RadixGlyph, glyphFont, XBrushes.Black, new XPoint(rx, y + GlyphSize - RowSize)); rx += ColRadix;
+                gfx.DrawString(row.OrbText, monoFont, XBrushes.Black, new XPoint(rx, y));
 
                 y += RowHeight;
             }

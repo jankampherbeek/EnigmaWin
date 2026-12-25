@@ -82,9 +82,7 @@ public sealed class OobWorker
             {
                 var layout = layouts[fi];
                 if (!layout.HasEquatorial) continue;
-                double declination;
-                try { declination = ResultsBinaryFile.ReadDouble(regionData, layout.ByteOffset + 8); }
-                catch { continue; }
+                if (ResultsBinaryFile.ReadPosition(regionData, layout.ByteOffset + 8) is not { } declination) continue;
                 if (Math.Abs(declination) > threshold)
                 {
                     if (isData) dataCounts[fi]++;

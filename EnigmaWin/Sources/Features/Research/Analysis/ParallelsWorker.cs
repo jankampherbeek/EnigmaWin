@@ -77,7 +77,7 @@ public sealed class ParallelsWorker
             {
                 var layout = layouts[fi];
                 if (!layout.HasEquatorial) continue;
-                try { declinations[fi] = ResultsBinaryFile.ReadDouble(regionData, layout.ByteOffset + 8); }
+                try { declinations[fi] = ResultsBinaryFile.ReadPosition(regionData, layout.ByteOffset + 8); }
                 catch { /* leave null */ }
             }
 

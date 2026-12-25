@@ -141,8 +141,9 @@ public sealed class ProgressiveCalendarOrchestrator
         if (_ayanamsha != Ayanamshas.Tropical)
             SEWrapper.SetAyanamsha(_ayanamsha.SeId());
 
-        foreach (var selection in selections)
+        foreach (var requested in selections)
         {
+            var selection = requested with { Factors = CalculableFactors(requested, startJD, endJD) };
             var provider = TechniqueProviderFor(selection);
             var step = StepSizeInDays(selection.Technique, selection.Factors, selection.EffectiveCuspMethod);
             // Factors plus secondary angles: only for longitude/declination comparisons.
@@ -184,6 +185,19 @@ public sealed class ProgressiveCalendarOrchestrator
         episodes.Sort((a, b) => (a.EnterJD ?? a.ExactJD).CompareTo(b.EnterJD ?? b.ExactJD));
 
         return new ProgressiveCalendarResult(events, episodes);
+    }
+
+    /// <summary>The selected factors that can be calculated for all moments this technique uses.</summary>
+    private List<Factors> CalculableFactors(ProgressiveCalendarSelection selection, double startJD, double endJD)
+    {
+        double[] moments = selection.Technique switch
+        {
+            ProgressiveCalendarTechnique.SecondaryDirection =>
+                [_natalJD + (startJD - _natalJD) / TropicalYearInDays, _natalJD + (endJD - _natalJD) / TropicalYearInDays],
+            ProgressiveCalendarTechnique.SymbolicDirection => [_natalJD],
+            _ => [startJD, endJD]
+        };
+        return selection.Factors.Where(f => moments.All(jd => f.IsCalculable(jd))).ToList();
     }
 
     // MARK: - Position providers

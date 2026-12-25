@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
@@ -41,7 +42,7 @@ public partial class LongTimeEphemerisResultView : UserControl
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
-        new LongTimeEphemerisHelpWindow(rosetta, "view.ltephemeris.help") { Owner = Window.GetWindow(this) }.ShowDialog();
+        new LongTimeEphemerisHelpWindow(rosetta, "view.ltephemeris.help.results") { Owner = Window.GetWindow(this) }.ShowDialog();
     }
 
     private void OnVmPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -59,7 +60,9 @@ public partial class LongTimeEphemerisResultView : UserControl
         ResultsGrid.Columns.Add(new DataGridTextColumn
         {
             Header  = _vm.LabelDateHeader,
-            Binding = new System.Windows.Data.Binding(nameof(LongTimeEphemerisDisplayRow.DateTimeText))
+            Binding = new System.Windows.Data.Binding(nameof(LongTimeEphemerisDisplayRow.DateTimeText)),
+            ElementStyle = CellStyle(TextAlignment.Left),
+            HeaderStyle  = HeaderStyle(HorizontalAlignment.Left)
         });
 
         foreach (var factor in _vm.Columns)
@@ -68,17 +71,30 @@ public partial class LongTimeEphemerisResultView : UserControl
             {
                 Header  = _vm.ColumnHeader(factor),
                 Binding = new System.Windows.Data.Binding($"Cells[{factor}]"),
-                ElementStyle = RightAlignedCellStyle()
+                ElementStyle = CellStyle(TextAlignment.Right),
+                HeaderStyle  = HeaderStyle(HorizontalAlignment.Right)
             });
         }
 
         ResultsGrid.ItemsSource = _vm.TableRows;
     }
 
-    private static Style RightAlignedCellStyle()
+    /// <summary>White space at the left and right side of the cells and the headers, so that the columns do not run together.</summary>
+    private const double ColumnPadding = 12;
+
+    private static Style CellStyle(TextAlignment alignment)
     {
         var style = new Style(typeof(TextBlock));
-        style.Setters.Add(new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Right));
+        style.Setters.Add(new Setter(TextBlock.TextAlignmentProperty, alignment));
+        style.Setters.Add(new Setter(MarginProperty, new Thickness(ColumnPadding, 2, ColumnPadding, 2)));
+        return style;
+    }
+
+    private Style HeaderStyle(HorizontalAlignment alignment)
+    {
+        var style = new Style(typeof(DataGridColumnHeader), TryFindResource(typeof(DataGridColumnHeader)) as Style);
+        style.Setters.Add(new Setter(HorizontalContentAlignmentProperty, alignment));
+        style.Setters.Add(new Setter(PaddingProperty, new Thickness(ColumnPadding, 4, ColumnPadding, 4)));
         return style;
     }
 

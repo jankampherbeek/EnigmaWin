@@ -32,10 +32,10 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,4">
                         <ComboBox ItemsSource="{Binding AllCalendarStyles}"
-                                  SelectedItem="{Binding StartCalendar, Mode=TwoWay}"
+                                  SelectedValue="{Binding StartCalendar, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="110" Margin="0,0,8,0"/>
                         <ComboBox ItemsSource="{Binding AllYearCounts}"
-                                  SelectedItem="{Binding StartYearCount, Mode=TwoWay}"
+                                  SelectedValue="{Binding StartYearCount, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="130"/>
                     </StackPanel>
                     <TextBlock Text="{Binding StartDateError}" Foreground="Red" FontSize="12"
@@ -59,10 +59,10 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,4">
                         <ComboBox ItemsSource="{Binding AllCalendarStyles}"
-                                  SelectedItem="{Binding EndCalendar, Mode=TwoWay}"
+                                  SelectedValue="{Binding EndCalendar, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="110" Margin="0,0,8,0"/>
                         <ComboBox ItemsSource="{Binding AllYearCounts}"
-                                  SelectedItem="{Binding EndYearCount, Mode=TwoWay}"
+                                  SelectedValue="{Binding EndYearCount, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                                   Width="130"/>
                     </StackPanel>
                     <TextBlock Text="{Binding EndDateError}" Foreground="Red" FontSize="12"
@@ -78,7 +78,7 @@
             <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,8">
                 <TextBlock Text="{Binding LabelObserverPos}" VerticalAlignment="Center" Width="160" Margin="0,0,8,0"/>
                 <ComboBox ItemsSource="{Binding AllObserverPositions}"
-                          SelectedItem="{Binding ObserverPosition, Mode=TwoWay}"
+                          SelectedValue="{Binding ObserverPosition, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                           Width="180"/>
             </StackPanel>
 
@@ -86,7 +86,7 @@
             <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,8">
                 <TextBlock Text="{Binding LabelCoordinate}" VerticalAlignment="Center" Width="160" Margin="0,0,8,0"/>
                 <ComboBox ItemsSource="{Binding AvailableCoordinates}"
-                          SelectedItem="{Binding SelectedCoordinate, Mode=TwoWay}"
+                          SelectedValue="{Binding SelectedCoordinate, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                           Width="180"/>
             </StackPanel>
 
@@ -94,7 +94,7 @@
             <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,12">
                 <TextBlock Text="{Binding LabelAyanamsha}" VerticalAlignment="Center" Width="160" Margin="0,0,8,0"/>
                 <ComboBox ItemsSource="{Binding AllAyanamshas}"
-                          SelectedItem="{Binding Ayanamsha, Mode=TwoWay}"
+                          SelectedValue="{Binding Ayanamsha, Mode=TwoWay}" SelectedValuePath="Value" DisplayMemberPath="DisplayText"
                           Width="280"/>
             </StackPanel>
 
@@ -118,8 +118,18 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type ui:FactorItem}">
-                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="2">
-                                    <TextBlock Text="{Binding DisplayName}" TextWrapping="Wrap"/>
+                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding IsEnabled}" Margin="2">
+                                    <TextBlock Text="{Binding DisplayName}" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </CheckBox>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
@@ -134,13 +144,25 @@
                         <TextBlock Text="{Binding LabelFactorA}" FontWeight="SemiBold" Margin="0,0,0,4"/>
                         <ComboBox ItemsSource="{Binding AllFactorChoices}"
                                   SelectedItem="{Binding PendingChoiceA, Mode=TwoWay}"
-                                  Width="220" DisplayMemberPath="DisplayName"/>
+                                  Width="220" DisplayMemberPath="DisplayName">
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                    <Setter Property="IsEnabled" Value="{Binding IsEnabled}"/>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
+                        </ComboBox>
                     </StackPanel>
                     <StackPanel Width="220">
                         <TextBlock Text="{Binding LabelFactorB}" FontWeight="SemiBold" Margin="0,0,0,4"/>
                         <ComboBox ItemsSource="{Binding AllFactorChoices}"
                                   SelectedItem="{Binding PendingChoiceB, Mode=TwoWay}"
-                                  Width="220" DisplayMemberPath="DisplayName"/>
+                                  Width="220" DisplayMemberPath="DisplayName">
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                    <Setter Property="IsEnabled" Value="{Binding IsEnabled}"/>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
+                        </ComboBox>
                     </StackPanel>
                 </StackPanel>
                 <Button Content="{Binding LabelAddPair}" Command="{Binding AddPairCommand}" Margin="0,0,0,6"/>

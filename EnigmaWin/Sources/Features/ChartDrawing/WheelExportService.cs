@@ -94,10 +94,11 @@ public static class WheelExportService
                                                   WheelTheme theme, bool showAspects, string filePath,
                                                   WheelAspectItem[]? interChartAspects = null,
                                                   DrawingTypes drawingType = DrawingTypes.SignBased,
-                                                  double[]? ringCuspLongitudes = null)
+                                                  double[]? ringCuspLongitudes = null,
+                                                  RingHouses? ringHouses = null)
     {
         var pngBytes = RenderDualWheelToPngBytes(radixData, transitItems, theme, showAspects, interChartAspects,
-                                                 drawingType, ringCuspLongitudes);
+                                                 drawingType, ringCuspLongitudes, ringHouses);
         File.WriteAllBytes(filePath, pngBytes);
         return Task.CompletedTask;
     }
@@ -106,10 +107,11 @@ public static class WheelExportService
                                                   WheelTheme theme, bool showAspects, string filePath,
                                                   WheelAspectItem[]? interChartAspects = null,
                                                   DrawingTypes drawingType = DrawingTypes.SignBased,
-                                                  double[]? ringCuspLongitudes = null)
+                                                  double[]? ringCuspLongitudes = null,
+                                                  RingHouses? ringHouses = null)
     {
         var pngBytes  = RenderDualWheelToPngBytes(radixData, transitItems, theme, showAspects, interChartAspects,
-                                                  drawingType, ringCuspLongitudes);
+                                                  drawingType, ringCuspLongitudes, ringHouses);
         var rgbPixels = ExtractRgbPixelsFromPng(pngBytes, out var imgWidth, out var imgHeight);
         var pdfBytes  = BuildMinimalPdf(rgbPixels, imgWidth, imgHeight);
         File.WriteAllBytes(filePath, pdfBytes);
@@ -150,7 +152,8 @@ public static class WheelExportService
                                                      WheelTheme theme, bool showAspects,
                                                      WheelAspectItem[]? interChartAspects,
                                                      DrawingTypes drawingType,
-                                                     double[]? ringCuspLongitudes)
+                                                     double[]? ringCuspLongitudes,
+                                                     RingHouses? ringHouses)
     {
         var canvas = new DualWheelCanvas
         {
@@ -160,7 +163,8 @@ public static class WheelExportService
             Theme              = theme,
             ShowAspects        = showAspects,
             InterChartAspects  = interChartAspects ?? [],
-            RingCuspLongitudes = ringCuspLongitudes ?? []
+            RingCuspLongitudes = ringCuspLongitudes ?? [],
+            RingHouses         = ringHouses
         };
 
         canvas.Measure(new Size(ExportSize, ExportSize));

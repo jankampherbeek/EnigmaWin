@@ -66,6 +66,24 @@ public class ProgressiveCalendarSiderealTests
         });
     }
 
+    /// <summary>A factor without ephemeris data for the period must not block the calculation or show up at 0 degrees.</summary>
+    [Test]
+    public void FactorOutsideItsCalculablePeriodIsLeftOut()
+    {
+        const double jd = 1757584.5; // 100 CE
+        var request = new CalcRequest(jd, new List<Factors> { Factors.Sun }, Placidus, 258, GeoLat, GeoLon, 0.0, Config);
+        var orchestrator = new ProgressiveCalendarOrchestrator(jd, AstronCalcOrchestrator.PerformCalculation(request),
+            LunarNodeTypes.MeanNode, new ProgressiveCalendarRadixLocation(GeoLat, GeoLon, Config));
+        Factors[] factors = [Factors.Sun, Factors.Chiron];
+        var result = orchestrator.FindEvents(jd, jd + 400.0,
+            [new ProgressiveCalendarSelection(ProgressiveCalendarTechnique.Transit, factors),
+             new ProgressiveCalendarSelection(ProgressiveCalendarTechnique.SecondaryDirection, factors),
+             new ProgressiveCalendarSelection(ProgressiveCalendarTechnique.SymbolicDirection, factors)],
+            factors, [Aspects.Conjunction], 1.0, 1.0, 1.0, new ProgressiveCalendarEventKindToggles());
+        Assert.That(result.Episodes, Is.Not.Empty);
+        Assert.That(string.Join(" ", result.Episodes) + string.Join(" ", result.Events), Does.Not.Contain("Chiron"));
+    }
+
     [Test]
     public void SecondarySunStartsConjunctTheSiderealRadixSun()
     {

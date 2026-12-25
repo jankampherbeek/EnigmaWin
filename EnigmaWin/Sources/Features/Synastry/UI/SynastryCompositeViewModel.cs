@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
@@ -22,11 +23,13 @@ public sealed class SynastryCompositeViewModel : INotifyPropertyChanged
     private bool _useReferenceLocation;
     private FullChart? _resultChart;
 
-    public SynastryCompositeViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext, SynastryDerivedChartViewModel chartViewModel)
+    public SynastryCompositeViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext,
+        SynastryDerivedChartViewModel chartViewModel, INavigationService navigationService)
     {
         _rosetta       = rosetta;
         _synastryModel = synastryModel;
         _configContext = configContext;
+        CloseCommand   = new RelayCommand(() => navigationService.NavigateDetail(AppRoutes.None));
         ChartViewModel = chartViewModel;
         LocationPicker = new SynastryLocationPickerViewModel(rosetta);
 
@@ -37,6 +40,9 @@ public sealed class SynastryCompositeViewModel : INotifyPropertyChanged
     public SynastryDerivedChartViewModel ChartViewModel { get; }
     public SynastryLocationPickerViewModel LocationPicker { get; }
     public IRelayCommand ShowChartCommand { get; }
+
+    /// <summary>Closes this screen; the detail pane becomes empty.</summary>
+    public IRelayCommand CloseCommand { get; }
 
     public bool HasTwoOrMore => _synastryModel.HasTwoOrMore;
     public bool HasResult    => _resultChart is not null;
@@ -57,6 +63,7 @@ public sealed class SynastryCompositeViewModel : INotifyPropertyChanged
     // ── Labels ────────────────────────────────────────────────────────────────
 
     public string LabelTitle          => T("view.synastry.results.title.composite");
+    public string LabelClose => T("view.synastry.results.close");
     public string LabelMethod         => T("view.synastry.composite.methodlabel");
     public string LabelMethodMidpointsOnly => T("view.synastry.composite.method.midpointsonly");
     public string LabelMethodReferenceLocation => T("view.synastry.composite.method.referencelocation");

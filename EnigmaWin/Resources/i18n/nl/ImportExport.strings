@@ -77,7 +77,7 @@
 "importexport.msg.aaf.coordinaterange"         = "AAF-coördinaat buiten bereik: '{0}'.";
 "importexport.msg.aaf.invalidoffset"           = "Ongeldig AAF-verschil met Greenwich: '{0}'.";
 "importexport.msg.aaf.invalidoffsetdirection"  = "Ongeldige richting van het AAF-verschil met Greenwich: '{0}'.";
-"importexport.msg.aaf.jdmismatch"              = "De Juliaanse Dag in '#B93' ({0}) wijkt meer dan een afronding af van de Juliaanse Dag berekend uit datum, tijd en correctie ({1}); de berekende waarde is gebruikt.";
+"importexport.msg.aaf.jdmismatch"              = "De Juliaanse dag in '#B93' ({0}) wijkt meer dan een afronding af van de Juliaanse dag berekend uit datum, tijd en correctie ({1}); de berekende waarde is gebruikt.";
 "importexport.msg.aaf.gender"                  = "AAF-geslachtsinformatie ('{0}') heeft geen equivalent in Enigma en is niet bewaard.";
 "importexport.msg.aaf.unknownoffset"           = "Het verschil met Greenwich is onbekend ('*') en tijdtype '{0}' is geen LMT; het moment in de tijd kan niet worden berekend.";
 "importexport.msg.aaf.unknowntimetype"         = "Onbekend AAF-tijdtype '{0}'; behandeld als standaardtijd.";

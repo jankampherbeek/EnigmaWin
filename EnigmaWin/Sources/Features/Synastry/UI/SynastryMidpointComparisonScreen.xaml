@@ -28,8 +28,9 @@
                                  IsChecked="{Binding DialType, Converter={StaticResource EnumEqualsDialTwo}, Mode=TwoWay}"/>
                 </StackPanel>
                 <layout:ButtonWrapPanel Grid.Column="1">
-                    <Button Content="{Binding LabelExportPdf}" Click="OnExportPdfClicked" Margin="2,0"/>
+                    <Button Style="{StaticResource ExportButton}" ToolTip="{Binding LabelExportPdf}" Click="OnExportPdfClicked" Margin="2,0"/>
                     <Button Style="{StaticResource HelpButton}" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="2,0"/>
+                    <Button Content="{Binding LabelClose}" Command="{Binding CloseCommand}" Margin="8,0,2,0"/>
                 </layout:ButtonWrapPanel>
             </Grid>
         </Border>
@@ -57,18 +58,17 @@
                         <StackPanel>
                             <Grid Margin="0,0,0,4">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="40"/>
-                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="60"/>
                                     <ColumnDefinition Width="160"/>
                                     <ColumnDefinition Width="40"/>
-                                    <ColumnDefinition Width="80"/>
                                     <ColumnDefinition Width="80"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="{Binding LabelColPartner1}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                 <TextBlock Grid.Column="1" Text="{Binding LabelColPartner2}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Grid.Column="2" Text="{Binding LabelColMidpoint}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                 <TextBlock Grid.Column="3" Text="{Binding LabelColRadix}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                 <TextBlock Grid.Column="4" Text="{Binding LabelColOrb}" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Right"/>
-                                <TextBlock Grid.Column="5" Text="{Binding LabelColExactness}" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Right"/>
                             </Grid>
                             <Separator Margin="0,0,0,2"/>
                             <ItemsControl ItemsSource="{Binding RowsA}">
@@ -77,11 +77,10 @@
                                         <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
                                             <Grid Margin="0,3,0,3">
                                                 <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="40"/>
-                                                    <ColumnDefinition Width="40"/>
+                                                    <ColumnDefinition Width="60"/>
+                                                    <ColumnDefinition Width="60"/>
                                                     <ColumnDefinition Width="160"/>
                                                     <ColumnDefinition Width="40"/>
-                                                    <ColumnDefinition Width="80"/>
                                                     <ColumnDefinition Width="80"/>
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock Grid.Column="0" Text="{Binding Glyph1}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
@@ -90,9 +89,8 @@
                                                     <TextBlock Text="{Binding MidpointDms}" FontSize="13"/>
                                                     <TextBlock Text="{Binding MidpointSignGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" Margin="2,0,0,0"/>
                                                 </StackPanel>
-                                                <TextBlock Grid.Column="3" Text="{Binding PartnerGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="3" Text="{Binding RadixGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 <TextBlock Grid.Column="4" Text="{Binding OrbText}" TextAlignment="Right" VerticalAlignment="Center"/>
-                                                <TextBlock Grid.Column="5" Text="{Binding ExactnessText}" TextAlignment="Right" VerticalAlignment="Center"/>
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
@@ -122,18 +120,17 @@
                         <StackPanel>
                             <Grid Margin="0,0,0,4">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="40"/>
-                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="60"/>
                                     <ColumnDefinition Width="160"/>
                                     <ColumnDefinition Width="40"/>
-                                    <ColumnDefinition Width="80"/>
                                     <ColumnDefinition Width="80"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="{Binding LabelColPartner1}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                 <TextBlock Grid.Column="1" Text="{Binding LabelColPartner2}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Grid.Column="2" Text="{Binding LabelColMidpoint}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                 <TextBlock Grid.Column="3" Text="{Binding LabelColRadix}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                 <TextBlock Grid.Column="4" Text="{Binding LabelColOrb}" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Right"/>
-                                <TextBlock Grid.Column="5" Text="{Binding LabelColExactness}" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Right"/>
                             </Grid>
                             <Separator Margin="0,0,0,2"/>
                             <ItemsControl ItemsSource="{Binding RowsB}">
@@ -142,11 +139,10 @@
                                         <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
                                             <Grid Margin="0,3,0,3">
                                                 <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="40"/>
-                                                    <ColumnDefinition Width="40"/>
+                                                    <ColumnDefinition Width="60"/>
+                                                    <ColumnDefinition Width="60"/>
                                                     <ColumnDefinition Width="160"/>
                                                     <ColumnDefinition Width="40"/>
-                                                    <ColumnDefinition Width="80"/>
                                                     <ColumnDefinition Width="80"/>
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock Grid.Column="0" Text="{Binding Glyph1}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
@@ -155,9 +151,8 @@
                                                     <TextBlock Text="{Binding MidpointDms}" FontSize="13"/>
                                                     <TextBlock Text="{Binding MidpointSignGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" Margin="2,0,0,0"/>
                                                 </StackPanel>
-                                                <TextBlock Grid.Column="3" Text="{Binding PartnerGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="3" Text="{Binding RadixGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 <TextBlock Grid.Column="4" Text="{Binding OrbText}" TextAlignment="Right" VerticalAlignment="Center"/>
-                                                <TextBlock Grid.Column="5" Text="{Binding ExactnessText}" TextAlignment="Right" VerticalAlignment="Center"/>
                                             </Grid>
                                         </Border>
                                     </DataTemplate>

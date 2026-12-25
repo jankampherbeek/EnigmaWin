@@ -26,7 +26,10 @@
                     <Button Style="{StaticResource AspectsButton}" Command="{Binding ToggleAspectsCommand}" Margin="2,0" ToolTip="{Binding LabelWheelAspects}" Tag="{Binding HideAspects}"/>
                     <Button Style="{StaticResource ExportButton}" Click="OnExportClicked" Margin="2,0" ToolTip="{Binding LabelWheelExport}"/>
                 </layout:ButtonWrapPanel>
-                <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource HelpButton}" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="2,0"/>
+                    <Button Content="{Binding LabelClose}" Command="{Binding CloseCommand}" Margin="8,0,2,0"/>
+                </StackPanel>
             </Grid>
         </Border>
 
@@ -50,6 +53,7 @@
             DrawingType="{Binding DrawingType}"
             RadixData="{Binding RadixPlotData}"
             TransitItems="{Binding OuterPlotItems}"
+            RingHouses="{Binding OuterHouses}"
             Theme="{Binding Theme}"
             ShowAspects="{Binding ShowAspects}"
             Visibility="{Binding HasTwoCharts, Converter={StaticResource BoolToVisibility}}"/>

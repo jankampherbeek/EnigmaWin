@@ -21,7 +21,8 @@ namespace EnigmaWin.Sources.Features.Research.Pipeline;
 //  20      4     recordSize: uint32 LE
 //  24      4     factorCount: uint32 LE
 //  28      4     coordinateFlags: uint32 LE  bit0=ecliptical bit1=equatorial bit2=horizontal
-//  32      4*N   factorIds: uint32 LE array (N = factorCount, max 56)
+//  32      4*N   factorIds: uint32 LE array (the first 56 at most; for information only,
+//                the record layout is always taken from the ResearchConfig)
 //  ...     pad   zero-filled to 256 bytes
 //
 // Record layout:
@@ -32,6 +33,7 @@ namespace EnigmaWin.Sources.Features.Research.Pipeline;
 //
 // Per factor, per enabled coordinate system: 5 doubles (40 bytes)
 //   mainPos, deviation, distance, speedMain, speedDeviation
+// NaN marks a position that is not available, e.g. outside the calculable period of the factor.
 // Horizontal (if enabled): azimuth, altitude, 0, 0, 0  (padded to 40 bytes)
 
 /// <summary>Creates, writes, and memory-maps results.bin for a research pipeline run.</summary>
@@ -40,6 +42,7 @@ public sealed class ResultsBinaryFile : IDisposable
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("ENIGMARS");
     private const uint Version = 1;
     private const int HeaderSize = 256;
+    private const int MaxHeaderFactors = (HeaderSize - 32) / 4;
     private const int RecordPrefix = 16;
     private const int BytesPerCoordSystem = 40; // 5 doubles × 8 bytes
 
@@ -81,7 +84,7 @@ public sealed class ResultsBinaryFile : IDisposable
         if (config.UseHorizontal) coordFlags |= 4;
         BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(28), coordFlags);
 
-        for (var i = 0; i < factors.Count; i++)
+        for (var i = 0; i < Math.Min(factors.Count, MaxHeaderFactors); i++)
             BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(32 + i * 4), (uint)factors[i]);
 
         fs.Write(header, 0, HeaderSize);
@@ -207,6 +210,20 @@ public sealed class ResultsBinaryFile : IDisposable
         BinaryPrimitives.WriteUInt64LittleEndian(buf.AsSpan(offset),      BitConverter.DoubleToUInt64Bits(v3)); offset += 8;
         BinaryPrimitives.WriteUInt64LittleEndian(buf.AsSpan(offset),      BitConverter.DoubleToUInt64Bits(v4)); offset += 8;
         return offset;
+    }
+
+    /// <summary>Marks all positions in the data region of a record buffer as not available.</summary>
+    public static void ClearPositions(byte[] buf)
+    {
+        for (var offset = RecordPrefix; offset + 8 <= buf.Length; offset += 8)
+            BinaryPrimitives.WriteDoubleLittleEndian(buf.AsSpan(offset), double.NaN);
+    }
+
+    /// <summary>Reads one position from the data region; null if it is not available.</summary>
+    public static double? ReadPosition(byte[] dataRegion, int offset)
+    {
+        var value = ReadDouble(dataRegion, offset);
+        return double.IsNaN(value) ? null : value;
     }
 
     /// <summary>Reads one double from the data region. offset is relative to the start of the data region.</summary>

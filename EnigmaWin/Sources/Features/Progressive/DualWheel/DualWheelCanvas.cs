@@ -29,6 +29,7 @@ public class DualWheelCanvas : FrameworkElement
     private const double TransitGlyphFraction      = 0.760;
     private const double TransitTextFraction       = 0.815;
     private const double TransitConnectStart       = 0.73;
+    private const double TransitCardinalFraction   = 0.92; // A/D/M/I labels, beyond the ring background edge
 
     // ── Dependency properties ────────────────────────────────────────────────
 
@@ -71,6 +72,19 @@ public class DualWheelCanvas : FrameworkElement
     {
         get => (double[])GetValue(RingCuspLongitudesProperty);
         set => SetValue(RingCuspLongitudesProperty, value);
+    }
+
+    /// <summary>Houses of the ring chart itself, drawn as cusp lines across the ring with the labels A, D, M
+    /// and I. Null by default; only the synastry comparison passes these, as transits and progressions are read
+    /// against the radix houses. Not drawn on dials.</summary>
+    public static readonly DependencyProperty RingHousesProperty =
+        DependencyProperty.Register(nameof(RingHouses), typeof(RingHouses), typeof(DualWheelCanvas),
+            new PropertyMetadata(null, OnVisualPropertyChanged));
+
+    public RingHouses? RingHouses
+    {
+        get => (RingHouses?)GetValue(RingHousesProperty);
+        set => SetValue(RingHousesProperty, value);
     }
 
     /// <summary>Maximum distance in degrees for a cusp to count as coinciding with the Ascendant or MC.</summary>
@@ -148,6 +162,13 @@ public class DualWheelCanvas : FrameworkElement
         WheelRenderer.Render(type, ctx, center, innerRadius, data, theme, ShowAspects);
         WheelRenderer.DrawBoundaryIfNeeded(ctx, type, center, innerRadius * WheelRenderer.RingStartFraction(type),
                                            fullRadius, theme);
+
+        // Cusp lines and cardinal labels of the ring chart itself, if any
+        if (RingHouses?.ToAngles(type, asc, cusps) is { } houseAngles)
+        {
+            DrawRingCuspLines(ctx, center, fullRadius, edgeRadius, houseAngles.Cusps, theme);
+            DrawRingCardinalLabels(ctx, center, fullRadius, houseAngles, theme);
+        }
 
         // Transit ring (glyphs, texts, connect lines), plus the ring chart's own cusps if any
         DrawTransitConnectLines(ctx, center, fullRadius, edgeRadius,
@@ -235,6 +256,49 @@ public class DualWheelCanvas : FrameworkElement
             var pen       = new Pen(new SolidColorBrush(drawColor), lineWidth);
             ctx.DrawLine(pen, p1, p2);
         }
+    }
+
+    // ── Ring houses ──────────────────────────────────────────────────────────
+
+    /// <summary>Cusp lines of the ring chart, from the outer edge of the radix wheel to the edge of the ring
+    /// background. Angular cusps (1/4/7/10) are thicker, as in the radix wheel.</summary>
+    private static void DrawRingCuspLines(DrawingContext ctx, Point center, double fullRadius, double innerR,
+                                          double[] cuspAngles, WheelTheme theme)
+    {
+        var outerR = fullRadius * TransitBackgroundFraction;
+        var thin   = WheelMetrics.StrokeWidth(WheelMetrics.StrokeFraction,       fullRadius);
+        var thick  = WheelMetrics.StrokeWidth(WheelMetrics.StrokeFraction * 2.0, fullRadius);
+        var cl     = theme.CuspLine;
+        var brush  = new SolidColorBrush(
+            Color.FromArgb((byte)(WheelMetrics.CuspLineOpacity * 255), cl.R, cl.G, cl.B));
+
+        for (var i = 0; i < cuspAngles.Length; i++)
+        {
+            var p1 = WheelGeometry.PointOnCircle(cuspAngles[i], innerR, center);
+            var p2 = WheelGeometry.PointOnCircle(cuspAngles[i], outerR, center);
+            ctx.DrawLine(new Pen(brush, i % 3 == 0 ? thick : thin), p1, p2);
+        }
+    }
+
+    /// <summary>Labels A, D, M and I of the ring chart, in the style of the labels of the radix wheel.</summary>
+    private static void DrawRingCardinalLabels(DrawingContext ctx, Point center, double fullRadius,
+                                               RingHouseAngles angles, WheelTheme theme)
+    {
+        var r        = fullRadius * TransitCardinalFraction;
+        var fontSize = WheelMetrics.FontSize(WheelMetrics.CardinalFontFraction, fullRadius);
+        var brush    = new SolidColorBrush(theme.CardinalIndicator);
+        var typeface = new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Bold,
+                                    FontStretches.Normal);
+
+        var labels = new (string Label, double Angle)[]
+        {
+            ("A", angles.Ascendant),
+            ("D", WheelGeometry.Normalise(angles.Ascendant + 180.0)),
+            ("M", angles.Mc),
+            ("I", WheelGeometry.Normalise(angles.Mc + 180.0)),
+        };
+        foreach (var (label, angle) in labels)
+            DrawTextCentered(ctx, label, WheelGeometry.PointOnCircle(angle, r, center), fontSize, typeface, brush);
     }
 
     // ── Ring cusps ───────────────────────────────────────────────────────────

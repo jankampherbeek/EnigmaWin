@@ -85,7 +85,7 @@ public static class FormulaCalc
                     continue;
             }
 
-            var longitudeSpeed = longitudeNext - longitudePrevious;
+            var longitudeSpeed = RangeUtil.ValueToRange(longitudeNext - longitudePrevious, -180.0, 180.0);
 
             var eclipticalPos = new MainAstronomicalPosition(
                 MainPos: RangeUtil.ValueToRange(longitude - ayanamshaOffset, 0.0, 360.0),

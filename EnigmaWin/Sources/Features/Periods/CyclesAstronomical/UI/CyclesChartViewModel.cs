@@ -81,7 +81,7 @@ public sealed class CyclesChartViewModel : INotifyPropertyChanged
     public bool ShowChart
     {
         get => _showChart;
-        set { _showChart = value; OnPropertyChanged(); OnPropertyChanged(nameof(ShowTable)); }
+        set { _showChart = value; OnPropertyChanged(); OnPropertyChanged(nameof(ShowTable)); OnPropertyChanged(nameof(TableRows)); }
     }
 
     public bool ShowTable => !_showChart;
@@ -155,8 +155,8 @@ public sealed class CyclesChartViewModel : INotifyPropertyChanged
             }
             else
             {
-                // Collect first-point Y for each factor (for glyph placement).
-                var glyphData = new List<(double Y, string Glyph)>();
+                // Collect first-point Y and line color for each factor (for glyph placement).
+                var glyphData = new List<(double Y, string Glyph, ScottPlot.Color Color)>();
 
                 for (var i = 0; i < singles.Count; i++)
                 {
@@ -194,25 +194,29 @@ public sealed class CyclesChartViewModel : INotifyPropertyChanged
                     }
 
                     if (series.Count > 0)
-                        glyphData.Add((series[0].Position, glyph));
+                        glyphData.Add((series[0].Position, glyph, color));
                 }
 
                 // Y-axis glyphs: place each factor glyph at its first-point Y value, left of the chart.
                 // Use the same column-packing algorithm as MonthlyEphemerisResultViewModel.
                 if (glyphData.Count > 0)
                 {
-                    var allYs  = glyphData.Select(g => g.Y).ToList();
-                    var yMin   = allYs.Min();
-                    var yMax   = allYs.Max();
-                    var yRange = Math.Max(yMax - yMin, 1.0);
+                    // Glyphs closer together than one glyph height get their own column. The distance is based on
+                    // the range of all plotted values, as that determines the scale of the Y axis.
+                    var allYs  = singles.SelectMany(r => r.Series.Select(p => p.Position)).ToList();
+                    var yRange = isAngular ? 360.0 : Math.Max(allYs.Max() - allYs.Min(), 1e-6);
 
-                    const double glyphPxHeight = 20.0;
-                    const double plotHeightPx  = 300.0;
-                    var minGapData = yRange * glyphPxHeight / plotHeightPx;
+                    const double glyphPxSize = 18.0;
+                    var plotHeightPx = Math.Max(plot.ActualHeight - 110.0, 100.0);
+                    var minGapData = yRange * glyphPxSize / plotHeightPx;
 
-                    // Column width in OADate units: ~1 day = 1 OADate unit.
-                    // Glyph column width = ~2 days; keeps glyphs readable without crowding.
-                    var glyphColWidthOa = Math.Max(spanDays * 0.015, 2.0);
+                    // Angles: the full circle, with a tick every 15 degrees or more if there is less room.
+                    // The other coordinates use the automatic ticks.
+                    if (isAngular)
+                    {
+                        plot.Plot.Axes.SetLimitsY(0, 360);
+                        plot.Plot.Axes.Left.TickGenerator = AngleTicks(plotHeightPx);
+                    }
 
                     // The leftmost X of the data in OADate.
                     var firstOa = singles
@@ -220,46 +224,45 @@ public sealed class CyclesChartViewModel : INotifyPropertyChanged
                         .Select(r => JdToDateTime(r.Series[0].JulianDay).ToOADate())
                         .DefaultIfEmpty(0.0)
                         .Min();
-                    var xOrigin = firstOa - glyphColWidthOa * 0.5;
 
                     var sorted = glyphData
                         .OrderByDescending(g => g.Y)
                         .ToList();
 
                     var columns = new List<List<double>>();
-                    var placed  = new List<(double Y, string Glyph, int Col)>();
-                    foreach (var (y, glyph) in sorted)
+                    var placed  = new List<(double Y, string Glyph, ScottPlot.Color Color, int Col)>();
+                    foreach (var (y, glyph, color) in sorted)
                     {
                         int col = 0;
                         while (col < columns.Count && columns[col].Any(py => Math.Abs(py - y) < minGapData))
                             col++;
                         if (col == columns.Count) columns.Add([]);
                         columns[col].Add(y);
-                        placed.Add((y, glyph, col));
+                        placed.Add((y, glyph, color, col));
                     }
 
-                    int maxCol = placed.Count > 0 ? placed.Max(p => p.Col) : 0;
+                    // Width of one glyph column in OADate units, so that it takes glyphPxSize pixels on screen.
+                    var dataWidthPx     = Math.Max(widthPx - 70.0 - (columns.Count + 1) * glyphPxSize, 100.0);
+                    var glyphColWidthOa = Math.Max(spanDays, 1.0) * glyphPxSize / dataWidthPx;
+                    var xOrigin         = firstOa - glyphColWidthOa * 0.25;
 
-                    // Expand X-axis left to make room; keep right margin.
+                    // Expand X-axis left to make room for all glyph columns; keep right margin.
                     var lastOa = singles
                         .Where(r => r.Series.Count > 0)
                         .Select(r => JdToDateTime(r.Series[^1].JulianDay).ToOADate())
                         .DefaultIfEmpty(firstOa + 365)
                         .Max();
-                    double xLeft = xOrigin - maxCol * glyphColWidthOa;
+                    double xLeft = xOrigin - columns.Count * glyphColWidthOa;
                     plot.Plot.Axes.SetLimitsX(xLeft, lastOa + glyphColWidthOa * 0.5);
 
-                    // Hide numeric left-axis tick labels; glyphs serve as labels.
-                    plot.Plot.Axes.Left.TickGenerator = new ScottPlot.TickGenerators.NumericManual();
-
-                    foreach (var (y, glyph, col) in placed)
+                    foreach (var (y, glyph, color, col) in placed)
                     {
                         double x = xOrigin - col * glyphColWidthOa;
                         var txt                  = plot.Plot.Add.Text(glyph, x, y);
                         txt.LabelFontName        = "EnigmaAstrology3";
                         txt.LabelFontSize        = 16;
                         txt.Alignment            = ScottPlot.Alignment.MiddleRight;
-                        txt.LabelFontColor       = ScottPlot.Colors.Black;
+                        txt.LabelFontColor       = color;
                         txt.LabelBackgroundColor = ScottPlot.Colors.Transparent;
                     }
                 }
@@ -283,31 +286,21 @@ public sealed class CyclesChartViewModel : INotifyPropertyChanged
         }
     }
 
-    public List<TableRow> TableRows
+    /// <summary>The rows of the table; empty while the chart is shown, so they are only built when needed.</summary>
+    public List<TableRow> TableRows => _showChart ? [] : BuildTableRows();
+
+    /// <summary>One row for each date in any of the series; a value is null if there is none for that date.</summary>
+    private List<TableRow> BuildTableRows()
     {
-        get
+        var series = _model.IsPairs
+            ? _model.PairResults.Select(s => s.ToDictionary(p => p.JulianDay, p => p.Difference)).ToList()
+            : _model.SingleResults.Select(r => r.Series.ToDictionary(p => p.JulianDay, p => p.Position)).ToList();
+
+        return series.SelectMany(s => s.Keys).Distinct().Order().Select(jd =>
         {
-            if (_model.IsPairs)
-            {
-                if (_model.PairResults.Count == 0) return [];
-                var first = _model.PairResults[0];
-                return first.Select((entry, i) =>
-                {
-                    var values = _model.PairResults.Select(s => s.Count > i ? s[i].Difference : 0.0).ToList();
-                    return new TableRow(JdToDateString(entry.JulianDay), entry.JulianDay, values, _showDms);
-                }).ToList();
-            }
-            else
-            {
-                if (_model.SingleResults.Count == 0) return [];
-                var first = _model.SingleResults[0].Series;
-                return first.Select((entry, i) =>
-                {
-                    var values = _model.SingleResults.Select(r => r.Series.Count > i ? r.Series[i].Position : 0.0).ToList();
-                    return new TableRow(JdToDateString(entry.JulianDay), entry.JulianDay, values, _showDms);
-                }).ToList();
-            }
-        }
+            var values = series.Select(s => s.TryGetValue(jd, out var v) ? v : (double?)null).ToList();
+            return new TableRow(JdToDateString(jd), jd, values, _showDms);
+        }).ToList();
     }
 
     public string LabelTabChart        => T("view.astrocycles.tab.chart");
@@ -323,7 +316,7 @@ public sealed class CyclesChartViewModel : INotifyPropertyChanged
 
     public string BuildCsv()
     {
-        var rows    = TableRows;
+        var rows    = BuildTableRows();
         var headers = ColumnHeaders;
         var sb      = new StringBuilder();
         sb.Append(CsvEscape(LabelDate)).Append(',').Append(CsvEscape(LabelJulianDay));
@@ -333,7 +326,7 @@ public sealed class CyclesChartViewModel : INotifyPropertyChanged
         {
             sb.Append(CsvEscape(row.DateText)).Append(',')
               .Append(CsvEscape(DecimalFormat.Fixed(row.JulianDay, 4)));
-            foreach (var v in row.Values) sb.Append(',').Append(CsvEscape(FormatValue(v)));
+            foreach (var v in row.Values) sb.Append(',').Append(v.HasValue ? CsvEscape(FormatValue(v.Value)) : string.Empty);
             sb.AppendLine();
         }
         return sb.ToString();
@@ -347,6 +340,17 @@ public sealed class CyclesChartViewModel : INotifyPropertyChanged
     private static string CsvEscape(string s) =>
         s.Contains(',') || s.Contains('"') || s.Contains('\n')
             ? $"\"{s.Replace("\"", "\"\"")}\"" : s;
+
+    private static ScottPlot.TickGenerators.NumericManual AngleTicks(double plotHeightPx)
+    {
+        const double minTickSpacingPx = 16.0;
+        int[] steps = [15, 30, 45, 90];
+        var step = steps.FirstOrDefault(s => plotHeightPx * s / 360.0 >= minTickSpacingPx, steps[^1]);
+        var ticks = new ScottPlot.TickGenerators.NumericManual();
+        for (var degrees = 0; degrees <= 360; degrees += step)
+            ticks.AddMajor(degrees, DecimalFormat.AxisLabel(degrees));
+        return ticks;
+    }
 
     private static DateTime JdToDateTime(double jd) =>
         new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddDays(jd - 2440587.5);
@@ -402,10 +406,10 @@ public sealed class TableRow
 {
     public string       DateText   { get; }
     public double       JulianDay  { get; }
-    public List<double> Values     { get; }
+    public List<double?> Values    { get; }
     public bool         ShowDms    { get; }
 
-    public TableRow(string dateText, double julianDay, List<double> values, bool showDms)
+    public TableRow(string dateText, double julianDay, List<double?> values, bool showDms)
     {
         DateText  = dateText;
         JulianDay = julianDay;
@@ -415,6 +419,8 @@ public sealed class TableRow
 
     public string FormattedJd => DecimalFormat.Fixed(JulianDay, 4);
     public List<string> FormattedValues => Values
-        .Select(v => ShowDms ? PositionInDegreesConversion.DoubleToDms(v) : DecimalFormat.Fixed(v, 4))
+        .Select(v => v.HasValue
+            ? (ShowDms ? PositionInDegreesConversion.DoubleToDms(v.Value) : DecimalFormat.Fixed(v.Value, 4))
+            : "—")
         .ToList();
 }

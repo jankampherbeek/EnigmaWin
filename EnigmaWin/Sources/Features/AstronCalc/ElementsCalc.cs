@@ -90,7 +90,7 @@ public static class ElementsCalc
                 observerPosition,
                 ref calcHelioPos
             );
-            var longSpeed = nextPosition.longitude - previousPosition.longitude;
+            var longSpeed = RangeUtil.ValueToRange(nextPosition.longitude - previousPosition.longitude, -180.0, 180.0);
             var latSpeed = nextPosition.latitude - previousPosition.latitude;
             var radvSpeed = nextPosition.distance - previousPosition.distance;
 
@@ -117,7 +117,7 @@ public static class ElementsCalc
                 [nextPosition.longitude, nextPosition.latitude],
                 obliquity
             );
-            var raSpeed = nextRightAscension - previousRightAscension;
+            var raSpeed = RangeUtil.ValueToRange(nextRightAscension - previousRightAscension, -180.0, 180.0);
             var declinationSpeed = nextDeclination - previousDeclination;
 
             var equatorialPos = new MainAstronomicalPosition(

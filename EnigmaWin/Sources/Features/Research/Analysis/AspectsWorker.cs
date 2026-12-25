@@ -117,7 +117,7 @@ public sealed class AspectsWorker
                 if (!layout.HasEcliptical) continue;
                 try
                 {
-                    var lon = ResultsBinaryFile.ReadDouble(regionData, layout.ByteOffset);
+                    var lon = ResultsBinaryFile.ReadPosition(regionData, layout.ByteOffset);
                     longitudes[fi] = ((lon % 360) + 360) % 360;
                 }
                 catch { /* leave null */ }

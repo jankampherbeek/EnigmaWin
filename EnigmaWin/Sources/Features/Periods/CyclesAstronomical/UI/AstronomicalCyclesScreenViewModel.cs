@@ -11,6 +11,7 @@ using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
+using EnigmaWin.Sources.Features.Shared.I18n;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Periods.CyclesAstronomical.UI;
@@ -22,15 +23,15 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
 
     // ── Date fields ───────────────────────────────────────────────────────────
 
-    private string _startYearText = "2024";
-    private int _startMonth = 1;
-    private int _startDay = 1;
+    private string _startYearText = string.Empty;
+    private int? _startMonth;
+    private int? _startDay;
     private CalendarStyle _startCalendar = CalendarStyle.Gregorian;
     private YearCount _startYearCount = YearCount.CE;
 
-    private string _endYearText = "2025";
-    private int _endMonth = 12;
-    private int _endDay = 31;
+    private string _endYearText = string.Empty;
+    private int? _endMonth;
+    private int? _endDay;
     private CalendarStyle _endCalendar = CalendarStyle.Gregorian;
     private YearCount _endYearCount = YearCount.CE;
 
@@ -56,15 +57,6 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
     private const int MaxSingleFactors = 12;
     private const int MaxPairs = 6;
 
-    private static readonly HashSet<Factors> HelioExcluded =
-    [
-        Factors.Sun, Factors.Moon, Factors.NorthNode,
-        Factors.ApogeeMean, Factors.ApogeeKoch, Factors.ApogeeDuval, Factors.ApogeeInterpolated,
-        Factors.Priapus, Factors.PriapusKoch, Factors.PriapusDuval, Factors.PriapusInterpolated,
-        Factors.Dragon, Factors.Beast, Factors.SouthNode,
-        Factors.BlackSun, Factors.Diamond
-    ];
-
     public AstronomicalCyclesScreenViewModel(IRosetta rosetta, AstronomicalCyclesModel model)
     {
         _rosetta = rosetta;
@@ -73,7 +65,7 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
         CalculateCommand = new RelayCommand(Calculate, () => CanCalculate);
         AddPairCommand   = new RelayCommand(AddPair,   () => CanAddPair);
 
-        RebuildFactorList();
+        BuildFactorList();
     }
 
     // ── Commands ──────────────────────────────────────────────────────────────
@@ -85,17 +77,23 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
 
     public ObservableCollection<FactorItem>     FactorItems  => _factorItems;
     public ObservableCollection<FactorPairItem> FactorPairs  => _factorPairs;
-    public IEnumerable<CalendarStyle>  AllCalendarStyles  => Enum.GetValues<CalendarStyle>();
-    public IEnumerable<YearCount>      AllYearCounts      => Enum.GetValues<YearCount>();
-    public IEnumerable<ObserverPositions> AllObserverPositions =>
-        Enum.GetValues<ObserverPositions>().Where(p => p != ObserverPositions.Topocentric);
-    public IEnumerable<Coordinates>    AvailableCoordinates =>
+
+    // The enum values with their names in the language of the UI.
+    public IReadOnlyList<DisplayItem<CalendarStyle>>     AllCalendarStyles    => DisplayItems.All<CalendarStyle>(LocalizedName);
+    public IReadOnlyList<DisplayItem<YearCount>>         AllYearCounts        => DisplayItems.All<YearCount>(LocalizedName);
+    public IReadOnlyList<DisplayItem<ObserverPositions>> AllObserverPositions =>
+        DisplayItems.From(Enum.GetValues<ObserverPositions>().Where(p => p != ObserverPositions.Topocentric), LocalizedName);
+    public IReadOnlyList<DisplayItem<Coordinates>>       AvailableCoordinates => DisplayItems.From(CoordinatesForObserver, LocalizedName);
+    public IReadOnlyList<DisplayItem<Ayanamshas>>        AllAyanamshas        => DisplayItems.All<Ayanamshas>(LocalizedName);
+
+    /// <summary>Right ascension and declination are not available for heliocentric positions.</summary>
+    private IEnumerable<Coordinates> CoordinatesForObserver =>
         _observerPosition == ObserverPositions.Heliocentric
             ? [Coordinates.Longitude, Coordinates.Latitude, Coordinates.Distance]
             : Enum.GetValues<Coordinates>();
-    public IEnumerable<Ayanamshas>     AllAyanamshas      => Enum.GetValues<Ayanamshas>();
+
     public IEnumerable<FactorChoiceItem> AllFactorChoices =>
-        _factorItems.Select(f => new FactorChoiceItem(f.Factor, f.DisplayName)).Prepend(new FactorChoiceItem(null, "—"));
+        _factorItems.Select(f => new FactorChoiceItem(f.Factor, f.DisplayName, f.IsEnabled)).Prepend(new FactorChoiceItem(null, "—"));
 
     // ── Date list helpers ─────────────────────────────────────────────────────
 
@@ -109,12 +107,12 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
         get => _startYearText;
         set { _startYearText = value; OnPropertyChanged(); Validate(); }
     }
-    public int StartMonth
+    public int? StartMonth
     {
         get => _startMonth;
         set { _startMonth = value; OnPropertyChanged(); Validate(); }
     }
-    public int StartDay
+    public int? StartDay
     {
         get => _startDay;
         set { _startDay = value; OnPropertyChanged(); Validate(); }
@@ -135,12 +133,12 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
         get => _endYearText;
         set { _endYearText = value; OnPropertyChanged(); Validate(); }
     }
-    public int EndMonth
+    public int? EndMonth
     {
         get => _endMonth;
         set { _endMonth = value; OnPropertyChanged(); Validate(); }
     }
-    public int EndDay
+    public int? EndDay
     {
         get => _endDay;
         set { _endDay = value; OnPropertyChanged(); Validate(); }
@@ -165,8 +163,8 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
         {
             _observerPosition = value;
             OnPropertyChanged();
-            RebuildFactorList();
-            if (!AvailableCoordinates.Contains(_selectedCoordinate))
+            ApplyObserverPosition();
+            if (!CoordinatesForObserver.Contains(_selectedCoordinate))
                 SelectedCoordinate = Coordinates.Longitude;
             OnPropertyChanged(nameof(AvailableCoordinates));
             Validate();
@@ -301,7 +299,7 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
         get
         {
             if (StartAstrYear() is null || EndAstrYear() is null) return false;
-            if (HasStartDateError || HasEndDateError || HasDateOrderError) return false;
+            if (!DatesAreComplete || HasStartDateError || HasEndDateError || HasDateOrderError) return false;
             return _isPairsMode ? _factorPairs.Count > 0 : _factorItems.Any(f => f.IsSelected);
         }
     }
@@ -319,26 +317,36 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
         }
     }
 
-    private void RebuildFactorList()
+    /// <summary>All factors that can be calculated for a cycle, whether or not they apply to the observer position.</summary>
+    private void BuildFactorList()
     {
-        var excluded = _observerPosition == ObserverPositions.Heliocentric
-            ? HelioExcluded : new HashSet<Factors> { Factors.Earth };
-
-        _factorItems.Clear();
         foreach (var f in FactorsExtensions.SelectableFactors)
         {
             var ct = f.CalculationType();
             if (ct is CalculationTypes.Mundane or CalculationTypes.Lots
                     or CalculationTypes.ZodiacFixed or CalculationTypes.Unknown) continue;
-            if (excluded.Contains(f)) continue;
             _factorItems.Add(new FactorItem(f, LocalizedName(f), this));
+        }
+        ApplyObserverPosition();
+    }
+
+    /// <summary>Disables and deselects the factors without a meaningful position for the observer position:
+    /// Sun, Moon, lunar nodes etc. for heliocentric, Earth for geocentric.</summary>
+    private void ApplyObserverPosition()
+    {
+        var notApplicable = AstronCalcOrchestrator.NotApplicableFactors(_observerPosition);
+
+        foreach (var item in _factorItems)
+        {
+            item.IsEnabled = !notApplicable.Contains(item.Factor);
+            if (!item.IsEnabled) item.IsSelected = false;
         }
 
         var toRemove = _factorPairs.Where(p =>
-            excluded.Contains(p.Factor1) || excluded.Contains(p.Factor2)).ToList();
+            notApplicable.Contains(p.Factor1) || notApplicable.Contains(p.Factor2)).ToList();
         foreach (var item in toRemove) _factorPairs.Remove(item);
-        if (_pendingChoiceA?.Factor.HasValue == true && excluded.Contains(_pendingChoiceA.Factor!.Value)) PendingChoiceA = null;
-        if (_pendingChoiceB?.Factor.HasValue == true && excluded.Contains(_pendingChoiceB.Factor!.Value)) PendingChoiceB = null;
+        if (_pendingChoiceA?.Factor is { } a && notApplicable.Contains(a)) PendingChoiceA = null;
+        if (_pendingChoiceB?.Factor is { } b && notApplicable.Contains(b)) PendingChoiceB = null;
 
         OnPropertyChanged(nameof(AllFactorChoices));
         OnPropertyChanged(nameof(SelectedCountLabel));
@@ -352,7 +360,7 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
         EndDateError    = ValidateDate(_endYearText, _endYearCount, _endMonth, _endDay, _endCalendar)
                             ? null : T("view.astrocycles.validation.invalidyear");
 
-        if (StartDateError is null && EndDateError is null)
+        if (DatesAreComplete && StartDateError is null && EndDateError is null)
         {
             var jdStart = ToJd(_startYearText, _startYearCount, _startMonth, _startDay, _startCalendar);
             var jdEnd   = ToJd(_endYearText,   _endYearCount,   _endMonth,   _endDay,   _endCalendar);
@@ -367,10 +375,18 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
         AddPairCommand.NotifyCanExecuteChanged();
     }
 
-    private static bool ValidateDate(string yearText, YearCount yc, int month, int day, CalendarStyle cal)
+    // The dates start empty, so the user has to enter them. Year, month and day are all required.
+    private bool DatesAreComplete =>
+        !string.IsNullOrWhiteSpace(_startYearText) && _startMonth is not null && _startDay is not null &&
+        !string.IsNullOrWhiteSpace(_endYearText) && _endMonth is not null && _endDay is not null;
+
+    /// <summary>Checks the fields that have been entered. Empty fields are not an error, see DatesAreComplete.</summary>
+    private static bool ValidateDate(string yearText, YearCount yc, int? enteredMonth, int? enteredDay, CalendarStyle cal)
     {
+        if (string.IsNullOrWhiteSpace(yearText)) return true;
         if (!int.TryParse(yearText, out var y)) return false;
         if (ToAstrYear(y, yc) is not { } astrYear) return false;
+        if (enteredMonth is not int month || enteredDay is not int day) return true;
         if (month is < 1 or > 12) return false;
         if (day < 1) return false;
         var gregorian = cal == CalendarStyle.Gregorian;
@@ -387,11 +403,11 @@ public sealed class AstronomicalCyclesScreenViewModel : INotifyPropertyChanged
     private static bool IsLeapYear(int year, bool gregorian) =>
         gregorian ? year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) : year % 4 == 0;
 
-    private static double ToJd(string yearText, YearCount yc, int month, int day, CalendarStyle cal)
+    private static double ToJd(string yearText, YearCount yc, int? month, int? day, CalendarStyle cal)
     {
         int.TryParse(yearText, out var y);
         var astrYear = ToAstrYear(y, yc) ?? 1;
-        var date = new AstronomicalDate(astrYear, month, day, cal == CalendarStyle.Gregorian);
+        var date = new AstronomicalDate(astrYear, month ?? 1, day ?? 1, cal == CalendarStyle.Gregorian);
         return SEWrapper.JulianDay(date, new AstronomicalTime(0, 0, 0));
     }
 
@@ -505,8 +521,21 @@ public sealed class FactorItem(Factors factor, string displayName, AstronomicalC
     : INotifyPropertyChanged
 {
     private bool _isSelected;
+    private bool _isEnabled = true;
     public Factors Factor      { get; } = factor;
     public string  DisplayName { get; } = displayName;
+
+    /// <summary>False when the factor has no meaningful position for the selected observer position.</summary>
+    public bool IsEnabled
+    {
+        get => _isEnabled;
+        set
+        {
+            if (_isEnabled == value) return;
+            _isEnabled = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsEnabled)));
+        }
+    }
 
     public bool IsSelected
     {
@@ -539,8 +568,5 @@ public sealed class FactorPairItem
     }
 }
 
-public sealed class FactorChoiceItem(Factors? factor, string displayName)
-{
-    public Factors? Factor      { get; } = factor;
-    public string   DisplayName { get; } = displayName;
-}
+/// <summary>Entry in the lists for the factors of a pair. A record, so that a choice is kept when the lists are renewed.</summary>
+public sealed record FactorChoiceItem(Factors? Factor, string DisplayName, bool IsEnabled = true);

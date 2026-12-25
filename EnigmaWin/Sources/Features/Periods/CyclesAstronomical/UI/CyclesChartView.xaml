@@ -54,8 +54,7 @@
         <TextBlock Grid.Row="1"
                    Text="{Binding LabelNoResults}"
                    HorizontalAlignment="Center" VerticalAlignment="Center"
-                   Foreground="Gray"
-                   Visibility="{Binding HasResults, Converter={StaticResource BoolToVisibility}}">
+                   Foreground="Gray">
             <TextBlock.Style>
                 <Style TargetType="TextBlock">
                     <Setter Property="Visibility" Value="Collapsed"/>
@@ -68,10 +67,21 @@
             </TextBlock.Style>
         </TextBlock>
 
-        <!-- Chart tab: WpfPlot injected by code-behind -->
-        <Grid Grid.Row="1" Name="ChartPanel"
-              Visibility="{Binding ShowChart, Converter={StaticResource BoolToVisibility}}"
-              Background="White"/>
+        <!-- Chart tab: WpfPlot injected by code-behind. Hidden without results, so the placeholder is visible. -->
+        <Grid Grid.Row="1" Name="ChartPanel" Background="White">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasResults}" Value="False">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ShowChart}" Value="False">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+        </Grid>
 
         <!-- Table tab -->
         <Grid Grid.Row="1" Visibility="{Binding ShowTable, Converter={StaticResource BoolToVisibility}}">
@@ -80,49 +90,72 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- Header row -->
-            <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                <ItemsControl ItemsSource="{Binding ColumnHeaders}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal"/>
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding}" FontWeight="Bold" Width="130"
-                                       TextAlignment="Right" Margin="4,4"/>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
+            <!-- Header row: same column widths as the data rows; follows their horizontal scrolling -->
+            <DockPanel Grid.Row="0">
+                <Border DockPanel.Dock="Right" Width="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}"/>
+                <ScrollViewer Name="HeaderScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding LabelDate}" FontWeight="Bold" Width="100" Margin="4,4"/>
+                        <TextBlock Text="{Binding LabelJulianDay}" FontWeight="Bold" Width="130"
+                                   TextAlignment="Right" Margin="4,4"/>
+                        <ItemsControl ItemsSource="{Binding ColumnHeaders}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" FontWeight="Bold" Width="130"
+                                               TextAlignment="Right" Margin="4,4"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
 
             <!-- Data rows -->
-            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto">
-                <ItemsControl ItemsSource="{Binding TableRows}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding DateText}"    Width="100" Margin="4,2" FontFamily="Courier New"/>
-                                <TextBlock Text="{Binding FormattedJd}" Width="130" Margin="4,2" TextAlignment="Right" FontFamily="Courier New"/>
-                                <ItemsControl ItemsSource="{Binding FormattedValues}">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <StackPanel Orientation="Horizontal"/>
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding}" Width="130" Margin="4,2"
-                                                       TextAlignment="Right" FontFamily="Courier New"/>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
+            <!-- Virtualized: only the visible rows get controls. A calculation can give tens of thousands of rows. -->
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding TableRows}"
+                          ScrollViewer.ScrollChanged="OnTableScrollChanged"
+                          VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                          VirtualizingPanel.ScrollUnit="Pixel">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.Template>
+                    <ControlTemplate TargetType="ItemsControl">
+                        <ScrollViewer CanContentScroll="True" HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Visible">
+                            <ItemsPresenter/>
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </ItemsControl.Template>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding DateText}"    Width="100" Margin="4,2" FontFamily="Courier New"/>
+                            <TextBlock Text="{Binding FormattedJd}" Width="130" Margin="4,2" TextAlignment="Right" FontFamily="Courier New"/>
+                            <ItemsControl ItemsSource="{Binding FormattedValues}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}" Width="130" Margin="4,2"
+                                                   TextAlignment="Right" FontFamily="Courier New"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </Grid>
 
     </Grid>

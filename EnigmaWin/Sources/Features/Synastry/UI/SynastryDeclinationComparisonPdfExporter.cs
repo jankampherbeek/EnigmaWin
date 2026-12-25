@@ -13,7 +13,7 @@ namespace EnigmaWin.Sources.Features.Synastry.UI;
 
 /// <summary>Column labels for the synastry declination comparison PDF export header rows.</summary>
 public sealed record SynastryDeclinationComparisonPdfLabels(
-    string Title, string ChartAName, string ChartBName, string ColOrb);
+    string Title, string ChartAName, string ChartBName, string ColPartner1, string ColPartner2, string ColOrb);
 
 /// <summary>
 /// Builds the Synastry declination comparison PDF as real vector text, mirroring
@@ -31,9 +31,11 @@ public static class SynastryDeclinationComparisonPdfExporter
     private const double GlyphSize  = 13;
     private const double RowHeight  = 16;
 
-    private const double ColGlyph = 22;
-    private const double ColOrb   = 60;
-    private const double TableGap = 30;
+    private const double ColGlyph   = 26;
+    private const double ColPartner = 68;
+    private const double ColOrb     = 60;
+    private const double TableWidth = ColPartner + ColGlyph + ColPartner + ColOrb;
+    private const double TableGap   = 30;
 
     static SynastryDeclinationComparisonPdfExporter()
     {
@@ -58,7 +60,7 @@ public static class SynastryDeclinationComparisonPdfExporter
         var glyphFont  = new XFont(GlyphFontFamily, GlyphSize, XFontStyleEx.Regular, unicode);
 
         var xLeft  = MarginPt;
-        var xRight = MarginPt + ColGlyph * 3 + ColOrb + TableGap;
+        var xRight = MarginPt + TableWidth + TableGap;
         double y   = MarginPt;
         var pageBottom = page.Height.Point - MarginPt;
 
@@ -71,15 +73,23 @@ public static class SynastryDeclinationComparisonPdfExporter
             gfx.DrawString(labels.ChartBName, headerFont, XBrushes.Black, new XPoint(xRight, y));
             y += RowHeight;
 
-            double cx = xLeft + ColGlyph * 3;
-            gfx.DrawString(labels.ColOrb, headerFont, XBrushes.Black, new XPoint(cx, y));
-            cx = xRight + ColGlyph * 3;
-            gfx.DrawString(labels.ColOrb, headerFont, XBrushes.Black, new XPoint(cx, y));
-            y += RowHeight;
+            // The first column shows the chart's own factor: partner 1 in the left table, partner 2 in the right one.
+            foreach (var (xTable, ownLabel, otherLabel) in new[]
+                     {
+                         (xLeft,  labels.ColPartner1, labels.ColPartner2),
+                         (xRight, labels.ColPartner2, labels.ColPartner1)
+                     })
+            {
+                var cx = xTable;
+                gfx.DrawString(ownLabel, headerFont, XBrushes.Black, new XPoint(cx, y)); cx += ColPartner + ColGlyph;
+                gfx.DrawString(otherLabel, headerFont, XBrushes.Black, new XPoint(cx, y)); cx += ColPartner;
+                gfx.DrawString(labels.ColOrb, headerFont, XBrushes.Black, new XPoint(cx, y));
+            }
+            y += 6;
 
-            gfx.DrawLine(XPens.Gray, xLeft, y, xLeft + ColGlyph * 3 + ColOrb, y);
-            gfx.DrawLine(XPens.Gray, xRight, y, xRight + ColGlyph * 3 + ColOrb, y);
-            y += 8;
+            gfx.DrawLine(XPens.Gray, xLeft, y, xLeft + TableWidth, y);
+            gfx.DrawLine(XPens.Gray, xRight, y, xRight + TableWidth, y);
+            y += 18;
         }
 
         DrawHeader();
@@ -112,11 +122,11 @@ public static class SynastryDeclinationComparisonPdfExporter
     {
         var cx = x;
         gfx.DrawString(row.RadixGlyph, glyphFont, XBrushes.Black, new XPoint(cx, y + GlyphSize - RowSize));
-        cx += ColGlyph;
+        cx += ColPartner;
         gfx.DrawString(row.MatchGlyph, glyphFont, XBrushes.Black, new XPoint(cx, y + GlyphSize - RowSize));
         cx += ColGlyph;
         gfx.DrawString(row.PartnerGlyph, glyphFont, XBrushes.Black, new XPoint(cx, y + GlyphSize - RowSize));
-        cx += ColGlyph;
+        cx += ColPartner;
         gfx.DrawString(row.OrbText, monoFont, XBrushes.Black, new XPoint(cx, y));
     }
 

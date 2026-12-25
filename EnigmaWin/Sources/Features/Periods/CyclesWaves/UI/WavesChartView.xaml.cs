@@ -87,6 +87,12 @@ public partial class WavesChartView : UserControl
         _wpfPlot.Plot.SavePng(dlg.FileName, (int)_wpfPlot.ActualWidth, (int)_wpfPlot.ActualHeight);
     }
 
+    private void OnTableScrollChanged(object sender, ScrollChangedEventArgs e) =>
+        HeaderScroll.ScrollToHorizontalOffset(e.HorizontalOffset);
+
     private void OnHelpClicked(object sender, RoutedEventArgs e) =>
         HelpWindow.ShowFor(this, RbFile.Localizable, "view.waves.chart.help");
+
+    private void OnFactsheetClicked(object sender, RoutedEventArgs e) =>
+        FactsheetWindow.ShowFor(this, "waves");
 }

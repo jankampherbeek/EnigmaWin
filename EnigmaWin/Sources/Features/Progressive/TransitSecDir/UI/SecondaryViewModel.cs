@@ -388,7 +388,9 @@ public partial class SecondaryViewModel : ObservableObject
         RadixPlotData = WheelPlotDataBuilder.Build(_radixChart, config);
 
         var ascLong = _radixChart.HousePositions.Ascendant.Longitude;
+        var drawnFactors = config.FactorConfig.DrawnFactors();
         TransitPlotItems = AspectPositions()
+            .Where(kvp => drawnFactors.Contains(kvp.Key))
             .Select(kvp => new WheelPlotItem(
                 Factor:            kvp.Key,
                 Glyph:             GlyphSelector.GetGlyphForFactor(kvp.Key),

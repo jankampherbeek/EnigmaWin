@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
@@ -23,11 +24,13 @@ public sealed class SynastryCombineViewModel : INotifyPropertyChanged
     private int _methodIndex; // 0=Simplified, 1=Original, 2=ReferenceLocation, 3=SphericalMidpoint
     private DavisonOrchestrator.Result? _result;
 
-    public SynastryCombineViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext, SynastryDerivedChartViewModel chartViewModel)
+    public SynastryCombineViewModel(IRosetta rosetta, SynastryModel synastryModel, IConfigContext configContext,
+        SynastryDerivedChartViewModel chartViewModel, INavigationService navigationService)
     {
         _rosetta       = rosetta;
         _synastryModel = synastryModel;
         _configContext = configContext;
+        CloseCommand   = new RelayCommand(() => navigationService.NavigateDetail(AppRoutes.None));
         ChartViewModel = chartViewModel;
         LocationPicker = new SynastryLocationPickerViewModel(rosetta);
 
@@ -38,6 +41,9 @@ public sealed class SynastryCombineViewModel : INotifyPropertyChanged
     public SynastryDerivedChartViewModel ChartViewModel { get; }
     public SynastryLocationPickerViewModel LocationPicker { get; }
     public IRelayCommand ShowChartCommand { get; }
+
+    /// <summary>Closes this screen; the detail pane becomes empty.</summary>
+    public IRelayCommand CloseCommand { get; }
 
     public bool HasTwoOrMore => _synastryModel.HasTwoOrMore;
     public bool HasResult    => _result is not null;
@@ -72,6 +78,7 @@ public sealed class SynastryCombineViewModel : INotifyPropertyChanged
     // ── Labels ────────────────────────────────────────────────────────────────
 
     public string LabelTitle          => T("view.synastry.results.title.combine");
+    public string LabelClose => T("view.synastry.results.close");
     public string LabelMethod         => T("view.synastry.combine.methodlabel");
     public string LabelMethodSimplified => T("view.synastry.combine.method.simplified");
     public string LabelMethodOriginal   => T("view.synastry.combine.method.original");

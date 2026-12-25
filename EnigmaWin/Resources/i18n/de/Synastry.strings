@@ -28,12 +28,17 @@
 "view.synastry.compare.swap"                = "Innen- und Außenhoroskop tauschen";
 "view.synastry.aspectcomparison.noaspects"  = "Keine Aspekte gefunden.";
 "view.synastry.aspectcomparison.colorb"     = "Orb";
+"view.synastry.aspectcomparison.col.partner1" = "Partner 1";
+"view.synastry.aspectcomparison.col.partner2" = "Partner 2";
 "view.synastry.midpointcomparison.nomatches" = "Keine Mittelpunkte gefunden.";
-"view.synastry.midpointcomparison.col.partner1" = "Partner 1";
-"view.synastry.midpointcomparison.col.partner2" = "Partner 2";
+"view.synastry.midpointcomparison.col.partner1" = "Faktor 1";
+"view.synastry.midpointcomparison.col.partner2" = "Faktor 2";
 "view.synastry.midpointcomparison.col.radix" = "Radix";
 "view.synastry.declinationcomparison.nomatches" = "Keine Parallelen gefunden.";
 "view.synastry.declinationcomparison.colorb" = "Orb";
+"view.synastry.declinationcomparison.col.partner1" = "Partner 1";
+"view.synastry.declinationcomparison.col.partner2" = "Partner 2";
+"view.synastry.results.close"               = "Schließen";
 "view.synastry.exportpdf"                   = "Als PDF exportieren";
 "view.synastry.composite.methodlabel"       = "Methode";
 "view.synastry.composite.method.midpointsonly" = "Nur Mittelpunkte";
@@ -62,6 +67,6 @@
 "view.synastry.help.composite"              = "Du kannst zwischen zwei Formen des Komposits wählen: einer Berechnung, die nur mit Mittelpunkten arbeitet - auch für die Häuserspitzen -, oder einer Berechnung mit einem Referenzort.\n\nBedenke, dass ein Komposithoroskop astronomisch unmögliche Stellungen enthalten kann - zum Beispiel Sonne Opposition Venus.";
 "view.synastry.help.combine"                = "Hier hast du vier Möglichkeiten: Vereinfacht, Original, Referenzort und Sphärischer Mittelpunkt.\n\nVereinfacht verwendet den arithmetischen Mittelwert der Geburtszeiten und -orte. Original berechnet die Zeit so, dass das Medium Coeli des resultierenden Horoskops dem Mittelwert der natalen Medium Coeli entspricht. Referenzort behält die mittlere Zeit bei, lässt dich aber den Ort wählen. Sphärischer Mittelpunkt verwendet den tatsächlichen geografischen Mittelpunkt zwischen den Orten.";
 "view.synastry.help.aspectcomparison"       = "Hier siehst du die Aspekte zwischen den Faktoren beider Horoskope. Es gibt zwei Tabellen, eine für jedes Horoskop. Die Aspekte in beiden Tabellen stimmen überein, sind aber unterschiedlich gruppiert.\n\nDu kannst die Ergebnisse als PDF exportieren.";
-"view.synastry.help.midpointcomparison"     = "Dieser Bildschirm zeigt die Mittelpunkte grafisch und als Tabelle, getrennt für beide Horoskope: die eigenen Mittelpunkte jedes Horoskops, geprüft gegen die Faktoren des anderen Horoskops.\n\nVerwende die 360/90/45-Scheibenauswahl, um festzulegen, wie streng die Treffer sein sollen. Du kannst die Ergebnisse als PDF exportieren.";
+"view.synastry.help.midpointcomparison"     = "Dieser Bildschirm zeigt die Mittelpunkte grafisch und als Tabelle, getrennt für beide Horoskope: Für jedes Horoskop siehst du die Mittelpunkte des anderen Horoskops, die von einem eigenen Faktor besetzt sind.\n\nFaktor 1 und Faktor 2 sind die beiden Faktoren des anderen Horoskops, die den Mittelpunkt bilden. Radix ist der Faktor des Horoskops, das über der Tabelle steht.\n\nVerwende die 360/90/45-Scheibenauswahl, um festzulegen, wie streng die Treffer sein sollen. Du kannst die Ergebnisse als PDF exportieren.";
 "view.synastry.help.declinationcomparison"  = "Hier siehst du für beide Horoskope eine Tabelle mit Parallelen und Gegenparallelen sowie dem Orb. Der Inhalt beider Tabellen ist gleich, aber unterschiedlich sortiert.\n\nDu kannst die Ergebnisse als PDF exportieren.";
 "view.synastry.composite.porphyryfallback" = "Das gewählte Häusersystem kann auf dieser Breite (innerhalb des Polarkreises) nicht berechnet werden. Die Häuser wurden stattdessen nach Porphyrius berechnet.";

@@ -45,4 +45,7 @@ public partial class EclipsesResultView : UserControl
 
     private void OnHelpClicked(object sender, RoutedEventArgs e) =>
         HelpWindow.ShowFor(this, RbFile.Eclipses, "view.eclipses.help.results");
+
+    private void OnFactsheetClicked(object sender, RoutedEventArgs e) =>
+        FactsheetWindow.ShowFor(this, "eclipses");
 }

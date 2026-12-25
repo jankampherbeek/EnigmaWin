@@ -10,6 +10,7 @@ using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
+using EnigmaWin.Sources.Features.Shared.I18n;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Periods.CyclesWaves.UI;
@@ -21,15 +22,15 @@ public sealed class WavesScreenViewModel : INotifyPropertyChanged
 
     // ── Date fields ───────────────────────────────────────────────────────────
 
-    private string _startYearText = "2000";
-    private int _startMonth = 1;
-    private int _startDay   = 1;
+    private string _startYearText = string.Empty;
+    private int? _startMonth;
+    private int? _startDay;
     private CalendarStyle _startCalendar  = CalendarStyle.Gregorian;
     private YearCount     _startYearCount = YearCount.CE;
 
-    private string _endYearText = "2100";
-    private int _endMonth = 12;
-    private int _endDay   = 31;
+    private string _endYearText = string.Empty;
+    private int? _endMonth;
+    private int? _endDay;
     private CalendarStyle _endCalendar  = CalendarStyle.Gregorian;
     private YearCount     _endYearCount = YearCount.CE;
 
@@ -66,11 +67,14 @@ public sealed class WavesScreenViewModel : INotifyPropertyChanged
 
     // ── Bound collections ─────────────────────────────────────────────────────
 
-    public IEnumerable<CalendarStyle>    AllCalendarStyles    => Enum.GetValues<CalendarStyle>();
-    public IEnumerable<YearCount>        AllYearCounts        => Enum.GetValues<YearCount>();
-    public IEnumerable<ObserverPositions> AllObserverPositions =>
-        Enum.GetValues<ObserverPositions>().Where(p => p != ObserverPositions.Topocentric);
-    public IEnumerable<Coordinates> AvailableCoordinates =>
+    public IReadOnlyList<DisplayItem<CalendarStyle>> AllCalendarStyles => DisplayItems.All<CalendarStyle>(LocalizedName);
+    public IReadOnlyList<DisplayItem<YearCount>> AllYearCounts => DisplayItems.All<YearCount>(LocalizedName);
+    public IReadOnlyList<DisplayItem<ObserverPositions>> AllObserverPositions =>
+        DisplayItems.From(Enum.GetValues<ObserverPositions>().Where(p => p != ObserverPositions.Topocentric), LocalizedName);
+    public IReadOnlyList<DisplayItem<Coordinates>> AvailableCoordinates => DisplayItems.From(CoordinatesForObserver, LocalizedName);
+
+    /// <summary>Right ascension and declination are not available for heliocentric positions.</summary>
+    private IEnumerable<Coordinates> CoordinatesForObserver =>
         _observerPosition == ObserverPositions.Heliocentric
             ? [Coordinates.Longitude, Coordinates.Latitude, Coordinates.Distance]
             : Enum.GetValues<Coordinates>();
@@ -87,12 +91,12 @@ public sealed class WavesScreenViewModel : INotifyPropertyChanged
         get => _startYearText;
         set { _startYearText = value; OnPropertyChanged(); Validate(); }
     }
-    public int StartMonth
+    public int? StartMonth
     {
         get => _startMonth;
         set { _startMonth = value; OnPropertyChanged(); Validate(); }
     }
-    public int StartDay
+    public int? StartDay
     {
         get => _startDay;
         set { _startDay = value; OnPropertyChanged(); Validate(); }
@@ -113,12 +117,12 @@ public sealed class WavesScreenViewModel : INotifyPropertyChanged
         get => _endYearText;
         set { _endYearText = value; OnPropertyChanged(); Validate(); }
     }
-    public int EndMonth
+    public int? EndMonth
     {
         get => _endMonth;
         set { _endMonth = value; OnPropertyChanged(); Validate(); }
     }
-    public int EndDay
+    public int? EndDay
     {
         get => _endDay;
         set { _endDay = value; OnPropertyChanged(); Validate(); }
@@ -143,7 +147,7 @@ public sealed class WavesScreenViewModel : INotifyPropertyChanged
         {
             _observerPosition = value;
             OnPropertyChanged();
-            if (!AvailableCoordinates.Contains(_selectedCoordinate))
+            if (!CoordinatesForObserver.Contains(_selectedCoordinate))
                 SelectedCoordinate = Coordinates.Longitude;
             OnPropertyChanged(nameof(AvailableCoordinates));
             Validate();
@@ -235,7 +239,7 @@ public sealed class WavesScreenViewModel : INotifyPropertyChanged
     // ── Private helpers ───────────────────────────────────────────────────────
 
     private bool CanCalculate =>
-        !HasStartDateError && !HasEndDateError && !HasDateOrderError &&
+        DatesAreComplete && !HasStartDateError && !HasEndDateError && !HasDateOrderError &&
         (_jupiterSelected || _saturnSelected || _uranusSelected);
 
     private void Validate()
@@ -245,7 +249,7 @@ public sealed class WavesScreenViewModel : INotifyPropertyChanged
         EndDateError   = ValidateDate(_endYearText,   _endYearCount,   _endMonth,   _endDay,   _endCalendar)
             ? null : T("view.waves.validation.invalidyear");
 
-        if (StartDateError is null && EndDateError is null)
+        if (DatesAreComplete && StartDateError is null && EndDateError is null)
         {
             var jdStart = ToJd(_startYearText, _startYearCount, _startMonth, _startDay, _startCalendar);
             var jdEnd   = ToJd(_endYearText,   _endYearCount,   _endMonth,   _endDay,   _endCalendar);
@@ -259,10 +263,18 @@ public sealed class WavesScreenViewModel : INotifyPropertyChanged
         CalculateCommand.NotifyCanExecuteChanged();
     }
 
-    private static bool ValidateDate(string yearText, YearCount yc, int month, int day, CalendarStyle cal)
+    // The dates start empty, so the user has to enter them. Year, month and day are all required.
+    private bool DatesAreComplete =>
+        !string.IsNullOrWhiteSpace(_startYearText) && _startMonth is not null && _startDay is not null &&
+        !string.IsNullOrWhiteSpace(_endYearText) && _endMonth is not null && _endDay is not null;
+
+    /// <summary>Checks the fields that have been entered. Empty fields are not an error, see DatesAreComplete.</summary>
+    private static bool ValidateDate(string yearText, YearCount yc, int? enteredMonth, int? enteredDay, CalendarStyle cal)
     {
+        if (string.IsNullOrWhiteSpace(yearText)) return true;
         if (!int.TryParse(yearText, out var y)) return false;
         if (ToAstrYear(y, yc) is not { } astrYear) return false;
+        if (enteredMonth is not int month || enteredDay is not int day) return true;
         if (month is < 1 or > 12) return false;
         if (day < 1) return false;
         var gregorian = cal == CalendarStyle.Gregorian;
@@ -279,11 +291,11 @@ public sealed class WavesScreenViewModel : INotifyPropertyChanged
     private static bool IsLeapYear(int year, bool gregorian) =>
         gregorian ? year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) : year % 4 == 0;
 
-    private static double ToJd(string yearText, YearCount yc, int month, int day, CalendarStyle cal)
+    private static double ToJd(string yearText, YearCount yc, int? month, int? day, CalendarStyle cal)
     {
         int.TryParse(yearText, out var y);
         var astrYear = ToAstrYear(y, yc) ?? 1;
-        var date = new AstronomicalDate(astrYear, month, day, cal == CalendarStyle.Gregorian);
+        var date = new AstronomicalDate(astrYear, month ?? 1, day ?? 1, cal == CalendarStyle.Gregorian);
         return SEWrapper.JulianDay(date, new AstronomicalTime(0, 0, 0));
     }
 

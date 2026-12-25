@@ -52,9 +52,9 @@ public static class ObliqueLongitudeCalc
                 ayanamshaOffset
             );
 
-            // Apply ayanamsha offset and normalize to 0-360
+            // The oblique longitude is tropical: subtract the ayanamsha offset and normalize to 0-360
             var adjustedLongitude = RangeUtil.ValueToRange(
-                obliqueLongitude + ayanamshaOffset,
+                obliqueLongitude - ayanamshaOffset,
                 0.0,
                 360.0
             );

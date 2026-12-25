@@ -6,6 +6,7 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
@@ -124,6 +125,33 @@ internal sealed class SeChannel : IDisposable
         }
     }
 
+    /// <summary>Factors that Swiss Ephemeris or the house calculation do not give directly, e.g. South Node, Priapus,
+    /// Black Sun and Fortuna.</summary>
+    private static bool IsDerived(Factors factor) =>
+        factor.CalculationType() is not (CalculationTypes.CommonSe or CalculationTypes.Mundane);
+
+    /// <summary>Longitude-only formulas: latitude is unknown, so there is no right ascension or declination.</summary>
+    private static bool HasEquatorialPosition(Factors factor) =>
+        factor != Factors.PriapusDuval && factor.CalculationType() != CalculationTypes.CommonFormulaLongitude;
+
+    /// <summary>Positions of the selected derived factors, from the same calculation as the charts. Like the other
+    /// factors in research they are always calculated without the oblique longitude projection.</summary>
+    private static Dictionary<Factors, FullFactorPosition> DerivedPositions(
+        WorkItem w, double julDay, IReadOnlySet<Factors> notApplicable)
+    {
+        var factors = w.Layouts.Select(l => l.Factor)
+            .Where(f => IsDerived(f) && !notApplicable.Contains(f) && f.IsCalculable(julDay)).ToList();
+        if (factors.Count == 0) return [];
+
+        // Lots are calculated from the Sun and the Moon.
+        if (factors.Any(f => f.CalculationType() == CalculationTypes.Lots))
+            factors.AddRange([Factors.Sun, Factors.Moon]);
+
+        return AstronCalcOrchestrator.PerformCalculation(new CalcRequest(
+            julDay, factors, w.HouseSystemChar, 0, w.Input.GeoLat, w.Input.GeoLon, 0.0,
+            w.CalcConfig with { ProjectionType = ProjectionTypes.TwoDimensional })).Coordinates;
+    }
+
     private static void FillBuffer(WorkItem w)
     {
         var r     = w.Input;
@@ -136,6 +164,7 @@ internal sealed class SeChannel : IDisposable
         Array.Clear(buf, 0, 16);
         BinaryPrimitives.WriteInt64LittleEndian(buf.AsSpan(0), r.Id);
         buf[8] = r.IsData ? (byte)1 : (byte)0;
+        ResultsBinaryFile.ClearPositions(buf);
 
         // ── Julian Day ────────────────────────────────────────────────────────
         var utHour = r.Hour + r.Minute / 60.0 + r.Second / 3600.0 - r.Offset;
@@ -150,8 +179,19 @@ internal sealed class SeChannel : IDisposable
         var offset = 16; // data region starts after 16-byte prefix
         var seWrapper = new SEWrapper();
 
+        var notApplicable = AstronCalcOrchestrator.NotApplicableFactors(w.CalcConfig.ObserverPosition);
+
+        var derivedPositions = DerivedPositions(w, julDay, notApplicable);
+
         foreach (var layout in w.Layouts)
         {
+            // Without a position for this date or observer the values stay 'not available'.
+            if (notApplicable.Contains(layout.Factor) || !layout.Factor.IsCalculable(julDay))
+            {
+                offset += layout.ByteSize;
+                continue;
+            }
+
             switch (layout.Factor.CalculationType())
             {
                 case CalculationTypes.CommonSe:
@@ -230,8 +270,25 @@ internal sealed class SeChannel : IDisposable
                 }
 
                 default:
-                    // Not yet implemented in the research pipeline — advance to keep offsets correct.
-                    offset += layout.ByteSize;
+                    if (!derivedPositions.TryGetValue(layout.Factor, out var derived))
+                    {
+                        offset += layout.ByteSize;
+                        break;
+                    }
+                    if (layout.HasEcliptical)
+                    {
+                        var pos = derived.Ecliptical[0];
+                        offset = ResultsBinaryFile.WriteCoordBytes(
+                            pos.MainPos, pos.Deviation, pos.Distance, pos.MainPosSpeed, pos.DeviationSpeed, buf, offset);
+                    }
+                    if (layout.HasEquatorial)
+                    {
+                        var pos = derived.Equatorial[0];
+                        offset = HasEquatorialPosition(layout.Factor)
+                            ? ResultsBinaryFile.WriteCoordBytes(
+                                pos.MainPos, pos.Deviation, pos.Distance, pos.MainPosSpeed, pos.DeviationSpeed, buf, offset)
+                            : offset + 40;
+                    }
                     break;
             }
         }

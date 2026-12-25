@@ -81,9 +81,7 @@ public sealed class FactorsInSignsWorker
                 var layout = layouts[fi];
                 if (!layout.HasEcliptical) continue;
 
-                double lon;
-                try { lon = ResultsBinaryFile.ReadDouble(regionData, layout.ByteOffset); }
-                catch { skipped++; continue; }
+                if (ResultsBinaryFile.ReadPosition(regionData, layout.ByteOffset) is not { } lon) continue;
 
                 var normalised = ((lon % 360) + 360) % 360;
                 var signIndex  = Math.Min((int)(normalised / 30.0), 11);

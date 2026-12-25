@@ -205,6 +205,7 @@ public partial class RadixInputViewModel : ObservableObject
     public string LabelDateAndTime      => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.datetime");
     public string LabelDate             => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.date");
     public string LabelCalendarYearCount => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.calendaryearcount");
+    public string LabelYearCount        => _rosetta.GetText(RbFile.Localizable, "view.astrocycles.yearcount");
     public string LabelTimeDst          => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.timedst");
     public string LabelWarningDstUncertain => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.dstuncertain");
     public string LabelOffsetUt         => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.offsetut");

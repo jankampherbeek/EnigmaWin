@@ -39,6 +39,13 @@ public static class PeriodDifference
 
         while (jd <= request.JdEnd)
         {
+            // Leave out the dates for which one of the factors cannot be calculated
+            if (!request.Factor1.IsCalculable(jd) || !request.Factor2.IsCalculable(jd))
+            {
+                jd += request.Interval;
+                continue;
+            }
+
             var pos1 = CalculatePosition(request.Factor1, jd, request.Coordinate, config);
             var pos2 = CalculatePosition(request.Factor2, jd, request.Coordinate, config);
             results.Add((JulianDay: jd, Difference: ComputeDifference(pos1, pos2, request.Coordinate)));

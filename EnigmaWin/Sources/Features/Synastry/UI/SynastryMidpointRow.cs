@@ -9,7 +9,6 @@ public sealed record SynastryMidpointRow(
     string Glyph2,
     string MidpointDms,
     string MidpointSignGlyph,
-    string PartnerGlyph,
+    string RadixGlyph,
     string OrbText,
-    string ExactnessText,
     bool   IsEvenRow);

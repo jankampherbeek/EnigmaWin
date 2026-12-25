@@ -118,7 +118,7 @@ public static class LotsCalc
     /// Create full position from ecliptical longitude.
     /// </summary>
     /// <param name="seWrapper">Wrapper for Swiss Ephemeris functions.</param>
-    /// <param name="longitude">Ecliptical longitude in degrees.</param>
+    /// <param name="longitude">Ecliptical longitude in degrees, in the zodiac of the configuration (as the Ascendant, Sun and Moon).</param>
     /// <param name="julianDay">Julian day for UT.</param>
     /// <param name="latitude">Observer latitude.</param>
     /// <param name="observerLongitude">Observer longitude (for horizontal coordinates).</param>
@@ -136,7 +136,7 @@ public static class LotsCalc
     {
         // Ecliptical position (latitude is 0 for lots)
         var eclipticalPos = new MainAstronomicalPosition(
-            MainPos: RangeUtil.ValueToRange(longitude - ayanamshaOffset, 0.0, 360.0),
+            MainPos: longitude,
             Deviation: 0.0,
             Distance: 0.0,
             MainPosSpeed: 0.0,
@@ -144,9 +144,9 @@ public static class LotsCalc
             DistanceSpeed: 0.0
         );
 
-        // Convert to equatorial coordinates
+        // Convert to equatorial coordinates, based on the tropical longitude
         var (ra, decl) = seWrapper.EclipticToEquatorial(
-            [longitude, 0.0],
+            [RangeUtil.ValueToRange(longitude + ayanamshaOffset, 0.0, 360.0), 0.0],
             obliquity
         );
 

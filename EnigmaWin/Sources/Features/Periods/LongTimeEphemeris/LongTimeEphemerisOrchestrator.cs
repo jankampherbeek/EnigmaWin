@@ -52,8 +52,6 @@ public static class LongTimeEphemerisOrchestrator
         if (ayanamsha != Ayanamshas.Tropical)
             SEWrapper.SetAyanamsha(ayanamsha.SeId());
 
-        var seWrapper = new SEWrapper();
-
         progress.Report(new LongTimeEphemerisProgress(0, total));
 
         for (var i = 0; i < total; i++)
@@ -61,7 +59,7 @@ public static class LongTimeEphemerisOrchestrator
             ct.ThrowIfCancellationRequested();
 
             var jd = jdValues[i];
-            var values = LongTimeEphemerisCalculator.CalculateRow(jd, factors, coordinate, config, seWrapper, ayanamsha);
+            var values = LongTimeEphemerisCalculator.CalculateRow(jd, factors, coordinate, config);
             var dateTime = SEWrapper.DateFromJulianDay(jd, gregorian: true);
             results.Add(new LongTimeEphemerisRow(i, jd, FormatDateTime(dateTime), values));
 

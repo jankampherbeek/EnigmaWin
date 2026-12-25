@@ -28,12 +28,17 @@
 "view.synastry.compare.swap"                = "Permuter les thèmes intérieur et extérieur";
 "view.synastry.aspectcomparison.noaspects"  = "Aucun aspect trouvé.";
 "view.synastry.aspectcomparison.colorb"     = "Orbe";
+"view.synastry.aspectcomparison.col.partner1" = "Partenaire 1";
+"view.synastry.aspectcomparison.col.partner2" = "Partenaire 2";
 "view.synastry.midpointcomparison.nomatches" = "Aucun point médian trouvé.";
-"view.synastry.midpointcomparison.col.partner1" = "Partenaire 1";
-"view.synastry.midpointcomparison.col.partner2" = "Partenaire 2";
+"view.synastry.midpointcomparison.col.partner1" = "Facteur 1";
+"view.synastry.midpointcomparison.col.partner2" = "Facteur 2";
 "view.synastry.midpointcomparison.col.radix" = "Radix";
 "view.synastry.declinationcomparison.nomatches" = "Aucun parallèle trouvé.";
 "view.synastry.declinationcomparison.colorb" = "Orbe";
+"view.synastry.declinationcomparison.col.partner1" = "Partenaire 1";
+"view.synastry.declinationcomparison.col.partner2" = "Partenaire 2";
+"view.synastry.results.close"               = "Fermer";
 "view.synastry.exportpdf"                   = "Exporter en PDF";
 "view.synastry.composite.methodlabel"       = "Méthode";
 "view.synastry.composite.method.midpointsonly" = "Points médians uniquement";
@@ -62,6 +67,6 @@
 "view.synastry.help.composite"              = "Vous pouvez choisir entre deux formes de composite : un calcul utilisant uniquement des points médians, y compris pour les cuspides, ou un calcul avec un lieu de référence.\n\nGardez à l'esprit qu'un thème composite peut présenter des configurations astronomiquement impossibles - par exemple Soleil en opposition avec Vénus.";
 "view.synastry.help.combine"                = "Vous avez ici quatre possibilités : Simplifiée, Originale, Lieu de référence et Point médian sphérique.\n\nSimplifiée utilise la moyenne arithmétique des heures et lieux de naissance. Originale calcule l'heure de sorte que le Milieu du Ciel du thème résultant corresponde à la moyenne des Milieux du Ciel natals. Lieu de référence conserve l'heure moyenne mais vous laisse choisir le lieu. Point médian sphérique utilise le véritable point médian géographique entre les lieux.";
 "view.synastry.help.aspectcomparison"       = "Vous voyez ici les aspects entre les facteurs des deux thèmes. Il y a deux tableaux, un pour chaque thème. Les aspects des deux tableaux sont identiques mais regroupés différemment.\n\nVous pouvez exporter les résultats au format PDF.";
-"view.synastry.help.midpointcomparison"     = "Cet écran affiche les points médians de façon graphique et sous forme de tableau, séparément pour les deux thèmes : les points médians propres à chaque thème, comparés aux facteurs de l'autre thème.\n\nUtilisez le sélecteur de cadran 360/90/45 pour définir la précision des correspondances. Vous pouvez exporter les résultats au format PDF.";
+"view.synastry.help.midpointcomparison"     = "Cet écran affiche les points médians de façon graphique et sous forme de tableau, séparément pour les deux thèmes : pour chaque thème, vous voyez les points médians de l'autre thème occupés par l'un de ses propres facteurs.\n\nFacteur 1 et Facteur 2 sont les deux facteurs de l'autre thème qui forment le point médian. Radix est le facteur du thème indiqué au-dessus du tableau.\n\nUtilisez le sélecteur de cadran 360/90/45 pour définir la précision des correspondances. Vous pouvez exporter les résultats au format PDF.";
 "view.synastry.help.declinationcomparison"  = "Vous voyez ici, pour les deux thèmes, un tableau avec les parallèles, les contre-parallèles et l'orbe. Le contenu des deux tableaux est identique mais classé différemment.\n\nVous pouvez exporter les résultats au format PDF.";
 "view.synastry.composite.porphyryfallback" = "Le système de maisons choisi ne peut pas être calculé à cette latitude (à l'intérieur du cercle polaire). Les maisons ont été calculées avec Porphyre à la place.";

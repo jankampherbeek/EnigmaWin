@@ -339,7 +339,9 @@ public partial class SymbolicViewModel : ObservableObject
         RadixPlotData = WheelPlotDataBuilder.Build(_radixChart, config);
 
         var ascLong = _radixChart.HousePositions.Ascendant.Longitude;
+        var drawnFactors = config.FactorConfig.DrawnFactors();
         TransitPlotItems = _results
+            .Where(kvp => drawnFactors.Contains(kvp.Key))
             .Select(kvp => new WheelPlotItem(
                 Factor:            kvp.Key,
                 Glyph:             GlyphSelector.GetGlyphForFactor(kvp.Key),

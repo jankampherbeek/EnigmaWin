@@ -46,13 +46,15 @@ public static class SECalculation
             }
             catch (Exception) { }
 
+            // Without a position the factor is left out: a position of 0 degrees would look like a real one
             if (eclipticalPos is null)
             {
                 omittedFactors.Add(factor);
+                continue;
             }
 
             var eclipticalArray = new MainAstronomicalPosition[1];
-            eclipticalArray[0] = eclipticalPos ?? new MainAstronomicalPosition(0.0, 0.0, 0.0);
+            eclipticalArray[0] = eclipticalPos;
 
             var equatorialArray = new MainAstronomicalPosition[1];
             var horizontalArray = new HorizontalPosition[1];

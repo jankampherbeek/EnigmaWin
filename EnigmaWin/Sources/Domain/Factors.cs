@@ -221,6 +221,29 @@ public static class FactorsExtensions
         };
     }
 
+    /// <summary>Period (Julian Day for UT) for which the position of this factor can be calculated, given the Swiss
+    /// Ephemeris data files that are part of the application. Null if there is no limit, because the ephemeris is not
+    /// used. The limits are rounded inwards, so all coordinates can be calculated within the period.</summary>
+    public static (double Start, double End)? CalculablePeriod(this Factors factor) => factor switch
+    {
+        Factors.Chiron => (1967602.0, 3419437.0),               // 675 CE - 4649 CE
+        Factors.Pholus => (640648.0, 4390616.0),                // 2960 BCE - 7308 CE
+        Factors.Eris or Factors.Nessus or Factors.Huya or Factors.Varuna or Factors.Ixion or Factors.Quaoar or
+        Factors.Haumea or Factors.Orcus or Factors.Makemake or Factors.Sedna or Factors.Hygieia or
+        Factors.Astraea => (625385.0, 2816292.0),               // 3001 BCE - 2998 CE
+        Factors.ApogeeInterpolated or
+        Factors.PriapusInterpolated => (625000.0, 2818000.0),   // 3002 BCE - 3003 CE
+        Factors.PersephoneRam or Factors.HermesRam or Factors.DemeterRam or
+        Factors.PersephoneCarteret or Factors.VulcanusCarteret or
+        Factors.Ascendant or Factors.Mc or Factors.EastPoint or Factors.Vertex or Factors.ZeroAries or
+        Factors.LogTimeScale or Factors.AgePoint => null,
+        _ => (-3026600.0, 7857120.0)                            // 13000 BCE - 16799 CE
+    };
+
+    /// <summary>True if the position of this factor can be calculated for the given Julian Day.</summary>
+    public static bool IsCalculable(this Factors factor, double julianDay) =>
+        factor.CalculablePeriod() is not { } period || (julianDay >= period.Start && julianDay <= period.End);
+
     /// <summary>Localized name key for this factor.</summary>
     /// <param name="factor">The factor.</param>
     /// <returns>The localized name key.</returns>

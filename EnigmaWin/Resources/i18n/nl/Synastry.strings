@@ -28,12 +28,17 @@
 "view.synastry.compare.swap"                = "Wissel binnen- en buitenhoroscoop";
 "view.synastry.aspectcomparison.noaspects"  = "Geen aspecten gevonden.";
 "view.synastry.aspectcomparison.colorb"     = "Orb";
+"view.synastry.aspectcomparison.col.partner1" = "Partner 1";
+"view.synastry.aspectcomparison.col.partner2" = "Partner 2";
 "view.synastry.midpointcomparison.nomatches" = "Geen middelpunten gevonden.";
-"view.synastry.midpointcomparison.col.partner1" = "Partner 1";
-"view.synastry.midpointcomparison.col.partner2" = "Partner 2";
+"view.synastry.midpointcomparison.col.partner1" = "Factor 1";
+"view.synastry.midpointcomparison.col.partner2" = "Factor 2";
 "view.synastry.midpointcomparison.col.radix" = "Radix";
 "view.synastry.declinationcomparison.nomatches" = "Geen parallellen gevonden.";
 "view.synastry.declinationcomparison.colorb" = "Orb";
+"view.synastry.declinationcomparison.col.partner1" = "Partner 1";
+"view.synastry.declinationcomparison.col.partner2" = "Partner 2";
+"view.synastry.results.close"               = "Sluiten";
 "view.synastry.exportpdf"                   = "Exporteer naar PDF";
 "view.synastry.composite.methodlabel"       = "Methode";
 "view.synastry.composite.method.midpointsonly" = "Alleen middelpunten";
@@ -62,6 +67,6 @@
 "view.synastry.help.composite"              = "Je kunt kiezen uit twee vormen van de composiet: een berekening met alleen middelpunten, ook voor de cuspen, of een berekening met een referentielocatie.\n\nHoud er rekening mee dat een composietkaart astronomisch onmogelijke standen kan bevatten - bijvoorbeeld Zon oppositie Venus.";
 "view.synastry.help.combine"                = "Hier heb je vier mogelijkheden: Versimpeld, Origineel, Referentielocatie en Sferisch middelpunt.\n\nVersimpeld gebruikt het rekenkundig gemiddelde van de geboortetijden en -locaties. Origineel berekent de tijd zo dat het Middenhemel van de resulterende horoscoop overeenkomt met het gemiddelde van de natale Middenhemels. Referentielocatie houdt de gemiddelde tijd aan maar laat je de locatie kiezen. Sferisch middelpunt gebruikt het werkelijke geografische middelpunt tussen de locaties.";
 "view.synastry.help.aspectcomparison"       = "Hier zie je de aspecten tussen de factoren van beide horoscopen. Er zijn twee tabellen, één voor elke horoscoop. De aspecten in beide tabellen zijn gelijk maar anders gegroepeerd.\n\nJe kunt de resultaten exporteren naar PDF.";
-"view.synastry.help.midpointcomparison"     = "Dit scherm toont de middelpunten grafisch en als tabel, apart voor beide horoscopen: de eigen middelpunten van elke horoscoop, getoetst aan de factoren van de andere horoscoop.\n\nGebruik de 360/90/45 schijfkeuze om aan te geven hoe strikt de match moet zijn. Je kunt de resultaten exporteren naar PDF.";
+"view.synastry.help.midpointcomparison"     = "Dit scherm toont de middelpunten grafisch en als tabel, apart voor beide horoscopen: per horoscoop zie je de middelpunten van de andere horoscoop waarop een eigen factor staat.\n\nFactor 1 en Factor 2 zijn de twee factoren van de andere horoscoop die het middelpunt vormen. Radix is de factor van de horoscoop die boven de tabel staat.\n\nGebruik de 360/90/45 schijfkeuze om aan te geven hoe strikt de match moet zijn. Je kunt de resultaten exporteren naar PDF.";
 "view.synastry.help.declinationcomparison"  = "Hier zie je, voor beide horoscopen, een tabel met parallellen en contra-parallellen en de orb. De inhoud van beide tabellen is gelijk maar anders geordend.\n\nJe kunt de resultaten exporteren naar PDF.";
 "view.synastry.composite.porphyryfallback" = "Het gekozen huizensysteem kan op deze breedte (binnen de poolcirkel) niet worden berekend. De huizen zijn in plaats daarvan berekend met Porphyrius.";
