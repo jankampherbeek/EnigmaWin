@@ -12,6 +12,7 @@ using EnigmaWin.Sources.Features.BlaSchema.UI;
 using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Periods.Eclipses;
 using EnigmaWin.Sources.Features.Periods.Eclipses.API;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.VSP;
 using EnigmaWin.Sources.Features.Shared.Conversion;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
@@ -19,7 +20,7 @@ using EnigmaWintest.TestSupport;
 
 namespace EnigmaWintest.Features.AstronCalc;
 
-/// <summary>Eclipses use the zodiac (tropical or sidereal) of the configuration; the BLA schema is always tropical.</summary>
+/// <summary>Eclipses and Venus Star Points use the zodiac (tropical or sidereal) of the configuration; the BLA schema is always tropical.</summary>
 [TestFixture]
 [Category(SeTestSetup.Integration)]
 public class SiderealFeaturesTests
@@ -46,6 +47,17 @@ public class SiderealFeaturesTests
         var sidereal = Find(Ayanamshas.Lahiri);
         Assert.That(tropical, Is.Not.Empty);
         Assert.That(sidereal.Select(e => e.DisplayJD), Is.EqualTo(tropical.Select(e => e.DisplayJD)));
+        foreach (var (t, s) in tropical.Zip(sidereal))
+            Assert.That(Difference(t.Longitude, s.Longitude), Is.EqualTo(Lahiri).Within(0.1));
+    }
+
+    [Test]
+    public void VenusStarPointsAreTheSameConjunctionsWithLongitudesShiftedByTheAyanamsha()
+    {
+        var tropical = VspCalculator.Calculate(NatalJd);
+        var sidereal = VspCalculator.Calculate(NatalJd, Ayanamshas.Lahiri);
+        Assert.That(tropical, Has.Count.EqualTo(5));
+        Assert.That(sidereal.Select(p => p.Jd), Is.EqualTo(tropical.Select(p => p.Jd)));
         foreach (var (t, s) in tropical.Zip(sidereal))
             Assert.That(Difference(t.Longitude, s.Longitude), Is.EqualTo(Lahiri).Within(0.1));
     }

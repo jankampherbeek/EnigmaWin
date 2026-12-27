@@ -44,7 +44,10 @@ public static class VspCalculator
     private const double MinInterval  = 1e-12;
     private const int    MaxIter      = 1000;
 
-    public static List<VspPosition> Calculate(double birthJd)
+    /// <summary>Calculates the five VSP positions around the birth Julian Day.</summary>
+    /// <param name="birthJd">Julian Day of birth.</param>
+    /// <param name="ayanamsha">The zodiac for the longitudes; it does not affect the moments of the conjunctions.</param>
+    public static List<VspPosition> Calculate(double birthJd, Ayanamshas ayanamsha = Ayanamshas.Tropical)
     {
         var all = new List<(double Jd, VenusPhenomena Phen)>();
 
@@ -67,7 +70,7 @@ public static class VspCalculator
 
         var subset = SelectSubset(all, birthJd);
         return subset
-            .Select((item, idx) => new VspPosition(idx + 1, item.Jd, item.Phen, SunLongitude(item.Jd)))
+            .Select((item, idx) => new VspPosition(idx + 1, item.Jd, item.Phen, SunLongitude(item.Jd, ayanamsha)))
             .ToList();
     }
 
@@ -145,9 +148,9 @@ public static class VspCalculator
         return d;
     }
 
-    private static double SunLongitude(double jd)
+    private static double SunLongitude(double jd, Ayanamshas ayanamsha = Ayanamshas.Tropical)
     {
-        var pos = SEWrapper.CalculateFactorPosition(jd, SeSun, SeFlags);
+        var pos = SEWrapper.CalculateFactorPosition(jd, SeSun, SeFlags, ayanamsha);
         return pos?.MainPos ?? 0.0;
     }
 
