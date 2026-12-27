@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.Config;
@@ -51,6 +52,42 @@ public class ProgressiveCalendarSiderealTests
         return orchestrator.FindEvents(startJd, endJd,
             [new ProgressiveCalendarSelection(technique, [Factors.Sun])],
             [Factors.Sun], [Aspects.Conjunction], 1.0, 1.0, 1.0, toggles);
+    }
+
+    /// <summary>Stations keep their date in a sidereal zodiac, only the longitude is sidereal.</summary>
+    [TestCase(ProgressiveCalendarTechnique.Transit, 800.0)]
+    [TestCase(ProgressiveCalendarTechnique.SecondaryDirection, 36500.0)]
+    public void StationsDoNotDependOnTheZodiac(ProgressiveCalendarTechnique technique, double period)
+    {
+        var toggles = new ProgressiveCalendarEventKindToggles
+        {
+            AspectsToRadix = false,
+            ParallelsToRadix = false,
+            AspectsProgToProg = false,
+            ParallelsProgToProg = false,
+            CuspConjunctions = false,
+            RetrogradeDirectStations = true,
+            OobEnterExit = false,
+            DeclinationExtremes = false
+        };
+
+        IReadOnlyList<ProgressiveCalendarEvent> Stations(Ayanamshas ayanamsha)
+        {
+            var config = Config with { Ayanamsha = ayanamsha };
+            var request = new CalcRequest(NatalJd, new List<Factors> { Factors.Sun }, Placidus, 258, GeoLat, GeoLon, 0.0, config);
+            var orchestrator = new ProgressiveCalendarOrchestrator(NatalJd, AstronCalcOrchestrator.PerformCalculation(request),
+                LunarNodeTypes.MeanNode, new ProgressiveCalendarRadixLocation(GeoLat, GeoLon, config));
+            return orchestrator.FindEvents(NatalJd, NatalJd + period,
+                [new ProgressiveCalendarSelection(technique, [Factors.Mercury, Factors.Saturn, Factors.Pluto])],
+                [Factors.Sun], [Aspects.Conjunction], 1.0, 1.0, 1.0, toggles).Events;
+        }
+
+        var tropical = Stations(Ayanamshas.Tropical);
+        var sidereal = Stations(Ayanamshas.Lahiri);
+        Assert.That(tropical, Is.Not.Empty);
+        Assert.That(sidereal.Select(e => e.JulianDay), Is.EqualTo(tropical.Select(e => e.JulianDay)));
+        foreach (var (t, s) in tropical.Zip(sidereal))
+            Assert.That((t.Longitude - s.Longitude + 360.0) % 360.0, Is.EqualTo(24.0).Within(0.1));
     }
 
     [Test]

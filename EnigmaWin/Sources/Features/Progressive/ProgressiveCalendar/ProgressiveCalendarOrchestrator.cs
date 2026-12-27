@@ -665,9 +665,9 @@ public sealed class ProgressiveCalendarOrchestrator
     private double CalcLongitude(Factors factor, double jd) =>
         SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + _siderealFlag)?.MainPos ?? 0.0;
 
-    /// <summary>Speed in longitude in the zodiac of the radix (tropical or sidereal).</summary>
+    /// <summary>Speed in longitude, always tropical: the moment of a station does not depend on the zodiac.</summary>
     private double CalcLongitudeSpeed(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed + _siderealFlag)?.MainPosSpeed ?? 0.0;
+        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed)?.MainPosSpeed ?? 0.0;
 
     private double CalcDeclination(Factors factor, double jd) =>
         SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsEquatorial)?.Deviation ?? 0.0;

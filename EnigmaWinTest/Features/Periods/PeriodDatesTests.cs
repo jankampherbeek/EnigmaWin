@@ -34,7 +34,7 @@ public class PeriodDatesTests(string screen)
         {
             "cycles"   => new AstronomicalCyclesScreenViewModel(new Rosetta(), new AstronomicalCyclesModel()),
             "waves"    => new WavesScreenViewModel(new Rosetta(), new WavesModel()),
-            "eclipses" => new EclipsesInputViewModel(new Rosetta(), new EclipsesModel()),
+            "eclipses" => new EclipsesInputViewModel(new Rosetta(), new EclipsesModel(), new ConfigContext()),
             _          => new LongTimeEphemerisInputViewModel(new Rosetta(), new LongTimeEphemerisModel(), new ConfigContext())
         };
         if (_vm is AstronomicalCyclesScreenViewModel cycles)

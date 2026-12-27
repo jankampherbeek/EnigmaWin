@@ -1,0 +1,72 @@
+// SiderealFeaturesTests.cs
+// EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
+// Created by Jan Kampherbeek 2026.
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.AstronCalc;
+using EnigmaWin.Sources.Features.BlaSchema;
+using EnigmaWin.Sources.Features.BlaSchema.UI;
+using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Periods.Eclipses;
+using EnigmaWin.Sources.Features.Periods.Eclipses.API;
+using EnigmaWin.Sources.Features.Shared.Conversion;
+using EnigmaWin.Sources.Features.Shared.Glyphs;
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWintest.TestSupport;
+
+namespace EnigmaWintest.Features.AstronCalc;
+
+/// <summary>Eclipses use the zodiac (tropical or sidereal) of the configuration; the BLA schema is always tropical.</summary>
+[TestFixture]
+[Category(SeTestSetup.Integration)]
+public class SiderealFeaturesTests
+{
+    private const double NatalJd = 2455197.5;
+    /// <summary>Lahiri ayanamsha for the dates in these tests, in degrees; it changes about 0.014 degrees per year.</summary>
+    private const double Lahiri = 24.0;
+
+    [SetUp]
+    public void SetUp() => SeTestSetup.Initialize();
+
+    private static double Difference(double tropical, double sidereal) => (tropical - sidereal + 360.0) % 360.0;
+
+    private static FullChart Chart(Ayanamshas ayanamsha, List<Factors> factors) =>
+        AstronCalcOrchestrator.PerformCalculation(new CalcRequest(NatalJd, factors, HouseSystems.Placidus.SeId(), 258,
+            52.2, 6.9, 0.0, CalculationConfig.Default with { HouseSystem = HouseSystems.Placidus, Ayanamsha = ayanamsha }));
+
+    [Test]
+    public void EclipsesAreTheSameWithLongitudesShiftedByTheAyanamsha()
+    {
+        List<EclipseEvent> Find(Ayanamshas ayanamsha) => EclipsesOrchestrator.FindEclipses(
+            NatalJd, NatalJd + 730.0, EclipseSearchType.All, 6.9, 52.2, ayanamsha: ayanamsha);
+        var tropical = Find(Ayanamshas.Tropical);
+        var sidereal = Find(Ayanamshas.Lahiri);
+        Assert.That(tropical, Is.Not.Empty);
+        Assert.That(sidereal.Select(e => e.DisplayJD), Is.EqualTo(tropical.Select(e => e.DisplayJD)));
+        foreach (var (t, s) in tropical.Zip(sidereal))
+            Assert.That(Difference(t.Longitude, s.Longitude), Is.EqualTo(Lahiri).Within(0.1));
+    }
+
+    [TestCase(Ayanamshas.Tropical)]
+    [TestCase(Ayanamshas.Lahiri)]
+    public void BlaModelIsAlwaysTropical(Ayanamshas ayanamsha)
+    {
+        var chart = Chart(Ayanamshas.Tropical, [Factors.Sun]);
+        var named = new NamedChart(Guid.NewGuid(), "Test", Chart(ayanamsha, [Factors.Sun]), 52.2, 6.9, 0.0);
+        var result = new BlaSchemaModel().Calculate(named, new Rosetta(), HouseSystems.Placidus,
+            BlaApogeeCorrectionType.Duval, false, false, false, false);
+
+        var sun = chart.Coordinates[Factors.Sun].Ecliptical[0].MainPos;
+        var cusp = chart.HousePositions.Cusps[0].Longitude;
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Positions[0].PositionText, Is.EqualTo(PositionInDegreesConversion.DoubleToDms(sun % 30.0)));
+            Assert.That(result.Positions[0].SignGlyph, Is.EqualTo(GlyphSelector.GetGlyphForSign((Signs)((int)(sun / 30.0) + 1))));
+            Assert.That(result.HousePositions[0].PositionText, Is.EqualTo(PositionInDegreesConversion.DoubleToDms(cusp % 30.0)));
+            Assert.That(result.HousePositions[0].SignGlyph, Is.EqualTo(GlyphSelector.GetGlyphForSign((Signs)((int)(cusp / 30.0) + 1))));
+        });
+    }
+}

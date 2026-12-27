@@ -234,6 +234,23 @@ public class SEWrapper
         throw new Exception($"Error calculating planet position: {errorText}");
     }
 
+    /// <summary>Retrieve an ecliptical position in the given zodiac. For a sidereal zodiac the ayanamsha is set and the
+    /// position is calculated while holding the lock, so that a simultaneous calculation with another ayanamsha
+    /// cannot interfere.</summary>
+    /// <param name="julianDay">Julian day for UT.</param>
+    /// <param name="planet">Swiss Ephemeris id of the celestial point.</param>
+    /// <param name="flags">Combined values for flags, without the flag for sidereal positions.</param>
+    /// <param name="ayanamsha">The zodiac, Tropical for tropical positions.</param>
+    public static MainAstronomicalPosition? CalculateFactorPosition(double julianDay, int planet, int flags, Ayanamshas ayanamsha)
+    {
+        if (ayanamsha == Ayanamshas.Tropical) return CalculateFactorPosition(julianDay, planet, flags);
+        lock (SeLock)
+        {
+            SetAyanamsha(ayanamsha.SeId());
+            return CalculateFactorPosition(julianDay, planet, flags | SeFlagSidereal);
+        }
+    }
+
     /// <summary>Access dll to retrieve position for celestial point.</summary>
     /// <param name="tjd">Julian day for UT.</param>
     /// <param name="ipl">Identifier for the celestial point.</param>

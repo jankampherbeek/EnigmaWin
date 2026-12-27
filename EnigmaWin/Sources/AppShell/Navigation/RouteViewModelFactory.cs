@@ -137,7 +137,7 @@ public sealed class RouteViewModelFactory : IRouteViewModelFactory
             [AppRoutes.CyclesWavesInput]          = _ => new WavesScreenViewModel(rosetta, wavesModel),
             [AppRoutes.MonthlyEphemerisInput]      = _ => new MonthlyEphemerisInputViewModel(rosetta, ephemerisModel, configContext),
             [AppRoutes.LongTimeEphemerisInput]     = _ => new LongTimeEphemerisInputViewModel(rosetta, longTimeEphemerisModel, configContext),
-            [AppRoutes.EclipsesInput]             = _ => new EclipsesInputViewModel(rosetta, eclipsesModel),
+            [AppRoutes.EclipsesInput]             = _ => new EclipsesInputViewModel(rosetta, eclipsesModel, configContext),
             [AppRoutes.RadixOverview]             = _ => new RadixOverviewRouteViewModel(),
             [AppRoutes.RadixSearch]               = _ => new RadixSearchRouteViewModel(),
             [AppRoutes.RadixAnalysis]             = _ => new RadixAnalysisRouteViewModel(),

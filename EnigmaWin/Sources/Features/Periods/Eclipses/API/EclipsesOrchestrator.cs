@@ -17,9 +17,11 @@ public static class EclipsesOrchestrator
 
     /// <summary>Search for eclipses between startJD and endJD.
     /// When geoLon/geoLat are provided, each global eclipse is also queried locally
-    /// to add type, visibility, and Saros data for that specific location.</summary>
+    /// to add type, visibility, and Saros data for that specific location.
+    /// The ayanamsha defines the zodiac for the longitudes; it does not affect the eclipses that are found.</summary>
     public static List<EclipseEvent> FindEclipses(double startJd, double endJd, EclipseSearchType type,
-        double? geoLon, double? geoLat, double height = 0.0)
+        double? geoLon, double? geoLat, double height = 0.0,
+        Ayanamshas ayanamsha = Ayanamshas.Tropical)
     {
         if (startJd >= endJd) return [];
 
@@ -30,16 +32,16 @@ public static class EclipsesOrchestrator
         var events = new List<EclipseEvent>();
 
         if (type is EclipseSearchType.Solar or EclipseSearchType.All)
-            events.AddRange(SearchSolar(startJd, endJd, useLocal, lon, lat, height));
+            events.AddRange(SearchSolar(startJd, endJd, useLocal, lon, lat, height, ayanamsha));
         if (type is EclipseSearchType.Lunar or EclipseSearchType.All)
-            events.AddRange(SearchLunar(startJd, endJd, useLocal, lon, lat, height));
+            events.AddRange(SearchLunar(startJd, endJd, useLocal, lon, lat, height, ayanamsha));
 
         events.Sort((a, b) => a.DisplayJD.CompareTo(b.DisplayJD));
         return events;
     }
 
     private static List<EclipseEvent> SearchSolar(double startJd, double endJd,
-        bool useLocal, double lon, double lat, double height)
+        bool useLocal, double lon, double lat, double height, Ayanamshas ayanamsha)
     {
         var results = new List<EclipseEvent>();
         var searchFrom = startJd;
@@ -76,7 +78,7 @@ public static class EclipsesOrchestrator
                 results.Add(new EclipseEvent(
                     Kind: EclipseKind.Solar,
                     DisplayJD: sameEclipse ? local!.MaxEclipseJD : g.MaxJD,
-                    Longitude: SunLongitude(g.MaxJD),
+                    Longitude: SunLongitude(g.MaxJD, ayanamsha),
                     IsTotal: sameEclipse ? local!.IsTotal : g.IsTotal,
                     IsAnnular: sameEclipse ? local!.IsAnnular : g.IsAnnular,
                     IsHybrid: sameEclipse ? local!.IsHybrid : g.IsHybrid,
@@ -92,7 +94,7 @@ public static class EclipsesOrchestrator
                 results.Add(new EclipseEvent(
                     Kind: EclipseKind.Solar,
                     DisplayJD: g.MaxJD,
-                    Longitude: SunLongitude(g.MaxJD),
+                    Longitude: SunLongitude(g.MaxJD, ayanamsha),
                     IsTotal: g.IsTotal, IsAnnular: g.IsAnnular, IsHybrid: g.IsHybrid,
                     IsPartial: g.IsPartial,
                     IsPenumbral: false,
@@ -106,7 +108,7 @@ public static class EclipsesOrchestrator
     }
 
     private static List<EclipseEvent> SearchLunar(double startJd, double endJd,
-        bool useLocal, double lon, double lat, double height)
+        bool useLocal, double lon, double lat, double height, Ayanamshas ayanamsha)
     {
         var results = new List<EclipseEvent>();
         var searchFrom = startJd;
@@ -143,7 +145,7 @@ public static class EclipsesOrchestrator
                 results.Add(new EclipseEvent(
                     Kind: EclipseKind.Lunar,
                     DisplayJD: sameEclipse ? local!.MaxEclipseJD : g.MaxJD,
-                    Longitude: MoonLongitude(g.MaxJD),
+                    Longitude: MoonLongitude(g.MaxJD, ayanamsha),
                     IsTotal: sameEclipse ? local!.IsTotal : g.IsTotal,
                     IsAnnular: false,
                     IsHybrid: false,
@@ -159,7 +161,7 @@ public static class EclipsesOrchestrator
                 results.Add(new EclipseEvent(
                     Kind: EclipseKind.Lunar,
                     DisplayJD: g.MaxJD,
-                    Longitude: MoonLongitude(g.MaxJD),
+                    Longitude: MoonLongitude(g.MaxJD, ayanamsha),
                     IsTotal: g.IsTotal, IsAnnular: false, IsHybrid: false,
                     IsPartial: g.IsPartial,
                     IsPenumbral: g.IsPenumbral,
@@ -172,9 +174,9 @@ public static class EclipsesOrchestrator
         return results;
     }
 
-    private static double SunLongitude(double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, Factors.Sun.SeId(), 2)?.MainPos ?? 0.0;
+    private static double SunLongitude(double jd, Ayanamshas ayanamsha) =>
+        SEWrapper.CalculateFactorPosition(jd, Factors.Sun.SeId(), 2, ayanamsha)?.MainPos ?? 0.0;
 
-    private static double MoonLongitude(double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, Factors.Moon.SeId(), 2)?.MainPos ?? 0.0;
+    private static double MoonLongitude(double jd, Ayanamshas ayanamsha) =>
+        SEWrapper.CalculateFactorPosition(jd, Factors.Moon.SeId(), 2, ayanamsha)?.MainPos ?? 0.0;
 }

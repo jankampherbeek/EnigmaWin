@@ -118,7 +118,7 @@
 "enum.factor.moon" = "Mond";
 "enum.factor.mercury" = "Merkur";
 "enum.factor.venus" = "Venus";
-"enum.factor.earth" = "Er";
+"enum.factor.earth" = "Erde";
 "enum.factor.mars" = "Mars";
 "enum.factor.jupiter" = "Jupiter";
 "enum.factor.saturn" = "Saturn";

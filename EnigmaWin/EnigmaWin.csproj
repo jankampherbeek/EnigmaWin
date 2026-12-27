@@ -8,6 +8,7 @@
         <Nullable>enable</Nullable>
         <RootNamespace>EnigmaWin</RootNamespace>
         <AssemblyName>EnigmaWin</AssemblyName>
+        <ApplicationIcon>Resources\Icons\Enigma.ico</ApplicationIcon>
         <RuntimeIdentifier>win-x64</RuntimeIdentifier>
         <SelfContained>true</SelfContained>
     </PropertyGroup>

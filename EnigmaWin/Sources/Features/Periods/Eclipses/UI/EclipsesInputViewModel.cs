@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.Periods.Eclipses.API;
@@ -20,6 +21,7 @@ public sealed class EclipsesInputViewModel : INotifyPropertyChanged
 {
     private readonly IRosetta _rosetta;
     private readonly EclipsesModel _model;
+    private readonly IConfigContext _configContext;
 
     // ── Start date ────────────────────────────────────────────────────────────
 
@@ -56,10 +58,11 @@ public sealed class EclipsesInputViewModel : INotifyPropertyChanged
     private string? _endDateError;
     private string? _dateOrderError;
 
-    public EclipsesInputViewModel(IRosetta rosetta, EclipsesModel model)
+    public EclipsesInputViewModel(IRosetta rosetta, EclipsesModel model, IConfigContext configContext)
     {
         _rosetta = rosetta;
         _model   = model;
+        _configContext = configContext;
 
         CalculateCommand = new RelayCommand(Calculate, () => CanCalculate);
         Validate();
@@ -299,7 +302,8 @@ public sealed class EclipsesInputViewModel : INotifyPropertyChanged
         double? geoLon = HasCoordinates ? DecimalLon : null;
         double? geoLat = HasCoordinates ? DecimalLat : null;
 
-        var events = EclipsesOrchestrator.FindEclipses(jdStart, jdEnd, _eclipseSearchType, geoLon, geoLat);
+        var events = EclipsesOrchestrator.FindEclipses(jdStart, jdEnd, _eclipseSearchType, geoLon, geoLat,
+            ayanamsha: _configContext.ActiveConfig.CalculationConfig.Ayanamsha);
 
         _model.HasLocation = HasCoordinates;
         _model.Results     = events;
