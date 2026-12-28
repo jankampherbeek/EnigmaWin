@@ -33,7 +33,8 @@ public sealed record ProgressiveCalendarSelection(
 public sealed record ProgressiveCalendarRadixLocation(
     double GeoLatitude,
     double GeoLongitude,
-    CalculationConfig CalculationConfig);
+    CalculationConfig CalculationConfig,
+    double Height = 0.0);
 
 /// <summary>Which event and episode kinds to include in a Progressive Calendar scan.</summary>
 public sealed class ProgressiveCalendarEventKindToggles
@@ -85,6 +86,20 @@ public sealed class ProgressiveCalendarOrchestrator
     private readonly Ayanamshas _ayanamsha;
     /// <summary>Swiss Ephemeris flag for sidereal longitudes, 0 for the tropical zodiac.</summary>
     private readonly int _siderealFlag;
+    /// <summary>Positions of factors that have their own calculation instead of the Swiss Ephemeris.</summary>
+    private readonly FormulaFactorPositions _formulaPositions;
+    private readonly Dictionary<(Factors, double), double> _formulaLongitudes = new();
+    private readonly Dictionary<(Factors, double), double> _formulaDeclinations = new();
+
+    /// <summary>Points without a motion of their own: they can only be selected as radix factor.</summary>
+    private static bool IsRadixPoint(Factors factor) => factor.CalculationType() is
+        CalculationTypes.Mundane or CalculationTypes.Lots or CalculationTypes.ZodiacFixed;
+
+    /// <summary>The factors that can be selected as radix factor, in the standard order: all moving factors, the
+    /// angles, Pars Fortunae and, in the tropical zodiac, zero Aries.</summary>
+    public static IReadOnlyList<Factors> SelectableRadixFactors(Ayanamshas ayanamsha) => FactorsExtensions.SelectableFactors
+        .Where(f => (FormulaFactorPositions.SelectableFactors.Contains(f) || IsRadixPoint(f)) && f.IsMeaningful(ayanamsha))
+        .ToArray();
 
     /// <summary>Secondary Ascendant and MC are used as extra progressive factors when a cusp method is selected.</summary>
     public static readonly IReadOnlyList<Factors> SecondaryAngles = [Factors.Ascendant, Factors.Mc];
@@ -115,6 +130,7 @@ public sealed class ProgressiveCalendarOrchestrator
         _radixLocation = radixLocation;
         _ayanamsha = radixLocation?.CalculationConfig.Ayanamsha ?? Ayanamshas.Tropical;
         _siderealFlag = _ayanamsha == Ayanamshas.Tropical ? 0 : SeFlagsSidereal;
+        _formulaPositions = new FormulaFactorPositions(lunarNodeType, _ayanamsha);
     }
 
     // MARK: - Public API
@@ -149,11 +165,12 @@ public sealed class ProgressiveCalendarOrchestrator
             // Factors plus secondary angles: only for longitude/declination comparisons.
             IReadOnlyList<Factors> positionFactors =
                 selection.Factors.Concat(provider.AngleFactors.Where(f => !selection.Factors.Contains(f))).ToList();
-            IReadOnlyList<Factors> declinationFactors = selection.Factors.Where(HasDeclination).ToList();
-            IReadOnlyList<Factors> parallelFactors = positionFactors.Where(HasDeclination).ToList();
+            IReadOnlyList<Factors> declinationFactors = selection.Factors.Where(FormulaFactorPositions.HasDeclination).ToList();
+            IReadOnlyList<Factors> parallelFactors = positionFactors.Where(FormulaFactorPositions.HasDeclination).ToList();
 
             if (toggles.RetrogradeDirectStations && provider.SupportsSpeed)
-                events.AddRange(FindStations(selection.Technique, selection.Factors, startJD, endJD, step, provider));
+                events.AddRange(FindStations(selection.Technique,
+                    selection.Factors.Where(FormulaFactorPositions.HasStations).ToList(), startJD, endJD, step, provider));
 
             if (toggles.DeclinationExtremes && provider.SupportsDeclination)
             {
@@ -498,6 +515,8 @@ public sealed class ProgressiveCalendarOrchestrator
             var f1 = factors[i]; var f2 = factors[j];
             // Secondary Ascendant and MC are not compared with each other.
             if (SecondaryAngles.Contains(f1) && SecondaryAngles.Contains(f2)) continue;
+            // Pairs with a fixed distance, e.g. both lunar nodes.
+            if (ImplicitAspects.IsImplicit(f1, f2)) continue;
             foreach (var aspect in aspects)
             {
                 double Deviation(double jd) => SignedAspectDeviation(provider.Longitude(f1, jd), provider.Longitude(f2, jd), aspect.Angle());
@@ -521,6 +540,8 @@ public sealed class ProgressiveCalendarOrchestrator
             var f1 = factors[i]; var f2 = factors[j];
             // Secondary Ascendant and MC are not compared with each other.
             if (SecondaryAngles.Contains(f1) && SecondaryAngles.Contains(f2)) continue;
+            // Pairs with a fixed distance, e.g. both lunar nodes.
+            if (ImplicitAspects.IsImplicit(f1, f2)) continue;
             double Deviation(double jd) => Math.Abs(provider.Declination(f1, jd)) - Math.Abs(provider.Declination(f2, jd));
             var raw = FindOrbEpisodes(
                 technique, f1, f2, new ParallelProgToProgKind(), Deviation, startJD, endJD, stepSize, maxOrb);
@@ -620,17 +641,44 @@ public sealed class ProgressiveCalendarOrchestrator
 
     // MARK: - Radix lookups
 
-    private List<(Factors Factor, double Longitude)> RadixLongitudes(IReadOnlyList<Factors> factors) =>
-        factors
-            .Where(f => _radixChart.Coordinates.ContainsKey(f) && _radixChart.Coordinates[f].Ecliptical.Length > 0)
-            .Select(f => (f, _radixChart.Coordinates[f].Ecliptical[0].MainPos))
-            .ToList();
+    /// <summary>Coordinates of the radix, completed with the selected factors that are not used in the
+    /// configuration and therefore not part of the radix chart.</summary>
+    private Dictionary<Factors, FullFactorPosition> RadixCoordinates(IReadOnlyList<Factors> factors)
+    {
+        var coordinates = new Dictionary<Factors, FullFactorPosition>(_radixChart.Coordinates);
+        var missing = factors.Where(f => !coordinates.ContainsKey(f)).ToList();
+        if (missing.Count == 0 || _radixLocation is null) return coordinates;
 
-    private List<(Factors Factor, double Declination)> RadixDeclinations(IReadOnlyList<Factors> factors) =>
-        factors
-            .Where(f => HasDeclination(f) && _radixChart.Coordinates.ContainsKey(f) && _radixChart.Coordinates[f].Equatorial.Length > 0)
-            .Select(f => (f, _radixChart.Coordinates[f].Equatorial[0].Deviation))
+        // Pars Fortunae needs the Sun and the Moon
+        var request = new CalcRequest(_natalJD, missing.Union([Factors.Sun, Factors.Moon]).ToList(),
+            _radixLocation.CalculationConfig.HouseSystem.SeId(), SeFlagsSwieph + SeFlagsSpeed,
+            _radixLocation.GeoLatitude, _radixLocation.GeoLongitude, _radixLocation.Height, _radixLocation.CalculationConfig);
+        var calculated = AstronCalcOrchestrator.PerformCalculation(request).Coordinates;
+        foreach (var factor in missing)
+            if (calculated.TryGetValue(factor, out var position))
+                coordinates[factor] = position;
+        return coordinates;
+    }
+
+    private List<(Factors Factor, double Longitude)> RadixLongitudes(IReadOnlyList<Factors> factors)
+    {
+        var coordinates = RadixCoordinates(factors);
+        return factors
+            .Where(f => coordinates.ContainsKey(f) && coordinates[f].Ecliptical.Length > 0)
+            .Select(f => (f, coordinates[f].Ecliptical[0].MainPos))
             .ToList();
+    }
+
+    private List<(Factors Factor, double Declination)> RadixDeclinations(IReadOnlyList<Factors> factors)
+    {
+        var coordinates = RadixCoordinates(factors);
+        // A parallel with zero Aries is meaningless: moments with declination zero are separate events.
+        return factors
+            .Where(f => FormulaFactorPositions.HasDeclination(f) && f != Factors.ZeroAries
+                        && coordinates.ContainsKey(f) && coordinates[f].Equatorial.Length > 0)
+            .Select(f => (f, coordinates[f].Equatorial[0].Deviation))
+            .ToList();
+    }
 
     // MARK: - Step sizing
 
@@ -663,32 +711,36 @@ public sealed class ProgressiveCalendarOrchestrator
 
     // MARK: - Low-level ephemeris helpers
 
-    private readonly SEWrapper _seWrapper = new();
-
-    /// <summary>The apogee according to Duval is a formula for the longitude only: its latitude and declination
-    /// are unknown, so it does not take part in parallels and declination events.</summary>
-    private static bool HasDeclination(Factors factor) => factor != Factors.ApogeeDuval;
-
-    /// <summary>Tropical longitude of the apogee according to Duval, which is not supported by the SE.</summary>
-    private double DuvalLongitude(double jd) => new ApogeeDuvalCalc().CalcApogeeDuval(jd, _seWrapper);
-
     /// <summary>Longitude in the zodiac of the radix (tropical or sidereal).</summary>
     private double CalcLongitude(Factors factor, double jd) =>
-        factor == Factors.ApogeeDuval
-            ? (DuvalLongitude(jd) - SEWrapper.SiderealOffset(jd, _ayanamsha) + 360.0) % 360.0
+        FormulaFactorPositions.AppliesTo(factor)
+            ? Memoized(_formulaLongitudes, factor, jd, _formulaPositions.Longitude)
             : SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + _siderealFlag)?.MainPos ?? 0.0;
 
     /// <summary>Speed in longitude, always tropical: the moment of a station does not depend on the zodiac.</summary>
     private double CalcLongitudeSpeed(Factors factor, double jd) =>
-        factor == Factors.ApogeeDuval
-            ? new ApogeeDuvalCalc().CalcSpeed(jd, _seWrapper)
+        FormulaFactorPositions.AppliesTo(factor)
+            ? _formulaPositions.LongitudeSpeed(factor, jd)
             : SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed)?.MainPosSpeed ?? 0.0;
 
     private double CalcDeclination(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsEquatorial)?.Deviation ?? 0.0;
+        FormulaFactorPositions.AppliesTo(factor)
+            ? Memoized(_formulaDeclinations, factor, jd, _formulaPositions.Declination)
+            : SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsEquatorial)?.Deviation ?? 0.0;
 
     private double CalcDeclinationSpeed(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed + SeFlagsEquatorial)?.DeviationSpeed ?? 0.0;
+        FormulaFactorPositions.AppliesTo(factor)
+            ? _formulaPositions.DeclinationSpeed(factor, jd)
+            : SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed + SeFlagsEquatorial)?.DeviationSpeed ?? 0.0;
+
+    /// <summary>Memoizes positions of factors with their own calculation: these are slower than the ephemeris, and
+    /// the scans for different radix factors and aspects evaluate the same grid of moments many times.</summary>
+    private static double Memoized(Dictionary<(Factors, double), double> cache, Factors factor, double jd,
+        Func<Factors, double, double> calculate)
+    {
+        if (cache.TryGetValue((factor, jd), out var cached)) return cached;
+        return cache[(factor, jd)] = calculate(factor, jd);
+    }
 
     private double Obliquity(double jd) =>
         SEWrapper.CalculateFactorPosition(jd, SeEclNut, SeFlagsSwieph)?.MainPos ?? _radixChart.Obliquity;

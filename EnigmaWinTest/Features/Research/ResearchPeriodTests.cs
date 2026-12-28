@@ -65,7 +65,8 @@ public class ResearchPeriodTests
         Assert.That(result.Distributions.Select(d => d.SignCounts.Sum(c => c.DataCount)), Is.EqualTo(new[] { 2, 1 }));
     }
 
-    /// <summary>All selectable factors have the same positions as in a chart; none of them is left at 0 degrees.</summary>
+    /// <summary>All selectable factors have the same positions as in a chart; none of them is left at 0 degrees.
+    /// Zero Aries is not available in a sidereal zodiac.</summary>
     [TestCase(InquiriesEnum.FactorsInSigns, Ayanamshas.Tropical, ProjectionTypes.TwoDimensional)]
     [TestCase(InquiriesEnum.FactorsInSigns, Ayanamshas.Lahiri, ProjectionTypes.ObliqueLongitude)]
     [TestCase(InquiriesEnum.Parallels, Ayanamshas.Lahiri, ProjectionTypes.TwoDimensional)]
@@ -90,6 +91,12 @@ public class ResearchPeriodTests
         {
             foreach (var layout in config.FactorLayouts)
             {
+                if (!layout.Factor.IsMeaningful(ayanamsha))
+                {
+                    Assert.That(chart.ContainsKey(layout.Factor), Is.False);
+                    Assert.That(ResultsBinaryFile.ReadPosition(data, layout.ByteOffset), Is.Null, layout.Factor.ToString());
+                    continue;
+                }
                 var expected = config.UseEcliptical ? chart[layout.Factor].Ecliptical[0] : chart[layout.Factor].Equatorial[0];
                 var (main, deviation) = (ResultsBinaryFile.ReadPosition(data, layout.ByteOffset), ResultsBinaryFile.ReadPosition(data, layout.ByteOffset + 8));
                 if (config.UseEquatorial && longitudeOnly.Contains(layout.Factor))

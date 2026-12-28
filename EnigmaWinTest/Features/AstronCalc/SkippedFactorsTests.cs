@@ -18,9 +18,10 @@ public class SkippedFactorsTests
     [SetUp]
     public void SetUp() => SeTestSetup.Initialize();
 
-    private static FullChart Calculate(List<Factors> factors, ObserverPositions observer)
+    private static FullChart Calculate(List<Factors> factors, ObserverPositions observer,
+        Ayanamshas ayanamsha = Ayanamshas.Tropical)
     {
-        var config = CalculationConfig.Default with { ObserverPosition = observer };
+        var config = CalculationConfig.Default with { ObserverPosition = observer, Ayanamsha = ayanamsha };
         var request = new CalcRequest(2461041.5, factors, HouseSystems.Placidus.SeId(), 258,
             52.218056, 6.895556, 0.0, config);
         return AstronCalcOrchestrator.PerformCalculation(request);
@@ -37,6 +38,21 @@ public class SkippedFactorsTests
             Assert.That(chart.OmittedFactors, Is.Null);
             Assert.That(chart.Coordinates.ContainsKey(Factors.Sun), Is.False);
             Assert.That(chart.Coordinates.ContainsKey(Factors.Earth), Is.True);
+        });
+    }
+
+    [TestCase(ObserverPositions.Geocentric)]
+    [TestCase(ObserverPositions.Heliocentric)]
+    public void ZeroAriesIsOnlyPartOfATropicalChart(ObserverPositions observer)
+    {
+        var tropical = Calculate([Factors.Mars, Factors.ZeroAries], observer);
+        var sidereal = Calculate([Factors.Mars, Factors.ZeroAries], observer, Ayanamshas.Lahiri);
+        Assert.Multiple(() =>
+        {
+            Assert.That(tropical.Coordinates[Factors.ZeroAries].Ecliptical[0].MainPos, Is.EqualTo(0.0));
+            Assert.That(sidereal.Coordinates.Keys, Is.EqualTo(new[] { Factors.Mars }));
+            Assert.That(sidereal.SkippedFactors, Is.Null);
+            Assert.That(sidereal.OmittedFactors, Is.Null);
         });
     }
 

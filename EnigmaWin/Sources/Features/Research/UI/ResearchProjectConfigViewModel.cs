@@ -479,7 +479,8 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
 
     /// <summary>OOB requires a factor that can have latitude; all other inquiries accept every factor.</summary>
     private bool IsSelectableFactor(Factors factor) =>
-        Inquiry != InquiriesEnum.Oob || factor.CanHaveLatitude();
+        (Inquiry != InquiriesEnum.Oob || factor.CanHaveLatitude())
+        && factor.IsMeaningful(_configContext.ActiveConfig.CalculationConfig.Ayanamsha);
 
     private static string FactorDisplayName(Factors factor, IRosetta rosetta) =>
         rosetta.GetText(RbFile.Localizable, factor.LocalizedName());

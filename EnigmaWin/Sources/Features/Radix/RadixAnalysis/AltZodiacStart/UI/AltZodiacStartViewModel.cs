@@ -45,7 +45,8 @@ public sealed partial class AltZodiacStartViewModel : ObservableObject
     private enum Tab { Positions, Wheel }
     private Tab _activeTab = Tab.Positions;
 
-    /// <summary>Factors that are used in the active configuration; any of them can be the start factor.</summary>
+    /// <summary>Factors that are used in the active configuration, without zero Aries in a sidereal zodiac; any of
+    /// them can be the start factor.</summary>
     public ObservableCollection<AltZodiacStartFactorOption> FactorOptions { get; } = [];
 
     public ObservableCollection<AltZodiacStartRow> Rows { get; } = [];
@@ -137,7 +138,8 @@ public sealed partial class AltZodiacStartViewModel : ObservableObject
             .Where(s => s.IsUsed)
             .Select(s => s.Factor)
             .ToHashSet();
-        return FactorsExtensions.SelectableFactors.Where(used.Contains);
+        var ayanamsha = _configContext.ActiveConfig.CalculationConfig.Ayanamsha;
+        return FactorsExtensions.SelectableFactors.Where(f => used.Contains(f) && f.IsMeaningful(ayanamsha));
     }
 
     private void RebuildFactorOptions()

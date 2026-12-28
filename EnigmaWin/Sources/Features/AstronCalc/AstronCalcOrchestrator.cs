@@ -91,7 +91,9 @@ public static class AstronCalcOrchestrator
             : [];
 
         // Factors without ephemeris data for this date are left out of the chart and reported as omitted
-        var applicableFactors = request.FactorsToUse.Where(factor => !notApplicable.Contains(factor)).ToList();
+        // Zero Aries is silently left out of a sidereal chart
+        var applicableFactors = request.FactorsToUse.Where(factor =>
+            !notApplicable.Contains(factor) && factor.IsMeaningful(request.ConfigData.Ayanamsha)).ToList();
         var omittedFactors = applicableFactors.Where(factor => !factor.IsCalculable(julianDay)).ToList();
 
         // Group factors by calculation type
@@ -477,7 +479,8 @@ public static class AstronCalcOrchestrator
             return (julianDay, 0.0);
 
         var factor = request.FactorsToUse[0];
-        if (NotApplicableFactors(request.ConfigData.ObserverPosition).Contains(factor) || !factor.IsCalculable(julianDay))
+        if (NotApplicableFactors(request.ConfigData.ObserverPosition).Contains(factor) || !factor.IsCalculable(julianDay)
+            || !factor.IsMeaningful(request.ConfigData.Ayanamsha))
             return (julianDay, 0.0);
 
         var seWrapper = new SEWrapper();

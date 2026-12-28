@@ -65,7 +65,7 @@ public partial class ProgressiveCalendarInputScreen : UserControl
         if (vm is null) return;
         var dlg = new ProgressiveCalendarFactorSelectionWindow(
             vm.LabelRadixFactorsButton, vm.LabelRadixFactorsButton, vm.LabelSelectionDone, vm.LabelSelectionCancel,
-            ProgressiveCalendarViewModel.SelectableFactors, vm.RadixFactors)
+            vm.SelectableRadixFactors, vm.RadixFactors)
         { Owner = Window.GetWindow(this) };
         if (dlg.ShowDialog() == true)
             vm.RadixFactors = dlg.SelectedFactors;

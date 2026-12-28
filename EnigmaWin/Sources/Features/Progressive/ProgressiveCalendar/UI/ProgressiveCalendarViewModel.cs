@@ -76,13 +76,19 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
     public string TransitFactorsGlyphs => FactorGlyphsText(TransitFactors);
     public string SecondaryDirectionFactorsGlyphs => FactorGlyphsText(SecondaryDirectionFactors);
     public string SymbolicDirectionFactorsGlyphs => FactorGlyphsText(SymbolicDirectionFactors);
-    public string RadixFactorsGlyphs => FactorGlyphsText(RadixFactors);
+    public string RadixFactorsGlyphs => FactorGlyphsText(
+        RadixFactors.Where(f => f.IsMeaningful(_configContext.ActiveConfig.CalculationConfig.Ayanamsha)));
     public string AspectsGlyphs => string.Join(" ", Aspects.Select(Shared.Glyphs.GlyphSelector.GetGlyphForAspect));
 
     private static string FactorGlyphsText(IEnumerable<Factors> factors) =>
         string.Join(" ", factors.Select(Shared.Glyphs.GlyphSelector.GetGlyphForFactor));
 
+    /// <summary>Selectable progressive factors (transit/secondary/symbolic).</summary>
     public static IReadOnlyList<Factors> SelectableFactors => PreNatalOrchestrator.SelectableFactors;
+
+    /// <summary>Selectable radix factors: also the angles, Pars Fortunae and, in the tropical zodiac, zero Aries.</summary>
+    public IReadOnlyList<Factors> SelectableRadixFactors =>
+        ProgressiveCalendarOrchestrator.SelectableRadixFactors(_configContext.ActiveConfig.CalculationConfig.Ayanamsha);
 
     private static readonly SymbolicKeys[] AllSymbolicKeys = Enum.GetValues<SymbolicKeys>();
     public IReadOnlyList<string> SymbolicKeyNames { get; private set; } = [];
@@ -339,7 +345,8 @@ public partial class ProgressiveCalendarViewModel : ObservableObject
             ?? SecondaryCuspMethods.None;
 
         var radixLocation = new ProgressiveCalendarRadixLocation(
-            SelectedChart.Latitude, SelectedChart.Longitude, _configContext.ActiveConfig.CalculationConfig);
+            SelectedChart.Latitude, SelectedChart.Longitude, _configContext.ActiveConfig.CalculationConfig,
+            SelectedChart.Height);
         var natalJD = SelectedChart.Chart.JulianDay;
         var radixChart = SelectedChart.Chart;
         var lunarNodeType = _configContext.ActiveConfig.CalculationConfig.LunarNodeType;

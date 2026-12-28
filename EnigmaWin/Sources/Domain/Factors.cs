@@ -244,6 +244,10 @@ public static class FactorsExtensions
     public static bool IsCalculable(this Factors factor, double julianDay) =>
         factor.CalculablePeriod() is not { } period || (julianDay >= period.Start && julianDay <= period.End);
 
+    /// <summary>False for zero Aries in a sidereal zodiac: that point only has a meaning in the tropical zodiac.</summary>
+    public static bool IsMeaningful(this Factors factor, Ayanamshas ayanamsha) =>
+        factor != Factors.ZeroAries || ayanamsha == Ayanamshas.Tropical;
+
     /// <summary>Localized name key for this factor.</summary>
     /// <param name="factor">The factor.</param>
     /// <returns>The localized name key.</returns>

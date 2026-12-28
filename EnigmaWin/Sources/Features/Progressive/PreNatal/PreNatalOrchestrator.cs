@@ -40,19 +40,7 @@ public static class PreNatalOrchestrator
 
     public static readonly Aspects[] DefaultAspects = [Aspects.Conjunction];
 
-    public static readonly Factors[] SelectableFactors =
-    [
-        Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus, Factors.Mars,
-        Factors.Jupiter, Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto,
-        Factors.NorthNode, Factors.Chiron, Factors.Pholus, Factors.Ceres, Factors.Pallas,
-        Factors.Juno, Factors.Vesta,
-        Factors.ApogeeMean, Factors.ApogeeKoch, Factors.ApogeeDuval, Factors.ApogeeInterpolated,
-        Factors.CupidoUra, Factors.HadesUra, Factors.ZeusUra, Factors.KronosUra,
-        Factors.ApollonUra, Factors.AdmetosUra, Factors.VulcanusUra, Factors.PoseidonUra,
-        Factors.Isis, Factors.Eris, Factors.Nessus, Factors.Huya, Factors.Varuna,
-        Factors.Ixion, Factors.Quaoar, Factors.Haumea, Factors.Orcus, Factors.Makemake,
-        Factors.Sedna, Factors.Hygieia, Factors.Astraea
-    ];
+    public static readonly Factors[] SelectableFactors = FormulaFactorPositions.SelectableFactors;
 
     public static List<PreNatalMoment> Calculate(
         double natalJD, double conceptionJD,
@@ -166,7 +154,7 @@ public static class PreNatalOrchestrator
         Factors[] factors, double startJD, double endJD, double conceptionJD, double natalJD, LunarNodeTypes nodeType)
     {
         var result = new List<PreNatalMoment>();
-        foreach (var factor in factors.Where(f => f != Factors.Sun && f != Factors.Moon))
+        foreach (var factor in factors.Where(f => f != Factors.Sun && f != Factors.Moon && FormulaFactorPositions.HasStations(f)))
             result.AddRange(FindRetroDirectFor(factor, startJD, endJD, conceptionJD, natalJD, nodeType));
         return result;
     }
@@ -216,7 +204,11 @@ public static class PreNatalOrchestrator
         var result = new List<PreNatalMoment>();
         for (var i = 0; i < factors.Length; i++)
         for (var j = i + 1; j < factors.Length; j++)
+        {
+            // Pairs with a fixed distance, e.g. both lunar nodes.
+            if (ImplicitAspects.IsImplicit(factors[i], factors[j])) continue;
             result.AddRange(FindAspectsForPair(factors[i], factors[j], aspects, startJD, endJD, conceptionJD, natalJD, nodeType));
+        }
         return result;
     }
 
@@ -271,15 +263,15 @@ public static class PreNatalOrchestrator
             : RefineAspect(f1, f2, aspect, mid, jdB, lon1M, lon2M, lon1B, lon2B, conceptionJD, natalJD, nodeType);
     }
 
-    /// <summary>Tropical longitude. The apogee according to Duval is not supported by the SE and uses its own formula.</summary>
+    /// <summary>Tropical longitude.</summary>
     private static double CalcLon(Factors factor, double jd, LunarNodeTypes nodeType)
-        => factor == Factors.ApogeeDuval
-            ? new ApogeeDuvalCalc().CalcApogeeDuval(jd, new SEWrapper())
+        => FormulaFactorPositions.AppliesTo(factor)
+            ? new FormulaFactorPositions(nodeType).Longitude(factor, jd)
             : SEWrapper.CalculateFactorPosition(jd, factor.SeId(nodeType), 2)?.MainPos ?? 0.0;
 
     private static double CalcSpeed(Factors factor, double jd, LunarNodeTypes nodeType)
-        => factor == Factors.ApogeeDuval
-            ? new ApogeeDuvalCalc().CalcSpeed(jd, new SEWrapper())
+        => FormulaFactorPositions.AppliesTo(factor)
+            ? new FormulaFactorPositions(nodeType).LongitudeSpeed(factor, jd)
             : SEWrapper.CalculateFactorPosition(jd, factor.SeId(nodeType), 258)?.MainPosSpeed ?? 0.0;
 
     private static double Dist(double lon1, double lon2, Aspects aspect)
