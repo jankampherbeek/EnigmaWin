@@ -8,6 +8,7 @@ using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.ZodiacDivisions.UI;
 
@@ -50,9 +51,10 @@ public partial class ZodiacDivisionsScreen : UserControl
         var path  = dlg.FileName;
         var isPdf = path.EndsWith(".pdf", System.StringComparison.OrdinalIgnoreCase);
 
+        var caption = ChartCaption.FromSession();
         if (isPdf)
-            WheelExportService.ExportZodiacDivisionsToPdfAsync(vm.PlotData, vm.Marks, vm.Theme, vm.ShowAspects, path, vm.DrawingType);
+            WheelExportService.ExportZodiacDivisionsToPdfAsync(vm.PlotData, vm.Marks, vm.Theme, vm.ShowAspects, path, caption, vm.DrawingType);
         else
-            WheelExportService.ExportZodiacDivisionsToPngAsync(vm.PlotData, vm.Marks, vm.Theme, vm.ShowAspects, path, vm.DrawingType);
+            WheelExportService.ExportZodiacDivisionsToPngAsync(vm.PlotData, vm.Marks, vm.Theme, vm.ShowAspects, path, caption, vm.DrawingType);
     }
 }

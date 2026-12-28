@@ -11,6 +11,7 @@ using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.ChartDrawing.UI;
 
@@ -74,10 +75,11 @@ public partial class RadixChartScreen : UserControl
             _                       => WheelCanvasType.Zodiac
         };
 
+        var caption = ChartCaption.FromSession();
         if (isPdf)
-            WheelExportService.ExportToPdfAsync(vm.PlotData, vm.Theme, vm.ShowAspects, canvasType, filePath);
+            WheelExportService.ExportToPdfAsync(vm.PlotData, vm.Theme, vm.ShowAspects, canvasType, filePath, caption);
         else
-            WheelExportService.ExportToPngAsync(vm.PlotData, vm.Theme, vm.ShowAspects, canvasType, filePath);
+            WheelExportService.ExportToPngAsync(vm.PlotData, vm.Theme, vm.ShowAspects, canvasType, filePath, caption);
     }
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)

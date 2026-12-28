@@ -7,10 +7,10 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
-using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI;
 
@@ -56,10 +56,11 @@ public partial class DeclinationLongEquivalentsView : UserControl
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
 
         var (data, canvasType) = vm.ExportWheel;
+        var caption = ChartCaption.FromSession();
         if (dlg.FileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
-            WheelExportService.ExportToPdfAsync(data, vm.Theme, vm.ShowAspects, canvasType, dlg.FileName);
+            WheelExportService.ExportToPdfAsync(data, vm.Theme, vm.ShowAspects, canvasType, dlg.FileName, caption);
         else
-            WheelExportService.ExportToPngAsync(data, vm.Theme, vm.ShowAspects, canvasType, dlg.FileName);
+            WheelExportService.ExportToPngAsync(data, vm.Theme, vm.ShowAspects, canvasType, dlg.FileName, caption);
     }
 
     private void OnExportListClicked(object sender, RoutedEventArgs e)
@@ -75,12 +76,9 @@ public partial class DeclinationLongEquivalentsView : UserControl
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
 
-        DeclinationsListPdfExporter.Export(dlg.FileName, vm.LabelTitle, SelectedChartName(),
+        DeclinationsListPdfExporter.Export(dlg.FileName, vm.LabelTitle, ChartCaption.FromSession(),
                                            vm.ExportColumns, vm.ExportRows);
     }
-
-    private static string SelectedChartName() =>
-        ((App)Application.Current).Services.GetService<IChartSession>()?.Selected?.Name ?? "";
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {

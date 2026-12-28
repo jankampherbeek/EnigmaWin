@@ -66,7 +66,7 @@ public partial class AgePointViewModel : ObservableObject
     [ObservableProperty] private bool           _isBlackWhite = false;
     [ObservableProperty] private bool           _hideAspects  = false;
     [ObservableProperty] private AgePointMode   _mode = AgePointMode.Overview;
-    [ObservableProperty] private NamedHouseSystem? _selectedNamedHouseSystem;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(SelectedHouseSystem))] private NamedHouseSystem? _selectedNamedHouseSystem;
 
     // Wheel data
     [ObservableProperty, NotifyPropertyChangedFor(nameof(DrawingType))] private WheelPlotData        _radixPlotData   = WheelPlotData.Empty;

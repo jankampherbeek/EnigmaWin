@@ -234,7 +234,7 @@
 "enum.observerpos.heliocentric" = "Heliocentric";
 // Projection types
 "enum.projectiontype.twodimensional" = "Standard: bi-dimensionnel";
-"enum.projectiontype.obliquelongitude" = "Longitude oblique";
+"enum.projectiontype.obliquelongitude" = "Oblique longitude";
 // UT Offset direction
 "enum.utoffsetdirection.earlier" = "Earlier";
 "enum.utoffsetdirection.later" = "Later";
@@ -465,3 +465,7 @@
 "enum.fixstarselections.brady"      = "Brady";
 "enum.fixstarselections.magnitude"  = "Minimal magnitude";
 "enum.fixstarselections.selfdefined" = "Self defined";
+
+"shared.config.houses"   = "Houses: {0}";
+"shared.config.tropical" = "Tropical";
+"shared.config.sidereal" = "Sidereal ({0})";

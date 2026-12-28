@@ -8,6 +8,7 @@ using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Progressive.Solar.UI;
 
@@ -48,20 +49,21 @@ public partial class SolarScreen : UserControl
         var filePath = dlg.FileName;
         var isPdf    = filePath.EndsWith(".pdf", System.StringComparison.OrdinalIgnoreCase);
 
+        var caption = ChartCaption.FromSession();
         // Tab 0 = single solar wheel (zodiac style), tab 1 = dual (combined) wheel
         if (vm.ActiveTab == 0)
         {
             if (isPdf)
-                WheelExportService.ExportChartToPdfAsync(vm.SolarPlotData, vm.DrawingType, vm.Theme, vm.ShowAspects, filePath);
+                WheelExportService.ExportChartToPdfAsync(vm.SolarPlotData, vm.DrawingType, vm.Theme, vm.ShowAspects, filePath, caption);
             else
-                WheelExportService.ExportChartToPngAsync(vm.SolarPlotData, vm.DrawingType, vm.Theme, vm.ShowAspects, filePath);
+                WheelExportService.ExportChartToPngAsync(vm.SolarPlotData, vm.DrawingType, vm.Theme, vm.ShowAspects, filePath, caption);
         }
         else
         {
             if (isPdf)
-                WheelExportService.ExportDualWheelToPdfAsync(vm.RadixPlotData, vm.SolarPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType, ringCuspLongitudes: vm.SolarCuspLongitudes);
+                WheelExportService.ExportDualWheelToPdfAsync(vm.RadixPlotData, vm.SolarPlotItems, vm.Theme, vm.ShowAspects, filePath, caption, drawingType: vm.DrawingType, ringCuspLongitudes: vm.SolarCuspLongitudes);
             else
-                WheelExportService.ExportDualWheelToPngAsync(vm.RadixPlotData, vm.SolarPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType, ringCuspLongitudes: vm.SolarCuspLongitudes);
+                WheelExportService.ExportDualWheelToPngAsync(vm.RadixPlotData, vm.SolarPlotItems, vm.Theme, vm.ShowAspects, filePath, caption, drawingType: vm.DrawingType, ringCuspLongitudes: vm.SolarCuspLongitudes);
         }
     }
 }

@@ -8,6 +8,7 @@ using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Progressive.SymbolicDir.UI;
 
@@ -45,9 +46,10 @@ public partial class SymbolicScreen : UserControl
         var filePath = dlg.FileName;
         var isPdf    = filePath.EndsWith(".pdf", System.StringComparison.OrdinalIgnoreCase);
 
+        var caption = ChartCaption.FromSession();
         if (isPdf)
-            WheelExportService.ExportDualWheelToPdfAsync(vm.RadixPlotData, vm.TransitPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType);
+            WheelExportService.ExportDualWheelToPdfAsync(vm.RadixPlotData, vm.TransitPlotItems, vm.Theme, vm.ShowAspects, filePath, caption, drawingType: vm.DrawingType);
         else
-            WheelExportService.ExportDualWheelToPngAsync(vm.RadixPlotData, vm.TransitPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType);
+            WheelExportService.ExportDualWheelToPngAsync(vm.RadixPlotData, vm.TransitPlotItems, vm.Theme, vm.ShowAspects, filePath, caption, drawingType: vm.DrawingType);
     }
 }

@@ -9,7 +9,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI;
 
@@ -52,9 +54,6 @@ public partial class DeclinationDiagramView : UserControl
         var rtb = new RenderTargetBitmap(exportWidth, exportHeight, 96, 96, PixelFormats.Pbgra32);
         rtb.Render(DiagramCanvas);
 
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(rtb));
-        using var fs = new FileStream(dlg.FileName, FileMode.Create);
-        encoder.Save(fs);
+        File.WriteAllBytes(dlg.FileName, WheelExportService.ToPng(rtb, ChartCaption.FromSession()));
     }
 }

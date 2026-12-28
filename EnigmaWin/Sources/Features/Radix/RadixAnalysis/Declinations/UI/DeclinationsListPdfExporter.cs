@@ -8,6 +8,7 @@ using System.IO;
 using PdfSharp.Drawing;
 using PdfSharp.Fonts;
 using PdfSharp.Pdf;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI;
 
@@ -22,7 +23,7 @@ public sealed record DeclListCell(string Text, string Glyph = "")
 }
 
 /// <summary>
-/// Exports a declinations list (title, chart name, table) as a PDF with real vector text.
+/// Exports a declinations list (title, chart name, calculation settings, table) as a PDF with real vector text.
 /// Used by the longitude equivalents and the declination midpoints views.
 /// </summary>
 public static class DeclinationsListPdfExporter
@@ -46,7 +47,7 @@ public static class DeclinationsListPdfExporter
             GlobalFontSettings.FontResolver = new EmbeddedGlyphFontResolver();
     }
 
-    public static void Export(string filePath, string title, string chartName,
+    public static void Export(string filePath, string title, ChartCaption caption,
                               IReadOnlyList<DeclListColumn> columns, IReadOnlyList<IReadOnlyList<DeclListCell>> rows)
     {
         var document = new PdfDocument();
@@ -90,11 +91,12 @@ public static class DeclinationsListPdfExporter
         NewPage();
         gfx.DrawString(title, titleFont, XBrushes.Black, new XPoint(MarginPt, y));
         y += TitleSize + 4;
-        if (!string.IsNullOrWhiteSpace(chartName))
+        if (!string.IsNullOrWhiteSpace(caption.Name))
         {
-            gfx.DrawString(chartName, nameFont, XBrushes.Gray, new XPoint(MarginPt, y));
+            gfx.DrawString(caption.Name, nameFont, XBrushes.Gray, new XPoint(MarginPt, y));
             y += NameSize + 4;
         }
+        y += PdfConfigLines.Draw(gfx, caption.Config, MarginPt, y, PageWidth - 2 * MarginPt);
         y += 12;
         DrawHeader();
 

@@ -4,6 +4,7 @@
 
 using System.Collections.Generic;
 using EnigmaWin.Sources.Features.AstronCalc;
+using EnigmaWin.Sources.Features.Config;
 
 namespace EnigmaWin.Sources.Domain;
 
@@ -16,6 +17,7 @@ namespace EnigmaWin.Sources.Domain;
 /// <param name="OmittedFactors">Factors that SE could not calculate (e.g. date out of ephemeris range)</param>
 /// <param name="SkippedFactors">Factors that were requested but have no meaning for the observer position,
 /// e.g. Sun, Moon and lunar nodes in a heliocentric chart. They are not calculated. Only filled for heliocentric charts.</param>
+/// <param name="CalculationConfig">The settings this chart was calculated with; null for a derived chart.</param>
 public record FullChart(
     Dictionary<Factors, FullFactorPosition> Coordinates,
     HousePositions HousePositions,
@@ -23,5 +25,6 @@ public record FullChart(
     double JulianDay,
     double Obliquity,
     List<Factors>? OmittedFactors = null,
-    List<Factors>? SkippedFactors = null);
+    List<Factors>? SkippedFactors = null,
+    CalculationConfig? CalculationConfig = null);
 

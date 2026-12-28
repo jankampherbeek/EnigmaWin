@@ -445,7 +445,8 @@ public static class AstronCalcOrchestrator
             julianDay,
             obliquity,
             omittedFactors.Count > 0 ? omittedFactors : null,
-            skippedFactors.Count > 0 ? skippedFactors : null
+            skippedFactors.Count > 0 ? skippedFactors : null,
+            request.ConfigData
         );
     }
 

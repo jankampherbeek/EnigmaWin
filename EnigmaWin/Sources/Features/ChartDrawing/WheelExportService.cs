@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
@@ -19,6 +20,7 @@ using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Harmonics.UI;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.VSP;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.VSP.UI;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.ZodiacDivisions.UI;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.ChartDrawing;
 
@@ -26,7 +28,8 @@ namespace EnigmaWin.Sources.Features.ChartDrawing;
 public enum WheelCanvasType { Zodiac, House, French, Ring, Dial360, Dial90, Dial45, DualWheel, Harmonic }
 
 /// <summary>
-/// Service for exporting the horoscope wheel to PNG or PDF files.
+/// Service for exporting the horoscope wheel to PNG or PDF files, with the name of the horoscope and the
+/// calculation settings above it.
 /// Creates a fresh off-screen FrameworkElement so the live on-screen canvas is never
 /// re-measured or re-arranged.
 /// </summary>
@@ -35,17 +38,17 @@ public static class WheelExportService
     private const int ExportSize = 1200;
 
     public static Task ExportToPngAsync(WheelPlotData plotData, WheelTheme theme,
-                                        bool showAspects, WheelCanvasType canvasType, string filePath)
+                                        bool showAspects, WheelCanvasType canvasType, string filePath, ChartCaption caption)
     {
-        var pngBytes = RenderToPngBytes(plotData, theme, showAspects, canvasType);
+        var pngBytes = RenderToPngBytes(plotData, theme, showAspects, canvasType, caption);
         File.WriteAllBytes(filePath, pngBytes);
         return Task.CompletedTask;
     }
 
     public static Task ExportToPdfAsync(WheelPlotData plotData, WheelTheme theme,
-                                        bool showAspects, WheelCanvasType canvasType, string filePath)
+                                        bool showAspects, WheelCanvasType canvasType, string filePath, ChartCaption caption)
     {
-        var pngBytes  = RenderToPngBytes(plotData, theme, showAspects, canvasType);
+        var pngBytes  = RenderToPngBytes(plotData, theme, showAspects, canvasType, caption);
         var rgbPixels = ExtractRgbPixelsFromPng(pngBytes, out var imgWidth, out var imgHeight);
         var pdfBytes  = BuildMinimalPdf(rgbPixels, imgWidth, imgHeight);
         File.WriteAllBytes(filePath, pdfBytes);
@@ -53,19 +56,19 @@ public static class WheelExportService
     }
 
     public static Task ExportZodiacDivisionsToPngAsync(
-        WheelPlotData plotData, ZodiacDivisionMark[] marks, WheelTheme theme, bool showAspects, string filePath,
+        WheelPlotData plotData, ZodiacDivisionMark[] marks, WheelTheme theme, bool showAspects, string filePath, ChartCaption caption,
         DrawingTypes drawingType = DrawingTypes.SignBased)
     {
-        var pngBytes = RenderZodiacDivisionsToPngBytes(plotData, marks, theme, showAspects, drawingType);
+        var pngBytes = RenderZodiacDivisionsToPngBytes(plotData, marks, theme, showAspects, drawingType, caption);
         File.WriteAllBytes(filePath, pngBytes);
         return Task.CompletedTask;
     }
 
     public static Task ExportZodiacDivisionsToPdfAsync(
-        WheelPlotData plotData, ZodiacDivisionMark[] marks, WheelTheme theme, bool showAspects, string filePath,
+        WheelPlotData plotData, ZodiacDivisionMark[] marks, WheelTheme theme, bool showAspects, string filePath, ChartCaption caption,
         DrawingTypes drawingType = DrawingTypes.SignBased)
     {
-        var pngBytes  = RenderZodiacDivisionsToPngBytes(plotData, marks, theme, showAspects, drawingType);
+        var pngBytes  = RenderZodiacDivisionsToPngBytes(plotData, marks, theme, showAspects, drawingType, caption);
         var rgbPixels = ExtractRgbPixelsFromPng(pngBytes, out var imgWidth, out var imgHeight);
         var pdfBytes  = BuildMinimalPdf(rgbPixels, imgWidth, imgHeight);
         File.WriteAllBytes(filePath, pdfBytes);
@@ -74,44 +77,44 @@ public static class WheelExportService
 
     /// <summary>Exports a single chart in the given drawing type; plotData is zodiac-based.</summary>
     public static Task ExportChartToPngAsync(WheelPlotData plotData, DrawingTypes drawingType, WheelTheme theme,
-                                             bool showAspects, string filePath)
+                                             bool showAspects, string filePath, ChartCaption caption)
     {
-        File.WriteAllBytes(filePath, RenderChartToPngBytes(plotData, drawingType, theme, showAspects));
+        File.WriteAllBytes(filePath, RenderChartToPngBytes(plotData, drawingType, theme, showAspects, caption));
         return Task.CompletedTask;
     }
 
     /// <summary>Exports a single chart in the given drawing type as PDF; plotData is zodiac-based.</summary>
     public static Task ExportChartToPdfAsync(WheelPlotData plotData, DrawingTypes drawingType, WheelTheme theme,
-                                             bool showAspects, string filePath)
+                                             bool showAspects, string filePath, ChartCaption caption)
     {
-        var pngBytes  = RenderChartToPngBytes(plotData, drawingType, theme, showAspects);
+        var pngBytes  = RenderChartToPngBytes(plotData, drawingType, theme, showAspects, caption);
         var rgbPixels = ExtractRgbPixelsFromPng(pngBytes, out var imgWidth, out var imgHeight);
         File.WriteAllBytes(filePath, BuildMinimalPdf(rgbPixels, imgWidth, imgHeight));
         return Task.CompletedTask;
     }
 
     public static Task ExportDualWheelToPngAsync(WheelPlotData radixData, WheelPlotItem[] transitItems,
-                                                  WheelTheme theme, bool showAspects, string filePath,
+                                                  WheelTheme theme, bool showAspects, string filePath, ChartCaption caption,
                                                   WheelAspectItem[]? interChartAspects = null,
                                                   DrawingTypes drawingType = DrawingTypes.SignBased,
                                                   double[]? ringCuspLongitudes = null,
                                                   RingHouses? ringHouses = null)
     {
         var pngBytes = RenderDualWheelToPngBytes(radixData, transitItems, theme, showAspects, interChartAspects,
-                                                 drawingType, ringCuspLongitudes, ringHouses);
+                                                 drawingType, ringCuspLongitudes, ringHouses, caption);
         File.WriteAllBytes(filePath, pngBytes);
         return Task.CompletedTask;
     }
 
     public static Task ExportDualWheelToPdfAsync(WheelPlotData radixData, WheelPlotItem[] transitItems,
-                                                  WheelTheme theme, bool showAspects, string filePath,
+                                                  WheelTheme theme, bool showAspects, string filePath, ChartCaption caption,
                                                   WheelAspectItem[]? interChartAspects = null,
                                                   DrawingTypes drawingType = DrawingTypes.SignBased,
                                                   double[]? ringCuspLongitudes = null,
                                                   RingHouses? ringHouses = null)
     {
         var pngBytes  = RenderDualWheelToPngBytes(radixData, transitItems, theme, showAspects, interChartAspects,
-                                                  drawingType, ringCuspLongitudes, ringHouses);
+                                                  drawingType, ringCuspLongitudes, ringHouses, caption);
         var rgbPixels = ExtractRgbPixelsFromPng(pngBytes, out var imgWidth, out var imgHeight);
         var pdfBytes  = BuildMinimalPdf(rgbPixels, imgWidth, imgHeight);
         File.WriteAllBytes(filePath, pdfBytes);
@@ -121,24 +124,81 @@ public static class WheelExportService
     /// <summary>Exports the Venus Star Point wheel (chart wheel with pentagram overlay) as PNG.</summary>
     public static Task ExportVspToPngAsync(WheelPlotData plotData, IReadOnlyList<PresentableVspPosition> positions,
                                            double headLongitude, double originalAscLongitude,
-                                           DrawingTypes drawingType, WheelTheme theme, string filePath)
+                                           DrawingTypes drawingType, WheelTheme theme, string filePath, ChartCaption caption)
     {
         File.WriteAllBytes(filePath,
-            RenderVspToPngBytes(plotData, positions, headLongitude, originalAscLongitude, drawingType, theme));
+            RenderVspToPngBytes(plotData, positions, headLongitude, originalAscLongitude, drawingType, theme, caption));
         return Task.CompletedTask;
     }
 
     /// <summary>Exports the Venus Star Point wheel (chart wheel with pentagram overlay) as PDF.</summary>
     public static Task ExportVspToPdfAsync(WheelPlotData plotData, IReadOnlyList<PresentableVspPosition> positions,
                                            double headLongitude, double originalAscLongitude,
-                                           DrawingTypes drawingType, WheelTheme theme, string filePath)
+                                           DrawingTypes drawingType, WheelTheme theme, string filePath, ChartCaption caption)
     {
         var pngBytes  = RenderVspToPngBytes(plotData, positions, headLongitude, originalAscLongitude,
-                                            drawingType, theme);
+                                            drawingType, theme, caption);
         var rgbPixels = ExtractRgbPixelsFromPng(pngBytes, out var imgWidth, out var imgHeight);
         File.WriteAllBytes(filePath, BuildMinimalPdf(rgbPixels, imgWidth, imgHeight));
         return Task.CompletedTask;
     }
+
+    /// <summary>Renders a new, off-screen drawing to PNG, with the caption above it.</summary>
+    public static byte[] RenderToPng(FrameworkElement canvas, int width, int height, ChartCaption caption)
+    {
+        canvas.Measure(new Size(width, height));
+        canvas.Arrange(new Rect(0, 0, width, height));
+        canvas.UpdateLayout();
+
+        var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(canvas);
+        return ToPng(bitmap, caption);
+    }
+
+    /// <summary>Converts a rendered drawing to PNG, with the caption (name in a larger font, settings in a small font)
+    /// above it.</summary>
+    public static byte[] ToPng(BitmapSource drawing, ChartCaption caption)
+    {
+        const double margin = 24;
+        var width  = drawing.PixelWidth;
+        var visual = new DrawingVisual();
+        int height;
+        using (var ctx = visual.RenderOpen())
+        {
+            var name   = CaptionText(caption.Name, 28, Brushes.Black, width - 2 * margin);
+            var config = CaptionText(caption.Config, 18, Brushes.DimGray, width - 2 * margin);
+            name.MaxLineCount = 1;
+
+            var hasName   = caption.Name.Length > 0;
+            var hasConfig = caption.Config.Length > 0;
+            var configY   = margin + (hasName ? name.Height + 4 : 0);
+            var top       = hasName || hasConfig
+                ? (int)Math.Ceiling(configY + (hasConfig ? config.Height : 0) + 8)
+                : 0;
+            height = top + drawing.PixelHeight;
+
+            ctx.DrawRectangle(Brushes.White, null, new Rect(0, 0, width, height));
+            if (hasName) ctx.DrawText(name, new Point(margin, margin));
+            if (hasConfig) ctx.DrawText(config, new Point(margin, configY));
+            ctx.DrawImage(drawing, new Rect(0, top, width, drawing.PixelHeight));
+        }
+
+        var result = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+        result.Render(visual);
+
+        using var ms = new MemoryStream();
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(result));
+        encoder.Save(ms);
+        return ms.ToArray();
+    }
+
+    private static FormattedText CaptionText(string text, double size, Brush brush, double maxWidth) =>
+        new(text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Segoe UI"), size, brush, 1.0)
+        {
+            MaxTextWidth = maxWidth,
+            Trimming     = TextTrimming.CharacterEllipsis
+        };
 
     /// <summary>Extracts raw RGB pixels from a PNG byte array. Used by non-wheel PDF exports.</summary>
     public static byte[] ExtractRgbPixels(byte[] pngBytes, out int width, out int height)
@@ -153,7 +213,7 @@ public static class WheelExportService
                                                      WheelAspectItem[]? interChartAspects,
                                                      DrawingTypes drawingType,
                                                      double[]? ringCuspLongitudes,
-                                                     RingHouses? ringHouses)
+                                                     RingHouses? ringHouses, ChartCaption caption)
     {
         var canvas = new DualWheelCanvas
         {
@@ -167,24 +227,13 @@ public static class WheelExportService
             RingHouses         = ringHouses
         };
 
-        canvas.Measure(new Size(ExportSize, ExportSize));
-        canvas.Arrange(new Rect(0, 0, ExportSize, ExportSize));
-        canvas.UpdateLayout();
-
-        var bitmap = new RenderTargetBitmap(ExportSize, ExportSize, 96, 96, PixelFormats.Pbgra32);
-        bitmap.Render(canvas);
-
-        using var ms = new MemoryStream();
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        encoder.Save(ms);
-        return ms.ToArray();
+        return RenderToPng(canvas, ExportSize, ExportSize, caption);
     }
 
     private static byte[] RenderVspToPngBytes(WheelPlotData plotData,
                                               IReadOnlyList<PresentableVspPosition> positions,
                                               double headLongitude, double originalAscLongitude,
-                                              DrawingTypes drawingType, WheelTheme theme)
+                                              DrawingTypes drawingType, WheelTheme theme, ChartCaption caption)
     {
         var canvas = new VspWheelCanvas
         {
@@ -196,22 +245,11 @@ public static class WheelExportService
             Theme                = theme
         };
 
-        canvas.Measure(new Size(ExportSize, ExportSize));
-        canvas.Arrange(new Rect(0, 0, ExportSize, ExportSize));
-        canvas.UpdateLayout();
-
-        var bitmap = new RenderTargetBitmap(ExportSize, ExportSize, 96, 96, PixelFormats.Pbgra32);
-        bitmap.Render(canvas);
-
-        using var ms = new MemoryStream();
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        encoder.Save(ms);
-        return ms.ToArray();
+        return RenderToPng(canvas, ExportSize, ExportSize, caption);
     }
 
     private static byte[] RenderChartToPngBytes(WheelPlotData plotData, DrawingTypes drawingType,
-                                                WheelTheme theme, bool showAspects)
+                                                WheelTheme theme, bool showAspects, ChartCaption caption)
     {
         var canvas = new ChartWheelCanvas
         {
@@ -221,23 +259,12 @@ public static class WheelExportService
             ShowAspects = showAspects
         };
 
-        canvas.Measure(new Size(ExportSize, ExportSize));
-        canvas.Arrange(new Rect(0, 0, ExportSize, ExportSize));
-        canvas.UpdateLayout();
-
-        var bitmap = new RenderTargetBitmap(ExportSize, ExportSize, 96, 96, PixelFormats.Pbgra32);
-        bitmap.Render(canvas);
-
-        using var ms = new MemoryStream();
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        encoder.Save(ms);
-        return ms.ToArray();
+        return RenderToPng(canvas, ExportSize, ExportSize, caption);
     }
 
     private static byte[] RenderZodiacDivisionsToPngBytes(
         WheelPlotData plotData, ZodiacDivisionMark[] marks, WheelTheme theme, bool showAspects,
-        DrawingTypes drawingType)
+        DrawingTypes drawingType, ChartCaption caption)
     {
         var canvas = new ZodiacDivisionsWheelCanvas
         {
@@ -248,22 +275,11 @@ public static class WheelExportService
             ShowAspects = showAspects
         };
 
-        canvas.Measure(new Size(ExportSize, ExportSize));
-        canvas.Arrange(new Rect(0, 0, ExportSize, ExportSize));
-        canvas.UpdateLayout();
-
-        var bitmap = new RenderTargetBitmap(ExportSize, ExportSize, 96, 96, PixelFormats.Pbgra32);
-        bitmap.Render(canvas);
-
-        using var ms = new MemoryStream();
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        encoder.Save(ms);
-        return ms.ToArray();
+        return RenderToPng(canvas, ExportSize, ExportSize, caption);
     }
 
     private static byte[] RenderToPngBytes(WheelPlotData plotData, WheelTheme theme,
-                                            bool showAspects, WheelCanvasType canvasType)
+                                            bool showAspects, WheelCanvasType canvasType, ChartCaption caption)
     {
         FrameworkElement canvas = canvasType switch
         {
@@ -313,18 +329,7 @@ public static class WheelExportService
             }
         };
 
-        canvas.Measure(new Size(ExportSize, ExportSize));
-        canvas.Arrange(new Rect(0, 0, ExportSize, ExportSize));
-        canvas.UpdateLayout();
-
-        var bitmap = new RenderTargetBitmap(ExportSize, ExportSize, 96, 96, PixelFormats.Pbgra32);
-        bitmap.Render(canvas);
-
-        using var ms = new MemoryStream();
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        encoder.Save(ms);
-        return ms.ToArray();
+        return RenderToPng(canvas, ExportSize, ExportSize, caption);
     }
 
     private static byte[] ExtractRgbPixelsFromPng(byte[] pngBytes,

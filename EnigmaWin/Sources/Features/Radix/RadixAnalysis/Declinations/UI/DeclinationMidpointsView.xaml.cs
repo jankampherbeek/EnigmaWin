@@ -6,13 +6,11 @@ using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
-using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI;
 
@@ -67,8 +65,7 @@ public partial class DeclinationMidpointsView : UserControl
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
 
-        var chartName = ((App)Application.Current).Services.GetService<IChartSession>()?.Selected?.Name ?? "";
-        DeclinationsListPdfExporter.Export(dlg.FileName, vm.LabelTitle, chartName, vm.ExportColumns, vm.ExportRows);
+        DeclinationsListPdfExporter.Export(dlg.FileName, vm.LabelTitle, ChartCaption.FromSession(), vm.ExportColumns, vm.ExportRows);
     }
 
     /// <summary>Renders a fresh off-screen arc diagram, so the on-screen canvas is not re-laid out.</summary>
@@ -84,18 +81,7 @@ public partial class DeclinationMidpointsView : UserControl
             SouthLabel = vm.LabelSouth,
             Orb        = vm.OrbDeg
         };
-        canvas.Measure(new Size(width, height));
-        canvas.Arrange(new Rect(0, 0, width, height));
-        canvas.UpdateLayout();
-
-        var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
-        bitmap.Render(canvas);
-
-        using var ms = new MemoryStream();
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        encoder.Save(ms);
-        return ms.ToArray();
+        return WheelExportService.RenderToPng(canvas, width, height, ChartCaption.FromSession());
     }
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)

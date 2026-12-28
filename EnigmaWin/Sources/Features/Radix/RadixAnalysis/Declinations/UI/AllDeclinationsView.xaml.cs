@@ -9,7 +9,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using Microsoft.Extensions.DependencyInjection;
+using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI;
 
@@ -59,9 +61,6 @@ public partial class AllDeclinationsView : UserControl
         var rtb = new RenderTargetBitmap(exportWidth, exportHeight, 96, 96, PixelFormats.Pbgra32);
         rtb.Render(canvas);
 
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(rtb));
-        using var fs = new FileStream(filePath, FileMode.Create);
-        encoder.Save(fs);
+        File.WriteAllBytes(filePath, WheelExportService.ToPng(rtb, ChartCaption.FromSession()));
     }
 }

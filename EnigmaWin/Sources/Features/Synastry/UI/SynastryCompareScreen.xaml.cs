@@ -8,6 +8,7 @@ using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
 
@@ -36,9 +37,10 @@ public partial class SynastryCompareScreen : UserControl
         var filePath = dlg.FileName;
         var isPdf    = filePath.EndsWith(".pdf", System.StringComparison.OrdinalIgnoreCase);
 
+        var caption = ChartCaption.For(vm.HeaderNames, vm.HeaderConfigs);
         if (isPdf)
-            WheelExportService.ExportDualWheelToPdfAsync(vm.RadixPlotData, vm.OuterPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType, ringHouses: vm.OuterHouses);
+            WheelExportService.ExportDualWheelToPdfAsync(vm.RadixPlotData, vm.OuterPlotItems, vm.Theme, vm.ShowAspects, filePath, caption, drawingType: vm.DrawingType, ringHouses: vm.OuterHouses);
         else
-            WheelExportService.ExportDualWheelToPngAsync(vm.RadixPlotData, vm.OuterPlotItems, vm.Theme, vm.ShowAspects, filePath, drawingType: vm.DrawingType, ringHouses: vm.OuterHouses);
+            WheelExportService.ExportDualWheelToPngAsync(vm.RadixPlotData, vm.OuterPlotItems, vm.Theme, vm.ShowAspects, filePath, caption, drawingType: vm.DrawingType, ringHouses: vm.OuterHouses);
     }
 }

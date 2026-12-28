@@ -463,3 +463,7 @@
 "enum.fixstarselections.brady"      = "Brady";
 "enum.fixstarselections.magnitude"  = "Minimale Helligkeit";
 "enum.fixstarselections.selfdefined" = "Selbst definiert";
+
+"shared.config.houses"   = "Häuser: {0}";
+"shared.config.tropical" = "Tropisch";
+"shared.config.sidereal" = "Siderisch ({0})";

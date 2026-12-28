@@ -11,6 +11,7 @@ using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Aspects;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
+using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
@@ -38,6 +39,9 @@ public sealed class SynastryAspectComparisonViewModel : INotifyPropertyChanged
 
     /// <summary>Closes this screen; the detail pane becomes empty.</summary>
     public IRelayCommand CloseCommand { get; }
+
+    public string HeaderNames => _synastryModel.ChartNames;
+    public IReadOnlyList<CalculationConfig> HeaderConfigs => _synastryModel.ChartConfigs;
 
     public bool HasTwoCharts => _synastryModel.HasExactlyTwo;
     public bool HasAspects   => _foundAspects.Count > 0;

@@ -6,12 +6,11 @@ using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.AltZodiacStart.UI;
 
@@ -62,17 +61,7 @@ public partial class AltZodiacStartScreen : UserControl
             Theme                = vm.Theme,
             ShowAspects          = vm.ShowAspects
         };
-        canvas.Measure(new Size(ExportSize, ExportSize));
-        canvas.Arrange(new Rect(0, 0, ExportSize, ExportSize));
-        canvas.UpdateLayout();
-
-        var bitmap = new RenderTargetBitmap(ExportSize, ExportSize, 96, 96, PixelFormats.Pbgra32);
-        bitmap.Render(canvas);
-        using var ms = new MemoryStream();
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        encoder.Save(ms);
-        var pngBytes = ms.ToArray();
+        var pngBytes = WheelExportService.RenderToPng(canvas, ExportSize, ExportSize, ChartCaption.FromSession());
 
         if (dlg.FileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
         {

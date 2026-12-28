@@ -3,6 +3,7 @@
 // Created by Jan Kampherbeek 2026.
 
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -10,6 +11,7 @@ using CommunityToolkit.Mvvm.Input;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
@@ -43,6 +45,9 @@ public sealed class SynastryCompositeViewModel : INotifyPropertyChanged
 
     /// <summary>Closes this screen; the detail pane becomes empty.</summary>
     public IRelayCommand CloseCommand { get; }
+
+    public string HeaderNames => _synastryModel.ChartNames;
+    public IReadOnlyList<CalculationConfig> HeaderConfigs => _synastryModel.ChartConfigs;
 
     public bool HasTwoOrMore => _synastryModel.HasTwoOrMore;
     public bool HasResult    => _resultChart is not null;

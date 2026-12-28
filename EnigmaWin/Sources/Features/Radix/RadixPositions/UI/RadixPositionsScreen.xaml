@@ -17,7 +17,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0">
                 <TextBlock Text="Radix Positions" FontSize="24" FontWeight="SemiBold"/>
-                <shared:ChartNameHeader/>
+                <shared:ChartNameHeader ShowConfig="True"/>
             </StackPanel>
             <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
         </Grid>

@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 using EnigmaWin.Sources.Features.ChartDrawing;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.VSP.UI;
 
@@ -34,11 +35,12 @@ public partial class VspScreen : UserControl
         var isPdf     = path.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
         var positions = vm.VspPositions.ToList();
 
+        var caption = ChartCaption.FromSession();
         if (isPdf)
             WheelExportService.ExportVspToPdfAsync(vm.PlotData, positions, vm.HeadLongitude,
-                vm.OriginalAscLongitude, vm.DrawingType, vm.Theme, path);
+                vm.OriginalAscLongitude, vm.DrawingType, vm.Theme, path, caption);
         else
             WheelExportService.ExportVspToPngAsync(vm.PlotData, positions, vm.HeadLongitude,
-                vm.OriginalAscLongitude, vm.DrawingType, vm.Theme, path);
+                vm.OriginalAscLongitude, vm.DrawingType, vm.Theme, path, caption);
     }
 }

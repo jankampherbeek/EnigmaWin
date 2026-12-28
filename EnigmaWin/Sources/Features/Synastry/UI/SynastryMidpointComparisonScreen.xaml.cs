@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
 
@@ -41,7 +42,8 @@ public partial class SynastryMidpointComparisonScreen : UserControl
             ColFactor2: vm.LabelColPartner2,
             ColMidpoint: vm.LabelColMidpoint,
             ColRadix:   vm.LabelColRadix,
-            ColOrb:     vm.LabelColOrb);
+            ColOrb:     vm.LabelColOrb,
+            Config:     ChartCaption.For(vm.HeaderNames, vm.HeaderConfigs).Config);
 
         SynastryMidpointComparisonPdfExporter.Export(dlg.FileName, labels, vm.RowsA, vm.RowsB);
     }

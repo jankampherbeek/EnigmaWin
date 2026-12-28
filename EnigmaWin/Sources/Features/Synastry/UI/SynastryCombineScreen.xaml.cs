@@ -8,6 +8,7 @@ using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
 
@@ -43,9 +44,10 @@ public partial class SynastryCombineScreen : UserControl
         var filePath = dlg.FileName;
         var isPdf    = filePath.EndsWith(".pdf", System.StringComparison.OrdinalIgnoreCase);
 
+        var caption = ChartCaption.For(vm.HeaderNames, vm.HeaderConfigs);
         if (isPdf)
-            WheelExportService.ExportChartToPdfAsync(chartVm.PlotData, chartVm.DrawingType, chartVm.Theme, chartVm.ShowAspects, filePath);
+            WheelExportService.ExportChartToPdfAsync(chartVm.PlotData, chartVm.DrawingType, chartVm.Theme, chartVm.ShowAspects, filePath, caption);
         else
-            WheelExportService.ExportChartToPngAsync(chartVm.PlotData, chartVm.DrawingType, chartVm.Theme, chartVm.ShowAspects, filePath);
+            WheelExportService.ExportChartToPngAsync(chartVm.PlotData, chartVm.DrawingType, chartVm.Theme, chartVm.ShowAspects, filePath, caption);
     }
 }

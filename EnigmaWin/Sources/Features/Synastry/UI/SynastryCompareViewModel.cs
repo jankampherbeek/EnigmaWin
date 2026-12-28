@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -51,6 +52,9 @@ public sealed class SynastryCompareViewModel : INotifyPropertyChanged
 
     /// <summary>Closes this screen; the detail pane becomes empty.</summary>
     public IRelayCommand CloseCommand { get; }
+
+    public string HeaderNames => _synastryModel.ChartNames;
+    public IReadOnlyList<CalculationConfig> HeaderConfigs => _synastryModel.ChartConfigs;
 
     public bool HasTwoCharts => _synastryModel.HasExactlyTwo;
 

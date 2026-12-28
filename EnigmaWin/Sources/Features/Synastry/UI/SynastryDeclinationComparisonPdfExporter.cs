@@ -8,12 +8,13 @@ using System.IO;
 using PdfSharp.Drawing;
 using PdfSharp.Fonts;
 using PdfSharp.Pdf;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
 
 /// <summary>Column labels for the synastry declination comparison PDF export header rows.</summary>
 public sealed record SynastryDeclinationComparisonPdfLabels(
-    string Title, string ChartAName, string ChartBName, string ColPartner1, string ColPartner2, string ColOrb);
+    string Title, string ChartAName, string ChartBName, string ColPartner1, string ColPartner2, string ColOrb, string Config = "");
 
 /// <summary>
 /// Builds the Synastry declination comparison PDF as real vector text, mirroring
@@ -65,7 +66,7 @@ public static class SynastryDeclinationComparisonPdfExporter
         var pageBottom = page.Height.Point - MarginPt;
 
         gfx.DrawString(labels.Title, titleFont, XBrushes.Black, new XPoint(xLeft, y));
-        y += TitleSize + 14;
+        y += TitleSize + 14 + PdfConfigLines.Draw(gfx, labels.Config, xLeft, y + TitleSize + 2, page.Width.Point - 2 * MarginPt);
 
         void DrawHeader()
         {

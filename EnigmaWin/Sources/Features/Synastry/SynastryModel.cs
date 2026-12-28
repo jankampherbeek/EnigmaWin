@@ -9,6 +9,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Config;
 
 namespace EnigmaWin.Sources.Features.Synastry;
 
@@ -35,6 +36,13 @@ public sealed class SynastryModel : INotifyPropertyChanged
 
     public NamedChart? ChartA => _selectedCharts.Count > 0 ? _selectedCharts[0] : null;
     public NamedChart? ChartB => _selectedCharts.Count > 1 ? _selectedCharts[1] : null;
+
+    /// <summary>Names of the selected charts, for the header of the result screens.</summary>
+    public string ChartNames => string.Join(", ", _selectedCharts.Select(c => c.Name));
+
+    /// <summary>The settings the selected charts were calculated with.</summary>
+    public IReadOnlyList<CalculationConfig> ChartConfigs =>
+        _selectedCharts.Select(c => c.Chart.CalculationConfig).OfType<CalculationConfig>().ToList();
 
     /// <summary>Adds a chart to the selection unless the same name and Julian Day is already present.</summary>
     public void Add(NamedChart chart, GeoLocation? location = null)

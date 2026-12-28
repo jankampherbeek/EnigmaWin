@@ -10,6 +10,7 @@ using EnigmaWin.Sources.Features.ChartDrawing.WheelDrawing;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Win32;
 using Microsoft.Extensions.DependencyInjection;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Harmonics.UI;
 
@@ -51,9 +52,10 @@ public partial class HarmonicsDrawingView : UserControl
         var plotData = vm.PlotData;
         var theme    = vm.Theme;
 
+        var caption = ChartCaption.FromSession();
         if (filePath.EndsWith(".pdf", System.StringComparison.OrdinalIgnoreCase))
-            WheelExportService.ExportToPdfAsync(plotData, theme, vm.ShowAspects, WheelCanvasType.Harmonic, filePath);
+            WheelExportService.ExportToPdfAsync(plotData, theme, vm.ShowAspects, WheelCanvasType.Harmonic, filePath, caption);
         else
-            WheelExportService.ExportToPngAsync(plotData, theme, vm.ShowAspects, WheelCanvasType.Harmonic, filePath);
+            WheelExportService.ExportToPngAsync(plotData, theme, vm.ShowAspects, WheelCanvasType.Harmonic, filePath, caption);
     }
 }

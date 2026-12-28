@@ -465,3 +465,7 @@
 "enum.fixstarselections.brady"      = "Brady";
 "enum.fixstarselections.magnitude"  = "Minimale magnitude";
 "enum.fixstarselections.selfdefined" = "Zelf gedefinieerd";
+
+"shared.config.houses"   = "Huizen: {0}";
+"shared.config.tropical" = "Tropisch";
+"shared.config.sidereal" = "Siderisch ({0})";

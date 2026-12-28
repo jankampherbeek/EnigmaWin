@@ -8,13 +8,14 @@ using System.IO;
 using PdfSharp.Drawing;
 using PdfSharp.Fonts;
 using PdfSharp.Pdf;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
 
 /// <summary>Column labels for the synastry midpoint comparison PDF export header rows.</summary>
 public sealed record SynastryMidpointComparisonPdfLabels(
     string Title, string ChartAName, string ChartBName, string ColFactor1, string ColFactor2,
-    string ColMidpoint, string ColRadix, string ColOrb);
+    string ColMidpoint, string ColRadix, string ColOrb, string Config = "");
 
 /// <summary>
 /// Builds the Synastry midpoint comparison PDF as real vector text. Renders both tables
@@ -64,7 +65,7 @@ public static class SynastryMidpointComparisonPdfExporter
         var pageBottom = page.Height.Point - MarginPt;
 
         gfx.DrawString(labels.Title, titleFont, XBrushes.Black, new XPoint(x, y));
-        y += TitleSize + 14;
+        y += TitleSize + 14 + PdfConfigLines.Draw(gfx, labels.Config, x, y + TitleSize + 2, page.Width.Point - 2 * MarginPt);
 
         void DrawSection(string chartName, IReadOnlyList<SynastryMidpointRow> rows)
         {

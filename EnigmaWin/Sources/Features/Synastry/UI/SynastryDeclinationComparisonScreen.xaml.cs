@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
 
@@ -39,7 +40,8 @@ public partial class SynastryDeclinationComparisonScreen : UserControl
             ChartBName: vm.ChartBName,
             ColPartner1: vm.LabelColPartner1,
             ColPartner2: vm.LabelColPartner2,
-            ColOrb:     vm.LabelColOrb);
+            ColOrb:     vm.LabelColOrb,
+            Config:     ChartCaption.For(vm.HeaderNames, vm.HeaderConfigs).Config);
 
         SynastryDeclinationComparisonPdfExporter.Export(dlg.FileName, labels, vm.RowsFromA, vm.RowsFromB);
     }

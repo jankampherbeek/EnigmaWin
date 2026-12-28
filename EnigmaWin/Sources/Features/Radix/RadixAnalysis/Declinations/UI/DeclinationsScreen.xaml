@@ -12,7 +12,7 @@
 
         <!-- Chart name and tab buttons -->
         <StackPanel Grid.Row="0">
-            <shared:ChartNameHeader Margin="8,6,8,0"/>
+            <shared:ChartNameHeader ShowConfig="True" Margin="8,6,8,0"/>
             <layout:ButtonWrapPanel Margin="8,6">
                 <Button Content="{Binding LabelBtnAllDeclinations}" Command="{Binding ShowAllDeclinationsCommand}" Margin="0,0,4,0"/>
                 <Button Content="{Binding LabelBtnParallels}"       Command="{Binding ShowParallelsCommand}"       Margin="0,0,4,0"/>

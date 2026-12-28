@@ -22,7 +22,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0">
                 <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
-                <shared:ChartNameHeader/>
+                <shared:ChartNameHeader ShowConfig="True"/>
             </StackPanel>
             <layout:ButtonWrapPanel Grid.Column="1" VerticalAlignment="Center">
                 <Button Style="{StaticResource BlackWhiteButton}"

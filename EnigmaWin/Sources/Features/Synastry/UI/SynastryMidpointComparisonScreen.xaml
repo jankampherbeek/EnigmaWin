@@ -1,6 +1,7 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Synastry.UI.SynastryMidpointComparisonScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shared="clr-namespace:EnigmaWin.Sources.Features.Shared.UI"
              xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Synastry.UI"
              xmlns:midpointsUi="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.Midpoints.UI">
@@ -13,26 +14,29 @@
 
         <!-- Toolbar -->
         <Border Grid.Row="0" BorderThickness="0,0,0,1" Padding="8,6">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" Orientation="Horizontal">
-                    <TextBlock Text="{Binding LabelTitle}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                    <RadioButton Content="{Binding LabelDial360}" GroupName="SynastryDial" Margin="0,0,12,0" VerticalAlignment="Center"
-                                 IsChecked="{Binding DialType, Converter={StaticResource EnumEqualsDialZero}, Mode=TwoWay}"/>
-                    <RadioButton Content="{Binding LabelDial90}" GroupName="SynastryDial" Margin="0,0,12,0" VerticalAlignment="Center"
-                                 IsChecked="{Binding DialType, Converter={StaticResource EnumEqualsDialOne}, Mode=TwoWay}"/>
-                    <RadioButton Content="{Binding LabelDial45}" GroupName="SynastryDial" VerticalAlignment="Center"
-                                 IsChecked="{Binding DialType, Converter={StaticResource EnumEqualsDialTwo}, Mode=TwoWay}"/>
-                </StackPanel>
-                <layout:ButtonWrapPanel Grid.Column="1">
-                    <Button Style="{StaticResource ExportButton}" ToolTip="{Binding LabelExportPdf}" Click="OnExportPdfClicked" Margin="2,0"/>
-                    <Button Style="{StaticResource HelpButton}" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="2,0"/>
-                    <Button Content="{Binding LabelClose}" Command="{Binding CloseCommand}" Margin="8,0,2,0"/>
-                </layout:ButtonWrapPanel>
-            </Grid>
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <TextBlock Text="{Binding LabelTitle}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                        <RadioButton Content="{Binding LabelDial360}" GroupName="SynastryDial" Margin="0,0,12,0" VerticalAlignment="Center"
+                                     IsChecked="{Binding DialType, Converter={StaticResource EnumEqualsDialZero}, Mode=TwoWay}"/>
+                        <RadioButton Content="{Binding LabelDial90}" GroupName="SynastryDial" Margin="0,0,12,0" VerticalAlignment="Center"
+                                     IsChecked="{Binding DialType, Converter={StaticResource EnumEqualsDialOne}, Mode=TwoWay}"/>
+                        <RadioButton Content="{Binding LabelDial45}" GroupName="SynastryDial" VerticalAlignment="Center"
+                                     IsChecked="{Binding DialType, Converter={StaticResource EnumEqualsDialTwo}, Mode=TwoWay}"/>
+                    </StackPanel>
+                    <layout:ButtonWrapPanel Grid.Column="1">
+                        <Button Style="{StaticResource ExportButton}" ToolTip="{Binding LabelExportPdf}" Click="OnExportPdfClicked" Margin="2,0"/>
+                        <Button Style="{StaticResource HelpButton}" ToolTip="{Binding LabelHelp}" Click="OnHelpClicked" Margin="2,0"/>
+                        <Button Content="{Binding LabelClose}" Command="{Binding CloseCommand}" Margin="8,0,2,0"/>
+                    </layout:ButtonWrapPanel>
+                </Grid>
+                <shared:ChartNameHeader ShowConfig="True" ChartName="{Binding HeaderNames}" Configs="{Binding HeaderConfigs}"/>
+            </StackPanel>
         </Border>
 
         <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="16">

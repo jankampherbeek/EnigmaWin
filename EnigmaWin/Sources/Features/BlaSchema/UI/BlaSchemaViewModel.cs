@@ -114,10 +114,13 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
     public List<string> HouseSystemNames => [.. Array.ConvertAll(HouseSystemOptions,
         hs => _rosetta.GetText(RbFile.Localizable, hs.LocalizedName()))];
 
+    /// <summary>The house system selected for the schema.</summary>
+    public HouseSystems HouseSystem => HouseSystemOptions[_houseSystemIndex];
+
     public int HouseSystemIndex
     {
         get => _houseSystemIndex;
-        set { if (_houseSystemIndex == value) return; _houseSystemIndex = value; OnPropertyChanged(); Recalculate(); }
+        set { if (_houseSystemIndex == value) return; _houseSystemIndex = value; OnPropertyChanged(); OnPropertyChanged(nameof(HouseSystem)); Recalculate(); }
     }
 
     // Order matches BlaApogeeCorrectionType (Duval, Koch/Swiss Ephemeris, Interpolated), with the same names as in EnigmaApl.

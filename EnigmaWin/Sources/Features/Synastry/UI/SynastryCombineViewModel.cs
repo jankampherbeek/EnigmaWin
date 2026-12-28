@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -11,6 +12,7 @@ using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.Shared.Conversion;
+using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
@@ -44,6 +46,10 @@ public sealed class SynastryCombineViewModel : INotifyPropertyChanged
 
     /// <summary>Closes this screen; the detail pane becomes empty.</summary>
     public IRelayCommand CloseCommand { get; }
+
+    public string HeaderNames => _synastryModel.ChartNames;
+    /// <summary>A Davison chart is calculated anew with the active configuration.</summary>
+    public IReadOnlyList<CalculationConfig> HeaderConfigs => [_configContext.ActiveConfig.CalculationConfig];
 
     public bool HasTwoOrMore => _synastryModel.HasTwoOrMore;
     public bool HasResult    => _result is not null;

@@ -3,10 +3,18 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Focusable="False">
     <!-- Name of the horoscope a screen works with.
-         Font size between the screen titles (17-24) and regular text (12). -->
-    <TextBlock x:Name="NameText"
-               FontSize="16"
-               Opacity="0.7"
-               TextTrimming="CharacterEllipsis"
-               Margin="0,2,0,0"/>
+         Font size between the screen titles (17-24) and regular text (12).
+         In result screens the calculation settings are shown below the name, in a small font. -->
+    <StackPanel>
+        <TextBlock x:Name="NameText"
+                   FontSize="16"
+                   Opacity="0.7"
+                   TextTrimming="CharacterEllipsis"
+                   Margin="0,2,0,0"/>
+        <TextBlock x:Name="ConfigText"
+                   FontSize="11"
+                   Opacity="0.7"
+                   TextWrapping="Wrap"
+                   Margin="0,2,0,0"/>
+    </StackPanel>
 </UserControl>
