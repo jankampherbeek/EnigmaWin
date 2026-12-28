@@ -90,6 +90,11 @@ public sealed class DeclinationDiagramViewModel : INotifyPropertyChanged
         _obliquity = chart.Obliquity;
         OnPropertyChanged(nameof(Obliquity));
 
+        // The longitudes are always tropical: the diagram relates longitude to the declination of the Sun,
+        // which is only possible in the tropical zodiac.
+        var siderealOffset = SEWrapper.SiderealOffset(chart.JulianDay,
+            _configContext.ActiveConfig.CalculationConfig.Ayanamsha);
+
         var factorSettings = _configContext.ActiveConfig.FactorConfig.Settings
             .Where(s => s.IsUsed)
             .ToList();
@@ -114,6 +119,9 @@ public sealed class DeclinationDiagramViewModel : INotifyPropertyChanged
                 declination = pos.Equatorial[0].Deviation;
                 longitude   = pos.Ecliptical.Length > 0 ? pos.Ecliptical[0].MainPos : 0.0;
             }
+
+            if (siderealOffset != 0.0)
+                longitude = RangeUtil.ValueToRange(longitude + siderealOffset, 0.0, 360.0);
 
             var glyph = GlyphSelector.GetGlyphForFactor(setting.Factor);
 

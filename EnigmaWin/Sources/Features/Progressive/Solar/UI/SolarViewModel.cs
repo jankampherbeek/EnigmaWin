@@ -30,6 +30,7 @@ public partial class SolarViewModel : ObservableObject
     private string _ageText = string.Empty;
 
     [ObservableProperty] private bool _useSidereal = false;
+    private Ayanamshas _returnAyanamsha = Ayanamshas.Tropical;
     [ObservableProperty] private bool _useParallax = false;
     /// <summary>True when the configuration asks for the residence, but no home location is set.</summary>
     [ObservableProperty] private bool _residenceMissing = false;
@@ -149,7 +150,9 @@ public partial class SolarViewModel : ObservableObject
     public string LabelDetailsSolarJd      => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.solar.jd");
     public string LabelDetailsSolarSun     => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.solar.sun");
     public string LabelDetailsSolarLocation => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.solar.location");
-    public string LabelDetailsSidereal     => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.sidereal");
+    public string LabelDetailsSidereal     => string.Format(
+        _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.sidereal"),
+        _rosetta.GetText(RbFile.Localizable, _returnAyanamsha.LocalizedName()));
     public string LabelDetailsParallax     => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.details.parallax");
     public string LabelResultsHelp         => _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.results.help");
 
@@ -418,7 +421,9 @@ public partial class SolarViewModel : ObservableObject
         SolarDateText = result.DateText;
         SolarJdText   = DecimalFormat.Fixed(result.SolarJd, 6);
         SolarSunText  = PositionInDegreesConversion.DoubleToDms(result.SolarSunLongitude);
-        ShowSidereal  = UseSidereal;
+        _returnAyanamsha = result.ReturnAyanamsha;
+        OnPropertyChanged(nameof(LabelDetailsSidereal));
+        ShowSidereal  = result.ReturnAyanamsha != Ayanamshas.Tropical;
         ShowParallax  = UseParallax;
 
         var lonAbs = Math.Abs(_usedGeoLon);

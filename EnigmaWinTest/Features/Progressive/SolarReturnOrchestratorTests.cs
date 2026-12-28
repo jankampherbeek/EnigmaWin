@@ -71,6 +71,32 @@ public class SolarReturnOrchestratorTests
         var positionSun = result.Positions[Factors.Sun].Longitude;
         Assert.That(Math.Abs(positionSun - tropicalSun), Is.LessThan(1e-6));
         Assert.That(Math.Abs(positionSun - result.SolarSunLongitude), Is.GreaterThan(20.0));
+        Assert.That(result.ReturnAyanamsha, Is.EqualTo(Ayanamshas.Fagan));
+    }
+
+    /// <summary>January 1950 and July 1950: fast and slow Sun.</summary>
+    [TestCase(2433282.5)]
+    [TestCase(2433465.5)]
+    public void SiderealConfig_ReturnIsAlwaysSidereal(double birth)
+    {
+        SolarReturnOrchestrator.Result Solar(bool useSidereal, Ayanamshas ayanamsha) =>
+            SolarReturnOrchestrator.Calculate(birth, 74, useSidereal, BirthLon, BirthLat, new UserConfiguration
+                { CalculationConfig = CalculationConfig.Default with { Ayanamsha = ayanamsha } });
+
+        var without = Solar(false, Ayanamshas.Lahiri);
+        var with    = Solar(true, Ayanamshas.Lahiri);
+        Assert.That(with.SolarJd, Is.EqualTo(without.SolarJd));
+        Assert.That(without.ReturnAyanamsha, Is.EqualTo(Ayanamshas.Lahiri));
+        var radixSun = SEWrapper.CalculateFactorPosition(birth, 0, 2 + 256, Ayanamshas.Lahiri)!.MainPos;
+        Assert.That(without.Positions[Factors.Sun].Longitude, Is.EqualTo(radixSun).Within(1e-6));
+        Assert.That(without.SolarSunLongitude, Is.EqualTo(without.RadixSunLongitude).Within(1e-6));
+
+        // With a tropical configuration the choice does matter: about one day after 74 years of precession.
+        var tropical       = Solar(false, Ayanamshas.Tropical);
+        var siderealReturn = Solar(true, Ayanamshas.Tropical);
+        Assert.That(siderealReturn.SolarSunLongitude, Is.EqualTo(siderealReturn.RadixSunLongitude).Within(1e-6));
+        Assert.That(siderealReturn.SolarJd - tropical.SolarJd, Is.EqualTo(1.05).Within(0.1));
+        Assert.That(siderealReturn.SolarJd, Is.EqualTo(with.SolarJd).Within(0.01));
     }
 
     [Test]

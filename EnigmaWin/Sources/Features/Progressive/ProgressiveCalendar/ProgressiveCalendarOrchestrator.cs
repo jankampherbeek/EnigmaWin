@@ -149,17 +149,19 @@ public sealed class ProgressiveCalendarOrchestrator
             // Factors plus secondary angles: only for longitude/declination comparisons.
             IReadOnlyList<Factors> positionFactors =
                 selection.Factors.Concat(provider.AngleFactors.Where(f => !selection.Factors.Contains(f))).ToList();
+            IReadOnlyList<Factors> declinationFactors = selection.Factors.Where(HasDeclination).ToList();
+            IReadOnlyList<Factors> parallelFactors = positionFactors.Where(HasDeclination).ToList();
 
             if (toggles.RetrogradeDirectStations && provider.SupportsSpeed)
                 events.AddRange(FindStations(selection.Technique, selection.Factors, startJD, endJD, step, provider));
 
             if (toggles.DeclinationExtremes && provider.SupportsDeclination)
             {
-                events.AddRange(FindZeroDeclinations(selection.Technique, selection.Factors, startJD, endJD, step, provider));
-                events.AddRange(FindDeclinationExtremes(selection.Technique, selection.Factors, startJD, endJD, step, provider));
+                events.AddRange(FindZeroDeclinations(selection.Technique, declinationFactors, startJD, endJD, step, provider));
+                events.AddRange(FindDeclinationExtremes(selection.Technique, declinationFactors, startJD, endJD, step, provider));
             }
             if (toggles.OobEnterExit && provider.SupportsDeclination)
-                events.AddRange(FindOobTransitions(selection.Technique, selection.Factors, startJD, endJD, step, provider));
+                events.AddRange(FindOobTransitions(selection.Technique, declinationFactors, startJD, endJD, step, provider));
 
             if (toggles.CuspConjunctions)
                 events.AddRange(FindCuspConjunctions(selection.Technique, positionFactors, startJD, endJD, step, provider));
@@ -170,7 +172,7 @@ public sealed class ProgressiveCalendarOrchestrator
 
             if (toggles.ParallelsToRadix && provider.SupportsDeclination)
                 episodes.AddRange(FindParallelEpisodesToRadix(
-                    selection.Technique, positionFactors, radixFactors, startJD, endJD, step, provider, parallelOrb));
+                    selection.Technique, parallelFactors, radixFactors, startJD, endJD, step, provider, parallelOrb));
 
             if (toggles.AspectsProgToProg)
                 episodes.AddRange(FindAspectEpisodesProgToProg(
@@ -178,7 +180,7 @@ public sealed class ProgressiveCalendarOrchestrator
 
             if (toggles.ParallelsProgToProg && provider.SupportsDeclination)
                 episodes.AddRange(FindParallelEpisodesProgToProg(
-                    selection.Technique, positionFactors, startJD, endJD, step, provider, parallelOrb));
+                    selection.Technique, parallelFactors, startJD, endJD, step, provider, parallelOrb));
         }
 
         events.Sort((a, b) => a.JulianDay.CompareTo(b.JulianDay));
@@ -626,7 +628,7 @@ public sealed class ProgressiveCalendarOrchestrator
 
     private List<(Factors Factor, double Declination)> RadixDeclinations(IReadOnlyList<Factors> factors) =>
         factors
-            .Where(f => _radixChart.Coordinates.ContainsKey(f) && _radixChart.Coordinates[f].Equatorial.Length > 0)
+            .Where(f => HasDeclination(f) && _radixChart.Coordinates.ContainsKey(f) && _radixChart.Coordinates[f].Equatorial.Length > 0)
             .Select(f => (f, _radixChart.Coordinates[f].Equatorial[0].Deviation))
             .ToList();
 
@@ -661,13 +663,26 @@ public sealed class ProgressiveCalendarOrchestrator
 
     // MARK: - Low-level ephemeris helpers
 
+    private readonly SEWrapper _seWrapper = new();
+
+    /// <summary>The apogee according to Duval is a formula for the longitude only: its latitude and declination
+    /// are unknown, so it does not take part in parallels and declination events.</summary>
+    private static bool HasDeclination(Factors factor) => factor != Factors.ApogeeDuval;
+
+    /// <summary>Tropical longitude of the apogee according to Duval, which is not supported by the SE.</summary>
+    private double DuvalLongitude(double jd) => new ApogeeDuvalCalc().CalcApogeeDuval(jd, _seWrapper);
+
     /// <summary>Longitude in the zodiac of the radix (tropical or sidereal).</summary>
     private double CalcLongitude(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + _siderealFlag)?.MainPos ?? 0.0;
+        factor == Factors.ApogeeDuval
+            ? (DuvalLongitude(jd) - SEWrapper.SiderealOffset(jd, _ayanamsha) + 360.0) % 360.0
+            : SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + _siderealFlag)?.MainPos ?? 0.0;
 
     /// <summary>Speed in longitude, always tropical: the moment of a station does not depend on the zodiac.</summary>
     private double CalcLongitudeSpeed(Factors factor, double jd) =>
-        SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed)?.MainPosSpeed ?? 0.0;
+        factor == Factors.ApogeeDuval
+            ? new ApogeeDuvalCalc().CalcSpeed(jd, _seWrapper)
+            : SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsSpeed)?.MainPosSpeed ?? 0.0;
 
     private double CalcDeclination(Factors factor, double jd) =>
         SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + SeFlagsEquatorial)?.Deviation ?? 0.0;

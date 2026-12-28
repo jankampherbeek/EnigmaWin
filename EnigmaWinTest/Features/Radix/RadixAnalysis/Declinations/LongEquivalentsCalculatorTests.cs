@@ -264,6 +264,20 @@ public class LongEquivalentsCalculatorTests
         Assert.That(Math.Abs(result[0].LongitudeEquivalent - expected), Is.LessThan(Delta));
     }
 
+    /// <summary>Factor on the other side of the equator than its longitude indicates.</summary>
+    [TestCase(183.0, 3.0, 172.4388)]
+    [TestCase(357.0, 2.0, 5.0339)]
+    [TestCase(3.0, -2.0, 354.9661)]
+    [TestCase(177.0, -3.0, 187.5612)]
+    public void TestOppositeSideOfEquator(double longitude, double declination, double expected)
+    {
+        var chart  = MakeChart([(Factors.Moon, longitude, declination)], Obliquity);
+        var config = MakeConfig([Factors.Moon]);
+        var result = LongEquivalentsCalculator.Calculate(chart, config);
+
+        Assert.That(result[0].LongitudeEquivalent, Is.EqualTo(expected).Within(Delta));
+    }
+
     // MARK: - FactorConfig filtering
 
     [Test]

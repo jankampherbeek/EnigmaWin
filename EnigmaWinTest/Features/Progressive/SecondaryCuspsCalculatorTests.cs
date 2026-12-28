@@ -29,15 +29,16 @@ public class SecondaryCuspsCalculatorTests
     [SetUp]
     public void SetUp() => SeTestSetup.Initialize();
 
-    private static FullChart Radix()
+    private static FullChart Radix(CalculationConfig? config = null)
     {
         var request = new CalcRequest(NatalJd, new List<Factors> { Factors.Sun, Factors.Moon }, Placidus, 258,
-            GeoLat, GeoLon, 0.0, Config);
+            GeoLat, GeoLon, 0.0, config ?? Config);
         return AstronCalcOrchestrator.PerformCalculation(request);
     }
 
-    private static SecondaryCuspPositions? Calculate(SecondaryCuspMethods method, FullChart radix, double ageInYears) =>
-        SecondaryCuspsCalculator.Calculate(method, radix, GeoLat, GeoLon, Config,
+    private static SecondaryCuspPositions? Calculate(SecondaryCuspMethods method, FullChart radix, double ageInYears,
+        CalculationConfig? config = null) =>
+        SecondaryCuspsCalculator.Calculate(method, radix, GeoLat, GeoLon, config ?? Config,
             NatalJd, NatalJd + ageInYears * ProgressiveConstants.TropicalYear);
 
     [Test]
@@ -56,6 +57,25 @@ public class SecondaryCuspsCalculatorTests
         Assert.Multiple(() =>
         {
             Assert.That(cusps.Cusps, Has.Length.EqualTo(12));
+            Assert.That(SeTestSetup.AngularDifference(cusps.Mc.Longitude, radix.HousePositions.Midheaven.Longitude), Is.LessThan(Delta), "MC");
+            Assert.That(SeTestSetup.AngularDifference(cusps.Ascendant.Longitude, radix.HousePositions.Ascendant.Longitude), Is.LessThan(Delta), "Asc");
+            for (var i = 0; i < cusps.Cusps.Length; i++)
+                Assert.That(SeTestSetup.AngularDifference(cusps.Cusps[i].Longitude, radix.HousePositions.Cusps[i].Longitude),
+                    Is.LessThan(Delta), $"cusp {i + 1}");
+        });
+    }
+
+    /// <summary>Nutation must be handled in the same way as for the radix.</summary>
+    [TestCase(SecondaryCuspMethods.Naibod)]
+    [TestCase(SecondaryCuspMethods.SolarArc)]
+    [TestCase(SecondaryCuspMethods.Quotidian)]
+    public void AllMethodsReturnTheSiderealRadixCuspsAtAgeZero(SecondaryCuspMethods method)
+    {
+        var config = Config with { Ayanamsha = Ayanamshas.Lahiri };
+        var radix = Radix(config);
+        var cusps = Calculate(method, radix, 0.0, config)!;
+        Assert.Multiple(() =>
+        {
             Assert.That(SeTestSetup.AngularDifference(cusps.Mc.Longitude, radix.HousePositions.Midheaven.Longitude), Is.LessThan(Delta), "MC");
             Assert.That(SeTestSetup.AngularDifference(cusps.Ascendant.Longitude, radix.HousePositions.Ascendant.Longitude), Is.LessThan(Delta), "Asc");
             for (var i = 0; i < cusps.Cusps.Length; i++)

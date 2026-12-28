@@ -251,6 +251,19 @@ public class SEWrapper
         }
     }
 
+    /// <summary>Difference between tropical and sidereal longitudes, as applied by the SE to calculated positions.</summary>
+    /// <param name="julianDay">Julian day for UT.</param>
+    /// <param name="ayanamsha">The zodiac.</param>
+    /// <returns>Degrees to subtract from a tropical longitude; 0.0 for Tropical.</returns>
+    public static double SiderealOffset(double julianDay, Ayanamshas ayanamsha)
+    {
+        if (ayanamsha == Ayanamshas.Tropical) return 0.0;
+        var tropical = CalculateFactorPosition(julianDay, 0, 2);
+        var sidereal = CalculateFactorPosition(julianDay, 0, 2, ayanamsha);
+        if (tropical is null || sidereal is null) return 0.0;
+        return (tropical.MainPos - sidereal.MainPos + 360.0) % 360.0;
+    }
+
     /// <summary>Access dll to retrieve position for celestial point.</summary>
     /// <param name="tjd">Julian day for UT.</param>
     /// <param name="ipl">Identifier for the celestial point.</param>

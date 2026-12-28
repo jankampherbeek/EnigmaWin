@@ -90,6 +90,36 @@ public class ProgressiveCalendarSiderealTests
             Assert.That((t.Longitude - s.Longitude + 360.0) % 360.0, Is.EqualTo(24.0).Within(0.1));
     }
 
+    /// <summary>The apogee according to Duval has the same longitude as in a chart, and no declination.</summary>
+    [TestCase(Ayanamshas.Tropical)]
+    [TestCase(Ayanamshas.Lahiri)]
+    public void ApogeeDuvalMatchesTheChart(Ayanamshas ayanamsha)
+    {
+        var config = Config with { Ayanamsha = ayanamsha };
+        FullChart Chart(double jd) => AstronCalcOrchestrator.PerformCalculation(new CalcRequest(jd,
+            new List<Factors> { Factors.Sun, Factors.ApogeeDuval }, Placidus, 258, GeoLat, GeoLon, 0.0, config));
+
+        var result = new ProgressiveCalendarOrchestrator(NatalJd, Chart(NatalJd), LunarNodeTypes.MeanNode,
+                new ProgressiveCalendarRadixLocation(GeoLat, GeoLon, config))
+            .FindEvents(NatalJd, NatalJd + 800.0,
+                [new ProgressiveCalendarSelection(ProgressiveCalendarTechnique.Transit, [Factors.ApogeeDuval])],
+                [Factors.Sun, Factors.ApogeeDuval], [Aspects.Conjunction, Aspects.Square], 1.0, 1.0, 1.0,
+                new ProgressiveCalendarEventKindToggles());
+
+        Assert.That(result.Events.Any(e => e.Kind is RetrogradeStationKind or DirectStationKind), Is.True);
+        Assert.That(result.Events.Any(e => e.Kind is CuspConjunctionKind), Is.True);
+        Assert.That(result.Events.All(e => e.Kind is RetrogradeStationKind or DirectStationKind or CuspConjunctionKind), Is.True);
+        Assert.That(result.Episodes, Is.Not.Empty);
+        Assert.That(result.Episodes.All(e => e.Kind is AspectToRadixKind), Is.True);
+        foreach (var e in result.Events)
+        {
+            var expected = Chart(e.JulianDay).Coordinates[Factors.ApogeeDuval].Ecliptical[0];
+            Assert.That(SeTestSetup.AngularDifference(e.Longitude, expected.MainPos), Is.LessThan(0.0001));
+            if (e.Kind is not CuspConjunctionKind)
+                Assert.That(Math.Abs(expected.MainPosSpeed), Is.LessThan(0.001));
+        }
+    }
+
     [Test]
     public void TransitingSunReturnsToTheSiderealRadixSunAfterOneSiderealYear()
     {

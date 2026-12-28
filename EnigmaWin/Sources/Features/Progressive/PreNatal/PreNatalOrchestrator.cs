@@ -271,11 +271,16 @@ public static class PreNatalOrchestrator
             : RefineAspect(f1, f2, aspect, mid, jdB, lon1M, lon2M, lon1B, lon2B, conceptionJD, natalJD, nodeType);
     }
 
+    /// <summary>Tropical longitude. The apogee according to Duval is not supported by the SE and uses its own formula.</summary>
     private static double CalcLon(Factors factor, double jd, LunarNodeTypes nodeType)
-        => SEWrapper.CalculateFactorPosition(jd, factor.SeId(nodeType), 2)?.MainPos ?? 0.0;
+        => factor == Factors.ApogeeDuval
+            ? new ApogeeDuvalCalc().CalcApogeeDuval(jd, new SEWrapper())
+            : SEWrapper.CalculateFactorPosition(jd, factor.SeId(nodeType), 2)?.MainPos ?? 0.0;
 
     private static double CalcSpeed(Factors factor, double jd, LunarNodeTypes nodeType)
-        => SEWrapper.CalculateFactorPosition(jd, factor.SeId(nodeType), 258)?.MainPosSpeed ?? 0.0;
+        => factor == Factors.ApogeeDuval
+            ? new ApogeeDuvalCalc().CalcSpeed(jd, new SEWrapper())
+            : SEWrapper.CalculateFactorPosition(jd, factor.SeId(nodeType), 258)?.MainPosSpeed ?? 0.0;
 
     private static double Dist(double lon1, double lon2, Aspects aspect)
     {

@@ -20,10 +20,8 @@ public static class SolarReturnOrchestrator
 {
     private const double TropicalYearInDays = ProgressiveConstants.TropicalYear;
     private const int    SeSun             = 0;
-    private const int    SeFlagsTropical   = 2 + 256;           // SEFLG_SWIEPH | SEFLG_SPEED
-    private const int    SeFlagsSidereal   = 2 + 256 + 65536;   // + SEFLG_SIDEREAL
+    private const int    SeFlags           = 2 + 256;           // SEFLG_SWIEPH | SEFLG_SPEED
     private const int    SeFlagTopocentric = 32768;             // SEFLG_TOPOCTR
-    private const int    FaganAyanamshaId  = 0;
     private const int    MaxIterations     = 1000;
     private const double TargetPrecision   = 1e-8;
     private const double MinInterval       = 1e-12;
@@ -34,15 +32,28 @@ public static class SolarReturnOrchestrator
         Dictionary<Factors, ProgressivePosition> Positions,
         FullChart                                SolarFullChart,
         double                                   RadixSunLongitude,
-        double                                   SolarSunLongitude);
+        double                                   SolarSunLongitude,
+        Ayanamshas                               ReturnAyanamsha);
+
+    /// <summary>
+    /// The zodiac used to find the moment of the return. With a sidereal configuration the return is always
+    /// sidereal, in the zodiac of the configuration. With a tropical configuration useSidereal decides;
+    /// a sidereal return then uses the Fagan ayanamsha.
+    /// </summary>
+    public static Ayanamshas ReturnAyanamsha(bool useSidereal, CalculationConfig calculationConfig)
+    {
+        if (calculationConfig.Ayanamsha != Ayanamshas.Tropical) return calculationConfig.Ayanamsha;
+        return useSidereal ? Ayanamshas.Fagan : Ayanamshas.Tropical;
+    }
 
     /// <summary>
     /// Calculates the solar return for the given birth JD, age, and location.
     /// With useParallax the return is searched with the topocentric Sun (corrected for parallax): the Sun at birth
     /// as seen from the birth location, the Sun at the return as seen from the location of the solar return
     /// (geoLon, geoLat).
-    /// With useSidereal the moment is searched with the sidereal Sun (Fagan) at birth and at the return; the
-    /// positions at that moment still follow the configuration: tropical, unless the configuration is sidereal.
+    /// With useSidereal the moment is searched with the sidereal Sun at birth and at the return; the positions at
+    /// that moment still follow the configuration. It has no effect if the configuration is sidereal: the return
+    /// is then always sidereal (see <see cref="ReturnAyanamsha"/>).
     /// </summary>
     public static Result Calculate(
         double            birthJd,
@@ -56,22 +67,21 @@ public static class SolarReturnOrchestrator
         double            birthLat    = 0.0,
         double            birthHeight = 0.0)
     {
-        if (useSidereal)
-            SEWrapper.SetAyanamsha(FaganAyanamshaId);
+        var ayanamsha = ReturnAyanamsha(useSidereal, userConfig.CalculationConfig);
 
-        var flags = useSidereal ? SeFlagsSidereal : SeFlagsTropical;
+        var flags = SeFlags;
         if (useParallax)
         {
             flags |= SeFlagTopocentric;
             SEWrapper.SetTopocentric(birthLon, birthLat, birthHeight);
         }
-        var radixSunLong = SEWrapper.CalculateFactorPosition(birthJd, SeSun, flags)?.MainPos ?? 0.0;
+        var radixSunLong = SEWrapper.CalculateFactorPosition(birthJd, SeSun, flags, ayanamsha)?.MainPos ?? 0.0;
 
         if (useParallax)
             SEWrapper.SetTopocentric(geoLon, geoLat, 0.0);
         var estimatedJd  = birthJd + age * TropicalYearInDays;
-        var solarJd      = FindSolarReturnJd(estimatedJd, radixSunLong, flags);
-        var solarSunLong = SEWrapper.CalculateFactorPosition(solarJd, SeSun, flags)?.MainPos ?? 0.0;
+        var solarJd      = FindSolarReturnJd(estimatedJd, radixSunLong, flags, ayanamsha);
+        var solarSunLong = SEWrapper.CalculateFactorPosition(solarJd, SeSun, flags, ayanamsha)?.MainPos ?? 0.0;
 
         var (positions, solarFullChart) = CalculatePositions(solarJd, geoLon, geoLat, userConfig);
 
@@ -79,7 +89,7 @@ public static class SolarReturnOrchestrator
         var dateText = $"{dt.Date.Year:D4}/{dt.Date.Month:D2}/{dt.Date.Day:D2} " +
                        $"{dt.Time.Hour:D2}:{dt.Time.Minute:D2}:{dt.Time.Second:D2} UT";
 
-        return new Result(solarJd, dateText, positions, solarFullChart, radixSunLong, solarSunLong);
+        return new Result(solarJd, dateText, positions, solarFullChart, radixSunLong, solarSunLong, ayanamsha);
     }
 
     // MARK: - Binary search
@@ -87,16 +97,19 @@ public static class SolarReturnOrchestrator
     private static double FindSolarReturnJd(
         double estimated,
         double targetLongitude,
-        int    flags)
+        int    flags,
+        Ayanamshas ayanamsha)
     {
-        var startLong   = SEWrapper.CalculateFactorPosition(estimated, SeSun, flags)?.MainPos ?? 0.0;
+        var startLong   = SEWrapper.CalculateFactorPosition(estimated, SeSun, flags, ayanamsha)?.MainPos ?? 0.0;
         var angularDiff = targetLongitude - startLong;
         if (angularDiff >  180) angularDiff -= 360;
         if (angularDiff < -180) angularDiff += 360;
 
+        // The Sun can move slower than one degree per day; the margin makes sure the interval contains the return.
+        var timeDiff = Math.Abs(angularDiff) * 1.1;
         double jdLow, jdHigh;
-        if (angularDiff < 0) { jdHigh = estimated; jdLow = estimated - Math.Abs(angularDiff); }
-        else                 { jdLow  = estimated; jdHigh = estimated + Math.Abs(angularDiff); }
+        if (angularDiff < 0) { jdHigh = estimated; jdLow = estimated - timeDiff; }
+        else                 { jdLow  = estimated; jdHigh = estimated + timeDiff; }
 
         var counter = 0;
         var delta   = double.MaxValue;
@@ -108,7 +121,7 @@ public static class SolarReturnOrchestrator
             if (jdHigh - jdLow < MinInterval) break;
 
             tempJd = (jdLow + jdHigh) / 2.0;
-            var trialLong = SEWrapper.CalculateFactorPosition(tempJd, SeSun, flags)?.MainPos ?? 0.0;
+            var trialLong = SEWrapper.CalculateFactorPosition(tempJd, SeSun, flags, ayanamsha)?.MainPos ?? 0.0;
             var diff = targetLongitude - trialLong;
             if (diff >  180) diff -= 360;
             if (diff < -180) diff += 360;

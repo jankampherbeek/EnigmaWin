@@ -188,7 +188,8 @@ public sealed class DeclinationLongEquivalentsViewModel : INotifyPropertyChanged
         }
 
         var config = _configContext.ActiveConfig;
-        var equivs = DeclinationsOrchestrator.LongitudeEquivalents(chart, config.FactorConfig);
+        var equivs = DeclinationsOrchestrator.LongitudeEquivalents(chart, config.FactorConfig,
+            config.CalculationConfig.Ayanamsha);
 
         var patchedChart = PatchChartWithEquivLongitudes(chart, equivs);
 

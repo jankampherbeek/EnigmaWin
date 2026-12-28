@@ -13,6 +13,21 @@ namespace EnigmaWin.Sources.Features.AstronCalc;
 /// </summary>
 public class ApogeeDuvalCalc
 {
+    /// <summary>Half of the interval, in days, for the numerical speed.</summary>
+    private const double SpeedInterval = 0.05;
+
+    /// <summary>
+    /// Speed in longitude, in degrees per day, of the corrected apogee, derived from the positions just before and after.
+    /// </summary>
+    /// <param name="julianDay">Julian day for UT.</param>
+    /// <param name="seWrapper">SEWrapper instance for calculations.</param>
+    public double CalcSpeed(double julianDay, SEWrapper seWrapper)
+    {
+        var before = CalcApogeeDuval(julianDay - SpeedInterval, seWrapper);
+        var after  = CalcApogeeDuval(julianDay + SpeedInterval, seWrapper);
+        return RangeUtil.ValueToRange(after - before, -180.0, 180.0) / (2.0 * SpeedInterval);
+    }
+
     /// <summary>
     /// Calculate corrected apogee using Duval's formula.
     /// </summary>
