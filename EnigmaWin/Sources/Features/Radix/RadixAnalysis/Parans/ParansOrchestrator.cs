@@ -25,20 +25,18 @@ public static class ParansOrchestrator
         var jdUt       = chart.JulianDay;
         var searchFrom = jdUt - 0.5;
 
-        if (calculationConfig.ObserverPosition == ObserverPositions.Topocentric)
-            SEWrapper.SetTopocentric(geoLon, geoLat, height);
-
+        var topocentric = calculationConfig.ObserverPosition == ObserverPositions.Topocentric;
         var activeFactors = ActiveFactorsFromChart(chart, factorConfig);
         var activeStars   = ActiveStarsFromConfig(fixStarConfig);
 
         var factorTimes = activeFactors
             .Select(f => CalcParanTimes(ParanBodyKind.Factor, f, null, searchFrom, geoLon, geoLat, height,
-                                        calculationConfig.LunarNodeType))
+                                        topocentric, calculationConfig.LunarNodeType))
             .ToList();
 
         var starTimes = activeStars
             .Select(s => CalcParanTimes(ParanBodyKind.Star, null, s, searchFrom, geoLon, geoLat, height,
-                                        calculationConfig.LunarNodeType))
+                                        topocentric, calculationConfig.LunarNodeType))
             .ToList();
 
         var allTimes = factorTimes.Concat(starTimes).ToList();
@@ -78,15 +76,21 @@ public static class ParansOrchestrator
 
     private static ParanTimesForBody CalcParanTimes(
         ParanBodyKind kind, Factors? factor, StarDefinitions? star,
-        double searchFrom, double geoLon, double geoLat, double height, LunarNodeTypes lunarNodeType)
+        double searchFrom, double geoLon, double geoLat, double height, bool topocentric,
+        LunarNodeTypes lunarNodeType)
     {
         int    ipl      = kind == ParanBodyKind.Factor ? (factor?.SeId(lunarNodeType) ?? 0) : 0;
         string starName = kind == ParanBodyKind.Star && star != null
             ? "," + star.AstronomicalName
             : string.Empty;
 
-        double? Calc(ParanType t) =>
-            SEWrapper.CalculateRiseTrans(searchFrom, ipl, starName, t.Rsmi(), geoLon, geoLat, height);
+        // The lock is held per event, so that other calculations can run in between.
+        double? Calc(ParanType t)
+        {
+            using var seLock = SEWrapper.Hold();
+            if (topocentric) SEWrapper.SetTopocentric(geoLon, geoLat, height);
+            return SEWrapper.CalculateRiseTrans(searchFrom, ipl, starName, t.Rsmi(), geoLon, geoLat, height);
+        }
 
         return new ParanTimesForBody(kind, factor, star,
             Rising:          Calc(ParanType.Rising),

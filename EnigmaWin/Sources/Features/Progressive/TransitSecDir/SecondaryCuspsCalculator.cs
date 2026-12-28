@@ -64,6 +64,7 @@ public static class SecondaryCuspsCalculator
         var ayanamshaOffset = 0.0;
         if (ayanamsha != Ayanamshas.Tropical)
         {
+            using var seLock = SEWrapper.Hold();
             SEWrapper.SetAyanamsha(ayanamsha.SeId());
             ayanamshaOffset = SEWrapper.GetAyanamshaOffset(secondaryJd);
         }

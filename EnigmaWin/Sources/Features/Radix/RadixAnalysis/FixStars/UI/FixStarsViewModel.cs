@@ -73,7 +73,7 @@ public sealed class FixStarsViewModel : INotifyPropertyChanged
         MatchRows.Clear();
         HasData = false;
 
-        if (_currentChart is null)
+        if (_currentChart is null || _chartSession.Selected is not { } selected)
         {
             StatusMessage = LabelNoChart;
             return;
@@ -92,7 +92,8 @@ public sealed class FixStarsViewModel : INotifyPropertyChanged
             var calcConfig = config.CalculationConfig;
             var starNames  = selectedStars.Select(s => s.FixStar.AstronomicalName).ToList();
             var results    = FixStarsOrchestrator.GetFixStarSet(starNames, _currentChart.JulianDay,
-                calcConfig.ObserverPosition, calcConfig.Ayanamsha);
+                calcConfig.ObserverPosition, calcConfig.Ayanamsha,
+                selected.Longitude, selected.Latitude, selected.Height);
 
             if (results.Count == 0)
             {

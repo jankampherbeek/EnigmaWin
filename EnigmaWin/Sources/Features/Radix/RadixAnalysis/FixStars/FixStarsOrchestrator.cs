@@ -23,9 +23,22 @@ public static class FixStarsOrchestrator
             })
             .ToList();
 
-    public static FixStarResult? GetFixStar(string starName, double jdUt, ObserverPositions obsPos, Ayanamshas ayanamsha)
+    /// <summary>Position and magnitude of one fixed star.</summary>
+    /// <param name="starName">Astronomical name of the star.</param>
+    /// <param name="jdUt">Julian day for UT.</param>
+    /// <param name="obsPos">Observer position.</param>
+    /// <param name="ayanamsha">The zodiac, Tropical for tropical positions.</param>
+    /// <param name="geoLon">Geographic longitude of the chart, only used for a topocentric position.</param>
+    /// <param name="geoLat">Geographic latitude of the chart, only used for a topocentric position.</param>
+    /// <param name="height">Height above sea level in meters, only used for a topocentric position.</param>
+    public static FixStarResult? GetFixStar(string starName, double jdUt, ObserverPositions obsPos, Ayanamshas ayanamsha,
+        double geoLon, double geoLat, double height)
     {
+        // Hold the lock for the whole star: the ayanamsha and the topocentric position are global in the SE.
+        using var seLock = SEWrapper.Hold();
         PrepareWrapper(ayanamsha);
+        if (obsPos == ObserverPositions.Topocentric)
+            SEWrapper.SetTopocentric(geoLon, geoLat, height);
         int eclFlags = BuildFlags(obsPos, ayanamsha, equatorial: false);
         int eqFlags  = BuildFlags(obsPos, ayanamsha, equatorial: true);
         string seName = "," + starName;
@@ -46,9 +59,10 @@ public static class FixStarsOrchestrator
     }
 
     public static IReadOnlyList<FixStarResult> GetFixStarSet(
-        IEnumerable<string> starNames, double jdUt, ObserverPositions obsPos, Ayanamshas ayanamsha)
+        IEnumerable<string> starNames, double jdUt, ObserverPositions obsPos, Ayanamshas ayanamsha,
+        double geoLon, double geoLat, double height)
         => starNames
-            .Select(n => GetFixStar(n, jdUt, obsPos, ayanamsha))
+            .Select(n => GetFixStar(n, jdUt, obsPos, ayanamsha, geoLon, geoLat, height))
             .OfType<FixStarResult>()
             .ToList();
 

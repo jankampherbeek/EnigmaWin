@@ -49,9 +49,6 @@ public static class LongTimeEphemerisOrchestrator
             HouseSystems.NoHouses, ayanamsha, observerPosition,
             ProjectionTypes.TwoDimensional, LunarNodeTypes.MeanNode, LotsTypes.Sect);
 
-        if (ayanamsha != Ayanamshas.Tropical)
-            SEWrapper.SetAyanamsha(ayanamsha.SeId());
-
         progress.Report(new LongTimeEphemerisProgress(0, total));
 
         for (var i = 0; i < total; i++)

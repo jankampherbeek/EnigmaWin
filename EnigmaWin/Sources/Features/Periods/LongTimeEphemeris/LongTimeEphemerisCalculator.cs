@@ -32,12 +32,16 @@ public static class LongTimeEphemerisCalculator
     }
 
     /// <summary>Calculates one row (all selected factors, one coordinate) for a single Julian Day.
-    /// For a sidereal zodiac the ayanamsha must have been set with SEWrapper.SetAyanamsha.
     /// Factors without a position for this date are left out.</summary>
     public static Dictionary<Factors, double> CalculateRow(
         double jd, IReadOnlyList<Factors> factors, LongTimeEphemerisCoordinate coordinate,
         CalculationConfig config)
     {
+        // Hold the lock per row: the ayanamsha is global in the SE. Between rows other calculations can run.
+        using var seLock = SEWrapper.Hold();
+        if (config.Ayanamsha != Ayanamshas.Tropical)
+            SEWrapper.SetAyanamsha(config.Ayanamsha.SeId());
+
         var eclFlags = SEFlags.DefineFlags(config, CoordinateSystems.Ecliptical);
         var eqFlags  = SEFlags.DefineFlags(config, CoordinateSystems.Equatorial);
 

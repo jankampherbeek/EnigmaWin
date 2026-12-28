@@ -89,6 +89,7 @@ public sealed class AgePointOrchestrator
             var houseChar = houseSystem.SeId();
             // Sidereal charts need sidereal cusps, in the same zodiac as the Ascendant and the planets.
             var flags = 0;
+            using var seLock = SEWrapper.Hold();
             if (ayanamsha != Ayanamshas.Tropical)
             {
                 SEWrapper.SetAyanamsha(ayanamsha.SeId());

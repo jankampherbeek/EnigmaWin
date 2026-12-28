@@ -67,6 +67,8 @@ public static class SolarReturnOrchestrator
         double            birthLat    = 0.0,
         double            birthHeight = 0.0)
     {
+        // Hold the lock for the whole search: the topocentric position is global in the SE.
+        using var seLock = SEWrapper.Hold();
         var ayanamsha = ReturnAyanamsha(useSidereal, userConfig.CalculationConfig);
 
         var flags = SeFlags;

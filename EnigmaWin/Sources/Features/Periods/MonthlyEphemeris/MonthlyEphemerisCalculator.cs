@@ -75,9 +75,6 @@ public static class MonthlyEphemerisCalculator
             LunarNodeTypes.MeanNode,
             LotsTypes.Sect);
 
-        if (ayanamsha != Ayanamshas.Tropical)
-            SEWrapper.SetAyanamsha(ayanamsha.SeId());
-
         for (var day = 1; day <= daysInMonth; day++)
         {
             var jd = SEWrapper.JulianDay(
@@ -101,6 +98,11 @@ public static class MonthlyEphemerisCalculator
     private static EphemerisPositions CalculateOneDay(
         Factors factor, double jd, CalculationConfig config)
     {
+        // Hold the lock per position: the ayanamsha is global in the SE.
+        using var seLock = SEWrapper.Hold();
+        if (config.Ayanamsha != Ayanamshas.Tropical)
+            SEWrapper.SetAyanamsha(config.Ayanamsha.SeId());
+
         var calcRequest = new CalcRequest(jd, [factor], (int)HouseSystems.NoHouses.SeId(),
             0, 0.0, 0.0, 0.0, config);
 

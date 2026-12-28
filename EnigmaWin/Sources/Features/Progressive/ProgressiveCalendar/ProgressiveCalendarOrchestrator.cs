@@ -84,8 +84,6 @@ public sealed class ProgressiveCalendarOrchestrator
     /// <summary>Zodiac of the radix. Progressive longitudes use the same zodiac, so they can be compared
     /// with the radix positions and cusps.</summary>
     private readonly Ayanamshas _ayanamsha;
-    /// <summary>Swiss Ephemeris flag for sidereal longitudes, 0 for the tropical zodiac.</summary>
-    private readonly int _siderealFlag;
     /// <summary>Positions of factors that have their own calculation instead of the Swiss Ephemeris.</summary>
     private readonly FormulaFactorPositions _formulaPositions;
     private readonly Dictionary<(Factors, double), double> _formulaLongitudes = new();
@@ -117,7 +115,6 @@ public sealed class ProgressiveCalendarOrchestrator
     private const int SeFlagsSwieph = 2;
     private const int SeFlagsSpeed = 256;
     private const int SeFlagsEquatorial = 2048;
-    private const int SeFlagsSidereal = 64 * 1024;
     private const int SeEclNut = -1;
 
     public ProgressiveCalendarOrchestrator(double natalJD, FullChart radixChart,
@@ -129,7 +126,6 @@ public sealed class ProgressiveCalendarOrchestrator
         _lunarNodeType = lunarNodeType;
         _radixLocation = radixLocation;
         _ayanamsha = radixLocation?.CalculationConfig.Ayanamsha ?? Ayanamshas.Tropical;
-        _siderealFlag = _ayanamsha == Ayanamshas.Tropical ? 0 : SeFlagsSidereal;
         _formulaPositions = new FormulaFactorPositions(lunarNodeType, _ayanamsha);
     }
 
@@ -153,9 +149,6 @@ public sealed class ProgressiveCalendarOrchestrator
     {
         var events = new List<ProgressiveCalendarEvent>();
         var episodes = new List<ProgressiveOrbEpisode>();
-
-        if (_ayanamsha != Ayanamshas.Tropical)
-            SEWrapper.SetAyanamsha(_ayanamsha.SeId());
 
         foreach (var requested in selections)
         {
@@ -711,11 +704,12 @@ public sealed class ProgressiveCalendarOrchestrator
 
     // MARK: - Low-level ephemeris helpers
 
-    /// <summary>Longitude in the zodiac of the radix (tropical or sidereal).</summary>
+    /// <summary>Longitude in the zodiac of the radix (tropical or sidereal). The ayanamsha is set for each calculation,
+    /// so that other calculations can run during a long search without interfering.</summary>
     private double CalcLongitude(Factors factor, double jd) =>
         FormulaFactorPositions.AppliesTo(factor)
             ? Memoized(_formulaLongitudes, factor, jd, _formulaPositions.Longitude)
-            : SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph + _siderealFlag)?.MainPos ?? 0.0;
+            : SEWrapper.CalculateFactorPosition(jd, factor.SeId(_lunarNodeType), SeFlagsSwieph, _ayanamsha)?.MainPos ?? 0.0;
 
     /// <summary>Speed in longitude, always tropical: the moment of a station does not depend on the zodiac.</summary>
     private double CalcLongitudeSpeed(Factors factor, double jd) =>

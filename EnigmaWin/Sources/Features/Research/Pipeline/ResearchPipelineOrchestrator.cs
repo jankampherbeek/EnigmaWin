@@ -157,7 +157,9 @@ internal sealed class SeChannel : IDisposable
         var r     = w.Input;
         var buf   = w.Buffer;
 
-        // The Swiss Ephemeris may keep the ayanamsha per thread, so set it on this (SE) thread.
+        // Hold the lock for the whole record: the ayanamsha and the topocentric position are global in the SE.
+        // Between records other calculations can run, so set both for every record.
+        using var seLock = SEWrapper.Hold();
         if (w.IsSidereal) SEWrapper.SetAyanamsha(w.CalcConfig.Ayanamsha.SeId());
 
         // ── Prefix: recordId (int64 LE) + isData + 7 pad ─────────────────────
@@ -358,8 +360,6 @@ public sealed class ResearchPipelineOrchestrator
         var houseSystemChar = calcConfig.HouseSystem.SeId();
         var isTopocentric   = calcConfig.ObserverPosition == ObserverPositions.Topocentric;
         var isSidereal      = calcConfig.Ayanamsha != Ayanamshas.Tropical;
-
-        if (isSidereal) SEWrapper.SetAyanamsha(calcConfig.Ayanamsha.SeId());
 
         var updateInterval = Math.Max(100, total / 200);
         var lastPublished  = 0;

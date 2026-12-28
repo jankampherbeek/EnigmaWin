@@ -125,6 +125,7 @@ public static class SECalculation
             var result = tropical;
             if (sidereal)
             {
+                using var seLock = SEWrapper.Hold();
                 SEWrapper.SetAyanamsha(request.ConfigData.Ayanamsha.SeId());
                 result = seWrapper.CalculateHouseResult(julianDay, SEWrapper.SeFlagSidereal, request.Latitude, request.Longitude, houseSystemChar);
                 siderealToTropical = RangeUtil.ValueToRange(tropical.Ascmc[0] - result.Ascmc[0], 0.0, 360.0);

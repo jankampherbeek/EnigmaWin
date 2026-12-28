@@ -46,6 +46,8 @@ public static class AstronCalcOrchestrator
     /// <returns>A FullChart with all calculated positions and house data.</returns>
     public static FullChart PerformCalculation(CalcRequest request)
     {
+        // Hold the lock for the whole chart: the topocentric position and ayanamsha are global in the SE.
+        using var seLock = SEWrapper.Hold();
         var julianDay = request.JulianDay;
 
         // Define flags for SE calculations (based on config and coordinate system)
@@ -474,6 +476,8 @@ public static class AstronCalcOrchestrator
         CalcRequest request,
         Coordinates coordinate)
     {
+        // Hold the lock for the whole calculation: the topocentric position and ayanamsha are global in the SE.
+        using var seLock = SEWrapper.Hold();
         var julianDay = request.JulianDay;
 
         if (request.FactorsToUse.Count == 0)

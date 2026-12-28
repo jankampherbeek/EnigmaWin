@@ -26,6 +26,15 @@ public class SEWrapper
     private static readonly Lock SeLock = new();
 
     /// <summary>
+    /// Holds the Swiss Ephemeris lock until the result is disposed: <c>using var seLock = SEWrapper.Hold();</c>.
+    /// Use it around every combination of <see cref="SetTopocentric"/> or <see cref="SetAyanamsha"/> with the
+    /// calculations that depend on it: otherwise a simultaneous calculation can change the position or ayanamsha in
+    /// between. The lock can be entered again by the same thread. Do not hold it during long calculations, because
+    /// all other calculations have to wait.
+    /// </summary>
+    public static Lock.Scope Hold() => SeLock.EnterScope();
+
+    /// <summary>
     /// Initializer for the Swiss Ephemeris. Check the comments for the methods as they are partly required to run before using the CommonSE.
     /// </summary>
     [SuppressMessage("Interoperability",
