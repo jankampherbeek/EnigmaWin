@@ -278,9 +278,13 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
             ? (int)hs
             : (int)HouseSystems.Placidus;
 
-        List<int>? enabledAspectIds = null;
-        if (Inquiry == InquiriesEnum.Aspects)
-            enabledAspectIds = AspectItems.Where(a => a.IsSelected).Select(a => (int)a.Value).OrderBy(id => id).ToList();
+        // Aspects: the aspects selected in this screen. Unaspected: the aspects that are in use in the configuration.
+        List<int>? enabledAspectIds = Inquiry switch
+        {
+            InquiriesEnum.Aspects  => AspectItems.Where(a => a.IsSelected).Select(a => (int)a.Value).OrderBy(id => id).ToList(),
+            InquiriesEnum.Unaspect => activeConfig.AspectConfig.UsedAspectIds(),
+            _                      => null
+        };
 
         double? aspectOrbOverride        = OverrideAspectOrb && Inquiry == InquiriesEnum.Aspects
             ? ToDecimalDegrees(AspectOrbDeg, AspectOrbMin) : null;
@@ -306,16 +310,15 @@ public sealed partial class ResearchProjectConfigViewModel : ObservableObject
         // Orb percentages of factors and aspects, used for the aspect orb (as in the radix analysis).
         List<OrbPercentage>? factorOrbPercentages = null;
         List<OrbPercentage>? aspectOrbPercentages = null;
-        // Aspects: only the selected aspects. Unaspected: all aspects, as that inquiry checks every aspect.
         if (Inquiry is InquiriesEnum.Aspects or InquiriesEnum.Unaspect)
         {
             factorOrbPercentages = activeConfig.FactorConfig.Settings
                 .Where(s => selectedFactorIds.Contains((int)s.Factor))
                 .Select(s => new OrbPercentage { Id = (int)s.Factor, Percentage = s.OrbPercentage })
                 .ToList();
-            var selectedAspectIds = enabledAspectIds ?? [];
+            var usedAspectIds = enabledAspectIds ?? [];
             aspectOrbPercentages = activeConfig.AspectConfig.Settings
-                .Where(s => Inquiry == InquiriesEnum.Unaspect || selectedAspectIds.Contains((int)s.Aspect))
+                .Where(s => usedAspectIds.Contains((int)s.Aspect))
                 .Select(s => new OrbPercentage { Id = (int)s.Aspect, Percentage = s.OrbPercentage })
                 .ToList();
         }

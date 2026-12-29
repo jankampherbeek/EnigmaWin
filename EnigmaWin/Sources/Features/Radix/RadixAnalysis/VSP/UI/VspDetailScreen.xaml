@@ -38,7 +38,7 @@
                     <ColumnDefinition Width="28"/>
                     <ColumnDefinition Width="50"/>
                     <ColumnDefinition Width="80"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="135"/>
                     <ColumnDefinition Width="70"/>
                     <ColumnDefinition Width="20"/>
                 </Grid.ColumnDefinitions>
@@ -63,7 +63,7 @@
                                     <ColumnDefinition Width="28"/>
                                     <ColumnDefinition Width="50"/>
                                     <ColumnDefinition Width="80"/>
-                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="135"/>
                                     <ColumnDefinition Width="70"/>
                                     <ColumnDefinition Width="20"/>
                                 </Grid.ColumnDefinitions>

@@ -32,6 +32,10 @@ public readonly record struct AspectConfig(IReadOnlyList<AspectSettings> Setting
 {
     public static AspectConfig Default => new(DefaultSettings);
 
+    /// <summary>Ids of the aspects that are in use, in ascending order.</summary>
+    public List<int> UsedAspectIds() =>
+        Settings.Where(s => s.IsUsed).Select(s => (int)s.Aspect).OrderBy(id => id).ToList();
+
     public static IReadOnlyList<AspectSettings> DefaultSettings =>
         Enum.GetValues<Aspects>().Select(a => a switch
         {

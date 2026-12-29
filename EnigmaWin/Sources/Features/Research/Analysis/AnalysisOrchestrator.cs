@@ -204,7 +204,7 @@ public sealed class AnalysisOrchestrator
     {
         var orb = config.AspectOrbOverride ?? config.OrbConfig?.AspectBaseOrb ?? 8.0;
         List<double> angles;
-        if (config.EnabledAspectIds is { Count: > 0 } ids)
+        if (config.EnabledAspectIds is { } ids)
         {
             angles = ids.Select(id => Enum.IsDefined(typeof(Aspects), id) ? (Aspects?)((Aspects)id) : null)
                         .Where(a => a.HasValue)
