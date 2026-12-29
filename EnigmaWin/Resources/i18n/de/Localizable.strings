@@ -174,7 +174,7 @@
 "enum.factor.eastpoint" = "Ostpunkt";
 "enum.factor.vertex" = "Vertex";
 "enum.factor.zeroaries" = "0° Widder";
-"enum.factor.parsfortuna" = "Los des Glücks";
+"enum.factor.parsfortuna" = "Glückspunkt";
 "enum.factor.fortunasect" = "Fortuna (Sekte)";
 "enum.factor.fortunanosect" = "Fortuna (keine Sekte)";
 "enum.factor.logtimescale" = "Log Zeitskala";

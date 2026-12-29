@@ -28,7 +28,7 @@
 "view.primdir.eventpicker.noevents"         = "No events for this chart. Create events in the Events section.";
 
 "view.primdir.results.title"                = "Primary Directions";
-"view.primdir.results.noresults"            = "Enter a date range and press Calculate to see primary directions.";
+"view.primdir.results.noresults"            = "Enter a date range or select an event and press Calculate to see primary directions.";
 "view.primdir.results.noresults.event"      = "Select an event and press Calculate to see active primary directions.";
 "view.primdir.results.nohits"               = "No primary directions found in the selected period.";
 "view.primdir.results.nohits.event"         = "No primary directions within orb on the selected event date.";

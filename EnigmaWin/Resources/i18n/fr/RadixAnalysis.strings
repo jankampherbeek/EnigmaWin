@@ -2,7 +2,7 @@
 
 "analysis.title"            = "Analyse";
 "analysis.btn.aspects"      = "Aspects";
-"analysis.btn.blaschema"    = "Schéma BLA";
+"analysis.btn.blaschema"    = "Schéma ILA";
 "analysis.btn.midpoints"    = "Points médians";
 "analysis.btn.harmonics"    = "Harmoniques";
 "analysis.btn.harmonicorbs" = "Orbes harmoniques";
@@ -15,7 +15,7 @@
 "analysis.btn.fixstars"        = "Étoiles Fixes";
 "analysis.btn.parans"          = "Parans";
 "analysis.btn.countings"       = "Comptages";
-"analysis.btn.lots"            = "Parts helléniques";
+"analysis.btn.lots"            = "Parts hellénistiques";
 
 "analysis.group.general"   = "Général";
 "analysis.group.harmonics" = "Harmoniques";

@@ -71,7 +71,7 @@
 "view.researchprojectworkscreen.label.ayanamsha"  = "Ayanamsha";
 "view.researchprojectworkscreen.label.projectiontype"  = "Projectietype";
 "view.researchprojectworkscreen.label.lunarnode"  = "Maansknoop type";
-"view.researchprojectworkscreen.label.lotstype"  = "Loten type";
+"view.researchprojectworkscreen.label.lotstype"  = "Lots-type";
 "view.researchprojectworkscreen.label.filetype"     = "Bestandstype";
 "view.researchprojectworkscreen.label.datafile"     = "Databestand";
 "view.researchprojectworkscreen.button.selectfile"  = "Bestand kiezen...";

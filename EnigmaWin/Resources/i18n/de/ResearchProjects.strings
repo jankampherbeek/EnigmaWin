@@ -71,7 +71,7 @@
 "view.researchprojectworkscreen.label.ayanamsha"  = "Ayanamsha";
 "view.researchprojectworkscreen.label.projectiontype"  = "Projektionstyp";
 "view.researchprojectworkscreen.label.lunarnode"  = "Mondknoten-Typ";
-"view.researchprojectworkscreen.label.lotstype"  = "Los-Typ";
+"view.researchprojectworkscreen.label.lotstype"  = "Lots-Typ";
 "view.researchprojectworkscreen.label.filetype"     = "Dateityp";
 "view.researchprojectworkscreen.label.datafile"     = "Datendatei";
 "view.researchprojectworkscreen.button.selectfile"  = "Datei auswählen...";

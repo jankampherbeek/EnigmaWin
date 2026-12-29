@@ -58,7 +58,7 @@
 "view.configedit.calc.observerposition"      = "Position de l'observateur";
 "view.configedit.calc.projectiontype"        = "Type de projection";
 "view.configedit.calc.lunarnode"             = "Nœud lunaire";
-"view.configedit.calc.lotstype"              = "Sorts";
+"view.configedit.calc.lotstype"              = "Parts";
 "view.configedit.calc.stationarypercentage"  = "% stationnaire";
 "view.configedit.calc.slowpercentage"        = "% lent";
 "view.configedit.calc.stationaryfooter"      = "Pourcentage de vitesse pour stationnaire.";
@@ -150,7 +150,7 @@
 "view.configedit.calc.help.line1"    = "Indiquez ce que vous souhaitez utiliser pour le calcul.";
 "view.configedit.calc.help.line2"    = "Si vous souhaitez utiliser la parallaxe, choisissez Topocentrique pour 'Observateur'.";
 "view.configedit.calc.help.line3"    = "Laissez le type de projection sur 'Par défaut : bidimensionnel'.";
-"view.configedit.calc.help.line5"    = "Choisissez 'Avec secte' si vous souhaitez faire la distinction entre jour et nuit pour les sorts.";
+"view.configedit.calc.help.line5"    = "Choisissez 'Avec secte' si vous souhaitez faire la distinction entre jour et nuit pour les parts.";
 "view.configedit.calc.help.line6"    = "Saisissez les coordonnées de votre lieu de résidence habituel. Enigma les utilise pour calculer le thème actuel affiché au démarrage.";
 "view.configedit.calc.help.line7"    = "Avec 'Stationnaire' et 'Lent', indiquez à quel pourcentage une planète est considérée comme stationnaire ou lente.";
 "view.configedit.calc.help.line8"    = "Cliquez sur 'Enregistrer' pour valider vos modifications.";

@@ -28,7 +28,7 @@
 "view.primdir.eventpicker.noevents"         = "Geen gebeurtenissen voor deze horoscoop. Maak gebeurtenissen aan in de sectie Gebeurtenissen.";
 
 "view.primdir.results.title"                = "Primaire Directies";
-"view.primdir.results.noresults"            = "Voer een datumbereik in en klik op Berekenen om primaire directies te zien.";
+"view.primdir.results.noresults"            = "Voer een datumbereik in of selecteer een gebeurtenis en klik op Berekenen om primaire directies te zien.";
 "view.primdir.results.noresults.event"      = "Selecteer een gebeurtenis en klik op Berekenen om actieve primaire directies te zien.";
 "view.primdir.results.nohits"               = "Geen primaire directies gevonden in de geselecteerde periode.";
 "view.primdir.results.nohits.event"         = "Geen primaire directies binnen orb op de datum van de geselecteerde gebeurtenis.";

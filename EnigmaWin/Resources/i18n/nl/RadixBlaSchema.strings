@@ -1,12 +1,12 @@
 /* RadixBlaSchema.strings — Nederlands */
 
-"blaschema.title" = "BLA-schema";
+"blaschema.title" = "ZLA schema";
 "blaschema.nochart" = "Geen horoscoop geselecteerd.";
 "blaschema.help.tooltip" = "Open hulp voor dit scherm.";
 "blaschema.help.close" = "Sluiten";
 "blaschema.factsheet.title" = "Factsheet";
-"blaschema.factsheet.tooltip" = "Open het factsheet voor het BLA-schema.";
-"blaschema.explanation" = "Dit schema is oorspronkelijk ontwikkeld door de Nederlandse onderzoeker/astroloog Cees Jansen. Het is gebaseerd op de 'Onzichtbare Lichten Astrologie' zoals gedefinieerd door de Nederlandse astroloog George Bode. Voor het gebruik van dit schema is kennis van deze techniek noodzakelijk.";
+"blaschema.factsheet.tooltip" = "Open het factsheet voor het ZLA schema.";
+"blaschema.explanation" = "Dit schema is oorspronkelijk ontwikkeld door de Nederlandse onderzoeker/astroloog Cees Jansen. Het is gebaseerd op de 'Zwarte Lichten Astrologie' zoals gedefinieerd door de Nederlandse astroloog George Bode. Voor het gebruik van dit schema is kennis van deze techniek noodzakelijk.";
 
 "blaschema.help.configpositions" = "Zwarte Lichten Astrologie (ZLA) is een gespecialiseerde vorm van astrologie, ontwikkeld door de Nederlandse astroloog George Bode. ZLA gebruikt meerdere hemelpunten in de horoscoop die in andere vormen van astrologie onbekend zijn. Het is belangrijk om te weten dat de heerschappij over de tekens aanzienlijk afwijkt van wat gebruikelijk is. In de factsheet vind je een korte samenvatting van ZLA.\n\nDit schema bevat tellingen van verschillende factoren in de horoscoop.\n\nHet scherm is verdeeld in enkele tabbladen. Onder de huidige tab 'Instellingen en posities' zie je een overzicht van alle standen evenals enkele instelmogelijkheden. Je kunt hier een huizensysteem kiezen, Placidus is standaard. De factoren zijn standaard volgens de ZLA maar je kunt Chiron en/of Ceres toevoegen. Je kunt ook aangeven of je rekening wilt houden met decanaten en of je de ware maansknoop wilt gebruiken in plaats van de gemiddelde.\n\nBij 'Correctietype Zwarte Maan / Priapus' kies je welke correctiemethode je wilt gebruiken.\n\nDe berekeningen zijn altijd tropisch, ook als je in de configuratie een siderische zodiak hebt gekozen.";
 "blaschema.help.counts" = "Hier zie je totalen, en taartdiagrammen, van elementen, kruizen en kwadranten. Als je 'Gebruik decanaten bij heersers' hebt aangevinkt bij 'Instellingen en posities' krijg je ook een tabel met de telling in decanaten. Bij zowel elementen als kruizen vind je de tellingen van hemelpunten, daarnaast de tellingen in de analoge huizen, en vervolgens de som van deze twee waarden. Onder 'Hcusp' staan de totalen van hemelpunten in huizen waarvan de cusp in een teken van het aangegeven element resp. kruis staat.";

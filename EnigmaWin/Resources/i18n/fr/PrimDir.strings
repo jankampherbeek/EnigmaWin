@@ -28,7 +28,7 @@
 "view.primdir.eventpicker.noevents"         = "Aucun événement pour ce thème. Créez des événements dans la section Événements.";
 
 "view.primdir.results.title"                = "Directions Primaires";
-"view.primdir.results.noresults"            = "Entrez une plage de dates et appuyez sur Calculer pour voir les directions primaires.";
+"view.primdir.results.noresults"            = "Entrez une plage de dates ou sélectionnez un événement et appuyez sur Calculer pour voir les directions primaires.";
 "view.primdir.results.noresults.event"      = "Sélectionnez un événement et appuyez sur Calculer pour voir les directions primaires actives.";
 "view.primdir.results.nohits"               = "Aucune direction primaire trouvée dans la période sélectionnée.";
 "view.primdir.results.nohits.event"         = "Aucune direction primaire dans l'orbe à la date de l'événement sélectionné.";
