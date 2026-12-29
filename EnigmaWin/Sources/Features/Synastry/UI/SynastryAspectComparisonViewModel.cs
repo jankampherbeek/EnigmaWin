@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Aspects;
@@ -95,8 +96,8 @@ public sealed class SynastryAspectComparisonViewModel : INotifyPropertyChanged
     /// the other chart (Factor2).</summary>
     public static List<SynastryAspectRow> BuildRows(IEnumerable<FoundAspect> aspects) =>
         aspects
-            .OrderBy(f => (int)f.Factor1)
-            .ThenBy(f => (int)f.Factor2)
+            .OrderBy(f => f.Factor1.StandardIndex())
+            .ThenBy(f => f.Factor2.StandardIndex())
             .Select((f, i) => new SynastryAspectRow(
                 GlyphSelector.GetGlyphForFactor(f.Factor1),
                 GlyphSelector.GetGlyphForAspect(f.Aspect),

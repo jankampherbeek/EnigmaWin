@@ -61,7 +61,7 @@ public sealed class FactorsInHousesWorker
         if (!_config.UseEcliptical) throw new FactorsInHousesException(FactorsInHousesError.EclipticalNotEnabled);
         if (_cuspLongitudesByRecord.Count == 0) throw new FactorsInHousesException(FactorsInHousesError.NoCuspData);
 
-        var layouts     = _config.FactorLayouts;
+        var layouts     = _config.FactorLayoutsInStandardOrder;
         var recordCount = (int)_binaryFile.RecordCount;
         var nrOfHouses  = _cuspLongitudesByRecord[0].Count;
         var factorCount = layouts.Count;

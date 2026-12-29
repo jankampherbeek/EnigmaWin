@@ -225,14 +225,30 @@ public sealed class UserConfigurationRepository(IDbConnectionFactory factory) : 
     /// would have null factor/aspect lists (missing JSON properties fall back to default(T) for a
     /// record's constructor parameters), which would throw once the UI reads them.
     /// Factors that no longer exist (such as the former separate true lunar nodes) are removed.
+    /// All lists of factors are put in the standard order; they may have been saved in another order.
     /// </summary>
     private static Features.Config.ProgressionsConfig MergeProgressionsConfig(Features.Config.ProgressionsConfig saved)
     {
+        static IReadOnlyList<Factors> Ordered(IReadOnlyList<Factors> factors) =>
+            factors is null ? factors! : factors.InStandardOrder();
+
+        saved = saved with
+        {
+            PrimaryDirections = saved.PrimaryDirections with
+            {
+                Promissors    = Ordered(saved.PrimaryDirections.Promissors),
+                Significators = Ordered(saved.PrimaryDirections.Significators)
+            },
+            Transits            = saved.Transits with { Factors = Ordered(saved.Transits.Factors) },
+            SecondaryDirections = saved.SecondaryDirections with { Factors = Ordered(saved.SecondaryDirections.Factors) },
+            SymbolicDirections  = saved.SymbolicDirections with { Factors = Ordered(saved.SymbolicDirections.Factors) }
+        };
+
         if (saved.ProgressiveCalendar.TransitFactors is null)
             return saved with { ProgressiveCalendar = Features.Config.ProgressiveCalendarConfig.Default };
 
         static IReadOnlyList<Factors> Known(IReadOnlyList<Factors>? factors) =>
-            (factors ?? []).Where(Enum.IsDefined).ToList();
+            (factors ?? []).Where(Enum.IsDefined).InStandardOrder();
 
         var cal = saved.ProgressiveCalendar;
         return saved with

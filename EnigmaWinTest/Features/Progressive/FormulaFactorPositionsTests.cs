@@ -55,7 +55,7 @@ public class FormulaFactorPositionsTests
             Factors.Earth, Factors.Ascendant, Factors.Mc, Factors.EastPoint, Factors.Vertex, Factors.ZeroAries,
             Factors.FortunaSect, Factors.FortunaNoSect, Factors.LogTimeScale, Factors.AgePoint
         ];
-        var expected = Enum.GetValues<Factors>().Where(f => !excluded.Contains(f)).ToArray();
+        var expected = FactorsExtensions.StandardOrder.Where(f => !excluded.Contains(f)).ToArray();
         Assert.That(PreNatalOrchestrator.SelectableFactors, Is.EqualTo(expected));
         Assert.That(ProgressiveCalendarViewModel.SelectableFactors, Is.EqualTo(expected));
         Assert.That(expected.Where(FormulaFactorPositions.AppliesTo), Is.EquivalentTo(FormulaFactors));
@@ -130,7 +130,7 @@ public class FormulaFactorPositionsTests
         var points = selected.Where(f => isTropical || f != Factors.ZeroAries).ToArray();
         Factors[] excluded = [Factors.Earth, Factors.LogTimeScale, Factors.AgePoint];
         Assert.That(ProgressiveCalendarOrchestrator.SelectableRadixFactors(ayanamsha),
-            Is.EqualTo(Enum.GetValues<Factors>().Where(f => !excluded.Contains(f) && (isTropical || f != Factors.ZeroAries))));
+            Is.EqualTo(FactorsExtensions.StandardOrder.Where(f => !excluded.Contains(f) && (isTropical || f != Factors.ZeroAries))));
 
         var withPoints = AstronCalcOrchestrator.PerformCalculation(new CalcRequest(NatalJd,
             [Factors.Sun, .. points], HouseSystems.Placidus.SeId(), 258, 52.0, 7.0, 0.0, Config(ayanamsha)));

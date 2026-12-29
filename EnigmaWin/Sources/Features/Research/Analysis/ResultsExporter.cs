@@ -310,8 +310,8 @@ public sealed class ResultsExporter(IRosetta rosetta)
         }
         pairs.Sort((x, y) =>
         {
-            var cmp = ((int)x.Item1).CompareTo((int)y.Item1);
-            return cmp != 0 ? cmp : ((int)x.Item2).CompareTo((int)y.Item2);
+            var cmp = x.Item1.StandardIndex().CompareTo(y.Item1.StandardIndex());
+            return cmp != 0 ? cmp : x.Item2.StandardIndex().CompareTo(y.Item2.StandardIndex());
         });
 
         (int data, int control) ParallelCount(Factors f1, Factors f2, bool isContra)

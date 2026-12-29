@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Midpoints;
@@ -117,10 +118,10 @@ public sealed class SynastryMidpointComparisonViewModel : INotifyPropertyChanged
         var rows = new List<SynastryMidpointRow>();
         var i = 0;
         var ordered = matches
-            .Select(m => m.Factor1 <= m.Factor2 ? m : m with { Factor1 = m.Factor2, Factor2 = m.Factor1 })
-            .OrderBy(m => (int)m.Factor1)
-            .ThenBy(m => (int)m.Factor2)
-            .ThenBy(m => (int)m.MatchingFactor);
+            .Select(m => m.Factor1.StandardIndex() <= m.Factor2.StandardIndex() ? m : m with { Factor1 = m.Factor2, Factor2 = m.Factor1 })
+            .OrderBy(m => m.Factor1.StandardIndex())
+            .ThenBy(m => m.Factor2.StandardIndex())
+            .ThenBy(m => m.MatchingFactor.StandardIndex());
         foreach (var m in ordered)
         {
             var (dms, sign, ok) = PositionInDegreesConversion.DoubleToDmsSign(m.MidpointPosition);

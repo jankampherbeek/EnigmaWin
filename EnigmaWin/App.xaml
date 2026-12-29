@@ -54,6 +54,10 @@
             <SolidColorBrush x:Key="RowEvenBrush" Color="White"/>
             <SolidColorBrush x:Key="RowOddBrush"  Color="#F2F2F2"/>
             <converters:BoolToRowBackgroundConverter x:Key="BoolToRowBgConverter"/>
+            <!-- Alternating background over the full width of a row in a ListView; rows need a property IsEvenRow. -->
+            <Style x:Key="StripedListViewItem" TargetType="{x:Type ListViewItem}">
+                <Setter Property="Background" Value="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+            </Style>
             <converters:BoolNegationConverter x:Key="BoolNegation"/>
             <converters:DecimalConverter x:Key="DecimalConverter"/>
             <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>

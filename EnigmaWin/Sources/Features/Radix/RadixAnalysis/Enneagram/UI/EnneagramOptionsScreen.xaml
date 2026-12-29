@@ -21,8 +21,8 @@
             <CheckBox Content="{Binding LabelUranus}"        IsChecked="{Binding UranusSelected}"        Margin="0,2"/>
             <CheckBox Content="{Binding LabelNeptune}"       IsChecked="{Binding NeptuneSelected}"       Margin="0,2"/>
             <CheckBox Content="{Binding LabelPluto}"         IsChecked="{Binding PlutoSelected}"         Margin="0,2"/>
-            <CheckBox Content="{Binding LabelChiron}"        IsChecked="{Binding ChironSelected}"        Margin="0,2"/>
             <CheckBox Content="{Binding LabelNorthNode}" IsChecked="{Binding NorthNodeSelected}" Margin="0,2"/>
+            <CheckBox Content="{Binding LabelChiron}"        IsChecked="{Binding ChironSelected}"        Margin="0,2"/>
             <CheckBox Content="{Binding LabelApogeeMean}"    IsChecked="{Binding ApogeeMeanSelected}"    Margin="0,2"/>
 
             <Separator Margin="0,12"/>

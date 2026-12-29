@@ -108,7 +108,7 @@ public sealed partial class ConfigGlyphsSectionViewModel : ObservableObject, IUn
         var defaults = GlyphsConfig.DefaultFactorGlyphs.ToDictionary(g => g.Factor, g => g.Glyph);
         var current  = glyphs.FactorGlyphs.ToDictionary(g => g.Factor, g => g.Glyph);
 
-        return Enum.GetValues<Factors>()
+        return FactorsExtensions.StandardOrder
             .Where(f => GlyphCandidates.ForFactor(f).Count > 1)
             .Where(f => defaults.ContainsKey(f))
             .Select(f => new GlyphRowViewModel(
@@ -170,7 +170,7 @@ public sealed partial class ConfigGlyphsSectionViewModel : ObservableObject, IUn
                 existingSignMap.GetValueOrDefault(s, defaultSignGlyphs.GetValueOrDefault(s, "?"))))
             .ToList();
 
-        var newFactorGlyphs = Enum.GetValues<Factors>()
+        var newFactorGlyphs = FactorsExtensions.StandardOrder
             .Where(f => defaultFactorGlyphs.ContainsKey(f))
             .Select(f => new FactorGlyphSetting(f,
                 factorRowMap.TryGetValue(f, out var g) ? g :

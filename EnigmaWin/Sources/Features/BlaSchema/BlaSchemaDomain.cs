@@ -154,13 +154,13 @@ public static class BlaSchemaDomain
         return factors;
     }
 
-    /// <summary>Orders points against <see cref="StandardSequence"/>; points not in the sequence follow, sorted by id.</summary>
+    /// <summary>Orders points against <see cref="StandardSequence"/>; points not in the sequence follow, in the standard order.</summary>
     public static List<Factors> OrderPoints(IEnumerable<Factors> points, BlaApogeeCorrectionType correctionType)
     {
         var sequence = StandardSequence(correctionType);
         var pointList = points.ToList();
         var known = sequence.Where(pointList.Contains);
-        var extra = pointList.Where(p => !sequence.Contains(p)).OrderBy(p => (int)p);
+        var extra = pointList.Where(p => !sequence.Contains(p)).OrderBy(p => p.StandardIndex());
         return [.. known, .. extra];
     }
 

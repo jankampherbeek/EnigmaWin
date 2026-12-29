@@ -84,7 +84,7 @@ public sealed class AllDeclinationsViewModel : INotifyPropertyChanged
             .ToList();
 
         var rowIndex = 0;
-        foreach (var setting in factorSettings.OrderBy(s => (int)s.Factor))
+        foreach (var setting in factorSettings.OrderBy(s => s.Factor.StandardIndex()))
         {
             double declination;
             double longitude;

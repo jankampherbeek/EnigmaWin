@@ -30,6 +30,12 @@ public enum CalculationTypes
 }
 
 /// <summary>Factors, lights, planets, mathematical points etc. Solar system points.</summary>
+/// <remarks>
+/// The members are declared in the standard order in which factors are shown. The values do not follow that order: they
+/// are stored in configurations and research projects, so an existing value should never be changed.
+/// Enum.GetValues sorts by value: use <see cref="FactorsExtensions.StandardOrder"/> for the standard order and
+/// <see cref="FactorsExtensions.StandardIndex"/> to sort factors. Add a new factor both here and in StandardOrder.
+/// </remarks>
 public enum Factors
 {
     Sun = 0,
@@ -44,26 +50,17 @@ public enum Factors
     Neptune = 9,
     Pluto = 10,
     NorthNode = 11,
+    SouthNode = 54,
     Chiron = 13,
-    PersephoneRam = 14,
-    HermesRam = 15,
-    DemeterRam = 16,
-    CupidoUra = 17,
-    HadesUra = 18,
-    ZeusUra = 19,
-    KronosUra = 20,
-    ApollonUra = 21,
-    AdmetosUra = 22,
-    VulcanusUra = 23,
-    PoseidonUra = 24,
-    Eris = 25,
     Pholus = 26,
     Ceres = 27,
     Pallas = 28,
     Juno = 29,
     Vesta = 30,
-    Isis = 31,
+    Hygieia = 41,
+    Astraea = 42,
     Nessus = 32,
+    Eris = 25,
     Huya = 33,
     Varuna = 34,
     Ixion = 35,
@@ -72,23 +69,32 @@ public enum Factors
     Orcus = 38,
     Makemake = 39,
     Sedna = 40,
-    Hygieia = 41,
-    Astraea = 42,
+    CupidoUra = 17,
+    HadesUra = 18,
+    ZeusUra = 19,
+    KronosUra = 20,
+    ApollonUra = 21,
+    AdmetosUra = 22,
+    VulcanusUra = 23,
+    PoseidonUra = 24,
+    PersephoneRam = 14,
+    HermesRam = 15,
+    DemeterRam = 16,
+    Isis = 31,
+    PersephoneCarteret = 47,
+    VulcanusCarteret = 48,
     ApogeeMean = 43,
     ApogeeKoch = 44,
     ApogeeInterpolated = 45,
-    PersephoneCarteret = 47,
-    VulcanusCarteret = 48,
+    ApogeeDuval = 58,
     Priapus = 50,
     PriapusKoch = 51,
-    Dragon = 52,
-    Beast = 53,
-    SouthNode = 54,
+    PriapusInterpolated = 60,
+    PriapusDuval = 59,
     BlackSun = 56,
     Diamond = 57,
-    ApogeeDuval = 58,
-    PriapusDuval = 59,
-    PriapusInterpolated = 60,
+    Dragon = 52,
+    Beast = 53,
     Ascendant = 1001,
     Mc = 1002,
     EastPoint = 1003,
@@ -325,11 +331,39 @@ public static class FactorsExtensions
         };
     }
 
+    /// <summary>All factors in the standard order: the order in which they are shown.</summary>
+    public static readonly IReadOnlyList<Factors> StandardOrder =
+    [
+        Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus, Factors.Earth, Factors.Mars, Factors.Jupiter,
+        Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto, Factors.NorthNode, Factors.SouthNode,
+        Factors.Chiron, Factors.Pholus, Factors.Ceres, Factors.Pallas, Factors.Juno, Factors.Vesta,
+        Factors.Hygieia, Factors.Astraea, Factors.Nessus, Factors.Eris, Factors.Huya, Factors.Varuna,
+        Factors.Ixion, Factors.Quaoar, Factors.Haumea, Factors.Orcus, Factors.Makemake, Factors.Sedna,
+        Factors.CupidoUra, Factors.HadesUra, Factors.ZeusUra, Factors.KronosUra, Factors.ApollonUra,
+        Factors.AdmetosUra, Factors.VulcanusUra, Factors.PoseidonUra, Factors.PersephoneRam, Factors.HermesRam,
+        Factors.DemeterRam, Factors.Isis, Factors.PersephoneCarteret, Factors.VulcanusCarteret,
+        Factors.ApogeeMean, Factors.ApogeeKoch, Factors.ApogeeInterpolated, Factors.ApogeeDuval,
+        Factors.Priapus, Factors.PriapusKoch, Factors.PriapusInterpolated, Factors.PriapusDuval,
+        Factors.BlackSun, Factors.Diamond, Factors.Dragon, Factors.Beast, Factors.Ascendant, Factors.Mc,
+        Factors.EastPoint, Factors.Vertex, Factors.ZeroAries, Factors.FortunaSect, Factors.FortunaNoSect,
+        Factors.LogTimeScale, Factors.AgePoint
+    ];
+
+    private static readonly Dictionary<Factors, int> StandardIndices =
+        StandardOrder.Select((factor, index) => (factor, index)).ToDictionary(p => p.factor, p => p.index);
+
+    /// <summary>Position of this factor in the standard order. Unknown values come last.</summary>
+    public static int StandardIndex(this Factors factor) => StandardIndices.GetValueOrDefault(factor, int.MaxValue);
+
+    /// <summary>Returns the given factors in the standard order.</summary>
+    public static List<Factors> InStandardOrder(this IEnumerable<Factors> factors) =>
+        factors.OrderBy(f => f.StandardIndex()).ToList();
+
     /// <summary>Factors that are internal to a specific Progressive feature (LogTimeScale,
     /// AgePoint) and must not appear in general factor-selection UI (config screens, pickers,
     /// etc.).</summary>
     public static readonly Factors[] SelectableFactors =
-        Enum.GetValues<Factors>().Where(f => f != Factors.LogTimeScale && f != Factors.AgePoint).ToArray();
+        StandardOrder.Where(f => f != Factors.LogTimeScale && f != Factors.AgePoint).ToArray();
 
     /// <summary>Factors that by definition have no astronomical (ecliptic) latitude: they lie on
     /// the ecliptic. For these factors an out-of-bounds analysis is meaningless.</summary>
@@ -343,17 +377,16 @@ public static class FactorsExtensions
     /// <summary>True when this factor can have an astronomical (ecliptic) latitude.</summary>
     public static bool CanHaveLatitude(this Factors factor) => !FactorsWithoutLatitude.Contains(factor);
 
-    /// <summary>Get a Factors enum value from an index.</summary>
+    /// <summary>Get a Factors enum value from an index in the standard order.</summary>
     /// <param name="index">The index (0-based).</param>
     /// <returns>The Factors enum value, or null if the index is out of range.</returns>
     public static Factors? FromIndex(int index)
     {
-        var allCases = Enum.GetValues<Factors>();
-        if (index < 0 || index >= allCases.Length)
+        if (index < 0 || index >= StandardOrder.Count)
         {
             return null;
         }
-        return allCases[index];
+        return StandardOrder[index];
     }
 }
 

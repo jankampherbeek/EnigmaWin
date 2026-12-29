@@ -262,8 +262,8 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
         if (_uranusSelected)        list.Add(Factors.Uranus);
         if (_neptuneSelected)       list.Add(Factors.Neptune);
         if (_plutoSelected)         list.Add(Factors.Pluto);
-        if (_chironSelected)        list.Add(Factors.Chiron);
         if (_northNodeSelected)     list.Add(Factors.NorthNode);
+        if (_chironSelected)        list.Add(Factors.Chiron);
         if (_apogeeMeanSelected)    list.Add(Factors.ApogeeMean);
         return list;
     }

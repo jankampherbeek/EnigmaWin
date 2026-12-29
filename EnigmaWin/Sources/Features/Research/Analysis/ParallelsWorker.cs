@@ -52,7 +52,7 @@ public sealed class ParallelsWorker
     {
         if (!_config.UseEquatorial) throw new ParallelsWorkerException(ParallelsWorkerError.EquatorialNotEnabled);
 
-        var layouts     = _config.FactorLayouts;
+        var layouts     = _config.FactorLayoutsInStandardOrder;
         var recordCount = (int)_binaryFile.RecordCount;
         var n = layouts.Count;
 

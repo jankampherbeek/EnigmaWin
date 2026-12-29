@@ -21,7 +21,7 @@ public static class LongTimeEphemerisCalculator
     {
         var positionExcluded = AstronCalcOrchestrator.NotApplicableFactors(observerPosition);
 
-        return Enum.GetValues<Factors>().Where(f =>
+        return FactorsExtensions.StandardOrder.Where(f =>
         {
             if (AlwaysExcluded.Contains(f)) return false;
             if (positionExcluded.Contains(f)) return false;

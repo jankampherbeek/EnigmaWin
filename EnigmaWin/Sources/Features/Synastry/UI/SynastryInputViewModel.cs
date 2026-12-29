@@ -27,6 +27,9 @@ public sealed partial class SynastryInputViewModel : ObservableObject
     private readonly IChartSession        _chartSession;
     private readonly IRosetta             _rosetta;
 
+    /// <summary>True after a search, until the results are removed. Without a search there is no text 'no results'.</summary>
+    private bool _hasSearched;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSearchResults), nameof(HasNoSearchResults))]
     private string _searchText = string.Empty;
@@ -34,7 +37,7 @@ public sealed partial class SynastryInputViewModel : ObservableObject
     public ObservableCollection<HoroscopeSearchRow> SearchResults { get; } = [];
 
     public bool HasSearchResults   => SearchResults.Count > 0;
-    public bool HasNoSearchResults => SearchResults.Count == 0;
+    public bool HasNoSearchResults => _hasSearched && SearchResults.Count == 0;
 
     public ObservableCollection<NamedChart> SelectedCharts { get; } = [];
 
@@ -97,6 +100,16 @@ public sealed partial class SynastryInputViewModel : ObservableObject
         SearchResults.Clear();
         foreach (var row in rows)
             SearchResults.Add(row);
+        _hasSearched = true;
+        OnPropertyChanged(nameof(HasSearchResults));
+        OnPropertyChanged(nameof(HasNoSearchResults));
+    }
+
+    private void ClearSearch()
+    {
+        SearchResults.Clear();
+        _hasSearched = false;
+        SearchText = string.Empty;
         OnPropertyChanged(nameof(HasSearchResults));
         OnPropertyChanged(nameof(HasNoSearchResults));
     }
@@ -148,6 +161,8 @@ public sealed partial class SynastryInputViewModel : ObservableObject
 
         SelectedCharts.Add(chart);
         NotifySelectionChanged();
+        // The search is finished as soon as a second (or later) chart is selected, as in EnigmaApl.
+        if (HasTwoOrMore) ClearSearch();
     }
 
     private void NotifySelectionChanged()

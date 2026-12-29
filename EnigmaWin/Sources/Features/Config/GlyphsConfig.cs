@@ -45,7 +45,7 @@ public readonly record struct GlyphsConfig(
         })).ToList();
 
     public static IReadOnlyList<FactorGlyphSetting> DefaultFactorGlyphs =>
-        Enum.GetValues<Factors>().Select(f => new FactorGlyphSetting(f, f switch
+        FactorsExtensions.StandardOrder.Select(f => new FactorGlyphSetting(f, f switch
         {
             Factors.Sun                 => "\uE200",
             Factors.Moon                => "\uE201",

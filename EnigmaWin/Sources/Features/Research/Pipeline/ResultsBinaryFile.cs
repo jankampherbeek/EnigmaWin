@@ -6,6 +6,7 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.IO.MemoryMappedFiles;
 using System.Text;
 using EnigmaWin.Sources.Domain;
@@ -75,7 +76,7 @@ public sealed class ResultsBinaryFile : IDisposable
         BinaryPrimitives.WriteUInt64LittleEndian(header.AsSpan(12), (ulong)recordCount);
         BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(20), (uint)recordSize);
 
-        var factors = config.EnabledFactors;
+        var factors = config.FactorLayouts.Select(l => l.Factor).ToList();   // order of storage
         BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(24), (uint)factors.Count);
 
         uint coordFlags = 0;

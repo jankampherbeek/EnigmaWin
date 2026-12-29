@@ -3,6 +3,7 @@
 // Created by Jan Kampherbeek 2026.
 
 using EnigmaWin.Sources.Domain;
+using EnigmaWin.Sources.Features.Research.Pipeline;
 
 namespace EnigmaWintest.Domain;
 
@@ -409,13 +410,69 @@ public class FactorsTests
         }
     }
 
+    // MARK: - Standard order
+
+    [Test]
+    public void TestStandardOrder()
+    {
+        Factors[] expected =
+        [
+            Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus, Factors.Earth, Factors.Mars,
+            Factors.Jupiter, Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto, Factors.NorthNode,
+            Factors.SouthNode, Factors.Chiron, Factors.Pholus, Factors.Ceres, Factors.Pallas, Factors.Juno,
+            Factors.Vesta, Factors.Hygieia, Factors.Astraea, Factors.Nessus, Factors.Eris, Factors.Huya,
+            Factors.Varuna, Factors.Ixion, Factors.Quaoar, Factors.Haumea, Factors.Orcus, Factors.Makemake,
+            Factors.Sedna, Factors.CupidoUra, Factors.HadesUra, Factors.ZeusUra, Factors.KronosUra,
+            Factors.ApollonUra, Factors.AdmetosUra, Factors.VulcanusUra, Factors.PoseidonUra,
+            Factors.PersephoneRam, Factors.HermesRam, Factors.DemeterRam, Factors.Isis,
+            Factors.PersephoneCarteret, Factors.VulcanusCarteret, Factors.ApogeeMean, Factors.ApogeeKoch,
+            Factors.ApogeeInterpolated, Factors.ApogeeDuval, Factors.Priapus, Factors.PriapusKoch,
+            Factors.PriapusInterpolated, Factors.PriapusDuval, Factors.BlackSun, Factors.Diamond,
+            Factors.Dragon, Factors.Beast, Factors.Ascendant, Factors.Mc, Factors.EastPoint, Factors.Vertex,
+            Factors.ZeroAries, Factors.FortunaSect, Factors.FortunaNoSect, Factors.LogTimeScale,
+            Factors.AgePoint
+        ];
+        Assert.That(FactorsExtensions.StandardOrder, Is.EqualTo(expected));
+        Assert.That(expected.Select(f => f.StandardIndex()), Is.EqualTo(Enumerable.Range(0, expected.Length)));
+    }
+
+    [Test]
+    public void TestStandardOrderContainsAllFactors()
+    {
+        Assert.That(FactorsExtensions.StandardOrder, Is.EquivalentTo(Enum.GetValues<Factors>()));
+    }
+
+    [Test]
+    public void TestInStandardOrder()
+    {
+        Factors[] factors = [Factors.Eris, Factors.Chiron, Factors.SouthNode, Factors.NorthNode, Factors.Sun];
+        Assert.That(factors.InStandardOrder(), Is.EqualTo(new[]
+            { Factors.Sun, Factors.NorthNode, Factors.SouthNode, Factors.Chiron, Factors.Eris }));
+    }
+
+    /// <summary>The order of storage in results.bin is part of the file format.</summary>
+    [Test]
+    public void TestResearchFilesKeepTheirLayout()
+    {
+        var config = new ResearchConfig { InquiryId = (int)EnigmaWin.Sources.Features.Research.Inquiries.Inquiries.Aspects, EnabledFactorIds = [0, 11, 13, 25, 54] };
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(config.FactorLayouts.Select(l => l.Factor), Is.EqualTo(new[]
+                { Factors.Sun, Factors.NorthNode, Factors.Chiron, Factors.Eris, Factors.SouthNode }));
+            Assert.That(config.EnabledFactors, Is.EqualTo(new[]
+                { Factors.Sun, Factors.NorthNode, Factors.SouthNode, Factors.Chiron, Factors.Eris }));
+            Assert.That(config.FactorLayoutsInStandardOrder.Select(l => l.ByteOffset),
+                Is.EqualTo(new[] { 0, 40, 160, 80, 120 }));
+        }
+    }
+
     // MARK: - FromIndex Tests
 
     [Test]
     public void TestFromIndexValid()
     {
-        var allCases = Enum.GetValues<Factors>();
-        for (var index = 0; index < allCases.Length; index++)
+        var allCases = FactorsExtensions.StandardOrder;
+        for (var index = 0; index < allCases.Count; index++)
         {
             var expectedFactor = allCases[index];
             var factor = FactorsExtensions.FromIndex(index);
@@ -427,15 +484,15 @@ public class FactorsTests
     public void TestFromIndexFirst()
     {
         var factor = FactorsExtensions.FromIndex(0);
-        var allCases = Enum.GetValues<Factors>();
+        var allCases = FactorsExtensions.StandardOrder;
         Assert.That(factor, Is.EqualTo(allCases.First()));
     }
 
     [Test]
     public void TestFromIndexLast()
     {
-        var allCases = Enum.GetValues<Factors>();
-        var lastIndex = allCases.Length - 1;
+        var allCases = FactorsExtensions.StandardOrder;
+        var lastIndex = allCases.Count - 1;
         var factor = FactorsExtensions.FromIndex(lastIndex);
         Assert.That(factor, Is.EqualTo(allCases.Last()));
     }
@@ -450,8 +507,8 @@ public class FactorsTests
     [Test]
     public void TestFromIndexTooLarge()
     {
-        var allCases = Enum.GetValues<Factors>();
-        var tooLargeIndex = allCases.Length;
+        var allCases = FactorsExtensions.StandardOrder;
+        var tooLargeIndex = allCases.Count;
         var factor = FactorsExtensions.FromIndex(tooLargeIndex);
         Assert.That(factor, Is.Null);
     }
@@ -459,12 +516,12 @@ public class FactorsTests
     [Test]
     public void TestFromIndexBoundary()
     {
-        var allCases = Enum.GetValues<Factors>();
-        var boundaryIndex = allCases.Length;
+        var allCases = FactorsExtensions.StandardOrder;
+        var boundaryIndex = allCases.Count;
         var factor = FactorsExtensions.FromIndex(boundaryIndex);
         Assert.That(factor, Is.Null);
 
-        var validBoundaryIndex = allCases.Length - 1;
+        var validBoundaryIndex = allCases.Count - 1;
         var validFactor = FactorsExtensions.FromIndex(validBoundaryIndex);
         Assert.That(validFactor, Is.Not.Null);
     }

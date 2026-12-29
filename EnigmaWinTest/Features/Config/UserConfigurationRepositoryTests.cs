@@ -3,6 +3,7 @@
 // Created by Jan Kampherbeek 2026.
 
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using Dapper;
 using EnigmaWin.Sources.Data.Db;
@@ -144,6 +145,31 @@ public class UserConfigurationRepositoryTests : IDisposable
 
         var fetched = (await _repo.FetchAllAsync()).First();
         Assert.That(fetched.CalculationConfig.HouseSystem, Is.EqualTo(HouseSystems.Regiomontanus));
+    }
+
+    /// <summary>Lists of factors that were saved in another order are read in the standard order.</summary>
+    [Test]
+    public async Task FetchActive_FactorsAreInStandardOrder()
+    {
+        var config = await _repo.AddAsync("Order");
+        config.FactorConfig = new FactorConfig(config.FactorConfig.Settings.OrderBy(s => (int)s.Factor).ToList());
+        var saved = config.ProgressionsConfig;
+        Factors[] oldOrder = [Factors.Sun, Factors.Chiron, Factors.NorthNode];
+        config.ProgressionsConfig = saved with
+        {
+            Transits = saved.Transits with { Factors = oldOrder },
+            ProgressiveCalendar = saved.ProgressiveCalendar with { RadixFactors = oldOrder }
+        };
+        await _repo.UpdateAsync(config);
+
+        var fetched = await _repo.FetchActiveAsync();
+        Factors[] expected = [Factors.Sun, Factors.NorthNode, Factors.Chiron];
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(fetched!.FactorConfig.Settings.Select(s => s.Factor), Is.EqualTo(FactorsExtensions.StandardOrder));
+            Assert.That(fetched.ProgressionsConfig.Transits.Factors, Is.EqualTo(expected));
+            Assert.That(fetched.ProgressionsConfig.ProgressiveCalendar.RadixFactors, Is.EqualTo(expected));
+        }
     }
 
     [Test]

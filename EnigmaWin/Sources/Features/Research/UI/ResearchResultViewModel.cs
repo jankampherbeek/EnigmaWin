@@ -497,8 +497,8 @@ public sealed partial class ResearchResultViewModel : ObservableObject
         }
         list.Sort((x, y) =>
         {
-            var cmp = ((int)x.Item1).CompareTo((int)y.Item1);
-            return cmp != 0 ? cmp : ((int)x.Item2).CompareTo((int)y.Item2);
+            var cmp = x.Item1.StandardIndex().CompareTo(y.Item1.StandardIndex());
+            return cmp != 0 ? cmp : x.Item2.StandardIndex().CompareTo(y.Item2.StandardIndex());
         });
         return list;
     }

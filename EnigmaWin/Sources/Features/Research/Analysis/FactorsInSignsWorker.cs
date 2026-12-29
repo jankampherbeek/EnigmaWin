@@ -58,7 +58,7 @@ public sealed class FactorsInSignsWorker
     {
         if (!_config.UseEcliptical) throw new FactorsInSignsException(FactorsInSignsError.EclipticalNotEnabled);
 
-        var layouts     = _config.FactorLayouts;
+        var layouts     = _config.FactorLayoutsInStandardOrder;
         var recordCount = (int)_binaryFile.RecordCount;
         var factorCount = layouts.Count;
 

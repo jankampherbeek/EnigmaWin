@@ -35,7 +35,8 @@ public readonly record struct FactorConfig(IReadOnlyList<FactorSettings> Setting
         if (Settings.Any(s => s.Factor == Factors.Earth && s.IsUsed)) return this;
 
         var earth    = sun with { Factor = Factors.Earth };
-        var settings = Settings.Where(s => s.Factor != Factors.Earth).Append(earth).ToList();
+        var settings = Settings.Where(s => s.Factor != Factors.Earth).Append(earth)
+            .OrderBy(s => s.Factor.StandardIndex()).ToList();
         return new FactorConfig(settings);
     }
 
@@ -45,7 +46,7 @@ public readonly record struct FactorConfig(IReadOnlyList<FactorSettings> Setting
 
     /// <summary>Default western tropical configuration: classic planets active, all others inactive.</summary>
     public static IReadOnlyList<FactorSettings> DefaultSettings =>
-        Enum.GetValues<Factors>().Select(f => f switch
+        FactorsExtensions.StandardOrder.Select(f => f switch
         {
             Factors.Sun or Factors.Moon or Factors.Ascendant or Factors.Mc =>
                 new FactorSettings(f, IsUsed: true,  IsDrawn: true,  OrbPercentage: 100),

@@ -62,7 +62,7 @@ public sealed class UnaspectWorker
         if (!_config.UseEcliptical)   throw new UnaspectWorkerException(UnaspectWorkerError.EclipticalNotEnabled);
         if (_aspectAngles.Count == 0) throw new UnaspectWorkerException(UnaspectWorkerError.NoAspectsConfigured);
 
-        var layouts     = _config.FactorLayouts;
+        var layouts     = _config.FactorLayoutsInStandardOrder;
         var recordCount = (int)_binaryFile.RecordCount;
         var n = layouts.Count;
 

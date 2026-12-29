@@ -16,8 +16,8 @@ public static class EnneagramCalculator
     public static readonly IReadOnlyList<Factors> FactorOrder =
     [
         Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus, Factors.Mars, Factors.Jupiter,
-        Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto, Factors.Chiron,
-        Factors.NorthNode, Factors.ApogeeMean
+        Factors.Saturn, Factors.Uranus, Factors.Neptune, Factors.Pluto, Factors.NorthNode,
+        Factors.Chiron, Factors.ApogeeMean
     ];
 
     /// <summary>

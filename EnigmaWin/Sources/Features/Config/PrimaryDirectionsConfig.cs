@@ -87,6 +87,6 @@ public readonly record struct PrimaryDirectionsConfig(
     public static IReadOnlyList<Factors> DefaultSignificators =>
     [
         Factors.Sun, Factors.Moon, Factors.Mercury, Factors.Venus,
-        Factors.Mars, Factors.Jupiter, Factors.Saturn, Factors.Mc, Factors.Ascendant
+        Factors.Mars, Factors.Jupiter, Factors.Saturn, Factors.Ascendant, Factors.Mc
     ];
 }

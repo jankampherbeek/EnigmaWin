@@ -292,7 +292,7 @@ public partial class TransitViewModel : ObservableObject
     private void BuildPositionRows()
     {
         var rows = _results
-            .OrderBy(kvp => (int)kvp.Key)
+            .OrderBy(kvp => kvp.Key.StandardIndex())
             .Select((kvp, i) => new TransitPositionRow(kvp.Key, kvp.Value, i))
             .ToList();
         PositionRows = new ObservableCollection<TransitPositionRow>(rows);

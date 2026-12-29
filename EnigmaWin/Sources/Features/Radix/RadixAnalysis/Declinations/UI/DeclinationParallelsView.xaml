@@ -19,23 +19,21 @@
                 <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Margin="0,0,6,0"/>
             </layout:ButtonWrapPanel>
 
-            <ListView Grid.Row="1" ItemsSource="{Binding Rows}" BorderThickness="0">
+            <ListView Grid.Row="1" ItemsSource="{Binding Rows}" BorderThickness="0" HorizontalAlignment="Left" ItemContainerStyle="{StaticResource StripedListViewItem}">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="{Binding DataContext.LabelFactor1, RelativeSource={RelativeSource AncestorType=ListView}}" Width="50">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Glyph1}"
-                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{Binding DataContext.LabelDecl1, RelativeSource={RelativeSource AncestorType=ListView}}" Width="80">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Decl1}"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                    <TextBlock Text="{Binding Decl1}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -43,8 +41,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding TypeGlyph}"
-                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -52,32 +49,28 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Glyph2}"
-                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{Binding DataContext.LabelDecl2, RelativeSource={RelativeSource AncestorType=ListView}}" Width="80">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Decl2}"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                    <TextBlock Text="{Binding Decl2}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{Binding DataContext.LabelOrb, RelativeSource={RelativeSource AncestorType=ListView}}" Width="80">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding OrbText}"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                    <TextBlock Text="{Binding OrbText}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{Binding DataContext.LabelExactness, RelativeSource={RelativeSource AncestorType=ListView}}" Width="70">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding ExactnessText}"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                    <TextBlock Text="{Binding ExactnessText}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

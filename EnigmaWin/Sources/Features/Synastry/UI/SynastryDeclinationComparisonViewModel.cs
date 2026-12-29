@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Progressive;
@@ -98,8 +99,8 @@ public sealed class SynastryDeclinationComparisonViewModel : INotifyPropertyChan
     /// the other chart (Factor2).</summary>
     public static List<SynastryDeclinationRow> BuildRows(IEnumerable<FoundParallel> parallels) =>
         parallels
-            .OrderBy(p => (int)p.Factor1)
-            .ThenBy(p => (int)p.Factor2)
+            .OrderBy(p => p.Factor1.StandardIndex())
+            .ThenBy(p => p.Factor2.StandardIndex())
             .Select((p, i) => new SynastryDeclinationRow(
                 GlyphSelector.GetGlyphForFactor(p.Factor1),
                 p.IsContraParallel ? ContraParallelGlyph : ParallelGlyph,

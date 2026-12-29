@@ -66,23 +66,21 @@
             </Grid>
 
             <!-- Table -->
-            <ListView Grid.Row="2" ItemsSource="{Binding Rows}" BorderThickness="0" MaxHeight="180">
+            <ListView Grid.Row="2" ItemsSource="{Binding Rows}" BorderThickness="0" HorizontalAlignment="Left" ItemContainerStyle="{StaticResource StripedListViewItem}" MaxHeight="180">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="{Binding DataContext.LabelColFactor, RelativeSource={RelativeSource AncestorType=ListView}}" Width="50">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding FactorGlyph}"
-                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{Binding DataContext.LabelColLon, RelativeSource={RelativeSource AncestorType=ListView}}" Width="100">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal"
-                                                Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
+                                    <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding LongitudeDms}"/>
                                         <TextBlock Text="{Binding LongitudeSignGlyph}"
                                                    FontFamily="{StaticResource GlyphFont}" FontSize="14" Margin="4,0,0,0"/>
@@ -93,8 +91,7 @@
                         <GridViewColumn Header="{Binding DataContext.LabelColEquiv, RelativeSource={RelativeSource AncestorType=ListView}}" Width="100">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal"
-                                                Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
+                                    <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding EquivDms}"/>
                                         <TextBlock Text="{Binding EquivSignGlyph}"
                                                    FontFamily="{StaticResource GlyphFont}" FontSize="14" Margin="4,0,0,0"/>
@@ -105,8 +102,7 @@
                         <GridViewColumn Header="{Binding DataContext.LabelColCoDecl, RelativeSource={RelativeSource AncestorType=ListView}}" Width="100">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding CoDeclDms}"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                    <TextBlock Text="{Binding CoDeclDms}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

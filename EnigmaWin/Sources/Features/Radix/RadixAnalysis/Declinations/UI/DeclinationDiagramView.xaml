@@ -35,9 +35,9 @@
                                   Margin="8,0"/>
 
             <!-- Table -->
-            <ListView Grid.Row="2" ItemsSource="{Binding Rows}" BorderThickness="0" MaxHeight="200">
+            <ListView Grid.Row="2" ItemsSource="{Binding Rows}" BorderThickness="0" HorizontalAlignment="Left" MaxHeight="200">
                 <ListView.ItemContainerStyle>
-                    <Style TargetType="ListViewItem">
+                    <Style TargetType="ListViewItem" BasedOn="{StaticResource StripedListViewItem}">
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     </Style>
                 </ListView.ItemContainerStyle>
@@ -47,16 +47,14 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding FactorGlyph}"
-                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{Binding DataContext.LabelColLongitude,   RelativeSource={RelativeSource AncestorType=ListView}}" Width="100">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
-                                                Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                         <TextBlock Text="{Binding LongitudeDms}"/>
                                         <TextBlock Text="{Binding SignGlyph}"
                                                    FontFamily="{StaticResource GlyphFont}" FontSize="14" Margin="4,0,0,0"/>
@@ -68,8 +66,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding DeclinationDms}"
-                                               TextAlignment="Right"
-                                               Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}"/>
+                                               TextAlignment="Right"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

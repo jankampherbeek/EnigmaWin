@@ -326,7 +326,7 @@ public partial class SymbolicViewModel : ObservableObject
     private void BuildPositionRows()
     {
         var rows = _results
-            .OrderBy(kvp => (int)kvp.Key)
+            .OrderBy(kvp => kvp.Key.StandardIndex())
             .Select((kvp, i) => new SymbolicPositionRow(kvp.Key, kvp.Value.Longitude, i))
             .ToList();
         PositionRows = new ObservableCollection<SymbolicPositionRow>(rows);

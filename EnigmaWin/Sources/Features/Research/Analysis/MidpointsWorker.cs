@@ -58,7 +58,7 @@ public sealed class MidpointsWorker
         if (!_config.UseEcliptical) throw new MidpointsWorkerException(MidpointsWorkerError.EclipticalNotEnabled);
         if (_dialSizes.Count == 0)  throw new MidpointsWorkerException(MidpointsWorkerError.NoDialSizesConfigured);
 
-        var layouts     = _config.FactorLayouts;
+        var layouts     = _config.FactorLayoutsInStandardOrder;
         var recordCount = (int)_binaryFile.RecordCount;
         var n = layouts.Count;
 
@@ -145,10 +145,10 @@ public sealed class MidpointsWorker
         }
         counts.Sort((x, y) =>
         {
-            var cmp = ((int)x.FactorA).CompareTo((int)y.FactorA);
+            var cmp = x.FactorA.StandardIndex().CompareTo(y.FactorA.StandardIndex());
             if (cmp != 0) return cmp;
-            cmp = ((int)x.FactorB).CompareTo((int)y.FactorB);
-            return cmp != 0 ? cmp : ((int)x.Occupant).CompareTo((int)y.Occupant);
+            cmp = x.FactorB.StandardIndex().CompareTo(y.FactorB.StandardIndex());
+            return cmp != 0 ? cmp : x.Occupant.StandardIndex().CompareTo(y.Occupant.StandardIndex());
         });
         return new MidpointsResult(counts, skipped);
     }

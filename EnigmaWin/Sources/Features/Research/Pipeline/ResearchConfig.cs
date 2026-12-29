@@ -119,9 +119,11 @@ public sealed class ResearchConfig
         EnabledFactorIds.Select(id => (Factors?)((Enum.IsDefined(typeof(Factors), id) ? (Factors)id : (Factors?)null)))
                         .Where(f => f.HasValue)
                         .Select(f => f!.Value)
-                        .ToList();
+                        .InStandardOrder();
 
-    /// <summary>Per-factor layout entries in stable enum-declaration order, filtered to enabled factors.</summary>
+    /// <summary>Per-factor layout entries of the enabled factors in the order of storage: by value. This order is part
+    /// of the file format, it should not follow the standard order of the factors: existing files would then be read
+    /// incorrectly.</summary>
     [JsonIgnore]
     public List<FactorLayout> FactorLayouts
     {
@@ -130,7 +132,7 @@ public sealed class ResearchConfig
             var enabled = new HashSet<Factors>(EnabledFactors);
             var offset = 0;
             var layouts = new List<FactorLayout>();
-            foreach (var factor in Enum.GetValues<Factors>())
+            foreach (var factor in Enum.GetValues<Factors>())   // sorted by value
             {
                 if (!enabled.Contains(factor)) continue;
                 var layout = new FactorLayout
@@ -147,6 +149,12 @@ public sealed class ResearchConfig
             return layouts;
         }
     }
+
+    /// <summary>The same layout entries (with the same offsets) in the standard order of the factors, to present
+    /// results.</summary>
+    [JsonIgnore]
+    public List<FactorLayout> FactorLayoutsInStandardOrder =>
+        FactorLayouts.OrderBy(l => l.Factor.StandardIndex()).ToList();
 
     [JsonIgnore]
     public int DataRegionSize => FactorLayouts.Sum(l => l.ByteSize);

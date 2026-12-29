@@ -130,7 +130,7 @@ public sealed class ProgressiveCalendarTimelineCanvas : FrameworkElement
             if (ev.Kind is OobEnterKind or OobExitKind) continue;
             set.Add(FactorFor(ev.Kind));
         }
-        return set.OrderBy(f => (int)f).ToList();
+        return set.OrderBy(f => f.StandardIndex()).ToList();
     }
 
     private List<ProgressiveCalendarEvent> OtherEvents() =>

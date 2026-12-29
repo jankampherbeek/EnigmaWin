@@ -57,7 +57,7 @@ public sealed class HarmonicsWorker
     {
         if (!_config.UseEcliptical) throw new HarmonicsWorkerException(HarmonicsWorkerError.EclipticalNotEnabled);
 
-        var layouts     = _config.FactorLayouts;
+        var layouts     = _config.FactorLayoutsInStandardOrder;
         var recordCount = (int)_binaryFile.RecordCount;
         var n = layouts.Count;
         var h = (double)_harmonicNumber;

@@ -350,7 +350,7 @@ public partial class SolarViewModel : ObservableObject
     private void BuildPositionRows()
     {
         var rows = _results
-            .OrderBy(kvp => (int)kvp.Key)
+            .OrderBy(kvp => kvp.Key.StandardIndex())
             .Select((kvp, i) => new SolarPositionRow(kvp.Key, kvp.Value, i))
             .ToList();
         PositionRows = new ObservableCollection<SolarPositionRow>(rows);

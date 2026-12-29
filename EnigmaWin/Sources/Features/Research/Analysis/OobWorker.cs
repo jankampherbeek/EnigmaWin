@@ -52,7 +52,7 @@ public sealed class OobWorker
     {
         if (!_config.UseEquatorial) throw new OobWorkerException(OobWorkerError.EquatorialNotEnabled);
 
-        var layouts     = _config.FactorLayouts;
+        var layouts     = _config.FactorLayoutsInStandardOrder;
         var recordCount = (int)_binaryFile.RecordCount;
         var n = layouts.Count;
 

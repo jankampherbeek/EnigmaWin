@@ -67,7 +67,7 @@ public sealed class AspectsWorker
         if (!_config.UseEcliptical)   throw new AspectsWorkerException(AspectsWorkerError.EclipticalNotEnabled);
         if (_aspectAngles.Count == 0) throw new AspectsWorkerException(AspectsWorkerError.NoAspectsConfigured);
 
-        var layouts     = _config.FactorLayouts;
+        var layouts     = _config.FactorLayoutsInStandardOrder;
         var recordCount = (int)_binaryFile.RecordCount;
         var n = layouts.Count;
         var m = _aspectAngles.Count;
