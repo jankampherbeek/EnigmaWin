@@ -10,6 +10,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using EnigmaWin.Sources.Features.ImportExport.Shared;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Location;
 using EnigmaWin.Sources.Features.Shared.I18n;
@@ -270,13 +271,8 @@ public sealed class SynastryLocationPickerViewModel : INotifyPropertyChanged, ID
 
     private static (int deg, int min, int sec, bool negative) DecimalToDms(double value)
     {
-        var negative = value < 0;
-        var abs      = Math.Abs(value);
-        var deg      = (int)abs;
-        var minRaw   = (abs - deg) * 60.0;
-        var min      = (int)minRaw;
-        var sec      = (int)Math.Round((minRaw - min) * 60.0);
-        return (deg, min, sec, negative);
+        var (deg, min, sec, isPositive) = GeoCoordinateConversion.Components(value);
+        return (deg, min, sec, !isPositive);
     }
 
     private static double ComputeDecimal(int deg, int min, int sec, bool negative)

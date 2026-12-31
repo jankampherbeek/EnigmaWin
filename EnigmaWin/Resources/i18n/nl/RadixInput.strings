@@ -4,7 +4,7 @@
 // MARK: - View
 "view.radixinputscreen.title" = "Gegevens voor een nieuwe horoscoop";
 "view.radixinputscreen.aboutchart" = "Over de horoscoop";
-"view.radixinputscreen.location" = "Locatie";
+"view.radixinputscreen.location" = "Plaats";
 "view.radixinputscreen.datetime" = "Datum en tijd";
 "view.radixinputscreen.date" = "Datum";
 "view.radixinputscreen.name" = "Naam";
@@ -14,7 +14,7 @@
 "view.radixinputscreen.country" = "Land";
 "view.radixinputscreen.country.placeholder" = "Type het begin van de naam van het land";
 "view.radixinputscreen.city.placeholder" = "Type het begin van de naam van de plaats";
-"view.radixinputscreen.nameoflocation" = "Naam van locatie";
+"view.radixinputscreen.nameoflocation" = "Naam van plaats";
 "view.radixinputscreen.longitude" = "Lengtegraad";
 "view.radixinputscreen.latitude" = "Breedtegraad";
 "view.radixinputscreen.year" = "Jaar";

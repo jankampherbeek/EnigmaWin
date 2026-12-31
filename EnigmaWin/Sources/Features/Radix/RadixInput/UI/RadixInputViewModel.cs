@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
+using EnigmaWin.Sources.Features.ImportExport.Shared;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Data.Horoscope;
@@ -418,15 +419,8 @@ public partial class RadixInputViewModel : ObservableObject
 
     private static (int deg, int min, int sec, bool negative) DecimalToDms(double value)
     {
-        var negative = value < 0;
-        var abs      = Math.Abs(value);
-        var deg      = (int)abs;
-        var minRaw   = (abs - deg) * 60.0;
-        var min      = (int)minRaw;
-        var sec      = (int)Math.Round((minRaw - min) * 60.0);
-        if (sec == 60) { sec = 0; min++; }
-        if (min == 60) { min = 0; deg++; }
-        return (deg, min, sec, negative);
+        var (deg, min, sec, isPositive) = GeoCoordinateConversion.Components(value);
+        return (deg, min, sec, !isPositive);
     }
 
     // Returns true when there are warnings about the chart — caller must show a warning dialog before calling NavigateToResult.

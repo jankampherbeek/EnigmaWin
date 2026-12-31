@@ -8,7 +8,7 @@
 "view.logtimescale.noevents"               = "Geen gebeurtenissen gekoppeld aan deze horoscoop.";
 "view.logtimescale.col.title"              = "Titel";
 "view.logtimescale.col.datetime"           = "Datum & Tijd";
-"view.logtimescale.col.location"           = "Locatie";
+"view.logtimescale.col.location"           = "Plaats";
 "view.logtimescale.select"                 = "Selecteer";
 "view.logtimescale.mode.positionsforevent" = "Posities voor Gebeurtenis";
 "view.logtimescale.mode.overview"          = "Overzicht";

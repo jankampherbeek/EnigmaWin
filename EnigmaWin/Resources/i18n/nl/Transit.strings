@@ -12,7 +12,7 @@
 "view.transitscreen.noevents"           = "Geen gebeurtenissen gekoppeld aan deze horoscoop.";
 "view.transitscreen.col.title"          = "Titel";
 "view.transitscreen.col.datetime"       = "Datum & Tijd";
-"view.transitscreen.col.location"       = "Locatie";
+"view.transitscreen.col.location"       = "Plaats";
 "view.transitscreen.select"             = "Selecteer";
 "view.transitscreen.calculate"          = "Bereken";
 "view.transitscreen.error.calcfailed"   = "Berekening mislukt. Probeer opnieuw.";

@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.Features.ImportExport.Shared;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
@@ -219,12 +220,8 @@ public sealed class EclipsesInputViewModel : INotifyPropertyChanged
 
     private static string CoordText(double value, bool isLat)
     {
-        var abs = Math.Abs(value);
-        var deg = (int)abs;
-        var minFrac = (abs - deg) * 60.0;
-        var min = (int)minFrac;
-        var sec = (int)((minFrac - min) * 60.0);
-        var hemi = isLat ? (value >= 0 ? "N" : "S") : (value >= 0 ? "E" : "W");
+        var (deg, min, sec, isPositive) = GeoCoordinateConversion.Components(value);
+        var hemi = isLat ? (isPositive ? "N" : "S") : (isPositive ? "E" : "W");
         return $"{deg}° {min:00}' {sec:00}\" {hemi}";
     }
 

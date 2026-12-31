@@ -7,7 +7,7 @@
 "view.eclipses.solar"                          = "Zonsverduisteringen";
 "view.eclipses.lunar"                          = "Maansverduisteringen";
 "view.eclipses.all"                            = "Alle eclipsen";
-"view.eclipses.location"                       = "Locatie (optioneel)";
+"view.eclipses.location"                       = "Plaats (optioneel)";
 "view.eclipses.coordinates"                    = "Coördinaten";
 "view.eclipses.calculate"                       = "Bereken";
 "view.eclipses.year"                           = "Jaar";
@@ -30,5 +30,5 @@
 "view.eclipses.results.type.partial"           = "Partieel";
 "view.eclipses.results.type.penumbral"         = "Penumbraal";
 "view.eclipses.exportpdf"                      = "Exporteer PDF";
-"view.eclipses.help"                           = "Geef een begindatum en een einddatum op van de periode waarvoor je eclipsen wilt berekenen. Je kunt kiezen tussen Zonsverduisteringen, Maansverduisteringen of Alle Eclipsen.\n\nJe kunt een locatie opgeven maar dat is optioneel. Zonder locatie berekent Enigma de datum, tijd en lengte van de eclipsen in de periode. Als je wel een locatie opgeeft zie je aanvullende informatie over de eclips.";
-"view.eclipses.help.results"                   = "De tabel met resultaten heeft twee varianten. Als je geen locatie opgeeft zie je de datum en tijd van de eclips en een symbool voor het soort eclips: Zonsverduistering of Maansverduistering.\n\nAls je wel een locatie opgeeft zie je bovendien het type van de eclips: Totaal, Partieel enz., een indicatie van de zichtbaarheid en het Saros nummer. Als de eclips zichtbaar is op de opgegeven locatie zie je een groen vinkje, als de eclips niet zichtbaar is een liggend streepje. Als de eclips voor een deel van de tijd zichtbaar is zie je een kruisje in een cirkel.";
+"view.eclipses.help"                           = "Geef een begindatum en een einddatum op van de periode waarvoor je eclipsen wilt berekenen. Je kunt kiezen tussen Zonsverduisteringen, Maansverduisteringen of Alle Eclipsen.\n\nJe kunt een plaats opgeven maar dat is optioneel. Zonder plaats berekent Enigma de datum, tijd en lengte van de eclipsen in de periode. Als je wel een plaats opgeeft zie je aanvullende informatie over de eclips.";
+"view.eclipses.help.results"                   = "De tabel met resultaten heeft twee varianten. Als je geen plaats opgeeft zie je de datum en tijd van de eclips en een symbool voor het soort eclips: Zonsverduistering of Maansverduistering.\n\nAls je wel een plaats opgeeft zie je bovendien het type van de eclips: Totaal, Partieel enz., een indicatie van de zichtbaarheid en het Saros nummer. Als de eclips zichtbaar is op de opgegeven plaats zie je een groen vinkje, als de eclips niet zichtbaar is een liggend streepje. Als de eclips voor een deel van de tijd zichtbaar is zie je een kruisje in een cirkel.";

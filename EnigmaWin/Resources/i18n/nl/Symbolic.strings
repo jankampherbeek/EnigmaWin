@@ -12,7 +12,7 @@
 "view.symbolicscreen.noevents"           = "Geen evenementen gekoppeld aan deze horoscoop.";
 "view.symbolicscreen.col.title"          = "Titel";
 "view.symbolicscreen.col.datetime"       = "Datum & Tijd";
-"view.symbolicscreen.col.location"       = "Locatie";
+"view.symbolicscreen.col.location"       = "Plaats";
 "view.symbolicscreen.select"             = "Selecteer";
 "view.symbolicscreen.calculate"          = "Bereken";
 "view.symbolicscreen.arcmethod"          = "Boogmethode";

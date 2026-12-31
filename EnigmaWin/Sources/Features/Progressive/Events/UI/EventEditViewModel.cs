@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.Features.ImportExport.Shared;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
@@ -425,15 +426,8 @@ public partial class EventEditViewModel : ObservableObject
 
     private static (int deg, int min, int sec, bool negative) DecimalToDms(double value)
     {
-        var neg = value < 0;
-        var abs = Math.Abs(value);
-        var deg = (int)abs;
-        var mf  = (abs - deg) * 60.0;
-        var min = (int)mf;
-        var sec = (int)Math.Round((mf - min) * 60.0);
-        if (sec == 60) { sec = 0; min++; }
-        if (min == 60) { min = 0; deg++; }
-        return (deg, min, sec, neg);
+        var (deg, min, sec, isPositive) = GeoCoordinateConversion.Components(value);
+        return (deg, min, sec, !isPositive);
     }
 
     private static (UTOffsetDirection dir, int hours, int minutes) ParseTz(string tzId)

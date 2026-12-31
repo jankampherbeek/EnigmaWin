@@ -6,6 +6,7 @@ using System;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using EnigmaWin.Sources.Features.ImportExport.Shared;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Data.Horoscope;
@@ -327,14 +328,7 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
 
     private static (int deg, int min, int sec, bool negative) DecomposeDegrees(double value)
     {
-        var negative = value < 0;
-        var abs      = Math.Abs(value);
-        var deg      = (int)abs;
-        var minRaw   = (abs - deg) * 60.0;
-        var min      = (int)minRaw;
-        var sec      = (int)Math.Round((minRaw - min) * 60.0);
-        if (sec == 60) { sec = 0; min++; }
-        if (min == 60) { min = 0; deg++; }
-        return (deg, min, sec, negative);
+        var (deg, min, sec, isPositive) = GeoCoordinateConversion.Components(value);
+        return (deg, min, sec, !isPositive);
     }
 }

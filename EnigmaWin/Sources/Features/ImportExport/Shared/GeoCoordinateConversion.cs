@@ -7,9 +7,12 @@ using System;
 namespace EnigmaWin.Sources.Features.ImportExport.Shared;
 
 /// <summary>
-/// Shared degrees/minutes/seconds to decimal-degrees conversion for the exchange-format parsers (QCK, AAF'97).
+/// Shared degrees/minutes/seconds to decimal-degrees conversion for geographic coordinates, used by the
+/// screens and by the exchange-format parsers (QCK, AAF'97).
 /// Each format has its own textual coordinate syntax, but they all resolve to this same arithmetic and to the
 /// ranges used by the Enigma domain model: decimal degrees, West and South negative.
+/// Geographic coordinates are always rounded to the nearest second. Astronomical positions are truncated
+/// instead, see <see cref="EnigmaWin.Sources.Features.Shared.Conversion.PositionInDegreesConversion"/>.
 /// </summary>
 public static class GeoCoordinateConversion
 {
@@ -31,8 +34,8 @@ public static class GeoCoordinateConversion
         degrees is >= 0 and <= 90 && minutes is >= 0 and <= 59 && seconds is >= 0 and <= 59;
 
     /// <summary>
-    /// Splits a decimal-degree value into non-negative degrees/minutes/seconds plus a direction flag,
-    /// for writers that emit DMS text. Seconds are rounded, with carry into minutes and degrees.
+    /// Splits a decimal-degree value into non-negative degrees/minutes/seconds plus a direction flag.
+    /// Seconds are rounded, with carry into minutes and degrees.
     /// </summary>
     public static (int Degrees, int Minutes, int Seconds, bool IsPositiveDirection) Components(double value)
     {
@@ -45,5 +48,12 @@ public static class GeoCoordinateConversion
         if (seconds >= 60) { seconds -= 60; minutes += 1; }
         if (minutes >= 60) { minutes -= 60; degrees += 1; }
         return (degrees, minutes, seconds, isPositiveDirection);
+    }
+
+    /// <summary>Text for the absolute value of a coordinate, e.g. 52°13'05". The caller adds the direction.</summary>
+    public static string DmsText(double value)
+    {
+        var (degrees, minutes, seconds, _) = Components(value);
+        return $"{degrees}°{minutes:D2}'{seconds:D2}\"";
     }
 }

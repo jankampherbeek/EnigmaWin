@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.Features.ImportExport.Shared;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.ChartDrawing;
@@ -215,8 +216,8 @@ public partial class SolarViewModel : ObservableObject
     /// <summary>Formats a positive decimal value as "d:mm:ss", the format of the relocation fields.</summary>
     private static string FormatDms(double value)
     {
-        var totalSeconds = (int)Math.Round(value * 3600.0);
-        return $"{totalSeconds / 3600}:{totalSeconds % 3600 / 60:D2}:{totalSeconds % 60:D2}";
+        var (degrees, minutes, seconds, _) = GeoCoordinateConversion.Components(value);
+        return $"{degrees}:{minutes:D2}:{seconds:D2}";
     }
 
     partial void OnSelectedChartChanged(NamedChart? value)
@@ -426,16 +427,14 @@ public partial class SolarViewModel : ObservableObject
         ShowSidereal  = result.ReturnAyanamsha != Ayanamshas.Tropical;
         ShowParallax  = UseParallax;
 
-        var lonAbs = Math.Abs(_usedGeoLon);
-        var latAbs = Math.Abs(_usedGeoLat);
         var lonDir = _usedGeoLon >= 0
             ? _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.direction.east")
             : _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.direction.west");
         var latDir = _usedGeoLat >= 0
             ? _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.direction.north")
             : _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.direction.south");
-        SolarLocationText = $"{PositionInDegreesConversion.DoubleToDms(lonAbs)} {lonDir} / " +
-                            $"{PositionInDegreesConversion.DoubleToDms(latAbs)} {latDir}";
+        SolarLocationText = $"{GeoCoordinateConversion.DmsText(_usedGeoLon)} {lonDir} / " +
+                            $"{GeoCoordinateConversion.DmsText(_usedGeoLat)} {latDir}";
     }
 
     private static bool TryParseDms(string text, out double result)

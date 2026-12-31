@@ -109,7 +109,7 @@
 
 // Solaar
 "view.configedit.prog.solar.method"   = "Methode";
-"view.configedit.prog.solar.location" = "Locatie";
+"view.configedit.prog.solar.location" = "Plaats";
 
 // Orb editor
 "view.configedit.orb.section.values"  = "Orb-waarden";
@@ -200,7 +200,7 @@
 
 "view.configedit.prog.solar.help.tooltip"  = "Help bij solaar";
 "view.configedit.prog.solar.help.groupbox" = "Solaar";
-"view.configedit.prog.solar.help.line1"    = "Kies de methode en locatie voor de solaar berekening.";
+"view.configedit.prog.solar.help.line1"    = "Kies de methode en plaats voor de solaar berekening.";
 "view.configedit.prog.solar.help.line2"    = "Stel de orb in voor de solaar berekening.";
 
 // Fixed stars help

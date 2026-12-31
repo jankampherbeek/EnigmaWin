@@ -8,7 +8,7 @@
 "view.agepoint.noevents"               = "Geen gebeurtenissen gekoppeld aan deze horoscoop.";
 "view.agepoint.col.title"              = "Titel";
 "view.agepoint.col.datetime"           = "Datum & Tijd";
-"view.agepoint.col.location"           = "Locatie";
+"view.agepoint.col.location"           = "Plaats";
 "view.agepoint.select"                 = "Selecteer";
 "view.agepoint.mode.positionsforevent" = "Posities voor Gebeurtenis";
 "view.agepoint.mode.overview"          = "Overzicht";

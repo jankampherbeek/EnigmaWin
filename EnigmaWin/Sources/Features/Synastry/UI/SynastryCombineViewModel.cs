@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.Features.ImportExport.Shared;
 using EnigmaWin.Sources.AppShell.Navigation;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
@@ -146,7 +147,7 @@ public sealed class SynastryCombineViewModel : INotifyPropertyChanged
     {
         var latHemi = latitude >= 0 ? "N" : "S";
         var lonHemi = longitude >= 0 ? "E" : "W";
-        return $"{PositionInDegreesConversion.DoubleToDms(latitude)} {latHemi}  {PositionInDegreesConversion.DoubleToDms(longitude)} {lonHemi}";
+        return $"{GeoCoordinateConversion.DmsText(latitude)} {latHemi}  {GeoCoordinateConversion.DmsText(longitude)} {lonHemi}";
     }
 
     private string T(string key) => _rosetta.GetText(RbFile.Synastry, key);

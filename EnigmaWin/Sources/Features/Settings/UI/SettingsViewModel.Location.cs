@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using EnigmaWin.Sources.Features.ImportExport.Shared;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Shared.I18n;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
@@ -146,7 +147,7 @@ public partial class SettingsViewModel
     private static (int? Degrees, int? Minutes, int? Seconds) ToDms(double? value)
     {
         if (value is not { } number) return (null, null, null);
-        var total = (int)Math.Round(Math.Abs(number) * 3600.0);
-        return (total / 3600, total % 3600 / 60, total % 60);
+        var (degrees, minutes, seconds, _) = GeoCoordinateConversion.Components(number);
+        return (degrees, minutes, seconds);
     }
 }
