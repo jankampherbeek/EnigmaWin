@@ -132,7 +132,8 @@
                                 <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True">
                                     <ComboBox ItemsSource="{Binding OffsetDirectionValues}" SelectedItem="{Binding OffsetDirection, Mode=TwoWay}" DisplayMemberPath="DisplayText" Width="100" Margin="0,0,8,0"/>
                                     <ComboBox ItemsSource="{Binding HourValues}"            SelectedItem="{Binding OffsetHour, Mode=TwoWay}"   Width="55" Margin="0,0,4,0"/>
-                                    <ComboBox ItemsSource="{Binding MinuteSecondValues}"     SelectedItem="{Binding OffsetMinute, Mode=TwoWay}" Width="55"/>
+                                    <ComboBox ItemsSource="{Binding MinuteSecondValues}"     SelectedItem="{Binding OffsetMinute, Mode=TwoWay}" Width="55" Margin="0,0,4,0"/>
+                                    <ComboBox ItemsSource="{Binding MinuteSecondValues}"     SelectedItem="{Binding OffsetSecond, Mode=TwoWay}" Width="55"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>

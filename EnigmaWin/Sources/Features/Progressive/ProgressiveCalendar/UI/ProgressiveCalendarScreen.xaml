@@ -143,7 +143,7 @@
                                                             <ColumnDefinition Width="150"/>
                                                             <ColumnDefinition Width="150"/>
                                                             <ColumnDefinition Width="150"/>
-                                                            <ColumnDefinition Width="60"/>
+                                                            <ColumnDefinition Width="75"/>
                                                         </Grid.ColumnDefinitions>
                                                         <TextBlock Grid.Column="4" Text="{Binding DataContext.LabelColEnter, RelativeSource={RelativeSource AncestorType=UserControl}}" FontSize="11" Opacity="0.65"/>
                                                         <TextBlock Grid.Column="5" Text="{Binding DataContext.LabelColExact, RelativeSource={RelativeSource AncestorType=UserControl}}" FontSize="11" Opacity="0.65"/>
@@ -163,7 +163,7 @@
                                                                         <ColumnDefinition Width="150"/>
                                                                         <ColumnDefinition Width="150"/>
                                                                         <ColumnDefinition Width="150"/>
-                                                                        <ColumnDefinition Width="60"/>
+                                                                        <ColumnDefinition Width="75"/>
                                                                     </Grid.ColumnDefinitions>
                                                                     <TextBlock Grid.Column="0" Text="{Binding Factor1Glyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Center" Margin="2"/>
                                                                     <TextBlock Grid.Column="1" Text="{Binding KindGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" HorizontalAlignment="Center" Margin="2"/>

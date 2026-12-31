@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Harmonics.UI;
@@ -88,11 +89,7 @@ public sealed class HarmonicsMatchesViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(MatchRows));
     }
 
-    private static string OrbText(double orb)
-    {
-        var totalMin = (int)(Math.Abs(orb) * 60);
-        return $"{totalMin / 60}°{totalMin % 60:D2}'";
-    }
+    private static string OrbText(double orb) => PositionInDegreesConversion.DoubleToDms(orb);
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

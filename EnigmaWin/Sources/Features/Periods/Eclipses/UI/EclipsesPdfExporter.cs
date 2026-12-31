@@ -32,7 +32,7 @@ public static class EclipsesPdfExporter
     private const double RowHeight  = 16;
 
     private const double ColGlyph    = 22;
-    private const double ColDate     = 110;
+    private const double ColDate     = 130;
     private const double ColPosition = 90;
     private const double ColType     = 80;
     private const double ColVisible  = 50;

@@ -50,7 +50,7 @@
                 <!-- Column headers -->
                 <StackPanel Orientation="Horizontal" Margin="4,0,4,4">
                     <TextBlock Text="" Width="28"/>
-                    <TextBlock Text="{Binding LabelColDate}" FontWeight="Bold" Width="150" Margin="4,0"/>
+                    <TextBlock Text="{Binding LabelColDate}" FontWeight="Bold" Width="175" Margin="4,0"/>
                     <TextBlock Text="{Binding LabelColPosition}" FontWeight="Bold" Width="110" Margin="4,0"/>
                     <TextBlock Text="{Binding LabelColType}" FontWeight="Bold" Width="90" Margin="4,0"
                                Visibility="{Binding HasLocation, Converter={StaticResource BoolToVisibility}}"/>
@@ -67,7 +67,7 @@
                             <StackPanel Orientation="Horizontal" Margin="4,2">
                                 <TextBlock Text="{Binding EclipseGlyph}" Width="28"
                                            FontFamily="{StaticResource GlyphFont}" FontSize="16"/>
-                                <TextBlock Text="{Binding DateText}" Width="150" Margin="4,0"
+                                <TextBlock Text="{Binding DateText}" Width="175" Margin="4,0"
                                            FontFamily="Courier New"/>
                                 <StackPanel Orientation="Horizontal" Width="110" Margin="4,0">
                                     <TextBlock Text="{Binding PositionText}" FontFamily="Courier New"/>

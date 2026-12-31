@@ -375,8 +375,7 @@ public partial class SymbolicViewModel : ObservableObject
             var exactness = found.MaxOrb > 0
                 ? Math.Max(0, Math.Min(100, (int)((1.0 - found.Orb / found.MaxOrb) * 100)))
                 : 100;
-            var totalMin = (int)(found.Orb * 60);
-            var orbText  = $"{totalMin / 60}°{totalMin % 60:D2}'";
+            var orbText  = PositionInDegreesConversion.DoubleToDms(found.Orb);
             rows.Add((found.Orb, new TransitMatchRow(
                 GlyphSelector.GetGlyphForFactor(found.Factor1),
                 GlyphSelector.GetGlyphForAspect(found.Aspect),

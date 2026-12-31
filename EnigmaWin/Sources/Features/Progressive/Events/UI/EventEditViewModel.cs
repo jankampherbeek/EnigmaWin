@@ -67,6 +67,7 @@ public partial class EventEditViewModel : ObservableObject
     [ObservableProperty] private int _second;
     [ObservableProperty] private int _offsetHour;
     [ObservableProperty] private int _offsetMinute;
+    [ObservableProperty] private int _offsetSecond;
     [ObservableProperty] private DisplayItem<DSTOption> _dst = null!;
     [ObservableProperty] private DisplayItem<UTOffsetDirection> _offsetDirection = null!;
 
@@ -186,6 +187,7 @@ public partial class EventEditViewModel : ObservableObject
         SelectedCity = city; CityQuery = city.Name; LocationName = city.Name;
         FilteredCities = []; CityDropdownVisible = false;
         ApplyCity(city);
+        RecalculateOffset();   // the offset for the entered date, if there is one
         _suppressCitySearch = false;
     }
 
@@ -257,6 +259,7 @@ public partial class EventEditViewModel : ObservableObject
         var absSec = Math.Abs(stdSec);
         OffsetHour   = absSec / 3600;
         OffsetMinute = (absSec % 3600) / 60;
+        OffsetSecond = absSec % 60;
         OffsetDirection = OffsetDirectionValues.First(v => v.Value == (stdSec >= 0 ? UTOffsetDirection.Later : UTOffsetDirection.Earlier));
         Dst = DstValues.First(v => v.Value == (zone.DstUsed ? DSTOption.DST : DSTOption.NoDST));
     }
@@ -306,8 +309,8 @@ public partial class EventEditViewModel : ObservableObject
         PrePopulateLocation(e.Country, e.PlaceName);
 
         // Reconstruct local date/time from stored UTC offset string
-        var (dir, offH, offM) = ParseTz(e.TimeZoneIdentifier);
-        var offsetFraction = (double)(offH * 3600 + offM * 60) / 86_400.0;
+        var (dir, offH, offM, offS) = ParseTz(e.TimeZoneIdentifier);
+        var offsetFraction = (double)(offH * 3600 + offM * 60 + offS) / 86_400.0;
         var localJd = dir == UTOffsetDirection.Later
             ? e.JulianDate + offsetFraction
             : e.JulianDate - offsetFraction;
@@ -324,7 +327,7 @@ public partial class EventEditViewModel : ObservableObject
         Minute = localDt.Time.Minute;
         Second = localDt.Time.Second;
         Calendar = CalendarValues.First(v => v.Value == CalendarStyle.Gregorian);
-        OffsetHour = offH; OffsetMinute = offM;
+        OffsetHour = offH; OffsetMinute = offM; OffsetSecond = offS;
         OffsetDirection = OffsetDirectionValues.First(v => v.Value == dir);
         Dst = DstValues.First(v => v.Value == DSTOption.NoDST);
 
@@ -388,26 +391,28 @@ public partial class EventEditViewModel : ObservableObject
     private double ComputeJulianDay(AstronomicalDate date)
     {
         var localJd = SEWrapper.JulianDay(date, new AstronomicalTime(Hour, Minute, Second));
-        var offsetSec = (double)(OffsetHour * 3600 + OffsetMinute * 60);
+        var offsetSec = (double)(OffsetHour * 3600 + OffsetMinute * 60 + OffsetSecond);
         var sign = OffsetDirection?.Value == UTOffsetDirection.Earlier ? 1.0 : -1.0;
         var dst  = Dst?.Value == DSTOption.DST ? -3600.0 : 0.0;
         return localJd + (sign * offsetSec + dst) / 86_400.0;
     }
 
-    /// <summary>The total offset from UT, daylight saving time included, e.g. "+02:00".</summary>
+    /// <summary>The total offset from UT, daylight saving time included, e.g. "+02:00", or "+00:19:32" when it has seconds.</summary>
     private string BuildTimeZoneIdentifier()
     {
         var sign = OffsetDirection?.Value == UTOffsetDirection.Earlier ? -1 : 1;
-        var totalMinutes = sign * (OffsetHour * 60 + OffsetMinute) + (Dst?.Value == DSTOption.DST ? 60 : 0);
-        var abs = Math.Abs(totalMinutes);
-        return $"{(totalMinutes < 0 ? "-" : "+")}{abs / 60:D2}:{abs % 60:D2}";
+        var totalSeconds = sign * (OffsetHour * 3600 + OffsetMinute * 60 + OffsetSecond) + (Dst?.Value == DSTOption.DST ? 3600 : 0);
+        var abs = Math.Abs(totalSeconds);
+        return $"{(totalSeconds < 0 ? "-" : "+")}{abs / 3600:D2}:{abs % 3600 / 60:D2}{SecondsText(abs % 60)}";
     }
 
     private string BuildOffsetString()
     {
         var sign = OffsetDirection?.Value == UTOffsetDirection.Later ? "+" : "-";
-        return $"{sign}{OffsetHour:D2}:{OffsetMinute:D2}";
+        return $"{sign}{OffsetHour:D2}:{OffsetMinute:D2}{SecondsText(OffsetSecond)}";
     }
+
+    private static string SecondsText(int seconds) => seconds == 0 ? string.Empty : $":{seconds:D2}";
 
     private string BuildOriginalInput(AstronomicalDate date)
     {
@@ -430,15 +435,16 @@ public partial class EventEditViewModel : ObservableObject
         return (deg, min, sec, !isPositive);
     }
 
-    private static (UTOffsetDirection dir, int hours, int minutes) ParseTz(string tzId)
+    private static (UTOffsetDirection dir, int hours, int minutes, int seconds) ParseTz(string tzId)
     {
-        if (string.IsNullOrEmpty(tzId)) return (UTOffsetDirection.Later, 0, 0);
+        if (string.IsNullOrEmpty(tzId)) return (UTOffsetDirection.Later, 0, 0, 0);
         var dir = tzId.StartsWith('+') ? UTOffsetDirection.Later : UTOffsetDirection.Earlier;
         var tail = tzId[1..];
         var parts = tail.Split(':');
         var h = parts.Length > 0 && int.TryParse(parts[0], out var ph) ? ph : 0;
         var m = parts.Length > 1 && int.TryParse(parts[1], out var pm) ? pm : 0;
-        return (dir, h, m);
+        var s = parts.Length > 2 && int.TryParse(parts[2], out var ps) ? ps : 0;
+        return (dir, h, m, s);
     }
 
     private void InitEnumLists()

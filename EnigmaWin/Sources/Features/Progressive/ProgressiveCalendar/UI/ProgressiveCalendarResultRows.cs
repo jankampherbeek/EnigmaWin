@@ -110,11 +110,7 @@ public sealed class ProgressiveCalendarEpisodeRow
         _ => string.Empty
     };
 
-    private static string OrbTextFor(double orb)
-    {
-        var totalMin = (int)(Math.Abs(orb) * 60);
-        return $"{totalMin / 60}°{totalMin % 60:D2}'";
-    }
+    private static string OrbTextFor(double orb) => PositionInDegreesConversion.DoubleToDms(orb);
 
     private static string DateTimeStr(double jd)
     {

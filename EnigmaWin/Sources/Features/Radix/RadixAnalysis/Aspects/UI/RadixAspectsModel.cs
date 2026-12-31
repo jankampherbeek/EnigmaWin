@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Shared.Conversion;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
@@ -24,15 +25,16 @@ public sealed class RadixAspectsModel
         string ExactnessText,
         bool IsEvenRow);
 
+    /// <summary>Rows sorted by exactness, the orb in proportion to the maximum orb; the most exact aspect comes first.</summary>
     public IReadOnlyList<AspectRow> BuildRows(IReadOnlyList<FoundAspect> aspects, IRosetta rosetta)
     {
         var rows = new List<AspectRow>();
         var index = 0;
-        foreach (var aspect in aspects)
+        foreach (var aspect in aspects.OrderBy(RelativeOrb).ThenBy(a => a.Orb))
         {
             var exactnessPct = aspect.MaxOrb > 0
-                ? Math.Max(0, 100 - (int)Math.Round(aspect.Orb / aspect.MaxOrb * 100))
-                : 0;
+                ? Math.Clamp((int)((1.0 - aspect.Orb / aspect.MaxOrb) * 100), 0, 100) // truncated: 100% is really exact
+                : 100;
 
             rows.Add(new AspectRow(
                 Factor1Glyph:   GlyphSelector.GetGlyphForFactor(aspect.Factor1),
@@ -48,4 +50,6 @@ public sealed class RadixAspectsModel
         }
         return rows;
     }
+
+    private static double RelativeOrb(FoundAspect aspect) => aspect.MaxOrb > 0 ? aspect.Orb / aspect.MaxOrb : 0.0;
 }

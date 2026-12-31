@@ -370,8 +370,7 @@ public partial class SolarViewModel : ObservableObject
             .OrderBy(a => a.Orb)
             .Select((a, i) =>
             {
-                var totalMin = (int)(a.Orb * 60);
-                var orbText  = $"{totalMin / 60}°{totalMin % 60:D2}'";
+                var orbText  = PositionInDegreesConversion.DoubleToDms(a.Orb);
                 return new SolarAspectRow(
                     GlyphSelector.GetGlyphForFactor(a.Factor1),
                     GlyphSelector.GetGlyphForAspect(a.Aspect),

@@ -49,6 +49,9 @@ public record AstronomicalTime
         var hour = (int)hourDecimal;
         var minute = (int)((hourDecimal - hour) * 60.0);
         var second = (int)Math.Round(((hourDecimal - hour) * 60.0 - minute) * 60.0);
+        // Rounding can produce 60 seconds: carry the overflow to the minutes and hours.
+        if (second >= 60) { second -= 60; minute++; }
+        if (minute >= 60) { minute -= 60; hour++; }
         Hour = hour;
         Minute = minute;
         Second = second;

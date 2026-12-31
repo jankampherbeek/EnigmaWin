@@ -26,7 +26,7 @@ internal sealed class TzResolver(LocationDb db)
         if ((tzRow.Format.Contains("LMT", StringComparison.OrdinalIgnoreCase) ||
              tzRow.Rule == "LMT") && longitude.HasValue)
         {
-            var offsetSec = (int)(longitude.Value / 15.0 * 3600.0);
+            var offsetSec = (int)Math.Round(longitude.Value / 15.0 * 3600.0, MidpointRounding.AwayFromZero);
             return new ZoneInfo(offsetSec, "LMT", false, false, false);
         }
 

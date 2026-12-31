@@ -322,6 +322,7 @@ public partial class RadixInputViewModel : ObservableObject
         FilteredCities = [];
         CityDropdownVisible = false;
         ApplyCity(city);
+        RecalculateOffset();   // the offset for the entered date, if there is one
         _suppressCitySearch = false;
     }
 
@@ -400,7 +401,7 @@ public partial class RadixInputViewModel : ObservableObject
         var absSec = Math.Abs(stdSec);
         OffsetHour   = absSec / 3600;
         OffsetMinute = (absSec % 3600) / 60;
-        OffsetSecond = 0;
+        OffsetSecond = absSec % 60;
         OffsetDirection = OffsetDirectionValues.First(v =>
             v.Value == (stdSec >= 0 ? UTOffsetDirection.Later : UTOffsetDirection.Earlier));
         Dst = DstValues.First(v => v.Value == (zone.DstUsed ? DSTOption.DST : DSTOption.NoDST));

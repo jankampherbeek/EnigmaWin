@@ -67,6 +67,7 @@ public partial class EventInputViewModel : ObservableObject
     [ObservableProperty] private int _second;
     [ObservableProperty] private int _offsetHour;
     [ObservableProperty] private int _offsetMinute;
+    [ObservableProperty] private int _offsetSecond;
     [ObservableProperty] private DisplayItem<DSTOption> _dst = null!;
     [ObservableProperty] private DisplayItem<UTOffsetDirection> _offsetDirection = null!;
 
@@ -186,6 +187,7 @@ public partial class EventInputViewModel : ObservableObject
         SelectedCity = city; CityQuery = city.Name; LocationName = city.Name;
         FilteredCities = []; CityDropdownVisible = false;
         ApplyCity(city);
+        RecalculateOffset();   // the offset for the entered date, if there is one
         _suppressCitySearch = false;
     }
 
@@ -226,6 +228,7 @@ public partial class EventInputViewModel : ObservableObject
         var absSec = Math.Abs(stdSec);
         OffsetHour   = absSec / 3600;
         OffsetMinute = (absSec % 3600) / 60;
+        OffsetSecond = absSec % 60;
         OffsetDirection = OffsetDirectionValues.First(v => v.Value == (stdSec >= 0 ? UTOffsetDirection.Later : UTOffsetDirection.Earlier));
         Dst = DstValues.First(v => v.Value == (zone.DstUsed ? DSTOption.DST : DSTOption.NoDST));
     }
@@ -310,26 +313,28 @@ public partial class EventInputViewModel : ObservableObject
     private double ComputeJulianDay(AstronomicalDate date)
     {
         var localJd = SEWrapper.JulianDay(date, new AstronomicalTime(Hour, Minute, Second));
-        var offsetSec = (double)(OffsetHour * 3600 + OffsetMinute * 60);
+        var offsetSec = (double)(OffsetHour * 3600 + OffsetMinute * 60 + OffsetSecond);
         var sign = OffsetDirection?.Value == UTOffsetDirection.Earlier ? 1.0 : -1.0;
         var dst  = Dst?.Value == DSTOption.DST ? -3600.0 : 0.0;
         return localJd + (sign * offsetSec + dst) / 86_400.0;
     }
 
-    /// <summary>The total offset from UT, daylight saving time included, e.g. "+02:00".</summary>
+    /// <summary>The total offset from UT, daylight saving time included, e.g. "+02:00", or "+00:19:32" when it has seconds.</summary>
     private string BuildTimeZoneIdentifier()
     {
         var sign = OffsetDirection?.Value == UTOffsetDirection.Earlier ? -1 : 1;
-        var totalMinutes = sign * (OffsetHour * 60 + OffsetMinute) + (Dst?.Value == DSTOption.DST ? 60 : 0);
-        var abs = Math.Abs(totalMinutes);
-        return $"{(totalMinutes < 0 ? "-" : "+")}{abs / 60:D2}:{abs % 60:D2}";
+        var totalSeconds = sign * (OffsetHour * 3600 + OffsetMinute * 60 + OffsetSecond) + (Dst?.Value == DSTOption.DST ? 3600 : 0);
+        var abs = Math.Abs(totalSeconds);
+        return $"{(totalSeconds < 0 ? "-" : "+")}{abs / 3600:D2}:{abs % 3600 / 60:D2}{SecondsText(abs % 60)}";
     }
 
     private string BuildOffsetString()
     {
         var sign = OffsetDirection?.Value == UTOffsetDirection.Later ? "+" : "-";
-        return $"{sign}{OffsetHour:D2}:{OffsetMinute:D2}";
+        return $"{sign}{OffsetHour:D2}:{OffsetMinute:D2}{SecondsText(OffsetSecond)}";
     }
+
+    private static string SecondsText(int seconds) => seconds == 0 ? string.Empty : $":{seconds:D2}";
 
     private string BuildOriginalInput(AstronomicalDate date)
     {

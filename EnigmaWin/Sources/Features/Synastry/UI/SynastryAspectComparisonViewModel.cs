@@ -13,6 +13,7 @@ using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Aspects;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
 using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Shared.Conversion;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Synastry.UI;
@@ -105,11 +106,7 @@ public sealed class SynastryAspectComparisonViewModel : INotifyPropertyChanged
                 OrbText(f.Orb), i))
             .ToList();
 
-    private static string OrbText(double orb)
-    {
-        var totalMin = (int)(orb * 60);
-        return $"{totalMin / 60}°{totalMin % 60:D2}'";
-    }
+    private static string OrbText(double orb) => PositionInDegreesConversion.DoubleToDms(orb);
 
     private void NotifyAll()
     {

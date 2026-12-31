@@ -190,7 +190,7 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
     /// <summary>
     /// Parses the original input in the legacy format of older Enigma versions,
     /// e.g. "[jun] 1953, 22 [g] 01:30:00 [1 No DST]": month, year, day, calendar (g/j), time, offset in hours and DST.
-    /// The offset is derived from the Julian Day (local Julian Day minus UT Julian Day, rounded to whole minutes,
+    /// The offset is derived from the Julian Day (local Julian Day minus UT Julian Day, rounded to whole seconds,
     /// DST taken off), the same way as EnigmaApl does. Returns false, without changing any field, when not readable.
     /// </summary>
     private bool ParseLegacyInput(string originalInput, double julianDay)
@@ -212,8 +212,8 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
 
         var localJd       = SEWrapper.JulianDay(new AstronomicalDate(year, monthIndex + 1, day, gregorian),
                                                 new AstronomicalTime(hour, minute, second));
-        var totalMinutes  = (int)Math.Round((localJd - julianDay) * 24.0 * 60.0);
-        var standardMin   = totalMinutes - (dst ? 60 : 0);
+        var totalSeconds  = (int)Math.Round((localJd - julianDay) * 86_400.0);
+        var standardSec   = totalSeconds - (dst ? 3600 : 0);
 
         YearCount       = YearCountValues.First(v => v.Value == (year > 0 ? Domain.YearCount.CE : Domain.YearCount.Astronomical));
         Year            = year.ToString();
@@ -222,10 +222,10 @@ public sealed partial class RadixEditViewModel : RadixInputViewModel
         Hour            = hour;
         Minute          = minute;
         Second          = second;
-        OffsetHour      = Math.Abs(standardMin) / 60;
-        OffsetMinute    = Math.Abs(standardMin) % 60;
-        OffsetSecond    = 0;
-        OffsetDirection = OffsetDirectionValues.First(v => v.Value == (standardMin >= 0 ? UTOffsetDirection.Later : UTOffsetDirection.Earlier));
+        OffsetHour      = Math.Abs(standardSec) / 3600;
+        OffsetMinute    = Math.Abs(standardSec) % 3600 / 60;
+        OffsetSecond    = Math.Abs(standardSec) % 60;
+        OffsetDirection = OffsetDirectionValues.First(v => v.Value == (standardSec >= 0 ? UTOffsetDirection.Later : UTOffsetDirection.Earlier));
         Dst             = DstValues.First(v => v.Value == (dst ? DSTOption.DST : DSTOption.NoDST));
         Calendar        = CalendarValues.First(v => v.Value == (gregorian ? CalendarStyle.Gregorian : CalendarStyle.Julian));
         return true;

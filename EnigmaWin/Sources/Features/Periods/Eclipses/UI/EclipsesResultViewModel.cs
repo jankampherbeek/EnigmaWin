@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -47,9 +48,9 @@ public sealed class EclipsesResultViewModel : INotifyPropertyChanged
     private EclipseResultRow ToRow(EclipseEvent e)
     {
         var dt = SEWrapper.DateFromJulianDay(e.DisplayJD, gregorian: true);
-        var hour = (int)dt.Time.HourDecimal;
-        var minute = (int)((dt.Time.HourDecimal - hour) * 60);
-        var dateText = $"{dt.Date.Year}-{dt.Date.Month:00}-{dt.Date.Day:00} {hour:00}:{minute:00}";
+        var totalSeconds = Math.Min((int)Math.Round(dt.Time.HourDecimal * 3600.0), 86_399);
+        var dateText = $"{dt.Date.Year}-{dt.Date.Month:00}-{dt.Date.Day:00} " +
+                       $"{totalSeconds / 3600:00}:{totalSeconds % 3600 / 60:00}:{totalSeconds % 60:00}";
 
         var (dmsText, sign, ok) = PositionInDegreesConversion.DoubleToDmsSign(e.Longitude);
         var signGlyph = ok && sign.HasValue ? GlyphSelector.GetGlyphForSign(sign.Value) : string.Empty;
