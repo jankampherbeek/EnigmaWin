@@ -63,15 +63,6 @@
 "view.configedit.calc.slowpercentage"        = "% lent";
 "view.configedit.calc.stationaryfooter"      = "Pourcentage de vitesse pour stationnaire.";
 "view.configedit.calc.slowfooter"            = "Pourcentage de vitesse pour lent.";
-"view.configedit.calc.homelocationname"      = "Nom";
-"view.configedit.calc.section.homelocation"  = "Lieu d'origine";
-"view.configedit.calc.homelatitude"          = "Latitude";
-"view.configedit.calc.homelongitude"         = "Longitude";
-"view.configedit.calc.homelocation.degrees"  = "°";
-"view.configedit.calc.homelocation.minutes"  = "'";
-"view.configedit.calc.homelocation.seconds"  = "\"";
-"view.configedit.calc.homelocation.direction"= "Dir";
-"view.configedit.calc.homelocation.footer"   = "Utilisé pour le thème de démarrage lorsque la position actuelle n'est pas disponible, et comme lieu de résidence pour la révolution solaire avec 'Relocation au lieu de résidence'.";
 
 // Aide
 "view.configedit.help.title"   = "Aide";
@@ -151,7 +142,6 @@
 "view.configedit.calc.help.line2"    = "Si vous souhaitez utiliser la parallaxe, choisissez Topocentrique pour 'Observateur'.";
 "view.configedit.calc.help.line3"    = "Laissez le type de projection sur 'Par défaut : bidimensionnel'.";
 "view.configedit.calc.help.line5"    = "Choisissez 'Avec secte' si vous souhaitez faire la distinction entre jour et nuit pour les parts.";
-"view.configedit.calc.help.line6"    = "Saisissez les coordonnées de votre lieu de résidence habituel. Enigma les utilise pour calculer le thème actuel affiché au démarrage.";
 "view.configedit.calc.help.line7"    = "Avec 'Stationnaire' et 'Lent', indiquez à quel pourcentage une planète est considérée comme stationnaire ou lente.";
 "view.configedit.calc.help.line8"    = "Cliquez sur 'Enregistrer' pour valider vos modifications.";
 "view.configedit.calc.help.line9"    = "Cliquez sur 'Retour à l'aperçu' pour revenir à la vue d'ensemble.";

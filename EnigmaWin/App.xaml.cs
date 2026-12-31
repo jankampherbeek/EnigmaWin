@@ -116,6 +116,15 @@ public partial class App : Application
 
         configContext.ActiveConfig = activeConfig;
 
+        try
+        {
+            FileLocations.Current.MigrateHomeLocation(activeConfig.CalculationConfig);
+        }
+        catch (IOException ex)
+        {
+            Serilog.Log.Warning(ex, "Could not take over the home location from the configuration");
+        }
+
         // Like the Apple version: recalculate the open charts when the calculation settings or factors change.
         var sessionCharts = Services.GetRequiredService<IChartSession>();
         configContext.CalculationSettingsChanged += (_, _) =>

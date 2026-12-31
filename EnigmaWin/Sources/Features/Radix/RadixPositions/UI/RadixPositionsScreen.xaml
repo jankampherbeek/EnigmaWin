@@ -14,12 +14,15 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0">
-                <TextBlock Text="Radix Positions" FontSize="24" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
                 <shared:ChartNameHeader ShowConfig="True"/>
             </StackPanel>
-            <Button Style="{StaticResource HelpButton}" Grid.Column="1" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
+            <Button Style="{StaticResource ExportButton}" Grid.Column="1" Margin="0,0,6,0" ToolTip="{Binding LabelExportPdf}"
+                    Click="OnExportPdfClicked" IsEnabled="{Binding HasData}"/>
+            <Button Style="{StaticResource HelpButton}" Grid.Column="2" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
         </Grid>
 
         <!-- Data present -->
@@ -34,6 +37,7 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="50"/>
                                 <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="50"/>
                                 <ColumnDefinition Width="100"/>
                                 <ColumnDefinition Width="120"/>
                                 <ColumnDefinition Width="120"/>
@@ -43,12 +47,13 @@
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text=""                              FontWeight="SemiBold" TextAlignment="Right"/>
                             <TextBlock Grid.Column="1" Text="{Binding LabelLength}"         FontWeight="SemiBold" TextAlignment="Right"/>
-                            <TextBlock Grid.Column="2" Text="{Binding LabelLatitude}"       FontWeight="SemiBold" TextAlignment="Right"/>
-                            <TextBlock Grid.Column="3" Text="{Binding LabelRightAscension}" FontWeight="SemiBold" TextAlignment="Right"/>
-                            <TextBlock Grid.Column="4" Text="{Binding LabelDeclination}"    FontWeight="SemiBold" TextAlignment="Right"/>
-                            <TextBlock Grid.Column="5" Text="{Binding LabelDistance}"       FontWeight="SemiBold" TextAlignment="Right"/>
-                            <TextBlock Grid.Column="6" Text="{Binding LabelAzimuth}"        FontWeight="SemiBold" TextAlignment="Right"/>
-                            <TextBlock Grid.Column="7" Text="{Binding LabelAltitude}"       FontWeight="SemiBold" TextAlignment="Right"/>
+                            <TextBlock Grid.Column="2" Text="{Binding LabelSpeed}"          FontWeight="SemiBold" TextAlignment="Right"/>
+                            <TextBlock Grid.Column="3" Text="{Binding LabelLatitude}"       FontWeight="SemiBold" TextAlignment="Right"/>
+                            <TextBlock Grid.Column="4" Text="{Binding LabelRightAscension}" FontWeight="SemiBold" TextAlignment="Right"/>
+                            <TextBlock Grid.Column="5" Text="{Binding LabelDeclination}"    FontWeight="SemiBold" TextAlignment="Right"/>
+                            <TextBlock Grid.Column="6" Text="{Binding LabelDistance}"       FontWeight="SemiBold" TextAlignment="Right"/>
+                            <TextBlock Grid.Column="7" Text="{Binding LabelAzimuth}"        FontWeight="SemiBold" TextAlignment="Right"/>
+                            <TextBlock Grid.Column="8" Text="{Binding LabelAltitude}"       FontWeight="SemiBold" TextAlignment="Right"/>
                         </Grid>
                         <ItemsControl ItemsSource="{Binding PlanetRows}">
                             <ItemsControl.ItemTemplate>
@@ -58,6 +63,7 @@
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="50"/>
                                                 <ColumnDefinition Width="130"/>
+                                                <ColumnDefinition Width="50"/>
                                                 <ColumnDefinition Width="100"/>
                                                 <ColumnDefinition Width="120"/>
                                                 <ColumnDefinition Width="120"/>
@@ -73,12 +79,13 @@
                                                 <TextBlock Text="{Binding LongitudeSignGlyph}"
                                                            FontFamily="{StaticResource GlyphFont}" FontSize="18"/>
                                             </StackPanel>
-                                            <TextBlock Grid.Column="2" Text="{Binding Latitude}"       TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="3" Text="{Binding RightAscension}" TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="4" Text="{Binding Declination}"    TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="5" Text="{Binding Distance}"       TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="6" Text="{Binding Azimuth}"        TextAlignment="Right"/>
-                                            <TextBlock Grid.Column="7" Text="{Binding Altitude}"       TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding Speed}"          TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="3" Text="{Binding Latitude}"       TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="4" Text="{Binding RightAscension}" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="5" Text="{Binding Declination}"    TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="6" Text="{Binding Distance}"       TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="7" Text="{Binding Azimuth}"        TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="8" Text="{Binding Altitude}"       TextAlignment="Right"/>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>

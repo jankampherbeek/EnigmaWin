@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Settings;
 using EnigmaWin.Sources.Features.Shared;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using EnigmaWin.Sources.Features.Synastry;
@@ -24,6 +25,7 @@ public class StartupChartBuilderIntegrationTests
 {
     private static readonly GeoLocation Enschede = new(52.218055, 6.895555);
     private const double ParisLat = 48.856667, ParisLon = 2.351667;
+    private static readonly DefaultLocation Paris = new("Paris", ParisLat, ParisLon);
     private const double Tolerance = 1e-9;
 
     // 2026-01-29 08:37:30 UT; Julian Day = 2461069.5 + 8.625 / 24.
@@ -34,31 +36,23 @@ public class StartupChartBuilderIntegrationTests
     public void SetUp() => SeTestSetup.Initialize();
 
     private static (StartupChartBuilder Builder, FakeLocationProvider Provider) MakeBuilder(
-        GeoLocation? location, TimeSpan delay = default)
+        GeoLocation? location, TimeSpan delay = default, DefaultLocation? defaultLocation = null)
     {
         var provider = new FakeLocationProvider(location, delay);
-        return (new StartupChartBuilder(provider, () => WinterMoment), provider);
+        return (new StartupChartBuilder(provider, () => WinterMoment, defaultLocation: () => defaultLocation), provider);
     }
 
-    private static ConfigContext MakeConfigContext(double homeLat = 0.0, double homeLon = 0.0, string homeName = "")
-    {
-        var config = UserConfiguration.Default;
-        config.CalculationConfig = config.CalculationConfig with
-        {
-            HomeLatitude = homeLat, HomeLongitude = homeLon, HomeLocationName = homeName
-        };
-        return new ConfigContext { ActiveConfig = config };
-    }
+    private static ConfigContext MakeConfigContext() => new() { ActiveConfig = UserConfiguration.Default };
 
     // ── Location ─────────────────────────────────────────────────────────────
 
     [Test]
     public async Task UsesCurrentLocationWhenAvailable()
     {
-        var (builder, _) = MakeBuilder(Enschede);
+        var (builder, _) = MakeBuilder(Enschede, defaultLocation: Paris);
         var session = new ChartSession();
 
-        var added = await builder.AddIfNeededAsync(session, MakeConfigContext(ParisLat, ParisLon), new FakeRosetta());
+        var added = await builder.AddIfNeededAsync(session, MakeConfigContext(), new FakeRosetta());
 
         Assert.Multiple(() =>
         {
@@ -70,31 +64,31 @@ public class StartupChartBuilderIntegrationTests
     }
 
     [Test]
-    public async Task UsesHomeLocationWhenCurrentLocationIsNotAvailable()
+    public async Task UsesDefaultLocationWhenCurrentLocationIsNotAvailable()
     {
-        var (builder, _) = MakeBuilder(null);
+        var (builder, _) = MakeBuilder(null, defaultLocation: Paris);
         var session = new ChartSession();
 
-        await builder.AddIfNeededAsync(session, MakeConfigContext(ParisLat, ParisLon), new FakeRosetta());
+        await builder.AddIfNeededAsync(session, MakeConfigContext(), new FakeRosetta());
 
         Assert.Multiple(() =>
         {
             Assert.That(session.Selected!.Latitude, Is.EqualTo(ParisLat).Within(Tolerance));
             Assert.That(session.Selected!.Longitude, Is.EqualTo(ParisLon).Within(Tolerance));
-            Assert.That(builder.LastLocationSource, Is.EqualTo(StartupLocationSource.HomeLocation));
+            Assert.That(builder.LastLocationSource, Is.EqualTo(StartupLocationSource.DefaultLocation));
         });
     }
 
     [Test]
-    public async Task UsesHomeLocationNameAsPlaceNameOnlyWhenHomeLocationIsUsed()
+    public async Task UsesDefaultLocationNameAsPlaceNameOnlyWhenDefaultLocationIsUsed()
     {
-        var (homeBuilder, _) = MakeBuilder(null);
+        var (homeBuilder, _) = MakeBuilder(null, defaultLocation: Paris);
         var homeSession = new ChartSession();
-        await homeBuilder.AddIfNeededAsync(homeSession, MakeConfigContext(ParisLat, ParisLon, "Paris"), new FakeRosetta());
+        await homeBuilder.AddIfNeededAsync(homeSession, MakeConfigContext(), new FakeRosetta());
 
-        var (currentBuilder, _) = MakeBuilder(Enschede);
+        var (currentBuilder, _) = MakeBuilder(Enschede, defaultLocation: Paris);
         var currentSession = new ChartSession();
-        await currentBuilder.AddIfNeededAsync(currentSession, MakeConfigContext(ParisLat, ParisLon, "Paris"), new FakeRosetta());
+        await currentBuilder.AddIfNeededAsync(currentSession, MakeConfigContext(), new FakeRosetta());
 
         Assert.Multiple(() =>
         {

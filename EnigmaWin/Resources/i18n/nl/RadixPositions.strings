@@ -1,7 +1,10 @@
 /* RadixPositions.strings — Nederlands */
 
+"positions.title"                 = "Radix Posities";
+
 // Kolomkoppen (volledig)
 "positions.header.length"         = "Lengte";
+"positions.header.speed"          = "Sn";
 "positions.header.latitude"       = "Breedte";
 "positions.header.rightascension" = "Rechte Klimming";
 "positions.header.declination"    = "Declinatie";
@@ -21,7 +24,11 @@
 // Lege toestand
 "positions.empty"                 = "Nog geen berekende radix horoscoop.";
 
+// Export
+"positions.export.pdf"            = "Exporteer naar PDF";
+"positions.export.error"          = "Het PDF-bestand kan niet worden opgeslagen. Mogelijk is het bestand nog geopend in een ander programma.";
+
 // Help
 "positions.help.tooltip"          = "Open help voor dit scherm.";
-"positions.help"                  = "Deze tabellen tonen de standen in lengte, breedte, rechte klimming, declinatie, afstand, azimuth en altitude. Past een tabel niet in het venster, dan kun je horizontaal scrollen om alle kolommen te zien. Alle waarden zijn in graden, minuten en seconden, alleen de afstand is gegeven in AE (Astronomische Eenheden, de gemiddelde afstand tussen Zon en Aarde).";
+"positions.help"                  = "Deze tabellen tonen de standen in lengte, breedte, rechte klimming, declinatie, afstand, azimuth en altitude. Past een tabel niet in het venster, dan kun je horizontaal scrollen om alle kolommen te zien. Alle waarden zijn in graden, minuten en seconden, alleen de afstand is gegeven in AE (Astronomische Eenheden, de gemiddelde afstand tussen Zon en Aarde).\n\nDe kolom 'Sn' (snelheid) toont de beweging in lengte. Is de kolom leeg, dan is de beweging direct met een normale snelheid. De afkortingen zijn:\nR: retrograde\nL: langzaam\nLR: langzaam en retrograde\nSD: stationair direct\nSR: stationair retrograde\n\nDe percentages van de gemiddelde snelheid waaronder een factor als langzaam of stationair geldt, stel je in bij de configuratie. Voor factoren waarvan Enigma geen gemiddelde snelheid gebruikt, wordt alleen retrograde aangegeven. Voor de ascendant, de MC, het oostpunt en de Vertex wordt geen snelheid aangegeven.";
 "positions.warning.porphyryfallback" = "Het gekozen huizensysteem kan op deze breedte (binnen de poolcirkel) niet worden berekend. De huizen zijn in plaats daarvan berekend met Porphyrius.";

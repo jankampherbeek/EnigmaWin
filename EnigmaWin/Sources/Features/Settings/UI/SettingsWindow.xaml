@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{Binding Title}"
         Width="600" SizeToContent="Height" ResizeMode="NoResize"
+        MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
         WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
@@ -23,7 +24,12 @@
         </Style>
     </Window.Resources>
 
-    <StackPanel Margin="24">
+    <DockPanel>
+    <!-- Outside the scroll area, so it stays visible on a small screen. -->
+    <Button DockPanel.Dock="Bottom" Content="{Binding LabelClose}" HorizontalAlignment="Right" Margin="24,12,24,16"
+            IsDefault="True" IsCancel="True" Click="OnCloseClicked"/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="24,24,24,4">
         <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="Bold" Margin="0,0,0,16"/>
 
         <GroupBox Header="{Binding LabelSectionLanguage}" Padding="10" Margin="0,0,0,12">
@@ -68,7 +74,53 @@
         <TextBlock Text="{Binding ErrorText}" Foreground="Red" TextWrapping="Wrap" Margin="0,10,0,0"
                    Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}"/>
 
-        <Button Content="{Binding LabelClose}" HorizontalAlignment="Right" Margin="0,16,0,0"
-                IsDefault="True" IsCancel="True" Click="OnCloseClicked"/>
+        <GroupBox Header="{Binding LabelSectionLocation}" Padding="10" Margin="0,12,0,0">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding LabelLocationName}" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,6"
+                             Text="{Binding LocationName, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding LabelLongitude}" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,0,6,6">
+                        <ComboBox Width="62" ItemsSource="{Binding LongitudeDegreeValues}" SelectedItem="{Binding LongitudeDegrees}"/>
+                        <TextBlock Text="&#x00B0;" Margin="3,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox Width="56" ItemsSource="{Binding MinuteSecondValues}" SelectedItem="{Binding LongitudeMinutes}"/>
+                        <TextBlock Text="&#x2032;" Margin="3,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox Width="56" ItemsSource="{Binding MinuteSecondValues}" SelectedItem="{Binding LongitudeSeconds}"/>
+                        <TextBlock Text="&#x2033;" Margin="3,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox Width="56" ItemsSource="{Binding LongitudeDirectionValues}" SelectedItem="{Binding LongitudeDirection}"
+                                  AutomationProperties.Name="{Binding LabelLongitudeHemisphere}"/>
+                    </StackPanel>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding LabelLatitude}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,0,6,0">
+                        <ComboBox Width="62" ItemsSource="{Binding LatitudeDegreeValues}" SelectedItem="{Binding LatitudeDegrees}"/>
+                        <TextBlock Text="&#x00B0;" Margin="3,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox Width="56" ItemsSource="{Binding MinuteSecondValues}" SelectedItem="{Binding LatitudeMinutes}"/>
+                        <TextBlock Text="&#x2032;" Margin="3,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox Width="56" ItemsSource="{Binding MinuteSecondValues}" SelectedItem="{Binding LatitudeSeconds}"/>
+                        <TextBlock Text="&#x2033;" Margin="3,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox Width="56" ItemsSource="{Binding LatitudeDirectionValues}" SelectedItem="{Binding LatitudeDirection}"
+                                  AutomationProperties.Name="{Binding LabelLatitudeHemisphere}"/>
+                    </StackPanel>
+                </Grid>
+                <Button Content="{Binding LabelClear}" Command="{Binding ClearDefaultLocationCommand}"
+                        HorizontalAlignment="Right" Margin="0,6,0,0"
+                        Visibility="{Binding HasDefaultLocation, Converter={StaticResource BoolToVis}}"/>
+                <TextBlock Text="{Binding LabelLocationHelp}" Style="{StaticResource HelpText}"/>
+                <TextBlock Text="{Binding LocationErrorText}" Foreground="Red" TextWrapping="Wrap" Margin="0,6,0,0"
+                           Visibility="{Binding HasLocationError, Converter={StaticResource BoolToVis}}"/>
+            </StackPanel>
+        </GroupBox>
     </StackPanel>
+    </ScrollViewer>
+    </DockPanel>
 </Window>

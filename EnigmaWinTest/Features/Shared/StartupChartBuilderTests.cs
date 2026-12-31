@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Settings;
 using EnigmaWin.Sources.Features.Shared;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using EnigmaWin.Sources.Features.Synastry;
@@ -18,13 +19,13 @@ namespace EnigmaWintest.Features.Shared;
 [TestFixture]
 public class StartupChartBuilderTests
 {
-    private static CalculationConfig CalcConfig(double homeLat, double homeLon) =>
-        CalculationConfig.Default with { HomeLatitude = homeLat, HomeLongitude = homeLon };
+    private static DefaultLocation Location(double lat, double lon) =>
+        new("Home", lat, lon);
 
     [Test]
     public void ResolveLocation_UsesCurrentLocationWhenAvailable()
     {
-        var (lat, lon, source) = StartupChartBuilder.ResolveLocation(new GeoLocation(52.2, 6.9), CalcConfig(48.8, 2.3));
+        var (lat, lon, source) = StartupChartBuilder.ResolveLocation(new GeoLocation(52.2, 6.9), Location(48.8, 2.3));
         Assert.Multiple(() =>
         {
             Assert.That(lat, Is.EqualTo(52.2));
@@ -34,32 +35,32 @@ public class StartupChartBuilderTests
     }
 
     [Test]
-    public void ResolveLocation_FallsBackToHomeLocation()
+    public void ResolveLocation_FallsBackToDefaultLocation()
     {
-        var (lat, lon, source) = StartupChartBuilder.ResolveLocation(null, CalcConfig(48.8, 2.3));
+        var (lat, lon, source) = StartupChartBuilder.ResolveLocation(null, Location(48.8, 2.3));
         Assert.Multiple(() =>
         {
             Assert.That(lat, Is.EqualTo(48.8));
             Assert.That(lon, Is.EqualTo(2.3));
-            Assert.That(source, Is.EqualTo(StartupLocationSource.HomeLocation));
+            Assert.That(source, Is.EqualTo(StartupLocationSource.DefaultLocation));
         });
     }
 
     [Test]
-    public void ResolveLocation_HomeLocationOnlyLongitudeSet_IsUsed()
+    public void ResolveLocation_DefaultLocationOnTheEquator_IsUsed()
     {
-        var (_, lon, source) = StartupChartBuilder.ResolveLocation(null, CalcConfig(0.0, -75.0));
+        var (_, lon, source) = StartupChartBuilder.ResolveLocation(null, Location(0.0, -75.0));
         Assert.Multiple(() =>
         {
             Assert.That(lon, Is.EqualTo(-75.0));
-            Assert.That(source, Is.EqualTo(StartupLocationSource.HomeLocation));
+            Assert.That(source, Is.EqualTo(StartupLocationSource.DefaultLocation));
         });
     }
 
     [Test]
     public void ResolveLocation_NoLocationAtAll_UsesZeroZero()
     {
-        var (lat, lon, source) = StartupChartBuilder.ResolveLocation(null, CalcConfig(0.0, 0.0));
+        var (lat, lon, source) = StartupChartBuilder.ResolveLocation(null, null);
         Assert.Multiple(() =>
         {
             Assert.That(lat, Is.EqualTo(0.0));

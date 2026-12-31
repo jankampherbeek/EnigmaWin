@@ -63,15 +63,6 @@
 "view.configedit.calc.slowpercentage"        = "Langsam %";
 "view.configedit.calc.stationaryfooter"      = "Geschwindigkeitsprozentsatz für stationär.";
 "view.configedit.calc.slowfooter"            = "Geschwindigkeitsprozentsatz für langsam.";
-"view.configedit.calc.homelocationname"      = "Name";
-"view.configedit.calc.section.homelocation"  = "Heimatort";
-"view.configedit.calc.homelatitude"          = "Breite";
-"view.configedit.calc.homelongitude"         = "Länge";
-"view.configedit.calc.homelocation.degrees"  = "°";
-"view.configedit.calc.homelocation.minutes"  = "'";
-"view.configedit.calc.homelocation.seconds"  = "\"";
-"view.configedit.calc.homelocation.direction"= "Dir";
-"view.configedit.calc.homelocation.footer"   = "Wird für das Starthoroskop verwendet, wenn der aktuelle Standort nicht verfügbar ist, und als Wohnort für das Solar bei 'Relokation zum Wohnort'.";
 
 // Hilfe
 "view.configedit.help.title"   = "Hilfe";
@@ -151,7 +142,6 @@
 "view.configedit.calc.help.line2"    = "Wenn Sie Parallaxe verwenden möchten, wählen Sie bei 'Beobachter' Topozentrisch.";
 "view.configedit.calc.help.line3"    = "Lassen Sie den Projektionstyp auf 'Standard: zweidimensional'.";
 "view.configedit.calc.help.line5"    = "Wählen Sie 'Mit Sekte', wenn Sie für Lots zwischen Tag und Nacht unterscheiden möchten.";
-"view.configedit.calc.help.line6"    = "Geben Sie die Koordinaten Ihres Standardwohnorts ein. Enigma verwendet diese, um das aktuelle Horoskop zu berechnen, das beim Start angezeigt wird.";
 "view.configedit.calc.help.line7"    = "Mit 'Stationär' und 'Langsam' geben Sie an, bei welchem Prozentsatz ein Planet als stationär oder langsam gilt.";
 "view.configedit.calc.help.line8"    = "Klicken Sie auf 'Speichern', um Ihre Änderungen zu speichern.";
 "view.configedit.calc.help.line9"    = "Klicken Sie auf 'Zur Übersicht', um zur Konfigurationsübersicht zurückzukehren.";

@@ -16,7 +16,7 @@ namespace EnigmaWin.Sources.Features.Settings.UI;
 /// <summary>A row in the language list; Code is null for the display language of Windows.</summary>
 public sealed record LanguageChoice(string? Code, string Name);
 
-/// <summary>ViewModel for the Settings window: language and machine-specific file locations.</summary>
+/// <summary>ViewModel for the Settings window: language, machine-specific file locations and the default location.</summary>
 public partial class SettingsViewModel : ObservableObject
 {
     private readonly IRosetta      _rosetta;
@@ -38,6 +38,7 @@ public partial class SettingsViewModel : ObservableObject
             new("fr", "Français"),
         ];
         _selectedLanguage = StoredLanguage();
+        InitializeLocation();
     }
 
     // ── State ────────────────────────────────────────────────────────────────

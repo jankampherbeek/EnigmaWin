@@ -6,7 +6,7 @@
 "view.solarreturn.age.placeholder"          = "Age (whole number)";
 "view.solarreturn.sidereal.label"           = "Sidereal return";
 "view.solarreturn.parallax.label"           = "With parallax (topocentric Sun)";
-"view.solarreturn.residence.missing"        = "No home location has been set in the configuration; the solar return is calculated for the birth location.";
+"view.solarreturn.residence.missing"        = "No default location has been set in Settings; the solar return is calculated for the birth location.";
 "view.solarreturn.relocation.header"        = "Relocation (optional)";
 "view.solarreturn.longitude.label"          = "Longitude (ddd:mm:ss)";
 "view.solarreturn.latitude.label"           = "Latitude (dd:mm:ss)";
@@ -15,7 +15,7 @@
 "view.solarreturn.direction.north"          = "North";
 "view.solarreturn.direction.south"          = "South";
 "view.solarreturn.calculate"                = "Calculate";
-"view.solarreturn.help"                     = "Enter the age in whole years.\n\nThe method and location from the configuration are filled in as defaults; you can change them here for each calculation.\n\nIf you want to calculate a sidereal return, you can indicate this. If you have selected a sidereal zodiac in the configuration, the solar return is always sidereal, using the ayanamsha from the configuration. With parallax, the moment of the solar return is searched with the topocentric Sun: the Sun at birth as seen from the birth location and the Sun at the return as seen from the location of the solar return.\n\nBy default, Enigma calculates the solar return for the birth location. If you want to apply relocation, you can enter the coordinates of the place of residence. If the configuration is set to 'Relocation to residence', the coordinates of the home location from the configuration are already filled in.";
+"view.solarreturn.help"                     = "Enter the age in whole years.\n\nThe method and location from the configuration are filled in as defaults; you can change them here for each calculation.\n\nIf you want to calculate a sidereal return, you can indicate this. If you have selected a sidereal zodiac in the configuration, the solar return is always sidereal, using the ayanamsha from the configuration. With parallax, the moment of the solar return is searched with the topocentric Sun: the Sun at birth as seen from the birth location and the Sun at the return as seen from the location of the solar return.\n\nBy default, Enigma calculates the solar return for the birth location. If you want to apply relocation, you can enter the coordinates of the place of residence. If the configuration is set to 'Relocation to residence', the coordinates of the default location from Settings are already filled in.";
 "view.solarreturn.help.title"               = "Solar Return - Help";
 "view.solarreturn.help.close"               = "Close";
 "view.solarreturn.factsheet.title"          = "Factsheet: Solar Return";

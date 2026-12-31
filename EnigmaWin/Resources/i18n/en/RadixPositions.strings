@@ -1,7 +1,10 @@
 /* RadixPositions.strings — English */
 
+"positions.title"                 = "Radix Positions";
+
 // Column headers (full)
 "positions.header.length"         = "Length";
+"positions.header.speed"          = "Sp";
 "positions.header.latitude"       = "Latitude";
 "positions.header.rightascension" = "Right Ascension";
 "positions.header.declination"    = "Declination";
@@ -21,7 +24,11 @@
 // Empty state
 "positions.empty"                 = "No calculated radix chart yet.";
 
+// Export
+"positions.export.pdf"            = "Export to PDF";
+"positions.export.error"          = "The PDF file cannot be saved. The file may still be open in another program.";
+
 // Help
 "positions.help.tooltip"          = "Open help for this screen.";
-"positions.help"                  = "These tables show positions in longitude, latitude, right ascension, declination, distance, azimuth and altitude. When a table does not fit in the window, you can scroll horizontally to see all columns. All values are in degrees, minutes and seconds; only the distance is given in AU (Astronomical Units, the mean distance between the Sun and Earth).";
+"positions.help"                  = "These tables show positions in longitude, latitude, right ascension, declination, distance, azimuth and altitude. When a table does not fit in the window, you can scroll horizontally to see all columns. All values are in degrees, minutes and seconds; only the distance is given in AU (Astronomical Units, the mean distance between the Sun and Earth).\n\nThe column 'Sp' (speed) shows the motion in longitude. If the column is empty, the motion is direct at a normal speed. The abbreviations are:\nR: retrograde\nL: slow\nLR: slow and retrograde\nSD: stationary direct\nSR: stationary retrograde\n\nIn the configuration you define the percentages of the average speed below which a factor is considered slow or stationary. For factors for which Enigma does not use an average speed, only retrograde is indicated. No speed is indicated for the ascendant, MC, east point and vertex.";
 "positions.warning.porphyryfallback" = "The selected house system cannot be calculated at this latitude (within the polar circle). The houses have been calculated with Porphyry instead.";

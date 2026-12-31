@@ -7,6 +7,8 @@ using EnigmaWin.Sources.Domain;
 namespace EnigmaWin.Sources.Features.Config;
 
 /// <summary>Configuration for astrological calculation settings.</summary>
+/// <remarks>The home location is no longer used: it is only read to take it over as the default location in the
+/// settings, see <see cref="EnigmaWin.Sources.Features.Settings.FileLocations.MigrateHomeLocation"/>.</remarks>
 public readonly record struct CalculationConfig(
     HouseSystems HouseSystem,
     Ayanamshas Ayanamsha,

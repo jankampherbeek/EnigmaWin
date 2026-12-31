@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
-using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Settings;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using EnigmaWin.Sources.Features.Synastry;
 using Serilog;
@@ -19,15 +19,15 @@ namespace EnigmaWin.Sources.Features.Shared;
 public enum StartupLocationSource
 {
     CurrentLocation,
-    HomeLocation,
+    DefaultLocation,
     None
 }
 
 /// <summary>
 /// Calculates a chart for the current moment and adds it to IChartSession without persisting it to the database.
 /// The chart carries the data to store it later from the overview.
-/// The location is, in order of preference: the current location of the device, the home location from the
-/// active configuration, 0° / 0°. The time is the current moment in UT, so planetary positions do not depend
+/// The location is, in order of preference: the current location of the device, the default location from
+/// the settings, 0° / 0°. The time is the current moment in UT, so planetary positions do not depend
 /// on the timezone.
 /// </summary>
 public sealed class StartupChartBuilder
@@ -35,23 +35,21 @@ public sealed class StartupChartBuilder
     private readonly ILocationProvider _locationProvider;
     private readonly Func<DateTime> _utcNow;
     private readonly Func<DateTime, TimeSpan> _utcOffset;
+    private readonly Func<DefaultLocation?> _defaultLocation;
     private bool _isBuilding;
 
     /// <summary>Source of the location used for the last startup chart; null when no chart was built yet.</summary>
     public StartupLocationSource? LastLocationSource { get; private set; }
 
-    public StartupChartBuilder(ILocationProvider locationProvider)
-        : this(locationProvider, () => DateTime.UtcNow) { }
-
-    public StartupChartBuilder(ILocationProvider locationProvider, Func<DateTime> utcNow)
-        : this(locationProvider, utcNow, moment => TimeZoneInfo.Local.GetUtcOffset(moment)) { }
-
     /// <param name="utcOffset">Offset of local time from UT (including daylight saving time) at the given UT moment.</param>
-    public StartupChartBuilder(ILocationProvider locationProvider, Func<DateTime> utcNow, Func<DateTime, TimeSpan> utcOffset)
+    /// <param name="defaultLocation">Gives the location to use when the current location is not available.</param>
+    public StartupChartBuilder(ILocationProvider locationProvider, Func<DateTime>? utcNow = null,
+                               Func<DateTime, TimeSpan>? utcOffset = null, Func<DefaultLocation?>? defaultLocation = null)
     {
         _locationProvider = locationProvider;
-        _utcNow = utcNow;
-        _utcOffset = utcOffset;
+        _utcNow = utcNow ?? (() => DateTime.UtcNow);
+        _utcOffset = utcOffset ?? (moment => TimeZoneInfo.Local.GetUtcOffset(moment));
+        _defaultLocation = defaultLocation ?? (() => FileLocations.Current.DefaultLocation);
     }
 
     /// <summary>
@@ -70,7 +68,8 @@ public sealed class StartupChartBuilder
 
             var config = configContext.ActiveConfig;
             var calcConfig = config.CalculationConfig;
-            var (latitude, longitude, source) = ResolveLocation(current, calcConfig);
+            var defaultLocation = _defaultLocation();
+            var (latitude, longitude, source) = ResolveLocation(current, defaultLocation);
 
             var utcNow = _utcNow();
             var date = new AstronomicalDate(utcNow.Year, utcNow.Month, utcNow.Day);
@@ -93,9 +92,9 @@ public sealed class StartupChartBuilder
 
             var chart = AstronCalcOrchestrator.PerformCalculation(request);
             var name = rosetta.GetText(RbFile.Localizable, "startup.chart.name");
-            // The name of the home location becomes the place name, but only when the home location was used.
-            var placeName = source == StartupLocationSource.HomeLocation && !string.IsNullOrWhiteSpace(calcConfig.HomeLocationName)
-                ? calcConfig.HomeLocationName.Trim()
+            // The name of the default location becomes the place name, but only when the default location was used.
+            var placeName = source == StartupLocationSource.DefaultLocation && !string.IsNullOrWhiteSpace(defaultLocation?.Name)
+                ? defaultLocation.Name.Trim()
                 : null;
             var saveData = BuildSaveData(name, latitude, longitude, request.JulianDay, utcNow, _utcOffset(utcNow), placeName);
             chartSession.Add(name, chart, latitude, longitude, 0.0, saveData: saveData,
@@ -140,20 +139,20 @@ public sealed class StartupChartBuilder
         return new HoroscopeSaveData(horoscope, dateTime);
     }
 
-    /// <summary>Chooses the location for the startup chart. A home location of exactly 0° / 0° counts as not set.</summary>
+    /// <summary>Chooses the location for the startup chart.</summary>
     public static (double Latitude, double Longitude, StartupLocationSource Source) ResolveLocation(
-        GeoLocation? current, CalculationConfig calcConfig)
+        GeoLocation? current, DefaultLocation? defaultLocation)
     {
         if (current is { } location)
             return (location.Latitude, location.Longitude, StartupLocationSource.CurrentLocation);
 
-        if (calcConfig.HomeLatitude != 0.0 || calcConfig.HomeLongitude != 0.0)
+        if (defaultLocation is not null)
         {
-            Log.Information("Startup chart: no current location available, using the home location from the configuration");
-            return (calcConfig.HomeLatitude, calcConfig.HomeLongitude, StartupLocationSource.HomeLocation);
+            Log.Information("Startup chart: no current location available, using the default location from the settings");
+            return (defaultLocation.Latitude, defaultLocation.Longitude, StartupLocationSource.DefaultLocation);
         }
 
-        Log.Warning("Startup chart: no current location and no home location available, using 0° latitude / 0° longitude");
+        Log.Warning("Startup chart: no current location and no default location available, using 0° latitude / 0° longitude");
         return (0.0, 0.0, StartupLocationSource.None);
     }
 }

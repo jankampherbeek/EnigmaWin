@@ -13,6 +13,7 @@ using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.ChartDrawing.WheelDrawing;
 using EnigmaWin.Sources.Features.Config;
+using EnigmaWin.Sources.Features.Settings;
 using EnigmaWin.Sources.Features.Shared.Conversion;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
@@ -32,7 +33,7 @@ public partial class SolarViewModel : ObservableObject
     [ObservableProperty] private bool _useSidereal = false;
     private Ayanamshas _returnAyanamsha = Ayanamshas.Tropical;
     [ObservableProperty] private bool _useParallax = false;
-    /// <summary>True when the configuration asks for the residence, but no home location is set.</summary>
+    /// <summary>True when the configuration asks for the residence, but no default location is set.</summary>
     [ObservableProperty] private bool _residenceMissing = false;
     [ObservableProperty] private string _geoLonText  = string.Empty;
     [ObservableProperty] private string _geoLatText  = string.Empty;
@@ -183,8 +184,8 @@ public partial class SolarViewModel : ObservableObject
     }
 
     /// <summary>Sets the input fields from the solar return configuration: method (sidereal, parallax) and location.
-    /// With 'relocation to residence' the relocation fields get the home location from the calculation
-    /// configuration. The fields can still be changed for each calculation.</summary>
+    /// With 'relocation to residence' the relocation fields get the default location from the
+    /// settings. The fields can still be changed for each calculation.</summary>
     public void ApplyConfigDefaults()
     {
         var config      = _configContext.ActiveConfig;
@@ -200,16 +201,15 @@ public partial class SolarViewModel : ObservableObject
         LatDirectionNorth = true;
         if (solarConfig.Location != SolarLocations.RelocateResidence) return;
 
-        var calc = config.CalculationConfig;
-        if (string.IsNullOrWhiteSpace(calc.HomeLocationName) && calc.HomeLatitude == 0.0 && calc.HomeLongitude == 0.0)
+        if (FileLocations.Current.DefaultLocation is not { } residence)
         {
             ResidenceMissing = true;
             return;
         }
-        GeoLonText        = FormatDms(Math.Abs(calc.HomeLongitude));
-        GeoLatText        = FormatDms(Math.Abs(calc.HomeLatitude));
-        LonDirectionEast  = calc.HomeLongitude >= 0.0;
-        LatDirectionNorth = calc.HomeLatitude  >= 0.0;
+        GeoLonText        = FormatDms(Math.Abs(residence.Longitude));
+        GeoLatText        = FormatDms(Math.Abs(residence.Latitude));
+        LonDirectionEast  = residence.Longitude >= 0.0;
+        LatDirectionNorth = residence.Latitude  >= 0.0;
     }
 
     /// <summary>Formats a positive decimal value as "d:mm:ss", the format of the relocation fields.</summary>

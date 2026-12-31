@@ -20,3 +20,14 @@
 "view.settingsscreen.button.close"         = "Schließen";
 "view.settingsscreen.error.researchfolder" = "Der Ordner konnte nicht gespeichert werden. Bitte wählen Sie ihn erneut.";
 "view.settingsscreen.error.logfolder"      = "Der Ordner für die Logdatei konnte nicht verwendet werden. Bitte wählen Sie einen anderen Ordner.";
+
+"view.settingsscreen.section.location"                = "Standardort";
+"view.settingsscreen.location.name"                   = "Name des Ortes";
+"view.settingsscreen.location.longitude"              = "Länge";
+"view.settingsscreen.location.latitude"               = "Breite";
+"view.settingsscreen.location.longitudehemisphere"    = "Ost oder West";
+"view.settingsscreen.location.latitudehemisphere"     = "Nord oder Süd";
+"view.settingsscreen.location.help"                   = "Beim Start berechnet Enigma ein Horoskop für den aktuellen Moment an Ihrem aktuellen Ort. Dieser Ort wird verwendet, wenn Ihr aktueller Ort nicht verfügbar ist, z. B. weil kein Zugriff auf den Windows-Positionsdienst gewährt wurde. Außerdem wird dieser Ort als Wohnort für das Solar verwendet, wenn in der Konfiguration 'Relokation zum Wohnort' gewählt ist.";
+"view.settingsscreen.error.location.incomplete"       = "Geben Sie sowohl Länge als auch Breite ein; der Ort wurde nicht gespeichert.";
+"view.settingsscreen.error.location.invalid"          = "Die Länge darf höchstens 180° betragen und die Breite muss kleiner als 90° sein; der Ort wurde nicht gespeichert.";
+"view.settingsscreen.error.location.store"            = "Der Ort konnte nicht gespeichert werden.";

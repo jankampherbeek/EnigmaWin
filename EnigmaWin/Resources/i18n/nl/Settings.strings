@@ -20,3 +20,14 @@
 "view.settingsscreen.button.close"         = "Sluiten";
 "view.settingsscreen.error.researchfolder" = "De map kon niet worden opgeslagen. Kies de map opnieuw.";
 "view.settingsscreen.error.logfolder"      = "De map voor het logbestand kon niet worden gebruikt. Kies een andere map.";
+
+"view.settingsscreen.section.location"                = "Standaardlocatie";
+"view.settingsscreen.location.name"                   = "Naam van de locatie";
+"view.settingsscreen.location.longitude"              = "Lengte";
+"view.settingsscreen.location.latitude"               = "Breedte";
+"view.settingsscreen.location.longitudehemisphere"    = "Oost of west";
+"view.settingsscreen.location.latitudehemisphere"     = "Noord of zuid";
+"view.settingsscreen.location.help"                   = "Bij het opstarten berekent Enigma een horoscoop voor het huidige moment op je huidige locatie. Deze locatie wordt gebruikt als je huidige locatie niet beschikbaar is, bijvoorbeeld omdat er geen toegang tot de locatievoorziening van Windows is gegeven. Daarnaast wordt deze locatie gebruikt als woonplaats voor de solaar, als in de configuratie 'Relocatie naar woonplaats' is gekozen.";
+"view.settingsscreen.error.location.incomplete"       = "Vul zowel lengte als breedte in; de locatie is niet opgeslagen.";
+"view.settingsscreen.error.location.invalid"          = "De lengte mag hoogstens 180° zijn en de breedte moet kleiner zijn dan 90°; de locatie is niet opgeslagen.";
+"view.settingsscreen.error.location.store"            = "De locatie kon niet worden opgeslagen.";

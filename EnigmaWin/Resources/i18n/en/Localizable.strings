@@ -436,7 +436,7 @@
 "menu.cycles.eclipses"            = "Eclipses";
 "menu.progressive"                = "Progressive";
 "menu.progressive.events"         = "Events";
-"menu.progressive.transit"        = "Transit";
+"menu.progressive.transit"        = "Transits";
 "menu.progressive.secondary"      = "Secondary directions";
 "menu.progressive.symbolic"       = "Symbolic directions";
 "menu.progressive.logtimescale"   = "Log Time Scale";

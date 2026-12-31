@@ -10,6 +10,7 @@ using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Shared.Conversion;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
+using EnigmaWin.Sources.Features.Speed;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixPositions.UI;
 
@@ -19,6 +20,7 @@ public sealed class RadixPositionsModel
         string Glyph,
         string LongitudeDms,
         string LongitudeSignGlyph,
+        string Speed,
         string Latitude,
         string RightAscension,
         string Declination,
@@ -42,18 +44,21 @@ public sealed class RadixPositionsModel
 
     /// <param name="ascendantLabel">Label of the ascendant row, used when the chart has no cusps.</param>
     /// <param name="mcLabel">Label of the MC row, used when the chart has no cusps.</param>
+    /// <param name="calculationConfig">Settings with the percentages for slow and stationary; default settings if null.</param>
     public (IReadOnlyList<PlanetPositionRow> PlanetRows, IReadOnlyList<CuspPositionRow> CuspRows) BuildRows(
         FullChart chart,
         FactorConfig? factorConfig = null,
         string ascendantLabel = "Asc",
-        string mcLabel = "MC")
+        string mcLabel = "MC",
+        CalculationConfig? calculationConfig = null)
     {
-        var planetRows = BuildPlanetRows(chart, factorConfig);
+        var planetRows = BuildPlanetRows(chart, factorConfig, calculationConfig ?? CalculationConfig.Default);
         var cuspRows   = BuildCuspRows(chart, ascendantLabel, mcLabel);
         return (planetRows, cuspRows);
     }
 
-    private static List<PlanetPositionRow> BuildPlanetRows(FullChart chart, FactorConfig? factorConfig)
+    private static List<PlanetPositionRow> BuildPlanetRows(
+        FullChart chart, FactorConfig? factorConfig, CalculationConfig calculationConfig)
     {
         IEnumerable<Factors> orderedFactors;
         if (factorConfig != null)
@@ -90,6 +95,7 @@ public sealed class RadixPositionsModel
                     Glyph:              GlyphSelector.GetGlyphForFactor(factor),
                     LongitudeDms:       longitudeDms,
                     LongitudeSignGlyph: longitudeSignGlyph,
+                    Speed:              string.Empty,   // no speed indication for angular points
                     Latitude:           "-",
                     RightAscension:     PositionInDegreesConversion.DoubleToDms(pos.RightAscension),
                     Declination:        PositionInDegreesConversion.DoubleToDms(pos.Declination),
@@ -117,6 +123,7 @@ public sealed class RadixPositionsModel
                 Glyph:              GlyphSelector.GetGlyphForFactor(factor),
                 LongitudeDms:       longDms,
                 LongitudeSignGlyph: longSignGlyph,
+                Speed:              FormatSpeed(ecliptical?.MainPosSpeed, factor, calculationConfig),
                 Latitude:           FormatDms(ecliptical?.Deviation),
                 RightAscension:     FormatDms(equatorial?.MainPos),
                 Declination:        FormatDms(equatorial?.Deviation),
@@ -179,6 +186,16 @@ public sealed class RadixPositionsModel
             return (PositionInDegreesConversion.DoubleToDms(value.Value), string.Empty);
 
         return (dmsString, GlyphSelector.GetGlyphForSign(sign.Value));
+    }
+
+    /// <summary>Abbreviation of the speed type, empty for a factor with a normal direct speed.</summary>
+    private static string FormatSpeed(double? speed, Factors factor, CalculationConfig calculationConfig)
+    {
+        if (!speed.HasValue)
+            return "-";
+
+        var speedType = SpeedOrchestrator.Determine(speed.Value, factor, calculationConfig);
+        return speedType == SpeedType.Direct ? string.Empty : speedType.Abbreviation();
     }
 
     private static string FormatDms(double? value) =>

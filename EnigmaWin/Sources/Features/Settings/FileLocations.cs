@@ -5,12 +5,13 @@
 using System;
 using System.IO;
 using System.Text.Json;
+using EnigmaWin.Sources.Features.Config;
 
 namespace EnigmaWin.Sources.Features.Settings;
 
 /// <summary>
-/// Settings for this computer: the default folder for research projects, the folder for the log file and the
-/// language of the user interface.
+/// Settings for this computer: the default folder for research projects, the folder for the log file, the
+/// language of the user interface and the default location.
 /// Stored in a settings file in the local application data folder rather than in the configuration,
 /// because a folder only exists on this computer and the language should not change with the configuration.
 /// </summary>
@@ -31,7 +32,8 @@ public sealed class FileLocations
 
     public FileLocations(string settingsPath) => _settingsPath = settingsPath;
 
-    private sealed record StoredLocations(string? DefaultResearchFolder, string? LogFolder, string? Language = null);
+    private sealed record StoredLocations(string? DefaultResearchFolder, string? LogFolder, string? Language = null,
+        DefaultLocation? DefaultLocation = null, bool DefaultLocationWasSet = false);
 
     /// <summary>Default base folder for new research projects, or null if none is set or the folder no longer exists.</summary>
     public string? DefaultResearchFolder => ExistingFolder(Load().DefaultResearchFolder);
@@ -62,6 +64,26 @@ public sealed class FileLocations
     /// <exception cref="IOException">The settings could not be written.</exception>
     public void SetLogFolder(string? folder) =>
         Save(Load() with { LogFolder = folder });
+
+    /// <summary>The default location, or null if none is set.</summary>
+    public DefaultLocation? DefaultLocation => Load().DefaultLocation;
+
+    /// <summary>Stores the default location; null removes the setting.</summary>
+    /// <exception cref="IOException">The settings could not be written.</exception>
+    public void SetDefaultLocation(DefaultLocation? location) =>
+        Save(Load() with { DefaultLocation = location, DefaultLocationWasSet = true });
+
+    /// <summary>
+    /// Takes over the home location that older versions stored in the configuration. Does nothing if the default
+    /// location has ever been set (or removed) in the settings, or if the configuration has no home location.
+    /// </summary>
+    /// <exception cref="IOException">The settings could not be written.</exception>
+    public void MigrateHomeLocation(CalculationConfig config)
+    {
+        if (config.HomeLatitude == 0.0 && config.HomeLongitude == 0.0) return;
+        if (Load().DefaultLocationWasSet) return;
+        SetDefaultLocation(new DefaultLocation((config.HomeLocationName ?? "").Trim(), config.HomeLatitude, config.HomeLongitude));
+    }
 
     private StoredLocations Load()
     {

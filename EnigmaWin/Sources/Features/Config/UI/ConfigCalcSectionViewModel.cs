@@ -12,7 +12,6 @@ using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Data.UserConfiguration;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Config;
-using EnigmaWin.Sources.Features.Shared.I18n;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWin.Sources.Features.Config.UI;
@@ -32,22 +31,12 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
     public IReadOnlyList<string> ProjectionTypeNames   { get; }
     public IReadOnlyList<string> LunarNodeNames        { get; }
     public IReadOnlyList<string> LotsTypeNames         { get; }
-    public IReadOnlyList<int> LongitudeDegreeValues    { get; } = Enumerable.Range(0, 181).ToList();
-    public IReadOnlyList<int> LatitudeDegreeValues     { get; } = Enumerable.Range(0, 90).ToList();
-    public IReadOnlyList<int> MinuteSecondValues       { get; } = Enumerable.Range(0, 60).ToList();
-    public IReadOnlyList<DisplayItem<LongitudeHemisphere>> LongitudeDirectionValues { get; private set; } = [];
-    public IReadOnlyList<DisplayItem<LatitudeHemisphere>>  LatitudeDirectionValues  { get; private set; } = [];
 
     // ── Original values for dirty-tracking ──────────────────────────────────
 
     private int _origHouseSystem, _origAyanamsha, _origObserver, _origProjection,
                 _origLunarNode, _origLots;
     private int _origStationary, _origSlow;
-    private int _origLatDeg, _origLatMin, _origLatSec;
-    private int _origLonDeg, _origLonMin, _origLonSec;
-    private LatitudeHemisphere  _origLatDir;
-    private LongitudeHemisphere _origLonDir;
-    private string _origLocationName = "";
 
     // ── Observable selected indices ─────────────────────────────────────────
 
@@ -75,33 +64,6 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
     [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
     private double _slowPercentage = 20;
 
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private string _homeLocationName = "";
-
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private int _homeLatDeg;
-
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private int _homeLatMin;
-
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private int _homeLatSec;
-
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private DisplayItem<LatitudeHemisphere> _homeLatDir = null!;
-
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private int _homeLonDeg;
-
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private int _homeLonMin;
-
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private int _homeLonSec;
-
-    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDirty))]
-    private DisplayItem<LongitudeHemisphere> _homeLonDir = null!;
-
     // ── Computed ────────────────────────────────────────────────────────────
 
     public bool IsDirty =>
@@ -112,12 +74,7 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
         SelectedLunarNodeIndex            != _origLunarNode     ||
         SelectedLotsTypeIndex             != _origLots          ||
         (int)Math.Round(StationaryPercentage) != _origStationary ||
-        (int)Math.Round(SlowPercentage)       != _origSlow      ||
-        HomeLatDeg != _origLatDeg || HomeLatMin != _origLatMin || HomeLatSec != _origLatSec ||
-        HomeLatDir?.Value != _origLatDir                         ||
-        HomeLonDeg != _origLonDeg || HomeLonMin != _origLonMin || HomeLonSec != _origLonSec ||
-        HomeLonDir?.Value != _origLonDir                         ||
-        HomeLocationName.Trim() != _origLocationName;
+        (int)Math.Round(SlowPercentage)       != _origSlow;
 
     // ── Localized labels ────────────────────────────────────────────────────
 
@@ -146,19 +103,9 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
     public string LabelHelpLine2          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line2");
     public string LabelHelpLine3          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line3");
     public string LabelHelpLine5          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line5");
-    public string LabelHelpLine6          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line6");
     public string LabelHelpLine7          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line7");
     public string LabelHelpLine8          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line8");
     public string LabelHelpLine9          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.help.line9");
-    public string LabelSectionHomeLocation => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.section.homelocation");
-    public string LabelHomeLocationName    => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelocationname");
-    public string LabelHomeLatitude        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelatitude");
-    public string LabelHomeLongitude       => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelongitude");
-    public string LabelHomeLocationFooter  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelocation.footer");
-    public string LabelDegrees             => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelocation.degrees");
-    public string LabelMinutes             => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelocation.minutes");
-    public string LabelSeconds             => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelocation.seconds");
-    public string LabelDirection           => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.calc.homelocation.direction");
 
     // ── Constructor ─────────────────────────────────────────────────────────
 
@@ -192,17 +139,6 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
             .Select(l => rosetta.GetText(RbFile.Localizable, l.LocalizedName()))
             .ToList();
 
-        LatitudeDirectionValues =
-        [
-            new DisplayItem<LatitudeHemisphere>(LatitudeHemisphere.North, rosetta.GetText(RbFile.Localizable, EnumKeySelector.Key(LatitudeHemisphere.North))),
-            new DisplayItem<LatitudeHemisphere>(LatitudeHemisphere.South, rosetta.GetText(RbFile.Localizable, EnumKeySelector.Key(LatitudeHemisphere.South)))
-        ];
-        LongitudeDirectionValues =
-        [
-            new DisplayItem<LongitudeHemisphere>(LongitudeHemisphere.East, rosetta.GetText(RbFile.Localizable, EnumKeySelector.Key(LongitudeHemisphere.East))),
-            new DisplayItem<LongitudeHemisphere>(LongitudeHemisphere.West, rosetta.GetText(RbFile.Localizable, EnumKeySelector.Key(LongitudeHemisphere.West)))
-        ];
-
         var config = configContext.EditingConfig;
         if (config is not null)
         {
@@ -223,20 +159,6 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
             _stationaryPercentage            = calc.StationaryPercentage;
             _slowPercentage                  = calc.SlowPercentage;
 
-            _homeLocationName = calc.HomeLocationName ?? "";
-
-            var (latDeg, latMin, latSec, latDir) = DecimalToDms(calc.HomeLatitude, isLatitude: true);
-            _homeLatDeg = latDeg; _homeLatMin = latMin; _homeLatSec = latSec;
-            _homeLatDir = LatitudeDirectionValues.First(d => d.Value == (LatitudeHemisphere)latDir);
-
-            var (lonDeg, lonMin, lonSec, lonDir) = DecimalToDms(calc.HomeLongitude, isLatitude: false);
-            _homeLonDeg = lonDeg; _homeLonMin = lonMin; _homeLonSec = lonSec;
-            _homeLonDir = LongitudeDirectionValues.First(d => d.Value == (LongitudeHemisphere)lonDir);
-        }
-        else
-        {
-            _homeLatDir = LatitudeDirectionValues[0];
-            _homeLonDir = LongitudeDirectionValues[0];
         }
 
         SaveOriginals();
@@ -254,11 +176,6 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
         _origLots         = SelectedLotsTypeIndex;
         _origStationary = (int)Math.Round(StationaryPercentage);
         _origSlow       = (int)Math.Round(SlowPercentage);
-        _origLatDeg = HomeLatDeg; _origLatMin = HomeLatMin; _origLatSec = HomeLatSec;
-        _origLatDir = HomeLatDir?.Value ?? LatitudeHemisphere.North;
-        _origLonDeg = HomeLonDeg; _origLonMin = HomeLonMin; _origLonSec = HomeLonSec;
-        _origLonDir = HomeLonDir?.Value ?? LongitudeHemisphere.East;
-        _origLocationName = HomeLocationName.Trim();
     }
 
     // ── Commands ────────────────────────────────────────────────────────────
@@ -273,18 +190,17 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
         var config = _configContext.EditingConfig;
         if (config is null) return;
 
-        config.CalculationConfig = new CalculationConfig(
-            Enum.GetValues<HouseSystems>()[SelectedHouseSystemIndex],
-            Enum.GetValues<Ayanamshas>()[SelectedAyanamshaIndex],
-            Enum.GetValues<ObserverPositions>()[SelectedObserverPositionIndex],
-            Enum.GetValues<ProjectionTypes>()[SelectedProjectionTypeIndex],
-            Enum.GetValues<LunarNodeTypes>()[SelectedLunarNodeIndex],
-            Enum.GetValues<LotsTypes>()[SelectedLotsTypeIndex],
-            (int)Math.Round(StationaryPercentage),
-            (int)Math.Round(SlowPercentage),
-            DmsToDecimal(HomeLatDeg, HomeLatMin, HomeLatSec, HomeLatDir?.Value == LatitudeHemisphere.South),
-            DmsToDecimal(HomeLonDeg, HomeLonMin, HomeLonSec, HomeLonDir?.Value == LongitudeHemisphere.West),
-            HomeLocationName.Trim());
+        config.CalculationConfig = config.CalculationConfig with
+        {
+            HouseSystem          = Enum.GetValues<HouseSystems>()[SelectedHouseSystemIndex],
+            Ayanamsha            = Enum.GetValues<Ayanamshas>()[SelectedAyanamshaIndex],
+            ObserverPosition     = Enum.GetValues<ObserverPositions>()[SelectedObserverPositionIndex],
+            ProjectionType       = Enum.GetValues<ProjectionTypes>()[SelectedProjectionTypeIndex],
+            LunarNodeType        = Enum.GetValues<LunarNodeTypes>()[SelectedLunarNodeIndex],
+            LotsType             = Enum.GetValues<LotsTypes>()[SelectedLotsTypeIndex],
+            StationaryPercentage = (int)Math.Round(StationaryPercentage),
+            SlowPercentage       = (int)Math.Round(SlowPercentage)
+        };
 
         await _repo.UpdateAsync(config);
         if (config.Id == _configContext.ActiveConfig.Id)
@@ -303,11 +219,6 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
         SelectedLotsTypeIndex             = _origLots;
         StationaryPercentage = _origStationary;
         SlowPercentage       = _origSlow;
-        HomeLatDeg = _origLatDeg; HomeLatMin = _origLatMin; HomeLatSec = _origLatSec;
-        HomeLatDir = LatitudeDirectionValues.First(d => d.Value == _origLatDir);
-        HomeLonDeg = _origLonDeg; HomeLonMin = _origLonMin; HomeLonSec = _origLonSec;
-        HomeLonDir = LongitudeDirectionValues.First(d => d.Value == _origLonDir);
-        HomeLocationName = _origLocationName;
     }
 
     internal void GoBack()
@@ -316,30 +227,5 @@ public sealed partial class ConfigCalcSectionViewModel : ObservableObject, IUnsa
             _nav.GoBackDetail();
         else
             _nav.NavigateDetail(AppRoutes.ConfigEdit);
-    }
-
-    // ── DMS ↔ decimal conversion ─────────────────────────────────────────────
-
-    private static double DmsToDecimal(int deg, int min, int sec, bool negative)
-    {
-        var value = deg + min / 60.0 + sec / 3600.0;
-        return negative ? -value : value;
-    }
-
-    // Returns (degrees, minutes, seconds, direction) where direction is
-    // 0 = North/East (positive), 1 = South/West (negative).
-    private static (int deg, int min, int sec, int dir) DecimalToDms(double value, bool isLatitude)
-    {
-        var negative = value < 0;
-        var abs = Math.Abs(value);
-        var deg = (int)abs;
-        var minFrac = (abs - deg) * 60.0;
-        var min = (int)minFrac;
-        var sec = (int)Math.Round((minFrac - min) * 60.0);
-        if (sec == 60) { sec = 0; min++; }
-        if (min == 60) { min = 0; deg++; }
-        var maxDeg = isLatitude ? 89 : 180;
-        deg = Math.Min(deg, maxDeg);
-        return (deg, min, sec, negative ? 1 : 0);
     }
 }

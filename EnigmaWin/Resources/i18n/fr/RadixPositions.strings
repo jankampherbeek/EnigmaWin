@@ -1,7 +1,10 @@
 /* RadixPositions.strings — Français */
 
+"positions.title"                 = "Positions du radix";
+
 // En-têtes de colonnes (complet)
 "positions.header.length"         = "Longitude";
+"positions.header.speed"          = "Vt";
 "positions.header.latitude"       = "Latitude";
 "positions.header.rightascension" = "Ascension Droite";
 "positions.header.declination"    = "Déclinaison";
@@ -21,7 +24,11 @@
 // État vide
 "positions.empty"                 = "Aucun thème radix calculé.";
 
+// Export
+"positions.export.pdf"            = "Exporter en PDF";
+"positions.export.error"          = "Le fichier PDF ne peut pas être enregistré. Il est peut-être encore ouvert dans un autre programme.";
+
 // Aide
 "positions.help.tooltip"          = "Ouvrir l'aide pour cet écran.";
-"positions.help"                  = "Ces tableaux affichent les positions en longitude, latitude, ascension droite, déclinaison, distance, azimut et hauteur. Lorsqu'un tableau ne tient pas dans la fenêtre, vous pouvez faire défiler horizontalement pour voir toutes les colonnes. Toutes les valeurs sont en degrés, minutes et secondes ; seule la distance est exprimée en UA (Unités Astronomiques, la distance moyenne entre le Soleil et la Terre).";
+"positions.help"                  = "Ces tableaux affichent les positions en longitude, latitude, ascension droite, déclinaison, distance, azimut et hauteur. Lorsqu'un tableau ne tient pas dans la fenêtre, vous pouvez faire défiler horizontalement pour voir toutes les colonnes. Toutes les valeurs sont en degrés, minutes et secondes ; seule la distance est exprimée en UA (Unités Astronomiques, la distance moyenne entre le Soleil et la Terre).\n\nLa colonne 'Vt' (vitesse) indique le mouvement en longitude. Si la colonne est vide, le mouvement est direct à une vitesse normale. Les abréviations sont :\nR : rétrograde\nL : lent\nLR : lent et rétrograde\nSD : stationnaire direct\nSR : stationnaire rétrograde\n\nVous définissez dans la configuration les pourcentages de la vitesse moyenne en dessous desquels un facteur est considéré comme lent ou stationnaire. Pour les facteurs pour lesquels Enigma n'utilise pas de vitesse moyenne, seul le mouvement rétrograde est indiqué. Aucune vitesse n'est indiquée pour l'ascendant, le MC, le point Est et le vertex.";
 "positions.warning.porphyryfallback" = "Le système de maisons choisi ne peut pas être calculé à cette latitude (à l'intérieur du cercle polaire). Les maisons ont été calculées avec Porphyre à la place.";

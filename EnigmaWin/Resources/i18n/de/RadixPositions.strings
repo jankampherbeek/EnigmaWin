@@ -1,7 +1,10 @@
 /* RadixPositions.strings — Deutsch */
 
+"positions.title"                 = "Radix-Positionen";
+
 // Spaltenüberschriften (vollständig)
 "positions.header.length"         = "Länge";
+"positions.header.speed"          = "Gk";
 "positions.header.latitude"       = "Breite";
 "positions.header.rightascension" = "Rektaszension";
 "positions.header.declination"    = "Deklination";
@@ -21,7 +24,11 @@
 // Leerzustand
 "positions.empty"                 = "Noch kein Radix-Horoskop berechnet.";
 
+// Export
+"positions.export.pdf"            = "Als PDF exportieren";
+"positions.export.error"          = "Die PDF-Datei kann nicht gespeichert werden. Möglicherweise ist die Datei noch in einem anderen Programm geöffnet.";
+
 // Hilfe
 "positions.help.tooltip"          = "Hilfe für diesen Bildschirm öffnen.";
-"positions.help"                  = "Diese Tabellen zeigen die Positionen in Länge, Breite, Rektaszension, Deklination, Distanz, Azimut und Höhe. Passt eine Tabelle nicht ins Fenster, können Sie horizontal scrollen, um alle Spalten zu sehen. Alle Werte sind in Grad, Minuten und Sekunden; nur die Distanz wird in AE (Astronomische Einheiten, der mittlere Abstand zwischen Sonne und Erde) angegeben.";
+"positions.help"                  = "Diese Tabellen zeigen die Positionen in Länge, Breite, Rektaszension, Deklination, Distanz, Azimut und Höhe. Passt eine Tabelle nicht ins Fenster, können Sie horizontal scrollen, um alle Spalten zu sehen. Alle Werte sind in Grad, Minuten und Sekunden; nur die Distanz wird in AE (Astronomische Einheiten, der mittlere Abstand zwischen Sonne und Erde) angegeben.\n\nDie Spalte 'Gk' (Geschwindigkeit) zeigt die Bewegung in Länge. Ist die Spalte leer, dann ist die Bewegung direkt mit normaler Geschwindigkeit. Die Abkürzungen sind:\nR: retrograd\nL: langsam\nLR: langsam und retrograd\nSD: stationär direkt\nSR: stationär retrograd\n\nDie Prozentsätze der mittleren Geschwindigkeit, unterhalb derer ein Faktor als langsam oder stationär gilt, legen Sie in der Konfiguration fest. Für Faktoren, für die Enigma keine mittlere Geschwindigkeit verwendet, wird nur retrograd angezeigt. Für Aszendent, MC, Ostpunkt und Vertex wird keine Geschwindigkeit angegeben.";
 "positions.warning.porphyryfallback" = "Das gewählte Häusersystem kann auf dieser Breite (innerhalb des Polarkreises) nicht berechnet werden. Die Häuser wurden stattdessen nach Porphyrius berechnet.";

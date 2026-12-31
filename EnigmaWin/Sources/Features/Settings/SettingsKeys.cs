@@ -19,6 +19,16 @@ public static class SettingsKeys
     public const string LogFileLabel        = "view.settingsscreen.logfile.label";
     public const string LogFileHelp         = "view.settingsscreen.logfile.help";
     public const string LogFolderHelp       = "view.settingsscreen.logfile.folderhelp";
+    public const string SectionLocation     = "view.settingsscreen.section.location";
+    public const string LocationName        = "view.settingsscreen.location.name";
+    public const string LocationLongitude   = "view.settingsscreen.location.longitude";
+    public const string LocationLatitude    = "view.settingsscreen.location.latitude";
+    public const string LongitudeHemisphere = "view.settingsscreen.location.longitudehemisphere";
+    public const string LatitudeHemisphere  = "view.settingsscreen.location.latitudehemisphere";
+    public const string LocationHelp        = "view.settingsscreen.location.help";
+    public const string ErrorLocationIncomplete = "view.settingsscreen.error.location.incomplete";
+    public const string ErrorLocationInvalid    = "view.settingsscreen.error.location.invalid";
+    public const string ErrorLocationStore      = "view.settingsscreen.error.location.store";
     public const string NotSet              = "view.settingsscreen.notset";
     public const string ButtonChoose        = "view.settingsscreen.button.choose";
     public const string ButtonClear         = "view.settingsscreen.button.clear";
