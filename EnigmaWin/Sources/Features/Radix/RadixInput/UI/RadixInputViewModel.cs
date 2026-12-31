@@ -210,6 +210,7 @@ public partial class RadixInputViewModel : ObservableObject
     public string LabelTimeDst          => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.timedst");
     public string LabelWarningDstUncertain => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.warning.dstuncertain");
     public string LabelOffsetUt         => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.offsetut");
+    public string LabelClear            => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.clear");
     public string LabelCalculate        => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.calculate");
     public string LabelCalculateAndSave => _rosetta.GetText(RbFile.RadixInput, "view.radixinputscreen.calculateandsave");
 

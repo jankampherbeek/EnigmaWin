@@ -22,3 +22,7 @@
 "analysis.group.zodiac"    = "Zodiac";
 "analysis.group.schemas"   = "Schemas";
 "analysis.group.stars"     = "Stars";
+
+"analysis.export.button"   = "Export to PNG or PDF";
+"analysis.export.title"    = "Export analysis";
+"analysis.export.failed"   = "The export failed.";

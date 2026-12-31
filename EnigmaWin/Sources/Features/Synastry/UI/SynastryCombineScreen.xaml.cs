@@ -35,8 +35,8 @@ public partial class SynastryCombineScreen : UserControl
 
         var dlg = new SaveFileDialog
         {
-            Title      = "Export chart",
-            Filter     = "PNG Image (*.png)|*.png|PDF Document (*.pdf)|*.pdf",
+            Title      = FileDialogTexts.ExportChartTitle,
+            Filter     = FileDialogTexts.PngOrPdf,
             DefaultExt = ".png"
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;

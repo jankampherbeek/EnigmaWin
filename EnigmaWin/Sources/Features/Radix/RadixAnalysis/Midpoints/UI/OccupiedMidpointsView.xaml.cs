@@ -4,6 +4,7 @@
 
 using System.Windows;
 using System.Windows.Controls;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -36,5 +37,11 @@ public partial class OccupiedMidpointsView : UserControl
             Owner = Window.GetWindow(this)
         };
         helpWindow.ShowDialog();
+    }
+
+    private void OnExportClicked(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not OccupiedMidpointsViewModel vm) return;
+        AnalysisExporter.Export(this, documents => documents.OccupiedMidpoints(vm, vm.LabelDial));
     }
 }

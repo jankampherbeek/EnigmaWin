@@ -18,7 +18,6 @@
 "harmonics.col.orb"                 = "Orb";
 "harmonics.col.exactness"           = "Exactness";
 "harmonics.btn.blackwhite"          = "B/W";
-"harmonics.btn.export"              = "Export";
 "harmonics.btn.showascmc"           = "Show Ascendant and MC";
 "harmonics.btn.hideascmc"           = "Hide Ascendant and MC";
 "harmonics.btn.aspects"             = "Aspects";

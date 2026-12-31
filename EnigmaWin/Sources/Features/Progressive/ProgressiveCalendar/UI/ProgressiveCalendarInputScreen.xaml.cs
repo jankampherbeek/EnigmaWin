@@ -2,6 +2,8 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -12,6 +14,8 @@ public partial class ProgressiveCalendarInputScreen : UserControl
     public ProgressiveCalendarInputScreen() => InitializeComponent();
 
     private ProgressiveCalendarViewModel? Vm => DataContext as ProgressiveCalendarViewModel;
+
+    private static IRosetta Rosetta => ((App)Application.Current).Services.GetRequiredService<IRosetta>();
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)
     {
@@ -28,7 +32,7 @@ public partial class ProgressiveCalendarInputScreen : UserControl
         var vm = Vm;
         if (vm is null) return;
         var dlg = new ProgressiveCalendarFactorSelectionWindow(
-            vm.LabelTransitFactorsButton, vm.LabelTransitFactorsButton, vm.LabelSelectionDone, vm.LabelSelectionCancel,
+            Rosetta, vm.LabelTransitFactorsButton, vm.LabelTransitFactorsButton, vm.LabelSelectionDone, vm.LabelSelectionCancel,
             ProgressiveCalendarViewModel.SelectableFactors, vm.TransitFactors)
         { Owner = Window.GetWindow(this) };
         if (dlg.ShowDialog() == true)
@@ -40,7 +44,7 @@ public partial class ProgressiveCalendarInputScreen : UserControl
         var vm = Vm;
         if (vm is null) return;
         var dlg = new ProgressiveCalendarFactorSelectionWindow(
-            vm.LabelSecondaryFactorsButton, vm.LabelSecondaryFactorsButton, vm.LabelSelectionDone, vm.LabelSelectionCancel,
+            Rosetta, vm.LabelSecondaryFactorsButton, vm.LabelSecondaryFactorsButton, vm.LabelSelectionDone, vm.LabelSelectionCancel,
             ProgressiveCalendarViewModel.SelectableFactors, vm.SecondaryDirectionFactors)
         { Owner = Window.GetWindow(this) };
         if (dlg.ShowDialog() == true)
@@ -52,7 +56,7 @@ public partial class ProgressiveCalendarInputScreen : UserControl
         var vm = Vm;
         if (vm is null) return;
         var dlg = new ProgressiveCalendarFactorSelectionWindow(
-            vm.LabelSymbolicFactorsButton, vm.LabelSymbolicFactorsButton, vm.LabelSelectionDone, vm.LabelSelectionCancel,
+            Rosetta, vm.LabelSymbolicFactorsButton, vm.LabelSymbolicFactorsButton, vm.LabelSelectionDone, vm.LabelSelectionCancel,
             ProgressiveCalendarViewModel.SelectableFactors, vm.SymbolicDirectionFactors)
         { Owner = Window.GetWindow(this) };
         if (dlg.ShowDialog() == true)
@@ -64,7 +68,7 @@ public partial class ProgressiveCalendarInputScreen : UserControl
         var vm = Vm;
         if (vm is null) return;
         var dlg = new ProgressiveCalendarFactorSelectionWindow(
-            vm.LabelRadixFactorsButton, vm.LabelRadixFactorsButton, vm.LabelSelectionDone, vm.LabelSelectionCancel,
+            Rosetta, vm.LabelRadixFactorsButton, vm.LabelRadixFactorsButton, vm.LabelSelectionDone, vm.LabelSelectionCancel,
             vm.SelectableRadixFactors, vm.RadixFactors)
         { Owner = Window.GetWindow(this) };
         if (dlg.ShowDialog() == true)
@@ -76,7 +80,7 @@ public partial class ProgressiveCalendarInputScreen : UserControl
         var vm = Vm;
         if (vm is null) return;
         var dlg = new ProgressiveCalendarAspectSelectionWindow(
-            vm.LabelAspectSelTitle, vm.LabelAspectSelTitle, vm.LabelSelectionDone, vm.LabelSelectionCancel, vm.Aspects)
+            Rosetta, vm.LabelAspectSelTitle, vm.LabelAspectSelTitle, vm.LabelSelectionDone, vm.LabelSelectionCancel, vm.Aspects)
         { Owner = Window.GetWindow(this) };
         if (dlg.ShowDialog() == true)
             vm.Aspects = dlg.SelectedAspects;

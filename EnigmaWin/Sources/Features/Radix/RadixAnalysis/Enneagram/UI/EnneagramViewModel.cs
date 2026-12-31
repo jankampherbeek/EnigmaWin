@@ -279,7 +279,7 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
         7 => _rosetta.GetText(RbFile.RadixEnneagram, "enneagram.type.7"),
         8 => _rosetta.GetText(RbFile.RadixEnneagram, "enneagram.type.8"),
         9 => _rosetta.GetText(RbFile.RadixEnneagram, "enneagram.type.9"),
-        _ => $"Type {type}"
+        _ => $"{LabelColType} {type}"
     };
 
     public string GetTypeDescription(int type) => type switch
@@ -315,6 +315,7 @@ public sealed class EnneagramViewModel : INotifyPropertyChanged
 
     // i18n labels
     public string LabelTitle          => _rosetta.GetText(RbFile.RadixEnneagram, "enneagram.title");
+    public string LabelClose => _rosetta.GetText(RbFile.RadixEnneagram, "enneagram.help.close");
     public string LabelNoChart        => _rosetta.GetText(RbFile.RadixEnneagram, "enneagram.nochart");
     public string LabelBtnOverview    => _rosetta.GetText(RbFile.RadixEnneagram, "enneagram.tab.overview");
     public string LabelBtnDetails     => _rosetta.GetText(RbFile.RadixEnneagram, "enneagram.tab.details");

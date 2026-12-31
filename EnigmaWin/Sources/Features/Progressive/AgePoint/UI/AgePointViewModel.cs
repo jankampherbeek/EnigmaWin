@@ -97,6 +97,7 @@ public partial class AgePointViewModel : ObservableObject
 
     // ── Labels — input screen ────────────────────────────────────────────────
     public string LabelTitle             => _rosetta.GetText(RbFile.AgePoint, "view.agepoint.title");
+    public string LabelFactsheetTooltip => _rosetta.GetText(RbFile.Localizable, "shared.btn.factsheet");
     public string LabelNoSession         => _rosetta.GetText(RbFile.AgePoint, "view.agepoint.nosession");
     public string LabelChartSection      => _rosetta.GetText(RbFile.AgePoint, "view.agepoint.chartsection");
     public string LabelEventsHeader      => _rosetta.GetText(RbFile.AgePoint, "view.agepoint.eventsheader");
@@ -362,7 +363,7 @@ public partial class AgePointViewModel : ObservableObject
             _rawEvents.Select((e, i) => new EventRow(
                 e, i,
                 e.Id == selectedId,
-                LabelSelect, string.Empty, string.Empty)));
+                LabelSelect, string.Empty, string.Empty, _rosetta)));
     }
 
     private void BuildOverviewResults(double[] cusps, double asc)

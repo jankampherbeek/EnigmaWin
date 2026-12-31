@@ -30,3 +30,6 @@
 "view.chartwheel.export.format" = "Format";
 "view.chartwheel.export.save"   = "Speichern";
 "view.chartwheel.export.cancel" = "Abbrechen";
+
+"view.chartwheel.help.title" = "Hilfe zur Zeichnung";
+"view.chartwheel.nochart"    = "Kein Horoskop geladen.";

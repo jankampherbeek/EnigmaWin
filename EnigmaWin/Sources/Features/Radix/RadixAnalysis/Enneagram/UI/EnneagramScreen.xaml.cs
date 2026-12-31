@@ -5,6 +5,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -44,10 +45,16 @@ public partial class EnneagramScreen : UserControl
     private void ShowTypePopup(int type)
     {
         if (DataContext is not EnneagramViewModel vm) return;
-        var popup = new EnneagramTypePopupWindow(vm.GetTypeName(type), vm.GetTypeDescription(type))
+        var popup = new EnneagramTypePopupWindow(vm.GetTypeName(type), vm.GetTypeDescription(type), vm.LabelClose)
         {
             Owner = Window.GetWindow(this)
         };
         popup.ShowDialog();
+    }
+
+    private void OnExportClicked(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not EnneagramViewModel vm) return;
+        AnalysisExporter.Export(this, documents => documents.Enneagram(vm));
     }
 }

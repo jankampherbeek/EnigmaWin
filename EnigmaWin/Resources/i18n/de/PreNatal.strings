@@ -57,3 +57,7 @@
 "view.prenatal.results.help"                 = "Sie erhalten eine Tabelle mit in der ersten Spalte dem Datum, an dem eine Position in Kraft tritt. Als nächstes sehen Sie den pränatal geformten Aspekt, die Finsternis, den Zeicheneintritt oder den Wechsel zwischen Direkt und Rückläufig. Die folgenden Spalten zeigen die Positionen des pränatalen Faktors und die des Radix-Faktors. In der letzten Spalte sehen Sie den pränatalen Moment.\n\nDie Berechnungen sind immer tropisch, auch wenn Sie in der Konfiguration einen siderischen Tierkreis gewählt haben.\n\nUm den pränatalen Moment zu korrigieren, wählen Sie eine Zeile in der Ergebnistabelle durch Klicken aus. Geben Sie das tatsächliche Lebensdatum und die Uhrzeit im Abschnitt Empfängniskorrektur ein und klicken Sie auf Kombinieren. Das korrigierte Empfängnisdatum wird im Abschnitt Empfängnis angezeigt. Klicken Sie auf Zurücksetzen, um zur Ausgangssituation zurückzukehren.";
 
 "view.prenatal.error.invaliddate"            = "Ungültiges Datum. Verwenden Sie das Format jjjj/mm/tt.";
+
+/* Selection windows */
+"view.prenatal.factorsel.title" = "Faktoren auswählen";
+"view.prenatal.aspectsel.title" = "Aspekte auswählen";

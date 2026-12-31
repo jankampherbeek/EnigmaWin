@@ -59,3 +59,7 @@
 
 "view.solarreturn.chart.label"              = "Horoscoop";
 "view.solarreturn.noSession"                = "Bereken of selecteer eerst een horoscoop.";
+
+/* Errors */
+"view.solarreturn.error.age"         = "Voer een geldige leeftijd in (geheel getal groter dan 0).";
+"view.solarreturn.error.coordinates" = "Ongeldige coördinaten. Gebruik de notatie ggg:mm:ss.";

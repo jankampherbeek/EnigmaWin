@@ -72,8 +72,8 @@ public partial class MonthlyEphemerisResultView : UserControl
         var dlg = new SaveFileDialog
         {
             Title      = _vm.LabelExportPdf,
-            FileName   = "ephemeris_table.pdf",
-            Filter     = "PDF Document (*.pdf)|*.pdf",
+            FileName   = FileDialogTexts.FileName(RbFile.MonthlyEphemeris, "view.ephemeris.title", "view.ephemeris.tab.tabular") + ".pdf",
+            Filter     = FileDialogTexts.Pdf,
             DefaultExt = ".pdf"
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
@@ -94,8 +94,8 @@ public partial class MonthlyEphemerisResultView : UserControl
         var dlg = new SaveFileDialog
         {
             Title      = _vm.LabelExportPng,
-            FileName   = "ephemeris_chart.png",
-            Filter     = "PNG Image (*.png)|*.png",
+            FileName   = FileDialogTexts.FileName(RbFile.MonthlyEphemeris, "view.ephemeris.title", "view.ephemeris.tab.graphic") + ".png",
+            Filter     = FileDialogTexts.Png,
             DefaultExt = ".png"
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
@@ -111,8 +111,8 @@ public partial class MonthlyEphemerisResultView : UserControl
         var dlg = new SaveFileDialog
         {
             Title      = _vm.LabelExportPdf,
-            FileName   = "ephemeris_chart.pdf",
-            Filter     = "PDF Document (*.pdf)|*.pdf",
+            FileName   = FileDialogTexts.FileName(RbFile.MonthlyEphemeris, "view.ephemeris.title", "view.ephemeris.tab.graphic") + ".pdf",
+            Filter     = FileDialogTexts.Pdf,
             DefaultExt = ".pdf"
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;

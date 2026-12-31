@@ -127,7 +127,7 @@ public sealed class VspViewModel : INotifyPropertyChanged
             var positions = VspCalculator.Calculate(_currentChart.JulianDay,
                 _configContext.ActiveConfig.CalculationConfig.Ayanamsha);
             foreach (var pos in positions)
-                VspPositions.Add(new PresentableVspPosition(pos));
+                VspPositions.Add(new PresentableVspPosition(pos, _rosetta));
 
             OriginalAscLongitude = _rawPlotData.AscendantLongitude;
             OnPropertyChanged(nameof(OriginalAscLongitude));

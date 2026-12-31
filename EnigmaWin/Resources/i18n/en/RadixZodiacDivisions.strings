@@ -21,7 +21,6 @@
 "zodiacdivisions.tab.figure"                 = "Figure";
 "zodiacdivisions.btn.blackwhite"             = "B/W";
 "zodiacdivisions.btn.aspects"                = "Toggle aspects";
-"zodiacdivisions.btn.export"                 = "Export";
 "zodiacdivisions.factsheet.title"            = "Factsheet";
 "zodiacdivisions.factsheet.tooltip"          = "Open the factsheet for zodiacal divisions.";
 "zodiacdivisions.help.title"                 = "Help";

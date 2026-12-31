@@ -89,3 +89,12 @@
 "importexport.msg.enigma.invalidfile"        = "Die Datei ist keine gültige Enigma-Exportdatei. {0}";
 "importexport.msg.enigma.unsupportedversion" = "Die Datei hat Formatversion {0}; diese Version von Enigma unterstützt bis Version {1}.";
 "importexport.msg.enigma.eventnocharts"      = "Ereignis '{0}' ist mit keinem Horoskop in der Datei oder in der Datenbank verknüpft und wurde übersprungen.";
+
+/* Names of fields in the messages */
+"importexport.field.day"       = "Tag";
+"importexport.field.year"      = "Jahr";
+"importexport.field.name"      = "Name";
+"importexport.field.place"     = "Ort";
+"importexport.field.country"   = "Land";
+"importexport.field.firstname" = "Vorname";
+"importexport.field.lastname"  = "Nachname";

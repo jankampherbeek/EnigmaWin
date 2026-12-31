@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using System;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.AstronCalc;
@@ -25,10 +26,10 @@ public sealed class PresentableVspPosition
     public VenusPhenomena Phenomenon { get; }
     public bool           IsEvenRow  { get; }
 
-    public PresentableVspPosition(VspPosition position)
+    public PresentableVspPosition(VspPosition position, IRosetta rosetta)
     {
         SequenceId  = position.SequenceId;
-        Name        = GetName(position.SequenceId);
+        Name        = rosetta.GetText(RbFile.RadixVsp, NameKey(position.SequenceId));
         Longitude   = position.Longitude;
         Jd          = position.Jd;
         Phenomenon  = position.Phenomenon;
@@ -37,7 +38,8 @@ public sealed class PresentableVspPosition
         var dt = SEWrapper.DateFromJulianDay(position.Jd, true);
         DateTimeText   = $"{dt.Date.Year:D4}/{dt.Date.Month:D2}/{dt.Date.Day:D2} " +
                          $"{dt.Time.Hour:D2}:{dt.Time.Minute:D2}:{dt.Time.Second:D2}";
-        PhenomenonText = position.Phenomenon == VenusPhenomena.InferiorConjunction ? "Inferior" : "Superior";
+        PhenomenonText = rosetta.GetText(RbFile.RadixVsp,
+            position.Phenomenon == VenusPhenomena.InferiorConjunction ? "vsp.phen.inferior" : "vsp.phen.superior");
 
         var signIdx = (int)(((position.Longitude % 360 + 360) % 360) / 30.0);
         var sign    = (Signs)(signIdx + 1); // Signs enum starts at 1
@@ -51,13 +53,10 @@ public sealed class PresentableVspPosition
         LongitudeText = $"{deg}°{min:D2}'{sec:D2}\"";
     }
 
-    private static string GetName(int id) => id switch
+    private static string NameKey(int id) => id switch
     {
-        1 => "Leg",
-        2 => "Arm",
-        3 => "Head",
-        4 => "Arm",
-        5 => "Leg",
-        _ => "?"
+        1 or 5 => "vsp.name.leg",
+        2 or 4 => "vsp.name.arm",
+        _      => "vsp.name.head"
     };
 }

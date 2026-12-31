@@ -51,7 +51,7 @@ public partial class ConfigCalcSectionScreen : UserControl
         var panel = new StackPanel { Margin = new Thickness(16) };
         foreach (var line in lines)
             panel.Children.Add(new TextBlock { Text = line, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) });
-        var closeBtn = new Button { Content = _vm?.LabelHelpClose ?? "Close", HorizontalAlignment = HorizontalAlignment.Right };
+        var closeBtn = new Button { Content = _vm?.LabelHelpClose, HorizontalAlignment = HorizontalAlignment.Right };
         closeBtn.Click += (_, _) => dialog.Close();
         panel.Children.Add(closeBtn);
         dialog.Content = panel;

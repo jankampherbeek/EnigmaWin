@@ -163,7 +163,9 @@
 "enum.factor.persephonecarteret" = "Persephone (Carteret)";
 "enum.factor.vulcanuscarteret" = "Vulcanus (Carteret)";
 "enum.factor.priapus" = "Priapus (Mittel)";
-"enum.factor.priapuscorrected" = "Priapus (Korrigiert)";
+"enum.factor.priapuskoch" = "Priapus (Koch)";
+"enum.factor.priapusduval" = "Priapus (Duval)";
+"enum.factor.priapusinterpolated" = "Priapus (Interpoliert)";
 "enum.factor.dragon" = "Drache";
 "enum.factor.beast" = "Biest";
 "enum.factor.southnode" = "Südknoten Mond";
@@ -219,13 +221,13 @@
 "enum.lunarnodetypes.true" = "Wahrer Mondknoten";
 // Rodden Rating
 "enum.roddenrating.none" = "Unbekannt";
-"enum.roddenrating.aa" = "Genau";
-"enum.roddenrating.a" = "Zitiert";
-"enum.roddenrating.b" = "(Auto)biografie";
-"enum.roddenrating.c" = "Vorsicht, keine Quelle";
-"enum.roddenrating.dd" = "Fragwürdige Daten";
-"enum.roddenrating.x" = "Keine Geburtszeit";
-"enum.roddenrating.xx" = "Kein Geburtsdatum";
+"enum.roddenrating.aa" = "AA - Genau";
+"enum.roddenrating.a" = "A - Zitiert";
+"enum.roddenrating.b" = "B - (Auto)biografie";
+"enum.roddenrating.c" = "C - Vorsicht, keine Quelle";
+"enum.roddenrating.dd" = "DD - Fragwürdige Daten";
+"enum.roddenrating.x" = "X - Keine Geburtszeit";
+"enum.roddenrating.xx" = "XX - Kein Geburtsdatum";
 // Observer positions
 "enum.observerpos.geocentric" = "Geozentrisch";
 "enum.observerpos.topocentric" = "Topozentrisch";
@@ -467,3 +469,20 @@
 "shared.config.houses"   = "Häuser: {0}";
 "shared.config.tropical" = "Tropisch";
 "shared.config.sidereal" = "Siderisch ({0})";
+
+/* Shared texts */
+"shared.file.png"                 = "PNG-Bild";
+"shared.file.pdf"                 = "PDF-Dokument";
+"shared.file.csv"                 = "CSV-Datei";
+"shared.file.all"                 = "Alle Dateien";
+"shared.btn.ok"                   = "OK";
+"shared.date.placeholder"         = "jjjj/mm/tt";
+"shared.time.placeholder"         = "hh:mm:ss";
+"shared.calendar.gregorian.short" = "Greg.";
+"shared.calendar.julian.short"    = "Jul.";
+"shared.latitude.short"           = "Br.";
+"shared.longitude.short"          = "Lä.";
+"radix.workspace.title"           = "Radix";
+"radix.workspace.description"     = "Berechnen Sie ein neues Horoskop oder öffnen Sie ein bestehendes Horoskop.";
+"research.workspace.title"        = "Forschung";
+"research.workspace.description"  = "Arbeiten Sie mit Datendateien und Projekten für die Forschung.";

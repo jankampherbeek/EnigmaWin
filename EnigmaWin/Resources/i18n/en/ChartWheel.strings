@@ -30,3 +30,6 @@
 "view.chartwheel.export.format" = "Format";
 "view.chartwheel.export.save"   = "Save";
 "view.chartwheel.export.cancel" = "Cancel";
+
+"view.chartwheel.help.title" = "Chart Wheel Help";
+"view.chartwheel.nochart"    = "No chart loaded.";

@@ -12,7 +12,6 @@ using EnigmaWin.Sources.Features.ChartDrawing;
 using EnigmaWin.Sources.Features.ChartDrawing.UI;
 using EnigmaWin.Sources.Features.ChartDrawing.WheelDrawing;
 using EnigmaWin.Sources.Features.Config;
-using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI;
 using EnigmaWin.Sources.Features.Shared.UI;
 using EnigmaWin.Sources.Features.Synastry.UI;
 
@@ -52,10 +51,6 @@ public class ExportCaptionTests
         var path = Path.Combine(Path.GetTempPath(), $"enigma-{Guid.NewGuid()}.pdf");
         try
         {
-            DeclinationsListPdfExporter.Export(path, "Title", new ChartCaption("Test", Config),
-                [new DeclListColumn("Factor", 60)], [[new DeclListCell("1")]]);
-            Assert.That(new FileInfo(path).Length, Is.GreaterThan(0));
-
             SynastryAspectComparisonPdfExporter.Export(path,
                 new SynastryAspectComparisonPdfLabels("Title", "A", "B", "1", "2", "Orb", Config + "\n" + Config), [], []);
             Assert.That(new FileInfo(path).Length, Is.GreaterThan(0));

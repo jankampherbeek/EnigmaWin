@@ -7,10 +7,9 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
-using EnigmaWin.Sources.Features.ChartDrawing;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
-using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI;
 
@@ -44,40 +43,8 @@ public partial class DeclinationLongEquivalentsView : UserControl
 
     private void OnExportClicked(object sender, RoutedEventArgs e)
     {
-        if (DataContext is not DeclinationLongEquivalentsViewModel vm || !vm.HasData) return;
-
-        var dlg = new SaveFileDialog
-        {
-            Title      = vm.LabelExportImage,
-            FileName   = "Longitude equivalents",
-            Filter     = "PNG Image (*.png)|*.png|PDF Document (*.pdf)|*.pdf",
-            DefaultExt = ".png"
-        };
-        if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
-
-        var (data, canvasType) = vm.ExportWheel;
-        var caption = ChartCaption.FromSession();
-        if (dlg.FileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
-            WheelExportService.ExportToPdfAsync(data, vm.Theme, vm.ShowAspects, canvasType, dlg.FileName, caption);
-        else
-            WheelExportService.ExportToPngAsync(data, vm.Theme, vm.ShowAspects, canvasType, dlg.FileName, caption);
-    }
-
-    private void OnExportListClicked(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is not DeclinationLongEquivalentsViewModel vm || !vm.HasData) return;
-
-        var dlg = new SaveFileDialog
-        {
-            Title      = vm.LabelExportList,
-            FileName   = "Longitude equivalents.pdf",
-            Filter     = "PDF Document (*.pdf)|*.pdf",
-            DefaultExt = ".pdf"
-        };
-        if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
-
-        DeclinationsListPdfExporter.Export(dlg.FileName, vm.LabelTitle, ChartCaption.FromSession(),
-                                           vm.ExportColumns, vm.ExportRows);
+        if (DataContext is not DeclinationLongEquivalentsViewModel vm) return;
+        AnalysisExporter.Export(this, documents => documents.DeclinationEquivalents(vm));
     }
 
     private void OnHelpClicked(object sender, RoutedEventArgs e)

@@ -63,7 +63,7 @@ public partial class BlaCountsSection : UserControl
     }
 
     /// <summary>Traditional planetary color per decanate ruler, as in EnigmaApl's BlaSchemaLabels.decanateRulerColor.</summary>
-    private static Color DecanateRulerColor(Factors ruler) => ruler switch
+    internal static Color DecanateRulerColor(Factors ruler) => ruler switch
     {
         Factors.Mars => Colors.Red,
         Factors.Sun => Colors.Gold,

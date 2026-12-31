@@ -105,7 +105,7 @@ public static class QckLineParser
     {
         if (int.TryParse(raw.Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var value))
             return value;
-        messages.Add(ExchangeMessage.Fatal(ImportExportKeys.MsgQckInvalidNumber, recordNumber, field, field, raw));
+        messages.Add(ExchangeMessage.Fatal(ImportExportKeys.MsgQckInvalidNumber, recordNumber, field, ImportExportKeys.Field(field), raw));
         return null;
     }
 

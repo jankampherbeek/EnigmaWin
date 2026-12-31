@@ -57,3 +57,7 @@
 "view.prenatal.results.help"                 = "Je ziet een tabel met in de eerste kolom de datum waarop een positie van kracht wordt. Vervolgens zie je het prenataal gevormde aspect, de eclips, de ingres of de overgang tussen direct en retrograad. De volgende kolommen tonen de posities van de prenatale factor en die van de radixfactor. In de laatste kolom zie je het prenatale moment.\n\nDe berekeningen zijn altijd tropisch, ook als je in de configuratie een siderische zodiak hebt gekozen.\n\nOm het prenatale moment te corrigeren, selecteer je een rij in de resultatenlijst door erop te klikken. Voer de werkelijke levensdatum en -tijd in het onderdeel Correctie conceptie in en klik op Combineren. De gecorrigeerde conceptiedatum wordt getoond in het onderdeel Conceptie. Klik op Herstellen om terug te keren naar de beginsituatie.";
 
 "view.prenatal.error.invaliddate"            = "Ongeldige datum. Gebruik het formaat jjjj/mm/dd.";
+
+/* Selection windows */
+"view.prenatal.factorsel.title" = "Selecteer factoren";
+"view.prenatal.aspectsel.title" = "Selecteer aspecten";

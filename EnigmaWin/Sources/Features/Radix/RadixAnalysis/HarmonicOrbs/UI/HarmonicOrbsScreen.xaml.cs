@@ -4,11 +4,10 @@
 
 using System.Windows;
 using System.Windows.Controls;
-using EnigmaWin.Sources.Features.ChartDrawing;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
-using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.HarmonicOrbs.UI;
 
@@ -50,23 +49,6 @@ public partial class HarmonicOrbsScreen : UserControl
     private void OnExportClicked(object sender, RoutedEventArgs e)
     {
         if (_vm is null) return;
-
-        var dlg = new SaveFileDialog
-        {
-            Title = "Export chart",
-            Filter = "PNG Image (*.png)|*.png|PDF Document (*.pdf)|*.pdf",
-            DefaultExt = ".png"
-        };
-
-        if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
-
-        var filePath = dlg.FileName;
-        var isPdf = filePath.EndsWith(".pdf", System.StringComparison.OrdinalIgnoreCase);
-
-        var caption = ChartCaption.FromSession();
-        if (isPdf)
-            WheelExportService.ExportChartToPdfAsync(_vm.PlotData, _vm.DrawingType, _vm.Theme, true, filePath, caption);
-        else
-            WheelExportService.ExportChartToPngAsync(_vm.PlotData, _vm.DrawingType, _vm.Theme, true, filePath, caption);
+        AnalysisExporter.Export(this, documents => documents.HarmonicOrbs(_vm, AspectGrid.CreateCopy));
     }
 }

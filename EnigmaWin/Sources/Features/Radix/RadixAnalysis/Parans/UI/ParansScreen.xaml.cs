@@ -4,6 +4,7 @@
 
 using System.Windows;
 using System.Windows.Controls;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -26,5 +27,11 @@ public partial class ParansScreen : UserControl
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
         new ParansHelpWindow(rosetta, "view.parans.help.results") { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
+
+    private void OnExportClicked(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not ParansViewModel vm) return;
+        AnalysisExporter.Export(this, documents => documents.Parans(vm, matches: Tabs.SelectedIndex == 1));
     }
 }

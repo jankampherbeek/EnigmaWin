@@ -65,7 +65,6 @@ public sealed class DeclinationDiagramViewModel : INotifyPropertyChanged
 
     public string LabelTitle          => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.diagram.title");
     public string LabelBtnBlackWhite  => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.btn.blackwhite");
-    public string LabelBtnExport      => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.btn.export");
     public string LabelBtnPosLines    => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.diagram.btn.poslines");
     public string TooltipFactsheet    => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.factsheet.tooltip");
     public string TooltipHelp         => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.help.tooltip");

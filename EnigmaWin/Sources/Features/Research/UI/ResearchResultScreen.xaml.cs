@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using EnigmaWin.Sources.Features.Shared.UI;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -62,7 +63,7 @@ public partial class ResearchResultScreen : UserControl
             Title      = _vm.LabelExport,
             FileName   = _vm.GetDefaultExportFileName(),
             DefaultExt = "csv",
-            Filter     = "CSV files (*.csv)|*.csv|All files (*.*)|*.*"
+            Filter     = FileDialogTexts.CsvOrAll
         };
         if (dlg.ShowDialog() != true) return;
         var path = dlg.FileName;

@@ -107,7 +107,7 @@ public partial class ResearchProjectWorkScreen : UserControl
             Title            = resultVm.LabelExport,
             FileName         = resultVm.GetDefaultExportFileName(),
             DefaultExt       = "csv",
-            Filter           = "CSV files (*.csv)|*.csv|All files (*.*)|*.*"
+            Filter           = FileDialogTexts.CsvOrAll
         };
 
         if (dlg.ShowDialog() != true) return;

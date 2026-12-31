@@ -5,6 +5,7 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
@@ -58,5 +59,10 @@ public partial class BlaSchemaScreen : UserControl
         {
             Owner = Window.GetWindow(this)
         }.ShowDialog();
+    }
+
+    private void OnExportClicked(object sender, RoutedEventArgs e)
+    {
+        AnalysisExporter.Export(this, documents => documents.BlaSchema(_viewModel));
     }
 }

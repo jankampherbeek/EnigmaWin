@@ -76,6 +76,9 @@ public sealed class HarmonicsScreenViewModel : INotifyPropertyChanged
     public bool ShowAspects      => _activeTab == Tab.Aspects;
     public bool ShowDrawing      => _activeTab == Tab.Drawing;
 
+    /// <summary>The harmonic number that is used; differs from the text during the input of an invalid number.</summary>
+    public double Harmonic => _harmonic;
+
     public string HarmonicNumberText
     {
         get => _harmonicNumberText;

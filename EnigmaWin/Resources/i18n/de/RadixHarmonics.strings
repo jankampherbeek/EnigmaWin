@@ -20,7 +20,6 @@
 "harmonics.btn.blackwhite"          = "S/W";
 "harmonics.factsheet.title"         = "Faktblatt";
 "harmonics.factsheet.tooltip"       = "Faktblatt für Harmonics öffnen.";
-"harmonics.btn.export"              = "Exportieren";
 "harmonics.btn.showascmc"           = "Aszendent und MC anzeigen";
 "harmonics.btn.hideascmc"           = "Aszendent und MC ausblenden";
 "harmonics.btn.aspects"             = "Aspekte";

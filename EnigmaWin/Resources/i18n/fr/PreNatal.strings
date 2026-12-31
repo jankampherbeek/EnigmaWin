@@ -57,3 +57,7 @@
 "view.prenatal.results.help"                 = "Vous obtenez un tableau avec, dans la première colonne, la date à laquelle une position prend effet. Ensuite, vous voyez l'aspect prénatal formé, l'éclipse, l'entrée dans un signe ou le changement entre direct et rétrograde. Les colonnes suivantes montrent les positions du facteur prénatal et celles du facteur radix. Dans la dernière colonne, vous voyez le moment prénatal.\n\nLes calculs sont toujours tropicaux, même si vous avez choisi un zodiaque sidéral dans la configuration.\n\nPour corriger le moment prénatal, sélectionnez une ligne dans le tableau des résultats en cliquant dessus. Entrez la date et l'heure de vie réelles dans la section Correction de conception, puis cliquez sur Combiner. La date de conception corrigée est affichée dans la section Conception. Cliquer sur Réinitialiser vous ramène à la situation initiale.";
 
 "view.prenatal.error.invaliddate"            = "Date invalide. Utilisez le format aaaa/mm/jj.";
+
+/* Selection windows */
+"view.prenatal.factorsel.title" = "Sélectionner les facteurs";
+"view.prenatal.aspectsel.title" = "Sélectionner les aspects";

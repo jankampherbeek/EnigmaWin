@@ -228,13 +228,13 @@
 "enum.projectiontype.obliquelongitude" = "Longitude oblique";
 // Rodden Rating
 "enum.roddenrating.none" = "Inconnu";
-"enum.roddenrating.aa" = "Précis";
-"enum.roddenrating.a" = "Cité";
-"enum.roddenrating.b" = "(Auto)biographie";
-"enum.roddenrating.c" = "Prudence, pas de source";
-"enum.roddenrating.dd" = "Données douteuses";
-"enum.roddenrating.x" = "Heure de naissance inconnue";
-"enum.roddenrating.xx" = "Date de naissance inconnue";
+"enum.roddenrating.aa" = "AA - Précis";
+"enum.roddenrating.a" = "A - Cité";
+"enum.roddenrating.b" = "B - (Auto)biographie";
+"enum.roddenrating.c" = "C - Prudence, pas de source";
+"enum.roddenrating.dd" = "DD - Données douteuses";
+"enum.roddenrating.x" = "X - Heure de naissance inconnue";
+"enum.roddenrating.xx" = "XX - Date de naissance inconnue";
 // UT Offset direction
 "enum.utoffsetdirection.earlier" = "Plus tôt";
 "enum.utoffsetdirection.later" = "Plus tard";
@@ -469,3 +469,20 @@
 "shared.config.houses"   = "Maisons : {0}";
 "shared.config.tropical" = "Tropical";
 "shared.config.sidereal" = "Sidéral ({0})";
+
+/* Shared texts */
+"shared.file.png"                 = "Image PNG";
+"shared.file.pdf"                 = "Document PDF";
+"shared.file.csv"                 = "Fichier CSV";
+"shared.file.all"                 = "Tous les fichiers";
+"shared.btn.ok"                   = "OK";
+"shared.date.placeholder"         = "aaaa/mm/jj";
+"shared.time.placeholder"         = "hh:mm:ss";
+"shared.calendar.gregorian.short" = "Grég.";
+"shared.calendar.julian.short"    = "Jul.";
+"shared.latitude.short"           = "Lat.";
+"shared.longitude.short"          = "Long.";
+"radix.workspace.title"           = "Radix";
+"radix.workspace.description"     = "Calculez un nouveau thème ou ouvrez un thème existant.";
+"research.workspace.title"        = "Recherche";
+"research.workspace.description"  = "Travaillez avec des fichiers de données et des projets de recherche.";

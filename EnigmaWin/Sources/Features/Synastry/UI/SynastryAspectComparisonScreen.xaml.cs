@@ -28,8 +28,8 @@ public partial class SynastryAspectComparisonScreen : UserControl
         var dlg = new SaveFileDialog
         {
             Title      = vm.LabelExportPdf,
-            FileName   = "Synastry aspects.pdf",
-            Filter     = "PDF Document (*.pdf)|*.pdf",
+            FileName   = FileDialogTexts.FileName(RbFile.Synastry, "view.synastry.title", "view.synastry.results.title.aspectcomparison") + ".pdf",
+            Filter     = FileDialogTexts.Pdf,
             DefaultExt = ".pdf"
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;

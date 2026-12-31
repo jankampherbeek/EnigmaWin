@@ -2,11 +2,11 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
@@ -64,5 +64,10 @@ public partial class RadixAspectsScreen : UserControl
             Owner = Window.GetWindow(this)
         };
         helpWindow.ShowDialog();
+    }
+
+    private void OnExportClicked(object sender, RoutedEventArgs e)
+    {
+        AnalysisExporter.Export(this, documents => documents.Aspects(_viewModel, AspectGrid.CreateCopy));
     }
 }

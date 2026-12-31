@@ -124,21 +124,6 @@ public sealed class DeclinationLongEquivalentsViewModel : INotifyPropertyChanged
         _                       => (PlotData,       WheelCanvasType.Zodiac)
     };
 
-    /// <summary>Column definitions and cells of the table, for the list export.</summary>
-    public IReadOnlyList<DeclListColumn> ExportColumns =>
-    [
-        new(LabelColFactor, 50), new(LabelColLon, 110), new(LabelColEquiv, 110), new(LabelColCoDecl, 100)
-    ];
-
-    public IReadOnlyList<IReadOnlyList<DeclListCell>> ExportRows =>
-        Rows.Select(r => (IReadOnlyList<DeclListCell>)
-        [
-            DeclListCell.GlyphOnly(r.FactorGlyph),
-            new DeclListCell(r.LongitudeDms, r.LongitudeSignGlyph),
-            new DeclListCell(r.EquivDms, r.EquivSignGlyph),
-            new DeclListCell(r.CoDeclDms)
-        ]).ToList();
-
     private WheelPlotData _rawPlotData       = WheelPlotData.Empty;
     private WheelPlotData _rawHousePlotData  = WheelPlotData.Empty;
     private WheelPlotData _rawDialPlotData   = WheelPlotData.Empty;
@@ -157,8 +142,6 @@ public sealed class DeclinationLongEquivalentsViewModel : INotifyPropertyChanged
     public string LabelColLon      => T(RbFile.RadixDeclinations, "declinations.equiv.col.longitude");
     public string LabelColEquiv    => T(RbFile.RadixDeclinations, "declinations.equiv.col.equiv");
     public string LabelColCoDecl   => T(RbFile.RadixDeclinations, "declinations.equiv.col.codecl");
-    public string LabelExportImage => T(RbFile.RadixDeclinations, "declinations.export.image");
-    public string LabelExportList  => T(RbFile.RadixDeclinations, "declinations.export.list");
     public string TooltipFactsheet => T(RbFile.RadixDeclinations, "declinations.factsheet.tooltip");
     public string TooltipHelp      => T(RbFile.RadixDeclinations, "declinations.help.tooltip");
 

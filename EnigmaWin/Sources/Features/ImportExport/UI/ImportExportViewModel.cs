@@ -196,11 +196,15 @@ public sealed partial class ImportExportViewModel : ObservableObject
     /// <summary>Resolves the localized text of a message, prefixed with its record number when it has one.</summary>
     public string Describe(ExchangeMessage message)
     {
-        var text = Localized(message.Key, message.Args.ToArray());
+        var text = Localized(message.Key, message.Args.Select(LocalizedArg).ToArray());
         return message.RecordNumber is { } recordNumber
             ? Localized(ImportExportKeys.RecordMessage, recordNumber, text)
             : text;
     }
+
+    /// <summary>The name of a field is passed as key, other values are shown as they are.</summary>
+    private object LocalizedArg(object arg) =>
+        arg is string text && text.StartsWith(ImportExportKeys.FieldPrefix, StringComparison.Ordinal) ? T(text) : arg;
 
     private string T(string key) => _rosetta.GetText(RbFile.ImportExport, key);
 

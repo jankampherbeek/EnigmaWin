@@ -2,16 +2,12 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using Microsoft.Extensions.DependencyInjection;
-using EnigmaWin.Sources.Features.ChartDrawing;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
-using EnigmaWin.Sources.Features.Shared.UI;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI;
 
@@ -38,29 +34,7 @@ public partial class AllDeclinationsView : UserControl
 
     private void OnExportClicked(object sender, RoutedEventArgs e)
     {
-        var dlg = new SaveFileDialog
-        {
-            Title             = "Export declination strip",
-            FileName          = "declinations-strip",
-            DefaultExt        = ".png",
-            Filter            = "PNG Image|*.png"
-        };
-        if (dlg.ShowDialog() != true) return;
-
-        ExportCanvasToPng(StripCanvas, dlg.FileName);
-    }
-
-    private static void ExportCanvasToPng(FrameworkElement canvas, string filePath)
-    {
-        const int exportWidth = 800;
-        var exportHeight = (int)(exportWidth / 0.55);
-
-        canvas.Measure(new Size(exportWidth, exportHeight));
-        canvas.Arrange(new Rect(0, 0, exportWidth, exportHeight));
-
-        var rtb = new RenderTargetBitmap(exportWidth, exportHeight, 96, 96, PixelFormats.Pbgra32);
-        rtb.Render(canvas);
-
-        File.WriteAllBytes(filePath, WheelExportService.ToPng(rtb, ChartCaption.FromSession()));
+        if (DataContext is not AllDeclinationsViewModel vm) return;
+        AnalysisExporter.Export(this, documents => documents.AllDeclinations(vm));
     }
 }

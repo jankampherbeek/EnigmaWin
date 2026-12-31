@@ -5,6 +5,7 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
@@ -43,5 +44,13 @@ public partial class HarmonicsScreen : UserControl
     {
         if (e.PropertyName != nameof(IChartSession.SelectedChart) || _chartSession == null) return;
         Application.Current.Dispatcher.BeginInvoke(() => _viewModel.LoadChart(_chartSession.SelectedChart));
+    }
+
+    /// <summary>ViewModel of the screen that contains the view: the views of the tabs only know their own part.</summary>
+    public static HarmonicsScreenViewModel? ViewModelOf(DependencyObject view)
+    {
+        for (DependencyObject? current = view; current is not null; current = VisualTreeHelper.GetParent(current))
+            if (current is HarmonicsScreen screen) return screen._viewModel;
+        return null;
     }
 }

@@ -30,3 +30,6 @@
 "view.chartwheel.export.format" = "Formaat";
 "view.chartwheel.export.save"   = "Opslaan";
 "view.chartwheel.export.cancel" = "Annuleren";
+
+"view.chartwheel.help.title" = "Help voor de tekening";
+"view.chartwheel.nochart"    = "Geen horoscoop geladen.";

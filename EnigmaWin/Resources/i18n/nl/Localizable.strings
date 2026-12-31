@@ -233,7 +233,7 @@
 "enum.roddenrating.b" = "B - (Auto)biografie";
 "enum.roddenrating.c" = "C - Voorzichtig, geen bron";
 "enum.roddenrating.dd" = "DD - Twijfelachtige data";
-"enum.roddenrating.x" = "X - Geen geboortетijd";
+"enum.roddenrating.x" = "X - Geen geboortetijd";
 "enum.roddenrating.xx" = "XX - Geen geboortedatum";
 // UT Offset direction
 "enum.utoffsetdirection.earlier" = "Eerder";
@@ -469,3 +469,20 @@
 "shared.config.houses"   = "Huizen: {0}";
 "shared.config.tropical" = "Tropisch";
 "shared.config.sidereal" = "Siderisch ({0})";
+
+/* Shared texts */
+"shared.file.png"                 = "PNG-afbeelding";
+"shared.file.pdf"                 = "PDF-document";
+"shared.file.csv"                 = "CSV-bestand";
+"shared.file.all"                 = "Alle bestanden";
+"shared.btn.ok"                   = "OK";
+"shared.date.placeholder"         = "jjjj/mm/dd";
+"shared.time.placeholder"         = "uu:mm:ss";
+"shared.calendar.gregorian.short" = "Greg.";
+"shared.calendar.julian.short"    = "Jul.";
+"shared.latitude.short"           = "Br.";
+"shared.longitude.short"          = "Le.";
+"radix.workspace.title"           = "Radix";
+"radix.workspace.description"     = "Bereken een nieuwe horoscoop of open een bestaande horoscoop.";
+"research.workspace.title"        = "Onderzoek";
+"research.workspace.description"  = "Werk met gegevensbestanden en projecten voor onderzoek.";

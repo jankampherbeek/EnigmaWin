@@ -72,7 +72,6 @@
                     <GroupBox.Header>
                         <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True">
                             <TextBlock Text="{Binding LabelRelocationHeader}" FontWeight="Medium"/>
-                            <TextBlock Text=" (optional)" Opacity="0.5" FontStyle="Italic"/>
                         </StackPanel>
                     </GroupBox.Header>
                     <StackPanel Margin="4,8,4,4">

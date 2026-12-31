@@ -20,6 +20,7 @@ public sealed class OccupiedMidpointsViewModel : INotifyPropertyChanged
     private readonly IRosetta _rosetta;
     private readonly IConfigContext _configContext;
     private bool _hasData;
+    private MidpointDialType _dialType = MidpointDialType.Dial360;
     private IReadOnlyList<MidpointMatch> _matches = [];
 
     public sealed record MatchRow(
@@ -71,6 +72,13 @@ public sealed class OccupiedMidpointsViewModel : INotifyPropertyChanged
     public string LabelPlanet    => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.col.planet");
     public string LabelOrb       => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.col.orb");
     public string LabelExactness => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.col.exactness");
+    /// <summary>Name of the dial that is used for the matches.</summary>
+    public string LabelDial      => _rosetta.GetText(RbFile.RadixMidpoints, _dialType switch
+    {
+        MidpointDialType.Dial90 => "midpoints.dial.90",
+        MidpointDialType.Dial45 => "midpoints.dial.45",
+        _                       => "midpoints.dial.360"
+    });
     public string LabelEmpty     => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.occupied.nomidpoints");
     public string TooltipHelp       => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.help.tooltip");
     public string TooltipFactsheet  => _rosetta.GetText(RbFile.RadixMidpoints, "midpoints.factsheet.tooltip");
@@ -79,6 +87,7 @@ public sealed class OccupiedMidpointsViewModel : INotifyPropertyChanged
 
     public void LoadChart(FullChart? chart, MidpointDialType dialType)
     {
+        _dialType = dialType;
         MatchRows.Clear();
 
         if (chart == null)

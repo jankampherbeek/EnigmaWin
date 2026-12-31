@@ -19,13 +19,15 @@ public sealed record ChartCaption(string Name, string Config)
 
     /// <summary>Caption for the selected chart in the session.</summary>
     /// <param name="houseSystem">House system selected in the screen itself; null uses the one of the chart.</param>
-    public static ChartCaption FromSession(HouseSystems? houseSystem = null)
+    /// <param name="basis">Settings that the calculation always uses, regardless of the configuration.</param>
+    public static ChartCaption FromSession(
+        HouseSystems? houseSystem = null, ChartConfigBasis basis = ChartConfigBasis.Configured)
     {
         var services = (Application.Current as App)?.Services;
         if (services?.GetService<IChartSession>()?.Selected is not { } selected) return Empty;
         IReadOnlyList<CalculationConfig> configs = selected.Chart?.CalculationConfig is { } config ? [config] : [];
         return new ChartCaption(selected.Name.Trim(),
-            ChartConfigSummary.Text(services.GetRequiredService<IRosetta>(), configs, houseSystem));
+            ChartConfigSummary.Text(services.GetRequiredService<IRosetta>(), configs, houseSystem, basis));
     }
 
     /// <summary>Caption for explicitly given charts, as in synastry.</summary>

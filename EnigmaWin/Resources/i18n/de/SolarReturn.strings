@@ -59,3 +59,7 @@
 
 "view.solarreturn.chart.label"              = "Horoskop";
 "view.solarreturn.noSession"                = "Berechnen oder wählen Sie zunächst ein Horoskop.";
+
+/* Errors */
+"view.solarreturn.error.age"         = "Geben Sie ein gültiges Alter ein (ganze Zahl größer als 0).";
+"view.solarreturn.error.coordinates" = "Ungültige Koordinaten. Verwenden Sie das Format ggg:mm:ss.";

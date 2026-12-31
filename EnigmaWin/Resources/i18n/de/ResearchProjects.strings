@@ -163,3 +163,19 @@
 "view.researchprojectconfigscreen.help.title"               = "Hilfe";
 "view.researchprojectconfigscreen.help.close"               = "Schließen";
 "view.researchprojectconfigscreen.help" = "In diesem Bildschirm können Sie detaillierte Informationen zu Ihrem Projekt eingeben. Der Inhalt hängt vom Untersuchungstyp ab. Es kann um Orben, das Häusersystem oder die zu verwendende Midpunktscheibe gehen.\n\nIn allen Fällen können Sie die Faktoren auswählen, die Sie in Ihre Untersuchung einbeziehen möchten. Enigma wählt bereits die Einstellungen vor, die Sie in der aktuellen Konfiguration festgelegt haben, aber viele dieser Einstellungen können angepasst werden.\n\nWenn Sie einen Orb anpassen möchten, aktivieren Sie das Kontrollkästchen 'Mit festem Orb überschreiben'; Sie erhalten dann ein Eingabefeld für die Orben.\n\nKlicken Sie auf die Schaltfläche 'Speichern', um das Projekt in der Datenbank zu speichern und die Untersuchung gegebenenfalls auszuführen.";
+
+/* Errors when reading a data file */
+"view.researchprojectworkscreen.file.errorline"       = "Analysefehler in Zeile {0}: {1}";
+"view.researchprojectworkscreen.file.errorrange"      = "Wert außerhalb des Bereichs in Zeile {0} — Feld '{1}': {2}";
+"view.researchprojectworkscreen.file.errornodata"     = "Die Datei enthält keine Datenzeilen.";
+"view.researchprojectworkscreen.file.errorunreadable" = "Die Datei konnte nicht gelesen werden: {0}";
+"view.researchprojectworkscreen.file.field.year"      = "Jahr";
+"view.researchprojectworkscreen.file.field.month"     = "Monat";
+"view.researchprojectworkscreen.file.field.day"       = "Tag";
+"view.researchprojectworkscreen.file.field.hour"      = "Stunde";
+"view.researchprojectworkscreen.file.field.minute"    = "Minute";
+"view.researchprojectworkscreen.file.field.second"    = "Sekunde";
+"view.researchprojectworkscreen.file.field.latitude"  = "Breite";
+"view.researchprojectworkscreen.file.field.longitude" = "Länge";
+"view.researchprojectworkscreen.file.field.offset"    = "Zeitunterschied zur UT";
+"view.researchprojectworkscreen.file.errordatabase"   = "Die Daten konnten nicht gespeichert werden: {0}";

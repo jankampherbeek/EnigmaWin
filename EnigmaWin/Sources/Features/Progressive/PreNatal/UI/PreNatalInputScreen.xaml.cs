@@ -34,7 +34,8 @@ public partial class PreNatalInputScreen : UserControl
     private void OnSelectFactorsClicked(object sender, RoutedEventArgs e)
     {
         if (DataContext is not PreNatalInputViewModel vm) return;
-        var win = new PreNatalFactorSelectionWindow(vm.GetSelectedFactors())
+        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
+        var win = new PreNatalFactorSelectionWindow(rosetta, vm.GetSelectedFactors())
         {
             Owner = Window.GetWindow(this)
         };
@@ -45,7 +46,8 @@ public partial class PreNatalInputScreen : UserControl
     private void OnSelectAspectsClicked(object sender, RoutedEventArgs e)
     {
         if (DataContext is not PreNatalInputViewModel vm) return;
-        var win = new PreNatalAspectSelectionWindow(vm.GetSelectedAspects())
+        var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
+        var win = new PreNatalAspectSelectionWindow(rosetta, vm.GetSelectedAspects())
         {
             Owner = Window.GetWindow(this)
         };

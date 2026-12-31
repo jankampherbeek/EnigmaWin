@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using EnigmaWin.Sources.Features.Shared.UI;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -106,8 +107,8 @@ public partial class LongTimeEphemerisResultView : UserControl
         var dlg = new SaveFileDialog
         {
             Title      = _vm.LabelExportCsv,
-            FileName   = "longtimeephemeris.csv",
-            Filter     = "CSV files (*.csv)|*.csv|All files (*.*)|*.*",
+            FileName   = FileDialogTexts.FileName(RbFile.LongTimeEphemeris, "view.ltephemeris.title") + ".csv",
+            Filter     = FileDialogTexts.CsvOrAll,
             DefaultExt = ".csv"
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;

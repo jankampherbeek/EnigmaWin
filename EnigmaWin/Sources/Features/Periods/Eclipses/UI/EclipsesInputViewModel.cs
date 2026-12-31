@@ -258,6 +258,8 @@ public sealed class EclipsesInputViewModel : INotifyPropertyChanged
     public string LabelLunar        => T("view.eclipses.lunar");
     public string LabelAll          => T("view.eclipses.all");
     public string LabelLocation     => T("view.eclipses.location");
+    public string LabelLatitudeShort  => _rosetta.GetText(RbFile.Localizable, "shared.latitude.short");
+    public string LabelLongitudeShort => _rosetta.GetText(RbFile.Localizable, "shared.longitude.short");
     public string LabelCoordinates  => T("view.eclipses.coordinates");
     public string LabelCalculate    => T("view.eclipses.calculate");
     public string LabelYear         => T("view.eclipses.year");

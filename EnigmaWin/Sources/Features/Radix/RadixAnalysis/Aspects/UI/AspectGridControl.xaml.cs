@@ -41,6 +41,14 @@ public partial class AspectGridControl : UserControl
         Rebuild();
     }
 
+    /// <summary>New control with the same contents, to draw the grid in an export.</summary>
+    public AspectGridControl CreateCopy()
+    {
+        var copy = new AspectGridControl();
+        copy.SetData(_factors, _cells);
+        return copy;
+    }
+
     private void Rebuild()
     {
         GridCanvas.Children.Clear();

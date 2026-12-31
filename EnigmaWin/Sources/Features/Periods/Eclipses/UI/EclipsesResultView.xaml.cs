@@ -26,8 +26,8 @@ public partial class EclipsesResultView : UserControl
         var dlg = new SaveFileDialog
         {
             Title      = _vm.LabelExportPdf,
-            FileName   = "eclipses.pdf",
-            Filter     = "PDF Document (*.pdf)|*.pdf",
+            FileName   = FileDialogTexts.FileName(RbFile.Eclipses, "view.eclipses.title") + ".pdf",
+            Filter     = FileDialogTexts.Pdf,
             DefaultExt = ".pdf"
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;

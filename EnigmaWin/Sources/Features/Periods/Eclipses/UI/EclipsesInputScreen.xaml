@@ -89,7 +89,7 @@
                     <TextBlock Text="{Binding LabelLocation}" FontWeight="SemiBold" Margin="0,0,0,6"/>
 
                     <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,6">
-                        <TextBlock Text="Lat" VerticalAlignment="Center" Width="30"/>
+                        <TextBlock Text="{Binding LabelLatitudeShort}" VerticalAlignment="Center" Width="30"/>
                         <TextBox Text="{Binding LatitudeDegrees, Mode=TwoWay}" Width="45" Margin="0,0,2,0"/>
                         <TextBox Text="{Binding LatitudeMinutes, Mode=TwoWay}" Width="35" Margin="0,0,2,0"/>
                         <TextBox Text="{Binding LatitudeSeconds, Mode=TwoWay}" Width="35" Margin="0,0,8,0"/>
@@ -98,7 +98,7 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" layout:InputColumn.IsInputRow="True" Margin="0,0,0,6">
-                        <TextBlock Text="Lon" VerticalAlignment="Center" Width="30"/>
+                        <TextBlock Text="{Binding LabelLongitudeShort}" VerticalAlignment="Center" Width="30"/>
                         <TextBox Text="{Binding LongitudeDegrees, Mode=TwoWay}" Width="45" Margin="0,0,2,0"/>
                         <TextBox Text="{Binding LongitudeMinutes, Mode=TwoWay}" Width="35" Margin="0,0,2,0"/>
                         <TextBox Text="{Binding LongitudeSeconds, Mode=TwoWay}" Width="35" Margin="0,0,8,0"/>

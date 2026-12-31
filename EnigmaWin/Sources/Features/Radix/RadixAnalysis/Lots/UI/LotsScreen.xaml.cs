@@ -4,6 +4,7 @@
 
 using System.Windows;
 using System.Windows.Controls;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -26,5 +27,11 @@ public partial class LotsScreen : UserControl
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
         new LotsHelpWindow(rosetta) { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
+
+    private void OnExportClicked(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not LotsViewModel vm) return;
+        AnalysisExporter.Export(this, documents => documents.Lots(vm));
     }
 }

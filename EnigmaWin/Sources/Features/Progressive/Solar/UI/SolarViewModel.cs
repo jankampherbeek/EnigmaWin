@@ -242,7 +242,7 @@ public partial class SolarViewModel : ObservableObject
 
             if (!int.TryParse(AgeText.Trim(), out var age) || age <= 0)
             {
-                ErrorMessage = "Please enter a valid age (integer > 0).";
+                ErrorMessage = _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.error.age");
                 HasError     = true;
                 return;
             }
@@ -262,7 +262,7 @@ public partial class SolarViewModel : ObservableObject
             {
                 if (!TryParseDms(GeoLonText, out var parsedLon) || !TryParseDms(GeoLatText, out var parsedLat))
                 {
-                    ErrorMessage = "Invalid coordinates. Use format ddd:mm:ss.";
+                    ErrorMessage = _rosetta.GetText(RbFile.SolarReturn, "view.solarreturn.error.coordinates");
                     HasError     = true;
                     return;
                 }

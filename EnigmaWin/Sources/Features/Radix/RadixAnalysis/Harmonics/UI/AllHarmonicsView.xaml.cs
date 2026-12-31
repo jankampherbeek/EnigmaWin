@@ -4,6 +4,7 @@
 
 using System.Windows;
 using System.Windows.Controls;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -28,5 +29,11 @@ public partial class AllHarmonicsView : UserControl
         var app = (App)Application.Current;
         var rosetta = app.Services.GetRequiredService<IRosetta>();
         new AllHarmonicsHelpWindow(rosetta) { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
+
+    private void OnExportClicked(object sender, RoutedEventArgs e)
+    {
+        if (HarmonicsScreen.ViewModelOf(this) is not { } vm) return;
+        AnalysisExporter.Export(this, documents => documents.AllHarmonics(vm));
     }
 }

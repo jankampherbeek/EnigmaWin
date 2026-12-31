@@ -8,10 +8,11 @@ namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Enneagram.UI;
 
 public partial class EnneagramTypePopupWindow : Window
 {
-    public EnneagramTypePopupWindow(string typeName, string description)
+    public EnneagramTypePopupWindow(string typeName, string description, string closeLabel)
     {
         InitializeComponent();
         Title = typeName;
+        CloseButton.Content = closeLabel;
         DescriptionText.Text = description;
     }
 

@@ -47,7 +47,7 @@ public static class AafWriter
     private static string SanitizeField(string value, string field, int recordNumber, List<ExchangeMessage> messages)
     {
         if (!value.Contains(',')) return value;
-        messages.Add(ExchangeMessage.Warning(ImportExportKeys.MsgAafFieldComma, recordNumber, field, field));
+        messages.Add(ExchangeMessage.Warning(ImportExportKeys.MsgAafFieldComma, recordNumber, field, ImportExportKeys.Field(field)));
         return value.Replace(',', ' ');
     }
 

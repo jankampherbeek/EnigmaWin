@@ -266,7 +266,7 @@ public sealed partial class ResearchProjectWorkViewModel : ObservableObject
         try { config = ResearchConfig.FromJson(_project.Config); }
         catch (Exception ex)
         {
-            SetResult(string.Format(_rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.phase.failed"), ex.Message), isError: true);
+            SetResult(string.Format(_rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.phase.failed"), ImportErrorText.Describe(ex, _rosetta)), isError: true);
             return;
         }
 
@@ -328,7 +328,7 @@ public sealed partial class ResearchProjectWorkViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            SetResult(string.Format(_rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.phase.failed"), ex.Message), isError: true);
+            SetResult(string.Format(_rosetta.GetText(RbFile.ResearchProjects, "view.researchprojectworkscreen.phase.failed"), ImportErrorText.Describe(ex, _rosetta)), isError: true);
         }
         finally
         {

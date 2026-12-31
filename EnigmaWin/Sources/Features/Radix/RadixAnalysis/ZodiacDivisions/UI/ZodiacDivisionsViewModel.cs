@@ -323,7 +323,6 @@ public sealed class ZodiacDivisionsViewModel : INotifyPropertyChanged
     public string LabelColBound        => _rosetta.GetText(RbFile.RadixZodiacDivisions, "zodiacdivisions.col.bound");
     public string LabelBtnBlackWhite   => _rosetta.GetText(RbFile.RadixZodiacDivisions, "zodiacdivisions.btn.blackwhite");
     public string LabelBtnAspects      => _rosetta.GetText(RbFile.RadixZodiacDivisions, "zodiacdivisions.btn.aspects");
-    public string LabelBtnExport       => _rosetta.GetText(RbFile.RadixZodiacDivisions, "zodiacdivisions.btn.export");
     public string TooltipFactsheet     => _rosetta.GetText(RbFile.RadixZodiacDivisions, "zodiacdivisions.factsheet.tooltip");
     public string TooltipHelp          => _rosetta.GetText(RbFile.RadixZodiacDivisions, "zodiacdivisions.help.tooltip");
 

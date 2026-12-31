@@ -96,6 +96,8 @@ public partial class PreNatalInputViewModel : ObservableObject
     public string LabelCalculate         => _rosetta.GetText(RbFile.PreNatal, "view.prenatal.calculate");
     public string LabelHelp              => _rosetta.GetText(RbFile.PreNatal, "view.prenatal.help");
     public string LabelHelpTitle         => _rosetta.GetText(RbFile.PreNatal, "view.prenatal.help.title");
+    public string PlaceholderDate        => _rosetta.GetText(RbFile.Localizable, "shared.date.placeholder");
+    public string PlaceholderTime        => _rosetta.GetText(RbFile.Localizable, "shared.time.placeholder");
     public string LabelHelpClose         => _rosetta.GetText(RbFile.PreNatal, "view.prenatal.help.close");
     public string LabelFactsheetTitle    => _rosetta.GetText(RbFile.PreNatal, "view.prenatal.factsheet.title");
     public string LabelFactsheetTooltip  => _rosetta.GetText(RbFile.PreNatal, "view.prenatal.factsheet.tooltip");

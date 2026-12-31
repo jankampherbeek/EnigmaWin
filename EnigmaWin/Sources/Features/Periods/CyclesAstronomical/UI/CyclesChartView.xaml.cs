@@ -68,8 +68,8 @@ public partial class CyclesChartView : UserControl
         var dlg = new SaveFileDialog
         {
             Title = _vm.LabelExportCsv,
-            FileName = "astronomical_cycles.csv",
-            Filter = "CSV files (*.csv)|*.csv"
+            FileName = FileDialogTexts.FileName(RbFile.Localizable, "view.astrocycles.title", "view.astrocycles.tab.positions") + ".csv",
+            Filter = FileDialogTexts.Csv
         };
         if (dlg.ShowDialog() != true) return;
         File.WriteAllBytes(dlg.FileName, Encoding.UTF8.GetBytes(_vm.BuildCsv()));
@@ -77,11 +77,12 @@ public partial class CyclesChartView : UserControl
 
     private void OnExportPngRequested(object? sender, EventArgs e)
     {
+        if (_vm is null) return;
         var dlg = new SaveFileDialog
         {
-            Title = _vm?.LabelExportPng ?? "Export PNG",
-            FileName = "astronomical_cycles.png",
-            Filter = "PNG files (*.png)|*.png"
+            Title = _vm.LabelExportPng,
+            FileName = FileDialogTexts.FileName(RbFile.Localizable, "view.astrocycles.title", "view.astrocycles.tab.chart") + ".png",
+            Filter = FileDialogTexts.Png
         };
         if (dlg.ShowDialog() != true) return;
         _wpfPlot.Plot.SavePng(dlg.FileName, (int)_wpfPlot.ActualWidth, (int)_wpfPlot.ActualHeight);

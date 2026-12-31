@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI.AllDeclinationsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:export="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export" xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.Declinations.UI">
     <Grid>
         <!-- Empty state -->
@@ -21,8 +22,7 @@
                 <TextBlock Text="{Binding LabelTitle}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
                 <Button Style="{StaticResource BlackWhiteButton}" Command="{Binding ToggleBlackWhiteCommand}"
                         Margin="0,0,6,0" ToolTip="{Binding LabelBtnBlackWhite}" Tag="{Binding IsBlackWhite}"/>
-                <Button Style="{StaticResource ExportButton}" Click="OnExportClicked"
-                        Margin="0,0,6,0" ToolTip="{Binding LabelBtnExport}"/>
+                <export:AnalysisExportButton Click="OnExportClicked" IsEnabled="{Binding HasData}" Margin="0,0,6,0"/>
                 <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked" Margin="0,0,6,0"/>
                 <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Margin="0,0,6,0"/>
             </layout:ButtonWrapPanel>

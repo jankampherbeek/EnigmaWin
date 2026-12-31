@@ -28,8 +28,8 @@ public partial class SynastryMidpointComparisonScreen : UserControl
         var dlg = new SaveFileDialog
         {
             Title      = vm.LabelExportPdf,
-            FileName   = "Synastry midpoints.pdf",
-            Filter     = "PDF Document (*.pdf)|*.pdf",
+            FileName   = FileDialogTexts.FileName(RbFile.Synastry, "view.synastry.title", "view.synastry.results.title.midpointcomparison") + ".pdf",
+            Filter     = FileDialogTexts.Pdf,
             DefaultExt = ".pdf"
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;

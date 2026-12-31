@@ -5,6 +5,7 @@
 using System;
 using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.VSP;
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 
 namespace EnigmaWintest.Features.Radix.RadixAnalysis.VSP;
 
@@ -55,15 +56,15 @@ public class PresentableVspPositionTests
     // MARK: - Name assignment
 
     [Test]
-    [TestCase(1, "Leg")]
-    [TestCase(2, "Arm")]
-    [TestCase(3, "Head")]
-    [TestCase(4, "Arm")]
-    [TestCase(5, "Leg")]
+    [TestCase(1, "vsp.name.leg")]
+    [TestCase(2, "vsp.name.arm")]
+    [TestCase(3, "vsp.name.head")]
+    [TestCase(4, "vsp.name.arm")]
+    [TestCase(5, "vsp.name.leg")]
     public void Name_CorrectForEachSequenceId(int seq, string expected)
     {
         RequireSe();
-        var pos = new PresentableVspPosition(MakePosition(seq, 0.0));
+        var pos = new PresentableVspPosition(MakePosition(seq, 0.0), new KeyRosetta());
         Assert.That(pos.Name, Is.EqualTo(expected));
     }
 
@@ -73,16 +74,16 @@ public class PresentableVspPositionTests
     public void PhenomenonText_Inferior_ReturnsInferior()
     {
         RequireSe();
-        var pos = new PresentableVspPosition(MakePosition(1, 0.0, VenusPhenomena.InferiorConjunction));
-        Assert.That(pos.PhenomenonText, Is.EqualTo("Inferior"));
+        var pos = new PresentableVspPosition(MakePosition(1, 0.0, VenusPhenomena.InferiorConjunction), new KeyRosetta());
+        Assert.That(pos.PhenomenonText, Is.EqualTo("vsp.phen.inferior"));
     }
 
     [Test]
     public void PhenomenonText_Superior_ReturnsSuperior()
     {
         RequireSe();
-        var pos = new PresentableVspPosition(MakePosition(1, 0.0, VenusPhenomena.SuperiorConjunction));
-        Assert.That(pos.PhenomenonText, Is.EqualTo("Superior"));
+        var pos = new PresentableVspPosition(MakePosition(1, 0.0, VenusPhenomena.SuperiorConjunction), new KeyRosetta());
+        Assert.That(pos.PhenomenonText, Is.EqualTo("vsp.phen.superior"));
     }
 
     // MARK: - Longitude formatting (degrees within sign)
@@ -92,7 +93,7 @@ public class PresentableVspPositionTests
     {
         RequireSe();
         // 0° = start of Aries → 0°00'00"
-        var pos = new PresentableVspPosition(MakePosition(1, 0.0));
+        var pos = new PresentableVspPosition(MakePosition(1, 0.0), new KeyRosetta());
         Assert.That(pos.LongitudeText, Is.EqualTo("0°00'00\""));
     }
 
@@ -101,7 +102,7 @@ public class PresentableVspPositionTests
     {
         RequireSe();
         // 45° = 15° Taurus → 15°00'00"
-        var pos = new PresentableVspPosition(MakePosition(1, 45.0));
+        var pos = new PresentableVspPosition(MakePosition(1, 45.0), new KeyRosetta());
         Assert.That(pos.LongitudeText, Is.EqualTo("15°00'00\""));
     }
 
@@ -110,7 +111,7 @@ public class PresentableVspPositionTests
     {
         RequireSe();
         // 1.5° = 1°30'00" within sign (longitude 1.5 = 1°30' Aries)
-        var pos = new PresentableVspPosition(MakePosition(1, 1.5));
+        var pos = new PresentableVspPosition(MakePosition(1, 1.5), new KeyRosetta());
         Assert.That(pos.LongitudeText, Is.EqualTo("1°30'00\""));
     }
 
@@ -127,7 +128,7 @@ public class PresentableVspPositionTests
     public void SignGlyph_NonEmpty_ForAllSigns(double longitude, string signName)
     {
         RequireSe();
-        var pos = new PresentableVspPosition(MakePosition(1, longitude));
+        var pos = new PresentableVspPosition(MakePosition(1, longitude), new KeyRosetta());
         Assert.That(pos.SignGlyph, Is.Not.Null.And.Not.Empty,
             $"SignGlyph should be non-empty for {signName} (longitude {longitude})");
     }
@@ -143,7 +144,7 @@ public class PresentableVspPositionTests
     public void IsEvenRow_CorrectForEachSequenceId(int seq, bool expected)
     {
         RequireSe();
-        var pos = new PresentableVspPosition(MakePosition(seq, 0.0));
+        var pos = new PresentableVspPosition(MakePosition(seq, 0.0), new KeyRosetta());
         Assert.That(pos.IsEvenRow, Is.EqualTo(expected));
     }
 
@@ -153,7 +154,7 @@ public class PresentableVspPositionTests
     public void DateTimeText_IsNonEmpty()
     {
         RequireSe();
-        var pos = new PresentableVspPosition(MakePosition(1, 0.0, VenusPhenomena.InferiorConjunction, 2_459_580.5));
+        var pos = new PresentableVspPosition(MakePosition(1, 0.0, VenusPhenomena.InferiorConjunction, 2_459_580.5), new KeyRosetta());
         Assert.That(pos.DateTimeText, Is.Not.Null.And.Not.Empty);
     }
 
@@ -162,7 +163,7 @@ public class PresentableVspPositionTests
     {
         RequireSe();
         // JD 2459580.5 = 2022-01-01
-        var pos = new PresentableVspPosition(MakePosition(1, 0.0, VenusPhenomena.InferiorConjunction, 2_459_580.5));
+        var pos = new PresentableVspPosition(MakePosition(1, 0.0, VenusPhenomena.InferiorConjunction, 2_459_580.5), new KeyRosetta());
         Assert.That(pos.DateTimeText, Does.Contain("2022"));
     }
 
@@ -172,7 +173,7 @@ public class PresentableVspPositionTests
     public void SequenceId_IsPreservedFromInput()
     {
         RequireSe();
-        var pos = new PresentableVspPosition(MakePosition(3, 45.0));
+        var pos = new PresentableVspPosition(MakePosition(3, 45.0), new KeyRosetta());
         Assert.That(pos.SequenceId, Is.EqualTo(3));
     }
 
@@ -180,7 +181,15 @@ public class PresentableVspPositionTests
     public void Longitude_IsPreservedFromInput()
     {
         RequireSe();
-        var pos = new PresentableVspPosition(MakePosition(1, 123.456));
+        var pos = new PresentableVspPosition(MakePosition(1, 123.456), new KeyRosetta());
         Assert.That(pos.Longitude, Is.EqualTo(123.456).Within(1e-10));
+    }
+
+    /// <summary>Returns the key as text.</summary>
+    private sealed class KeyRosetta : IRosetta
+    {
+        public void SetLanguage(string language) { }
+        public string GetLanguage() => "en";
+        public string GetText(RbFile file, string key) => key;
     }
 }

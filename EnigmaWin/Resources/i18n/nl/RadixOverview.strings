@@ -3,7 +3,7 @@
 
 "view.radixoverviewscreen.title" = "Overzicht";
 "view.radixoverviewscreen.newchart" = "Nieuwe horoscoop";
-"view.radixoverviewscreen.searchchart" = "Horoscoop zoeken";
+"view.radixoverviewscreen.searchchart" = "Zoek horoscoop";
 "view.radixoverviewscreen.sessiongroup" = "Horoscopen in sessie";
 "view.radixoverviewscreen.nocharts" = "Geen horoscopen in de sessie.";
 "view.radixoverviewscreen.column.name" = "Naam";
@@ -21,4 +21,4 @@
 "view.radixoverviewscreen.help.title" = "Help";
 "view.radixoverviewscreen.help.close" = "Sluiten";
 "view.radixoverviewscreen.help.tooltip" = "Open help voor dit scherm.";
-"view.radixoverviewscreen.help.text" = "Dit scherm toont een overzicht van de horoscopen die momenteel in de sessie staan. Gebruik 'Nieuwe horoscoop' om een nieuwe horoscoop te berekenen, of 'Horoscoop zoeken' om een opgeslagen horoscoop te vinden. Klik op een horoscoop om de posities te bekijken. Een horoscoop die nog niet in de database is opgeslagen, zoals de horoscoop van het moment van opstarten of een horoscoop die alleen is berekend, heeft de knop 'Bewaar'; daarmee sla je hem alsnog op in de database. Een opgeslagen horoscoop heeft de knoppen 'Wijzig' en 'Verwijder'. Met 'Wijzig' pas je de gegevens van de horoscoop aan; met 'Verwijder' verwijder je de horoscoop definitief uit de database en uit de sessie. Je wordt eerst om bevestiging gevraagd.";
+"view.radixoverviewscreen.help.text" = "Het overzicht toont alle horoscopen in de huidige sessie. Gebruik 'Nieuwe horoscoop' om een nieuwe horoscoop te berekenen, of 'Zoek horoscoop' om een eerder opgeslagen horoscoop op te halen. Selecteer een horoscoop om hem actief te maken voor standen, aspecten, middelpunten en harmonics. Een horoscoop die nog niet in de database is opgeslagen, zoals de horoscoop van het moment van opstarten of een horoscoop die alleen is berekend, heeft de knop 'Bewaar'; daarmee sla je hem alsnog op in de database. Een opgeslagen horoscoop heeft de knoppen 'Wijzig' en 'Verwijder'. Met 'Wijzig' pas je de gegevens van de horoscoop aan; met 'Verwijder' verwijder je de horoscoop definitief uit de database en uit de sessie. Je wordt eerst om bevestiging gevraagd.";

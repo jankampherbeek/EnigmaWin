@@ -89,3 +89,12 @@
 "importexport.msg.enigma.invalidfile"        = "Het bestand is geen geldig Enigma-exportbestand. {0}";
 "importexport.msg.enigma.unsupportedversion" = "Het bestand heeft formaatversie {0}; deze versie van Enigma ondersteunt tot en met versie {1}.";
 "importexport.msg.enigma.eventnocharts"      = "Gebeurtenis '{0}' is niet gekoppeld aan een horoscoop in het bestand of in de database en is overgeslagen.";
+
+/* Names of fields in the messages */
+"importexport.field.day"       = "dag";
+"importexport.field.year"      = "jaar";
+"importexport.field.name"      = "naam";
+"importexport.field.place"     = "plaats";
+"importexport.field.country"   = "land";
+"importexport.field.firstname" = "voornaam";
+"importexport.field.lastname"  = "achternaam";

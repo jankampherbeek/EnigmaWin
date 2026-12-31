@@ -138,7 +138,7 @@
 
         <!-- Placeholder when no chart is loaded -->
         <TextBlock Grid.Row="1"
-                   Text="Geen horoscoop geladen."
+                   Text="{Binding LabelNoChart}"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Center"
                    Opacity="0.5"

@@ -132,8 +132,8 @@ public partial class ConfigAspectSectionScreen : UserControl
             catch { }
         };
 
-        var okBtn = new Button { Content = "OK" };
-        var cancelBtn = new Button { Content = "Annuleer", Margin = new Thickness(0, 0, 8, 0) };
+        var okBtn = new Button { Content = _vm?.LabelOk };
+        var cancelBtn = new Button { Content = _vm?.LabelCancel, Margin = new Thickness(0, 0, 8, 0) };
         var btnRow = new StackPanel
         {
             Orientation = Orientation.Horizontal,

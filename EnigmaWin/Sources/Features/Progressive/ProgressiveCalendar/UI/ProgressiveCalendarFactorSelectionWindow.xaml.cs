@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -18,10 +19,10 @@ public partial class ProgressiveCalendarFactorSelectionWindow : Window
         public string Label { get; }
         public Factors Factor { get; }
         public bool IsSelected { get; set; }
-        public FactorItem(Factors f, bool selected)
+        public FactorItem(Factors f, string label, bool selected)
         {
             Factor = f;
-            Label = f.ToString();
+            Label = label;
             IsSelected = selected;
         }
     }
@@ -31,7 +32,7 @@ public partial class ProgressiveCalendarFactorSelectionWindow : Window
     public Factors[] SelectedFactors { get; private set; } = [];
 
     public ProgressiveCalendarFactorSelectionWindow(
-        string title, string promptText, string okLabel, string cancelLabel,
+        IRosetta rosetta, string title, string promptText, string okLabel, string cancelLabel,
         IReadOnlyList<Factors> selectableFactors, IReadOnlyList<Factors> currentSelection)
     {
         InitializeComponent();
@@ -41,7 +42,8 @@ public partial class ProgressiveCalendarFactorSelectionWindow : Window
         CancelButton.Content = cancelLabel;
 
         var selected = new HashSet<Factors>(currentSelection);
-        _items = selectableFactors.Select(f => new FactorItem(f, selected.Contains(f))).ToList();
+        _items = selectableFactors.Select(f => new FactorItem(
+            f, rosetta.GetText(RbFile.Localizable, f.LocalizedName()), selected.Contains(f))).ToList();
         FactorList.ItemsSource = _items;
     }
 

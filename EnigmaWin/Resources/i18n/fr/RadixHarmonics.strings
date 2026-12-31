@@ -20,7 +20,6 @@
 "harmonics.btn.blackwhite"          = "N/B";
 "harmonics.factsheet.title"         = "Fiche d'information";
 "harmonics.factsheet.tooltip"       = "Ouvrir la fiche d'information sur les harmoniques.";
-"harmonics.btn.export"              = "Exporter";
 "harmonics.btn.showascmc"           = "Afficher l'Ascendant et le MC";
 "harmonics.btn.hideascmc"           = "Masquer l'Ascendant et le MC";
 "harmonics.btn.aspects"             = "Aspects";

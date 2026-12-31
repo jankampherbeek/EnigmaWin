@@ -221,13 +221,13 @@
 "enum.lunarnodetypes.true" = "True Node";
 // Rodden Rating
 "enum.roddenrating.none" = "Unknown";
-"enum.roddenrating.aa" = "Accurate";
-"enum.roddenrating.a" = "Quoted";
-"enum.roddenrating.b" = "(Auto)biography";
-"enum.roddenrating.c" = "Caution, no source";
-"enum.roddenrating.dd" = "Dirty Data";
-"enum.roddenrating.x" = "No time of birth";
-"enum.roddenrating.xx" = "No date of birth";
+"enum.roddenrating.aa" = "AA - Accurate";
+"enum.roddenrating.a" = "A - Quoted";
+"enum.roddenrating.b" = "B - (Auto)biography";
+"enum.roddenrating.c" = "C - Caution, no source";
+"enum.roddenrating.dd" = "DD - Dirty Data";
+"enum.roddenrating.x" = "X - No time of birth";
+"enum.roddenrating.xx" = "XX - No date of birth";
 // Observer positions
 "enum.observerpos.geocentric" = "Geocentric";
 "enum.observerpos.topocentric" = "Topocentric";
@@ -469,3 +469,20 @@
 "shared.config.houses"   = "Houses: {0}";
 "shared.config.tropical" = "Tropical";
 "shared.config.sidereal" = "Sidereal ({0})";
+
+/* Shared texts */
+"shared.file.png"                 = "PNG image";
+"shared.file.pdf"                 = "PDF document";
+"shared.file.csv"                 = "CSV file";
+"shared.file.all"                 = "All files";
+"shared.btn.ok"                   = "OK";
+"shared.date.placeholder"         = "yyyy/mm/dd";
+"shared.time.placeholder"         = "hh:mm:ss";
+"shared.calendar.gregorian.short" = "Greg.";
+"shared.calendar.julian.short"    = "Jul.";
+"shared.latitude.short"           = "Lat.";
+"shared.longitude.short"          = "Lon.";
+"radix.workspace.title"           = "Radix";
+"radix.workspace.description"     = "Start a new radix chart or open an existing chart.";
+"research.workspace.title"        = "Research";
+"research.workspace.description"  = "Work with data files and projects for research.";

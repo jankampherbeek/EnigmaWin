@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using EnigmaWin.Sources.Features.Shared.Conversion;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,7 +58,7 @@ public static class RadixSearchModel
             rows.Add(new HoroscopeSearchRow(
                 HoroscopeId:     full.Id,
                 Name:            full.Name,
-                DisplayDateTime: preferred?.OriginalInput ?? "—",
+                DisplayDateTime: preferred?.OriginalInput is { } input ? StoredDateText.Localized(input, rosetta) : "—",
                 DisplayLocation: string.IsNullOrWhiteSpace(full.PlaceName) ? "—" : full.PlaceName,
                 Latitude:        full.Latitude ?? 0.0,
                 Longitude:       full.Longitude ?? 0.0,

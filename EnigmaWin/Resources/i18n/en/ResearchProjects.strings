@@ -164,3 +164,19 @@
 "enum.datafiletype.quickchart"                      = "QuickChart";
 
 "view.researchprojectconfigscreen.help" = "In this screen you can enter detailed information about your project. The content depends on the type of research. It may involve orbs, the house system, or the midpoint dial to use.\n\nIn all cases you can choose the factors to include in your research. Enigma already selects the choices you have recorded in the current configuration, but many of these choices can be adjusted.\n\nIf you want to adjust an orb, check the 'Override with fixed orb' checkbox; you will then get an input field for the orb(s).\n\nClick the 'Save' button to store the project in the database and optionally run the research.";
+
+/* Errors when reading a data file */
+"view.researchprojectworkscreen.file.errorline"       = "Parse error on line {0}: {1}";
+"view.researchprojectworkscreen.file.errorrange"      = "Value out of range on line {0} — field '{1}': {2}";
+"view.researchprojectworkscreen.file.errornodata"     = "The file contains no data rows.";
+"view.researchprojectworkscreen.file.errorunreadable" = "The file could not be read: {0}";
+"view.researchprojectworkscreen.file.field.year"      = "year";
+"view.researchprojectworkscreen.file.field.month"     = "month";
+"view.researchprojectworkscreen.file.field.day"       = "day";
+"view.researchprojectworkscreen.file.field.hour"      = "hour";
+"view.researchprojectworkscreen.file.field.minute"    = "minute";
+"view.researchprojectworkscreen.file.field.second"    = "second";
+"view.researchprojectworkscreen.file.field.latitude"  = "latitude";
+"view.researchprojectworkscreen.file.field.longitude" = "longitude";
+"view.researchprojectworkscreen.file.field.offset"    = "offset from UT";
+"view.researchprojectworkscreen.file.errordatabase"   = "The data could not be saved: {0}";

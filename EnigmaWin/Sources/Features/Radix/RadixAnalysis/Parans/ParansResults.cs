@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using System.Collections.Generic;
 using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.FixStars;
@@ -45,8 +46,10 @@ public sealed record ParanTimesForBody(
         _                         => null
     };
 
-    public string DisplayName =>
-        Kind == ParanBodyKind.Factor ? (Factor?.ToString() ?? "") : (Star?.Name ?? "");
+    /// <summary>Localized name of the factor, or the name of the star.</summary>
+    public string DisplayName(IRosetta rosetta) => Kind == ParanBodyKind.Factor
+        ? Factor is { } factor ? rosetta.GetText(RbFile.Localizable, factor.LocalizedName()) : string.Empty
+        : Star?.Name ?? string.Empty;
 }
 
 public sealed record ParanMatch(

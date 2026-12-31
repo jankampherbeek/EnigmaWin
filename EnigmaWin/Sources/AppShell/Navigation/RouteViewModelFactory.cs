@@ -49,7 +49,6 @@ namespace EnigmaWin.Sources.AppShell.Navigation;
 
 public sealed class RouteViewModelFactory : IRouteViewModelFactory
 {
-    private readonly INavigationService _navigationService;
     private readonly Dictionary<string, Func<INavigationParameter?, object?>> _mainMap;
     private readonly Dictionary<string, Func<INavigationParameter?, object?>> _detailMap;
 
@@ -80,7 +79,6 @@ public sealed class RouteViewModelFactory : IRouteViewModelFactory
         ProgressiveOrchestrator progressiveOrchestrator,
         IServiceProvider services)
     {
-        _navigationService       = navigationService;
         _rosetta                 = rosetta;
         _eventsOrchestrator      = eventsOrchestrator;
         _progressiveSession      = progressiveSession;
@@ -91,11 +89,11 @@ public sealed class RouteViewModelFactory : IRouteViewModelFactory
 
         _mainMap = new Dictionary<string, Func<INavigationParameter?, object?>>
         {
-            [AppRoutes.MainRadixHome]     = _ => new RadixWorkspaceRouteViewModel(),
+            [AppRoutes.MainRadixHome]     = _ => new RadixWorkspaceRouteViewModel(rosetta),
             [AppRoutes.RadixChart]        = _ => new RadixChartRouteViewModel(),
             [AppRoutes.MainConfigHome]    = _ => new ConfigListViewModel(configRepository, navigationService, configContext, rosetta,
                                                     services.GetRequiredService<IUnsavedChangesGuard>()),
-            [AppRoutes.MainResearchHome]  = _ => new ResearchWorkspaceRouteViewModel(),
+            [AppRoutes.MainResearchHome]  = _ => new ResearchWorkspaceRouteViewModel(rosetta),
             [AppRoutes.ResearchProjects]      = _ => new ResearchProjectsRouteViewModel(),
             [AppRoutes.ResearchProjectInput]  = _ => new ResearchProjectInputRouteViewModel(),
             [AppRoutes.ResearchProjectConfig] = parameter =>
@@ -177,20 +175,6 @@ public sealed class RouteViewModelFactory : IRouteViewModelFactory
             [AppRoutes.RadixLots]                 = _ => _services.GetRequiredService<LotsViewModel>(),
             [AppRoutes.RadixParans]               = _ => _services.GetRequiredService<ParansViewModel>(),
             [AppRoutes.RadixEdit]      = _ => new RadixEditRouteViewModel(),
-            [AppRoutes.ConfigHome] = parameter =>
-            {
-                var mode = parameter is ConfigHomeNavigationParameter p
-                    ? p.Mode
-                    : ConfigHomeMode.Overview;
-                return new ConfigHomeViewModel(configContext, mode);
-            },
-            [AppRoutes.ConfigEditor] = parameter =>
-            {
-                var mode = parameter is ConfigEditorNavigationParameter p
-                    ? p.Mode
-                    : ConfigEditorMode.Edit;
-                return new ConfigEditorViewModel(configContext, _navigationService, _rosetta, mode);
-            },
             [AppRoutes.ConfigEdit] = _ => new ConfigEditViewModel(configRepository, navigationService, configContext, rosetta),
             [AppRoutes.ConfigSectionCalc]         = _ => new ConfigCalcSectionViewModel(configRepository, navigationService, configContext, rosetta),
             [AppRoutes.ConfigSectionDisplay]      = _ => new ConfigDisplaySectionViewModel(configRepository, navigationService, configContext, rosetta),

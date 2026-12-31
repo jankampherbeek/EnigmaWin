@@ -179,11 +179,6 @@
                 <Setter Property="FontSize" Value="18"/>
                 <Setter Property="Content" Value="&#x2B73;"/>
             </Style>
-            <!-- Export of a list/table (as opposed to ExportButton, which exports an image). -->
-            <Style x:Key="ExportListButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
-                <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
-                <Setter Property="Content" Value="&#xE8FD;"/>
-            </Style>
             <Style x:Key="FactsheetButton" TargetType="Button" BasedOn="{StaticResource IconButtonBase}">
                 <Setter Property="Content" Value="&#x1F4C4;"/>
             </Style>
@@ -394,17 +389,8 @@
             <DataTemplate DataType="{x:Type routeVm:RadixChartRouteViewModel}">
                 <chartUi:RadixChartScreen/>
             </DataTemplate>
-            <DataTemplate DataType="{x:Type configUi:ConfigHomeViewModel}">
-                <configUi:ConfigHomeScreen/>
-            </DataTemplate>
-            <DataTemplate DataType="{x:Type configUi:ConfigEditorViewModel}">
-                <configUi:ConfigEditorScreen/>
-            </DataTemplate>
             <DataTemplate DataType="{x:Type configUi:ConfigEditViewModel}">
                 <configUi:ConfigEditScreen/>
-            </DataTemplate>
-            <DataTemplate DataType="{x:Type configUi:ConfigSectionViewModel}">
-                <configUi:ConfigSectionPlaceholderScreen/>
             </DataTemplate>
             <DataTemplate DataType="{x:Type configUi:ConfigCalcSectionViewModel}">
                 <configUi:ConfigCalcSectionScreen/>

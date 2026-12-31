@@ -62,8 +62,6 @@ public sealed class DeclinationMidpointsViewModel : INotifyPropertyChanged
     public string LabelOrb         => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.midpoints.col.orb");
     public string LabelExactness   => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.midpoints.col.exactness");
     public string TooltipFactsheet => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.factsheet.tooltip");
-    public string LabelExportImage => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.export.image");
-    public string LabelExportList  => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.export.list");
     public string TooltipHelp      => _rosetta.GetText(RbFile.RadixDeclinations, "declinations.help.tooltip");
 
     public void LoadChart(FullChart? chart)
@@ -114,33 +112,6 @@ public sealed class DeclinationMidpointsViewModel : INotifyPropertyChanged
 
         HasData = Rows.Count > 0;
         OnPropertyChanged(nameof(Rows));
-    }
-
-    /// <summary>Column definitions and cells of the table, for the list export.</summary>
-    public IReadOnlyList<DeclListColumn> ExportColumns =>
-    [
-        new(LabelF1, 40), new(LabelF2, 40), new(LabelMidpoint, 85), new(LabelOccupant, 45),
-        new(LabelOccDecl, 85), new(LabelOrb, 80), new(LabelExactness, 70)
-    ];
-
-    public IReadOnlyList<IReadOnlyList<DeclListCell>> ExportRows
-    {
-        get
-        {
-            var result = new List<IReadOnlyList<DeclListCell>>();
-            foreach (var r in Rows)
-                result.Add(
-                [
-                    DeclListCell.GlyphOnly(r.Glyph1),
-                    DeclListCell.GlyphOnly(r.Glyph2),
-                    new DeclListCell(r.MidpointText),
-                    DeclListCell.GlyphOnly(r.OccupantGlyph),
-                    new DeclListCell(r.OccDeclText),
-                    new DeclListCell(r.OrbText),
-                    new DeclListCell(r.ExactnessText)
-                ]);
-            return result;
-        }
     }
 
     private static string FormatOrb(double orb)

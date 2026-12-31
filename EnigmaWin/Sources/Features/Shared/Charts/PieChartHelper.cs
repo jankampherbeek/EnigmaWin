@@ -29,7 +29,7 @@ public static class PieChartHelper
     public static void Render(WpfPlot plot, Panel legendPanel, IReadOnlyList<(string Label, double Value)> data)
     {
         var withColors = data
-            .Select((d, i) => (d.Label, d.Value, DefaultWpfColorAt(i)))
+            .Select((d, i) => (d.Label, d.Value, DefaultColorAt(i)))
             .ToList();
         RenderWithColors(plot, legendPanel, withColors);
     }
@@ -74,7 +74,7 @@ public static class PieChartHelper
         plot.Refresh();
     }
 
-    private static WpfColor DefaultWpfColorAt(int index) =>
+    public static WpfColor DefaultColorAt(int index) =>
         (WpfColor)ColorConverter.ConvertFromString(DefaultPaletteHex[index % DefaultPaletteHex.Length]);
 
     private static string ToHex(WpfColor color) => $"#{color.R:X2}{color.G:X2}{color.B:X2}";

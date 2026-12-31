@@ -2,6 +2,7 @@
 // EnigmaApl is open source. For more information see se_license.html and License, both at the root of the application.
 // Created by Jan Kampherbeek 2026.
 
+using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,10 +19,10 @@ public partial class ProgressiveCalendarAspectSelectionWindow : Window
         public string Label { get; }
         public Aspects Aspect { get; }
         public bool IsSelected { get; set; }
-        public AspectItem(Aspects a, bool selected)
+        public AspectItem(Aspects a, string name, bool selected)
         {
             Aspect = a;
-            Label = $"{a} ({DecimalFormat.Trimmed(a.Angle(), 2)}°)";
+            Label = $"{name} ({DecimalFormat.Trimmed(a.Angle(), 2)}°)";
             IsSelected = selected;
         }
     }
@@ -31,7 +32,7 @@ public partial class ProgressiveCalendarAspectSelectionWindow : Window
     public Aspects[] SelectedAspects { get; private set; } = [];
 
     public ProgressiveCalendarAspectSelectionWindow(
-        string title, string promptText, string okLabel, string cancelLabel, IReadOnlyList<Aspects> currentSelection)
+        IRosetta rosetta, string title, string promptText, string okLabel, string cancelLabel, IReadOnlyList<Aspects> currentSelection)
     {
         InitializeComponent();
         Title = title;
@@ -40,7 +41,8 @@ public partial class ProgressiveCalendarAspectSelectionWindow : Window
         CancelButton.Content = cancelLabel;
 
         var selected = new HashSet<Aspects>(currentSelection);
-        _items = Enum.GetValues<Aspects>().Select(a => new AspectItem(a, selected.Contains(a))).ToList();
+        _items = Enum.GetValues<Aspects>().Select(a => new AspectItem(
+            a, rosetta.GetText(RbFile.Localizable, a.LocalizedName()), selected.Contains(a))).ToList();
         AspectList.ItemsSource = _items;
     }
 

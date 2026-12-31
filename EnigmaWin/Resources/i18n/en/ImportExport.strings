@@ -89,3 +89,12 @@
 "importexport.msg.enigma.invalidfile"        = "The file is not a valid Enigma export file. {0}";
 "importexport.msg.enigma.unsupportedversion" = "The file has format version {0}; this version of Enigma supports up to version {1}.";
 "importexport.msg.enigma.eventnocharts"      = "Event '{0}' is not linked to any chart in the file or in the database and was skipped.";
+
+/* Names of fields in the messages */
+"importexport.field.day"       = "day";
+"importexport.field.year"      = "year";
+"importexport.field.name"      = "name";
+"importexport.field.place"     = "place";
+"importexport.field.country"   = "country";
+"importexport.field.firstname" = "first name";
+"importexport.field.lastname"  = "last name";

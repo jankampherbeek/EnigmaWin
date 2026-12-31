@@ -59,3 +59,7 @@
 
 "view.solarreturn.chart.label"              = "Chart";
 "view.solarreturn.noSession"                = "Calculate or select a horoscope first.";
+
+/* Errors */
+"view.solarreturn.error.age"         = "Please enter a valid age (integer > 0).";
+"view.solarreturn.error.coordinates" = "Invalid coordinates. Use format ddd:mm:ss.";

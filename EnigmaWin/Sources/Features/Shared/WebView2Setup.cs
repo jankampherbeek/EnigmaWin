@@ -18,7 +18,7 @@ public static class WebView2Setup
 
     /// <summary>Initializes the WebView2 control. Returns false (after showing an error
     /// dialog) if initialization fails, so callers can skip setting Source.</summary>
-    public static async Task<bool> EnsureInitializedAsync(WebView2 webView, IRosetta? rosetta = null)
+    public static async Task<bool> EnsureInitializedAsync(WebView2 webView, IRosetta rosetta)
     {
         try
         {
@@ -28,9 +28,8 @@ public static class WebView2Setup
         }
         catch (Exception)
         {
-            var message = rosetta?.GetText(RbFile.Localizable, "shared.webview2.initerror")
-                          ?? "The PDF viewer could not be initialized.";
-            var title = rosetta?.GetText(RbFile.Localizable, "error") ?? "Error";
+            var message = rosetta.GetText(RbFile.Localizable, "shared.webview2.initerror");
+            var title = rosetta.GetText(RbFile.Localizable, "error");
             MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }

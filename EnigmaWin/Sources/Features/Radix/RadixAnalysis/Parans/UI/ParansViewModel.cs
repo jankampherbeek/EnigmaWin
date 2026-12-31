@@ -127,7 +127,7 @@ public sealed class ParansViewModel : INotifyPropertyChanged
                 PositionRows.Add(new ParanTimesRow(
                     BodyGlyph:       entry.Kind == ParanBodyKind.Factor && entry.Factor.HasValue
                                          ? GlyphSelector.GetGlyphForFactor(entry.Factor.Value) : string.Empty,
-                    BodyName:        entry.DisplayName,
+                    BodyName:        entry.DisplayName(_rosetta),
                     Rising:          FormatTime(entry.Rising, offsetHours),
                     Setting:         FormatTime(entry.Setting, offsetHours),
                     Culmination:     FormatTime(entry.Culmination, offsetHours),
@@ -141,12 +141,12 @@ public sealed class ParansViewModel : INotifyPropertyChanged
                 MatchRows.Add(new ParanMatchRow(
                     Body1Glyph: match.Body1.Kind == ParanBodyKind.Factor && match.Body1.Factor.HasValue
                                     ? GlyphSelector.GetGlyphForFactor(match.Body1.Factor.Value) : string.Empty,
-                    Body1Name:  match.Body1.DisplayName,
+                    Body1Name:  match.Body1.DisplayName(_rosetta),
                     Type1:      TypeLabel(match.Type1),
                     Time1:      FormatTime(match.Time1, offsetHours),
                     Body2Glyph: match.Body2.Kind == ParanBodyKind.Factor && match.Body2.Factor.HasValue
                                     ? GlyphSelector.GetGlyphForFactor(match.Body2.Factor.Value) : string.Empty,
-                    Body2Name:  match.Body2.DisplayName,
+                    Body2Name:  match.Body2.DisplayName(_rosetta),
                     Type2:      TypeLabel(match.Type2),
                     Time2:      FormatTime(match.Time2, offsetHours),
                     Orb:        FormatOrb(match.OrbMinutes),

@@ -163,3 +163,19 @@
 "view.researchprojectconfigscreen.help.title"               = "Help";
 "view.researchprojectconfigscreen.help.close"               = "Sluiten";
 "view.researchprojectconfigscreen.help" = "In dit scherm kun je detail informatie over je project opgeven. De inhoud is afhankelijk van het type onderzoek. Het kan gaan om orbs, het huizensysteem of de te gebruiken middelpunt schijf.\n\nIn alle gevallen kun je de factoren kiezen die je mee wilt nemen in je onderzoek. Enigma selecteert al de keuzes die je hebt vastgelegd in de huidige configuratie. Maar veel van die keuzes kun je aanpassen.\n\nAls je een orb wilt aanpassen markeer je de checkbox 'Overschrijf met vaste orb', je krijgt dan een invoerveld voor de orb(s).\n\nKlik op de knop 'Opslaan' om het project vast te leggen in de database en eventueel het onderzoek uit te voeren.";
+
+/* Errors when reading a data file */
+"view.researchprojectworkscreen.file.errorline"       = "Parsefout op regel {0}: {1}";
+"view.researchprojectworkscreen.file.errorrange"      = "Waarde buiten bereik op regel {0} — veld '{1}': {2}";
+"view.researchprojectworkscreen.file.errornodata"     = "Het bestand bevat geen gegevensrijen.";
+"view.researchprojectworkscreen.file.errorunreadable" = "Het bestand kon niet worden gelezen: {0}";
+"view.researchprojectworkscreen.file.field.year"      = "jaar";
+"view.researchprojectworkscreen.file.field.month"     = "maand";
+"view.researchprojectworkscreen.file.field.day"       = "dag";
+"view.researchprojectworkscreen.file.field.hour"      = "uur";
+"view.researchprojectworkscreen.file.field.minute"    = "minuut";
+"view.researchprojectworkscreen.file.field.second"    = "seconde";
+"view.researchprojectworkscreen.file.field.latitude"  = "breedte";
+"view.researchprojectworkscreen.file.field.longitude" = "lengte";
+"view.researchprojectworkscreen.file.field.offset"    = "tijdverschil met UT";
+"view.researchprojectworkscreen.file.errordatabase"   = "De gegevens konden niet worden opgeslagen: {0}";

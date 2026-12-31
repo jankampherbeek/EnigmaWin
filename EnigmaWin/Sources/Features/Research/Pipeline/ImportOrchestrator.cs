@@ -44,11 +44,11 @@ public sealed class ImportOrchestrator
         catch (DataImportException) { throw; }
         catch (Exception ex)
         {
-            throw new ImportException($"Parse failed: {ex.Message}", ex);
+            throw new ImportException(ImportFailure.Unreadable, ex.Message, ex);
         }
 
         if (realRecords.Count == 0)
-            throw new ImportException("No records were parsed from the source file.");
+            throw new ImportException(ImportFailure.NoData, "No records were parsed from the source file.");
 
         // ── 2. Open/reset the database ────────────────────────────────────────
         // Strategy: try to delete the file first (cleanest). If the file is
@@ -64,14 +64,14 @@ public sealed class ImportOrchestrator
         }
         catch (Exception ex)
         {
-            throw new ImportException($"Cannot open database at '{projectPath}': {ex.Message}", ex);
+            throw new ImportException(ImportFailure.Database, $"Cannot open database at '{projectPath}': {ex.Message}", ex);
         }
 
         using (db)
         {
             // ── 3. Persist real data ──────────────────────────────────────────
             try { db.InsertAll(realRecords); }
-            catch (Exception ex) { throw new ImportException($"Database write failed: {ex.Message}", ex); }
+            catch (Exception ex) { throw new ImportException(ImportFailure.Database, $"Database write failed: {ex.Message}", ex); }
 
             // ── 4. Generate and persist control group ─────────────────────────
             var controlStartId = (realRecords[^1].Id) + 1;
@@ -80,7 +80,7 @@ public sealed class ImportOrchestrator
             if (controlRecords.Count > 0)
             {
                 try { db.InsertAll(controlRecords); }
-                catch (Exception ex) { throw new ImportException($"Control-group write failed: {ex.Message}", ex); }
+                catch (Exception ex) { throw new ImportException(ImportFailure.Database, $"Control-group write failed: {ex.Message}", ex); }
             }
 
             return (realRecords.Count, controlRecords.Count);
@@ -119,5 +119,11 @@ public sealed class ImportOrchestrator
     }
 }
 
-public sealed class ImportException(string message, Exception? inner = null)
-    : Exception(message, inner);
+public enum ImportFailure { Unreadable, NoData, Database }
+
+/// <summary>The message is meant for the log; ImportErrorText gives the text for the user.</summary>
+public sealed class ImportException(ImportFailure failure, string message, Exception? inner = null)
+    : Exception(message, inner)
+{
+    public ImportFailure Failure => failure;
+}

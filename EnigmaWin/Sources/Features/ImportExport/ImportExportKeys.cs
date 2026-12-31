@@ -50,6 +50,10 @@ public static class ImportExportKeys
     // ── Diagnostics: QCK ─────────────────────────────────────────────────────
     public const string MsgQckInvalidLength      = "importexport.msg.qck.invalidlength";
     public const string MsgQckInvalidMonth       = "importexport.msg.qck.invalidmonth";
+    /// <summary>Prefix for the names of the fields that are mentioned in the messages.</summary>
+    public const string FieldPrefix = "importexport.field.";
+    public static string Field(string name) => FieldPrefix + name.ToLowerInvariant();
+
     public const string MsgQckInvalidNumber      = "importexport.msg.qck.invalidnumber";
     public const string MsgQckYearRange          = "importexport.msg.qck.yearrange";
     public const string MsgQckBeforeCutover      = "importexport.msg.qck.beforecutover";

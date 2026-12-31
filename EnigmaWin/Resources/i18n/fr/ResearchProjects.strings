@@ -163,3 +163,19 @@
 "view.researchprojectconfigscreen.help.title"               = "Aide";
 "view.researchprojectconfigscreen.help.close"               = "Fermer";
 "view.researchprojectconfigscreen.help" = "Dans cet écran, vous pouvez saisir des informations détaillées sur votre projet. Le contenu dépend du type de recherche. Il peut s'agir d'orbes, du système de maisons ou du cadran de mi-points à utiliser.\n\nDans tous les cas, vous pouvez choisir les facteurs à inclure dans votre recherche. Enigma sélectionne déjà les choix que vous avez enregistrés dans la configuration actuelle, mais beaucoup de ces choix peuvent être ajustés.\n\nSi vous souhaitez ajuster un orbe, cochez la case 'Remplacer par un orbe fixe' ; vous obtiendrez alors un champ de saisie pour le(s) orbe(s).\n\nCliquez sur le bouton 'Enregistrer' pour sauvegarder le projet dans la base de données et éventuellement exécuter la recherche.";
+
+/* Errors when reading a data file */
+"view.researchprojectworkscreen.file.errorline"       = "Erreur d'analyse à la ligne {0} : {1}";
+"view.researchprojectworkscreen.file.errorrange"      = "Valeur hors plage à la ligne {0} — champ '{1}' : {2}";
+"view.researchprojectworkscreen.file.errornodata"     = "Le fichier ne contient aucune ligne de données.";
+"view.researchprojectworkscreen.file.errorunreadable" = "Le fichier n'a pas pu être lu : {0}";
+"view.researchprojectworkscreen.file.field.year"      = "année";
+"view.researchprojectworkscreen.file.field.month"     = "mois";
+"view.researchprojectworkscreen.file.field.day"       = "jour";
+"view.researchprojectworkscreen.file.field.hour"      = "heure";
+"view.researchprojectworkscreen.file.field.minute"    = "minute";
+"view.researchprojectworkscreen.file.field.second"    = "seconde";
+"view.researchprojectworkscreen.file.field.latitude"  = "latitude";
+"view.researchprojectworkscreen.file.field.longitude" = "longitude";
+"view.researchprojectworkscreen.file.field.offset"    = "décalage par rapport à UT";
+"view.researchprojectworkscreen.file.errordatabase"   = "Les données n'ont pas pu être enregistrées : {0}";

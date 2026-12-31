@@ -178,7 +178,7 @@ public partial class EventsOverviewViewModel : ObservableObject
         EventRows = new ObservableCollection<EventRow>(
             _rawEvents.Select((e, i) => new EventRow(
                 e, i, e.Id == SelectedEvent?.Id,
-                LabelSelect, LabelEdit, LabelDelete)));
+                LabelSelect, LabelEdit, LabelDelete, _rosetta)));
     }
 
     /// <summary>Events can only be added to a horoscope that is stored in the database.</summary>

@@ -44,6 +44,7 @@ public sealed partial class ConfigDisplaySectionViewModel : ObservableObject, IU
     public string LabelBackToOverview => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.backtoverview");
     public string LabelSave           => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.save");
     public string LabelCancel         => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
+    public string LabelOk             => _rosetta.GetText(RbFile.Localizable, "shared.btn.ok");
     public string LabelSectionDrawing => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.display.section.drawing");
     public string LabelDrawingType    => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.display.drawingtype");
     public string LabelSignColors     => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.display.section.signcolors");

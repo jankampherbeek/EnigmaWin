@@ -20,7 +20,6 @@
 "harmonics.btn.blackwhite"          = "Z/W";
 "harmonics.factsheet.title"         = "Factsheet";
 "harmonics.factsheet.tooltip"       = "Open de factsheet voor harmonics.";
-"harmonics.btn.export"              = "Exporteer";
 "harmonics.btn.showascmc"           = "Toon Ascendant en MC";
 "harmonics.btn.hideascmc"           = "Verberg Ascendant en MC";
 "harmonics.btn.aspects"             = "Aspecten";

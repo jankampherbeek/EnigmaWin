@@ -1,7 +1,7 @@
 // RadixSearch.strings - Nederlands
 // EnigmaWin
 
-"view.radixsearchscreen.title" = "Horoscoop zoeken";
+"view.radixsearchscreen.title" = "Zoek horoscoop";
 "view.radixsearchscreen.partofname" = "Deel van de naam";
 "view.radixsearchscreen.search" = "Zoek";
 "view.radixsearchscreen.noresults" = "Geen resultaten gevonden.";

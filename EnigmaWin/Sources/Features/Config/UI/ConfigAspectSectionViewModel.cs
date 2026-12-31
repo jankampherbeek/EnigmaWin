@@ -35,6 +35,7 @@ public sealed partial class ConfigAspectSectionViewModel : ObservableObject, IUn
     public string LabelBackToOverview  => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.backtoverview");
     public string LabelSave            => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.edit.save");
     public string LabelCancel          => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.cancel");
+    public string LabelOk              => _rosetta.GetText(RbFile.Localizable, "shared.btn.ok");
     public string LabelRestoreDefaults => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.aspect.restoredefaults");
     public string LabelColUsed         => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.aspect.col.used");
     public string LabelColDrawn        => _rosetta.GetText(RbFile.ConfigEdit, "view.configedit.aspect.col.drawn");

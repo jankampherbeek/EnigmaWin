@@ -60,6 +60,7 @@ public sealed class HarmonicsDrawingViewModel : INotifyPropertyChanged
         });
     }
 
+    public bool HasData      => _currentChart is not null;
     public bool IsBlackWhite => _isBlackWhite;
     public bool ShowAspects  => !_hideAspects;
     public bool AspectsHidden => _hideAspects;
@@ -69,7 +70,6 @@ public sealed class HarmonicsDrawingViewModel : INotifyPropertyChanged
     public string TooltipHelp        => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.help.tooltip");
     public string LabelBtnBlackWhite => _rosetta.GetText(RbFile.ChartWheel,
         _isBlackWhite ? ChartWheelKeys.ColorButton : ChartWheelKeys.BlackWhiteButton);
-    public string LabelBtnExport     => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.btn.export");
     public string LabelBtnAspects    => _rosetta.GetText(RbFile.ChartWheel,
         _hideAspects ? ChartWheelKeys.ShowAspectsButton : ChartWheelKeys.NoAspectsButton);
     public string LabelBtnAscMc      => _rosetta.GetText(RbFile.RadixHarmonics,
@@ -79,6 +79,7 @@ public sealed class HarmonicsDrawingViewModel : INotifyPropertyChanged
     {
         _currentChart = chart;
         _harmonic     = harmonic;
+        OnPropertyChanged(nameof(HasData));
         Rebuild();
     }
 

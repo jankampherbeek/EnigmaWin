@@ -134,6 +134,7 @@ public partial class RadixChartViewModel : ObservableObject
     public bool HasChart    => _chartSession.SelectedChart is not null;
     public bool ShowAspects => !HideAspects;
 
+    public string LabelNoChart    => T("view.chartwheel.nochart");
     public string LabelBlackWhite => T(IsBlackWhite ? ChartWheelKeys.ColorButton       : ChartWheelKeys.BlackWhiteButton);
     public string LabelTime       => T(HideTime     ? ChartWheelKeys.WithTimeButton    : ChartWheelKeys.NoTimeButton);
     public string LabelAspects    => T(HideAspects  ? ChartWheelKeys.ShowAspectsButton : ChartWheelKeys.NoAspectsButton);

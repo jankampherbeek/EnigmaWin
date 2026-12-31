@@ -1,6 +1,7 @@
 <UserControl x:Class="EnigmaWin.Sources.Features.Radix.RadixAnalysis.Aspects.UI.RadixAspectsScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:export="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export"
              xmlns:shared="clr-namespace:EnigmaWin.Sources.Features.Shared.UI"
              xmlns:layout="clr-namespace:EnigmaWin.Sources.Features.Shared.Layout"
              xmlns:ui="clr-namespace:EnigmaWin.Sources.Features.Radix.RadixAnalysis.Aspects.UI"
@@ -25,9 +26,12 @@
                 <TextBlock Text="{Binding LabelTitle}" FontSize="24" FontWeight="SemiBold"/>
                 <shared:ChartNameHeader ShowConfig="True"/>
             </StackPanel>
-            <Button Style="{StaticResource HelpButton}" Grid.Column="1"
-                    ToolTip="{Binding TooltipHelp}"
-                    Click="OnHelpClicked"/>
+            <layout:ButtonWrapPanel Grid.Column="1">
+                <export:AnalysisExportButton Click="OnExportClicked" IsEnabled="{Binding HasData}" Margin="0,0,4,0"/>
+                <Button Style="{StaticResource HelpButton}"
+                        ToolTip="{Binding TooltipHelp}"
+                        Click="OnHelpClicked"/>
+            </layout:ButtonWrapPanel>
         </Grid>
 
         <!-- Empty state -->

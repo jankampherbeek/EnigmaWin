@@ -22,3 +22,7 @@
 "analysis.group.zodiac"    = "Dierenriem";
 "analysis.group.schemas"   = "Schema's";
 "analysis.group.stars"     = "Sterren";
+
+"analysis.export.button"   = "Exporteer naar PNG of PDF";
+"analysis.export.title"    = "Exporteer analyse";
+"analysis.export.failed"   = "De export is mislukt.";

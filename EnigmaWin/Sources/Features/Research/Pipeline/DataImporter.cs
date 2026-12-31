@@ -9,31 +9,36 @@ namespace EnigmaWin.Sources.Features.Research.Pipeline;
 
 // ── Errors ────────────────────────────────────────────────────────────────────
 
+public enum DataImportFailure { ParseError, OutOfRange, Unreadable, NoData }
+
+/// <summary>The message is meant for the log; ImportErrorText gives the text for the user.</summary>
 public sealed class DataImportException : Exception
 {
-    public int     Line  { get; }
-    public string? Field { get; }
+    public DataImportFailure Failure { get; }
+    public int    Line  { get; }
+    public string Field { get; }
+    public string Value { get; }
 
-    public DataImportException(string message) : base(message) { }
-
-    public DataImportException(string kind, int line, string field, string value)
-        : base($"{kind} at line {line}, field '{field}': '{value}'")
+    private DataImportException(DataImportFailure failure, int line, string field, string value)
+        : base($"{failure} at line {line}, field '{field}': '{value}'")
     {
-        Line  = line;
-        Field = field;
+        Failure = failure;
+        Line    = line;
+        Field   = field;
+        Value   = value;
     }
 
     public static DataImportException ParseError(int line, string text) =>
-        new($"Parse error at line {line}: '{text}'", line, "", text);
+        new(DataImportFailure.ParseError, line, "", text);
 
     public static DataImportException OutOfRange(int line, string field, string value) =>
-        new("OutOfRange", line, field, value);
+        new(DataImportFailure.OutOfRange, line, field, value);
 
     public static DataImportException Unreadable(string source) =>
-        new($"Cannot read source: '{source}'");
+        new(DataImportFailure.Unreadable, 0, "", source);
 
     public static DataImportException NoData() =>
-        new("The source contains no data rows.");
+        new(DataImportFailure.NoData, 0, "", "");
 }
 
 // ── Interface ─────────────────────────────────────────────────────────────────

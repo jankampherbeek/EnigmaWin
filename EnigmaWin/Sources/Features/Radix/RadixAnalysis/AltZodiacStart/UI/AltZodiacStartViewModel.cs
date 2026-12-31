@@ -230,7 +230,6 @@ public sealed partial class AltZodiacStartViewModel : ObservableObject
     public string LabelStartFactor      => T("altzodiacstart.startfactorlabel");
     public string LabelBtnBlackWhite    => T("altzodiacstart.btn.blackwhite");
     public string LabelBtnAspects       => T("altzodiacstart.btn.aspects");
-    public string LabelBtnExport        => T("altzodiacstart.btn.export");
     public string TooltipFactsheet      => T("altzodiacstart.factsheet.tooltip");
     public string TooltipHelp           => T("altzodiacstart.help.tooltip");
 }

@@ -28,8 +28,8 @@ public partial class SynastryDeclinationComparisonScreen : UserControl
         var dlg = new SaveFileDialog
         {
             Title      = vm.LabelExportPdf,
-            FileName   = "Synastry declinations.pdf",
-            Filter     = "PDF Document (*.pdf)|*.pdf",
+            FileName   = FileDialogTexts.FileName(RbFile.Synastry, "view.synastry.title", "view.synastry.results.title.declinationcomparison") + ".pdf",
+            Filter     = FileDialogTexts.Pdf,
             DefaultExt = ".pdf"
         };
         if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;

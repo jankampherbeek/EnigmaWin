@@ -4,6 +4,7 @@
 
 using System.Windows;
 using System.Windows.Controls;
+using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -31,5 +32,11 @@ public partial class FixStarsScreen : UserControl
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
         new FixStarsHelpWindow(rosetta, "view.fixstar.help.results") { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
+
+    private void OnExportClicked(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not FixStarsViewModel vm) return;
+        AnalysisExporter.Export(this, documents => documents.FixStars(vm, matches: Tabs.SelectedIndex == 1));
     }
 }

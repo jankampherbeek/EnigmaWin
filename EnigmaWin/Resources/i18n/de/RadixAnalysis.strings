@@ -22,3 +22,7 @@
 "analysis.group.zodiac"    = "Tierkreis";
 "analysis.group.schemas"   = "Schemata";
 "analysis.group.stars"     = "Sterne";
+
+"analysis.export.button"   = "Als PNG oder PDF exportieren";
+"analysis.export.title"    = "Analyse exportieren";
+"analysis.export.failed"   = "Der Export ist fehlgeschlagen.";

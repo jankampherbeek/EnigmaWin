@@ -68,8 +68,8 @@ public partial class RadixPositionsScreen : UserControl
         var dlg = new SaveFileDialog
         {
             Title      = _viewModel.LabelExportPdf,
-            FileName   = "Positions.pdf",
-            Filter     = "PDF Document (*.pdf)|*.pdf",
+            FileName   = FileDialogTexts.FileName(RbFile.RadixPositions, "positions.title") + ".pdf",
+            Filter     = FileDialogTexts.Pdf,
             DefaultExt = ".pdf"
         };
         var window = Window.GetWindow(this)!;

@@ -10,6 +10,7 @@ namespace EnigmaWin.Sources.Features.ChartDrawing.UI;
 
 public partial class ChartWheelHelpWindow : Window
 {
+    public string HelpTitle  { get; }
     public string HelpText   { get; }
     public string LabelClose { get; }
 
@@ -26,6 +27,7 @@ public partial class ChartWheelHelpWindow : Window
             _                       => ChartWheelKeys.ZodiacHelp,
         };
 
+        HelpTitle  = rosetta.GetText(RbFile.ChartWheel, "view.chartwheel.help.title");
         HelpText   = rosetta.GetText(RbFile.ChartWheel, helpKey);
         LabelClose = rosetta.GetText(RbFile.ChartWheel, ChartWheelKeys.HelpClose);
 
