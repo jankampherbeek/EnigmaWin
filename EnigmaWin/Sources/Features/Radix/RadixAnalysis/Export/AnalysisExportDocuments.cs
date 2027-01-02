@@ -47,15 +47,29 @@ public sealed partial class AnalysisExportDocuments(IRosetta rosetta)
             AspectTable(vm.LabelListTitle, vm.LabelFactor1, vm.LabelAspect, vm.LabelFactor2, vm.LabelOrb, vm.LabelExactness, vm.AspectRows)
         ]);
 
-    public AnalysisExportDocument HarmonicOrbs(HarmonicOrbsViewModel vm, Func<FrameworkElement> grid)
+    /// <summary>The visible tab: the chart, or the aspect grid with the list of aspects.</summary>
+    public AnalysisExportDocument HarmonicOrbs(HarmonicOrbsViewModel vm)
     {
+        string[] details = [$"{vm.LabelOrbSection}: {vm.OrbDegrees}°{vm.OrbMinutes:D2}'"];
+        if (vm.ShowAspects)
+            return Document("harmonicorbs", vm.LabelTitle,
+            [
+                new ExportFigure(vm.LabelGridTitle, () =>
+                {
+                    var grid = new AspectGridControl();
+                    grid.SetData(vm.GridFactors, vm.GridCells);
+                    return grid;
+                }),
+                Table(vm.LabelListTitle,
+                    [Center(vm.LabelColFactor1), Center(vm.LabelColAspect), Center(vm.LabelColFactor2), Right(vm.LabelColOrb), Right(vm.LabelColExactness)],
+                    vm.AspectRows.Select(r => Row(r.Factor1Glyph, r.AspectGlyph, r.Factor2Glyph, r.OrbText, r.ExactnessText)))
+            ], vm.LabelTabAspects, details);
+
         var plotData = vm.PlotData;
         return Document("harmonicorbs", vm.LabelTitle,
         [
-            Wheel(() => new ChartWheelCanvas { DrawingType = vm.DrawingType, PlotData = plotData, Theme = vm.Theme, ShowAspects = true }),
-            new ExportFigure(vm.LabelGridTitle, grid),
-            AspectTable(vm.LabelListTitle, vm.LabelColFactor1, vm.LabelColAspect, vm.LabelColFactor2, vm.LabelColOrb, vm.LabelColExactness, vm.AspectRows)
-        ], details: [$"{vm.LabelOrbSection}: {vm.OrbDegrees}°{vm.OrbMinutes:D2}'"]);
+            Wheel(() => new ChartWheelCanvas { DrawingType = vm.DrawingType, PlotData = plotData, Theme = vm.Theme, ShowAspects = true })
+        ], vm.LabelTabChart, details);
     }
 
     public AnalysisExportDocument HarmonicExactAspects(HarmonicExactAspectsViewModel vm) =>

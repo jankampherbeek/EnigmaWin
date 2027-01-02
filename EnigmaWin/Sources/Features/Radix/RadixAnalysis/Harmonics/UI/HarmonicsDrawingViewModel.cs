@@ -55,6 +55,7 @@ public sealed class HarmonicsDrawingViewModel : INotifyPropertyChanged
         ToggleAscMcCommand = new RelayCommand(() =>
         {
             _hideAscMc = !_hideAscMc;
+            OnPropertyChanged(nameof(AscMcHidden));
             OnPropertyChanged(nameof(LabelBtnAscMc));
             Rebuild();
         });
@@ -64,6 +65,7 @@ public sealed class HarmonicsDrawingViewModel : INotifyPropertyChanged
     public bool IsBlackWhite => _isBlackWhite;
     public bool ShowAspects  => !_hideAspects;
     public bool AspectsHidden => _hideAspects;
+    public bool AscMcHidden  => _hideAscMc;
 
     public string LabelTitle         => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.title.drawing");
     public string TooltipFactsheet   => _rosetta.GetText(RbFile.RadixHarmonics, "harmonics.factsheet.tooltip");

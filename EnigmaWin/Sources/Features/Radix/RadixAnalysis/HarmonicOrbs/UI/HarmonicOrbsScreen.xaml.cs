@@ -25,7 +25,10 @@ public partial class HarmonicOrbsScreen : UserControl
     {
         if (_vm is not null) _vm.GridDataReady -= OnGridDataReady;
         _vm = DataContext as HarmonicOrbsViewModel;
-        if (_vm is not null) _vm.GridDataReady += OnGridDataReady;
+        if (_vm is null) return;
+        _vm.GridDataReady += OnGridDataReady;
+        // The view model is shared and has usually been calculated before this screen exists.
+        AspectGrid.SetData(_vm.GridFactors, _vm.GridCells);
     }
 
     private void OnGridDataReady(System.Collections.Generic.List<Domain.Factors> factors,
@@ -49,6 +52,6 @@ public partial class HarmonicOrbsScreen : UserControl
     private void OnExportClicked(object sender, RoutedEventArgs e)
     {
         if (_vm is null) return;
-        AnalysisExporter.Export(this, documents => documents.HarmonicOrbs(_vm, AspectGrid.CreateCopy));
+        AnalysisExporter.Export(this, documents => documents.HarmonicOrbs(_vm));
     }
 }

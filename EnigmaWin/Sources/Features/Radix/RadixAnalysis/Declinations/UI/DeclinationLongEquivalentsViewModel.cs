@@ -94,15 +94,6 @@ public sealed class DeclinationLongEquivalentsViewModel : INotifyPropertyChanged
 
     public DrawingTypes DrawingType => _drawingType;
 
-    public void SetDrawingType(DrawingTypes type)
-    {
-        if (_drawingType == type) return;
-        _drawingType = type;
-        RaiseAll(nameof(DrawingType), nameof(IsZodiacWheel), nameof(IsHouseWheel), nameof(IsFrenchWheel),
-            nameof(IsRingWheel), nameof(IsDial360Wheel), nameof(IsDial90Wheel), nameof(IsDial45Wheel),
-            nameof(IsAnyDial), nameof(DialPlotData), nameof(Dial90PlotData), nameof(Dial45PlotData));
-    }
-
     public bool IsZodiacWheel  => DrawingType == DrawingTypes.SignBased;
     public bool IsHouseWheel   => DrawingType == DrawingTypes.HouseBased;
     public bool IsFrenchWheel  => DrawingType == DrawingTypes.French;
@@ -149,9 +140,6 @@ public sealed class DeclinationLongEquivalentsViewModel : INotifyPropertyChanged
     public string LabelTime       => TW(HideTime     ? ChartWheelKeys.WithTimeButton    : ChartWheelKeys.NoTimeButton);
     public string LabelAspects    => TW(HideAspects  ? ChartWheelKeys.ShowAspectsButton : ChartWheelKeys.NoAspectsButton);
     public string LabelExport     => TW(ChartWheelKeys.ExportButton);
-    public string LabelDial360    => TW(ChartWheelKeys.DialType360);
-    public string LabelDial90     => TW(ChartWheelKeys.DialType90);
-    public string LabelDial45     => TW(ChartWheelKeys.DialType45);
 
     public void LoadChart(FullChart? chart)
     {

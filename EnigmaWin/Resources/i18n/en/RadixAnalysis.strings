@@ -24,5 +24,5 @@
 "analysis.group.stars"     = "Stars";
 
 "analysis.export.button"   = "Export to PNG or PDF";
-"analysis.export.title"    = "Export analysis";
+"analysis.export.title"    = "Export {0}";
 "analysis.export.failed"   = "The export failed.";

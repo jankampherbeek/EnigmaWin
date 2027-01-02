@@ -13,7 +13,6 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <!-- Toolbar -->
@@ -26,54 +25,59 @@
                 <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}"    Click="OnFactsheetClicked"  Margin="0,0,6,0"/>
             </layout:ButtonWrapPanel>
 
-            <!-- Diagram canvas -->
-            <ui:DeclDiagramCanvas x:Name="DiagramCanvas"
-                                  Grid.Row="1"
-                                  Items="{Binding DiagramItems}"
-                                  Obliquity="{Binding Obliquity}"
-                                  IsBlackWhite="{Binding IsBlackWhite}"
-                                  ShowPositionLines="{Binding ShowPositionLines}"
-                                  Margin="8,0"/>
+            <!-- The diagram gets the full width, the table is below it. The scroll bar is always visible: the height of the
+                 diagram depends on the width, so a scroll bar that comes and goes could keep changing the layout. -->
+            <ScrollViewer x:Name="ContentScroll" Grid.Row="1" layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Visible">
+                <StackPanel>
+                    <!-- Diagram canvas -->
+                    <ui:DeclDiagramCanvas x:Name="DiagramCanvas"
+                                          Items="{Binding DiagramItems}"
+                                          Obliquity="{Binding Obliquity}"
+                                          IsBlackWhite="{Binding IsBlackWhite}"
+                                          ShowPositionLines="{Binding ShowPositionLines}"
+                                          Margin="8,0"/>
 
-            <!-- Table -->
-            <ListView Grid.Row="2" ItemsSource="{Binding Rows}" BorderThickness="0" HorizontalAlignment="Left" MaxHeight="200">
-                <ListView.ItemContainerStyle>
-                    <Style TargetType="ListViewItem" BasedOn="{StaticResource StripedListViewItem}">
-                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                    </Style>
-                </ListView.ItemContainerStyle>
-                <ListView.View>
-                    <GridView>
-                        <GridViewColumn Header="{Binding DataContext.LabelColFactor,      RelativeSource={RelativeSource AncestorType=ListView}}" Width="50">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding FactorGlyph}"
-                                               FontFamily="{StaticResource GlyphFont}" FontSize="14"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn Header="{Binding DataContext.LabelColLongitude,   RelativeSource={RelativeSource AncestorType=ListView}}" Width="100">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <TextBlock Text="{Binding LongitudeDms}"/>
-                                        <TextBlock Text="{Binding SignGlyph}"
-                                                   FontFamily="{StaticResource GlyphFont}" FontSize="14" Margin="4,0,0,0"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn Header="{Binding DataContext.LabelColDeclination, RelativeSource={RelativeSource AncestorType=ListView}}" Width="90">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding DeclinationDms}"
-                                               TextAlignment="Right"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                    </GridView>
-                </ListView.View>
-            </ListView>
+                    <!-- Table -->
+                    <ListView PreviewMouseWheel="OnTableMouseWheel" ItemsSource="{Binding Rows}" BorderThickness="0" HorizontalAlignment="Left" Margin="8,12,8,8">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource StripedListViewItem}">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="{Binding DataContext.LabelColFactor,      RelativeSource={RelativeSource AncestorType=ListView}}" Width="50">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding FactorGlyph}"
+                                                       FontFamily="{StaticResource GlyphFont}" FontSize="14"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{Binding DataContext.LabelColLongitude,   RelativeSource={RelativeSource AncestorType=ListView}}" Width="100">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <TextBlock Text="{Binding LongitudeDms}"/>
+                                                <TextBlock Text="{Binding SignGlyph}"
+                                                           FontFamily="{StaticResource GlyphFont}" FontSize="14" Margin="4,0,0,0"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{Binding DataContext.LabelColDeclination, RelativeSource={RelativeSource AncestorType=ListView}}" Width="90">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DeclinationDms}"
+                                                       TextAlignment="Right"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </StackPanel>
+            </ScrollViewer>
         </Grid>
     </Grid>
 </UserControl>

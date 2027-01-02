@@ -24,5 +24,5 @@
 "analysis.group.stars"     = "Étoiles";
 
 "analysis.export.button"   = "Exporter en PNG ou PDF";
-"analysis.export.title"    = "Exporter l'analyse";
+"analysis.export.title"    = "Exporter {0}";
 "analysis.export.failed"   = "L'exportation a échoué.";

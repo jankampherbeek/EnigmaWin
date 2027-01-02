@@ -22,9 +22,6 @@
                 <Button Style="{StaticResource BlackWhiteButton}" Command="{Binding ToggleBlackWhiteCommand}" Margin="0,0,6,0" ToolTip="{Binding LabelBlackWhite}" Tag="{Binding IsBlackWhite}"/>
                 <Button Content="{Binding LabelTime}"       Command="{Binding ToggleTimeCommand}"       Margin="0,0,6,0"/>
                 <Button Style="{StaticResource AspectsButton}"    Command="{Binding ToggleAspectsCommand}"    Margin="0,0,6,0" ToolTip="{Binding LabelAspects}" Tag="{Binding HideAspects}"/>
-                <Button Content="{Binding LabelDial360}"    Tag="360" Click="OnDialTypeClicked" Margin="0,0,4,0"/>
-                <Button Content="{Binding LabelDial90}"     Tag="90"  Click="OnDialTypeClicked" Margin="0,0,4,0"/>
-                <Button Content="{Binding LabelDial45}"     Tag="45"  Click="OnDialTypeClicked" Margin="0,0,6,0"/>
                 <export:AnalysisExportButton Click="OnExportClicked" IsEnabled="{Binding HasData}" Margin="0,0,6,0"/>
                 <Button Style="{StaticResource HelpButton}" ToolTip="{Binding TooltipHelp}"      Click="OnHelpClicked"         Margin="0,0,6,0"/>
                 <Button Style="{StaticResource FactsheetButton}" ToolTip="{Binding TooltipFactsheet}" Click="OnFactsheetClicked" Margin="0,0,6,0"/>

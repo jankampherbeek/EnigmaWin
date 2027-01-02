@@ -4,6 +4,7 @@
 
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 using EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
@@ -16,6 +17,13 @@ public partial class DeclinationDiagramView : UserControl
     public DeclinationDiagramView()
     {
         InitializeComponent();
+    }
+
+    // The table does not scroll itself, but would still swallow the mouse wheel.
+    private void OnTableMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        e.Handled = true;
+        ContentScroll.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) { RoutedEvent = MouseWheelEvent });
     }
 
     private void OnFactsheetClicked(object sender, RoutedEventArgs e)

@@ -210,7 +210,18 @@ public sealed class HarmonicOrbsViewModel : INotifyPropertyChanged
 
     public ObservableCollection<RadixAspectsModel.AspectRow> AspectRows { get; } = [];
 
+    /// <summary>Contents of the aspect grid, also available if the screen is created after the calculation.</summary>
+    public List<Factors> GridFactors { get; private set; } = [];
+    public List<AspectGridControl.AspectCell> GridCells { get; private set; } = [];
+
     public event Action<List<Factors>, List<AspectGridControl.AspectCell>>? GridDataReady;
+
+    private void SetGridData(List<Factors> factors, List<AspectGridControl.AspectCell> cells)
+    {
+        GridFactors = factors;
+        GridCells   = cells;
+        GridDataReady?.Invoke(factors, cells);
+    }
 
     private List<(Domain.Aspects Aspect, int HarmonicNumber, bool IsSelected)> SettingsTuples() =>
         Settings.Select(s => (s.Aspect, s.HarmonicNumber, s.IsSelected)).ToList();
@@ -222,7 +233,7 @@ public sealed class HarmonicOrbsViewModel : INotifyPropertyChanged
         if (_currentChart is null)
         {
             HasData = false;
-            GridDataReady?.Invoke([], []);
+            SetGridData([], []);
             OnPropertyChanged(nameof(PlotData));
             return;
         }
@@ -243,7 +254,7 @@ public sealed class HarmonicOrbsViewModel : INotifyPropertyChanged
 
             var factors = BuildActiveFactors(chart, factorConfig);
             var cells = BuildGridCells(foundAspects, activeConfig.AspectConfig);
-            GridDataReady?.Invoke(factors, cells);
+            SetGridData(factors, cells);
 
             OnPropertyChanged(nameof(DrawingType));
             OnPropertyChanged(nameof(PlotData));

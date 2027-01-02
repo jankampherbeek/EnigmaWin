@@ -15,8 +15,8 @@
 "view.radixinputscreen.country.placeholder" = "Type het begin van de naam van het land";
 "view.radixinputscreen.city.placeholder" = "Type het begin van de naam van de plaats";
 "view.radixinputscreen.nameoflocation" = "Naam van plaats";
-"view.radixinputscreen.longitude" = "Lengtegraad";
-"view.radixinputscreen.latitude" = "Breedtegraad";
+"view.radixinputscreen.longitude" = "Lengte";
+"view.radixinputscreen.latitude" = "Breedte";
 "view.radixinputscreen.year" = "Jaar";
 "view.radixinputscreen.month" = "Maand";
 "view.radixinputscreen.day" = "Dag";
@@ -47,8 +47,8 @@
 
 // MARK: - Accessibility
 "view.radixinputscreen.accessibility.requiresname" = "Voer eerst een naam in";
-"view.radixinputscreen.accessibility.longitudehemisphere" = "Lengtegraad hemispheer";
-"view.radixinputscreen.accessibility.latitudehemisphere" = "Breedtegraad hemispheer";
+"view.radixinputscreen.accessibility.longitudehemisphere" = "Lengte hemispheer";
+"view.radixinputscreen.accessibility.latitudehemisphere" = "Breedte hemispheer";
 
 // MARK: - Toolbar & Navigation
 "view.radixinputscreen.help.title" = "Help";

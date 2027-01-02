@@ -38,13 +38,15 @@ public static class AnalysisExporter
     {
         var rosetta = ((App)Application.Current).Services.GetRequiredService<IRosetta>();
         var owner   = Window.GetWindow(source);
+        var name    = "";
         try
         {
             var document = createDocument(new AnalysisExportDocuments(rosetta));
+            name = document.BaseName;
             var dialog = new SaveFileDialog
             {
-                Title        = Text("analysis.export.title"),
-                FileName     = document.BaseName,
+                Title        = DialogTitle(rosetta, name),
+                FileName     = name,
                 Filter       = "PNG (*.png)|*.png|PDF (*.pdf)|*.pdf",
                 DefaultExt   = ".png",
                 AddExtension = true
@@ -58,11 +60,16 @@ public static class AnalysisExporter
         {
             Log.Error(ex, "Export of an analysis failed.");
             var message = Text("analysis.export.failed");
-            var title   = Text("analysis.export.title");
+            var title   = DialogTitle(rosetta, name);
             if (owner is null) MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Error);
             else MessageBox.Show(owner, message, title, MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
         string Text(string key) => rosetta.GetText(RbFile.RadixAnalysis, key);
     }
+
+    /// <summary>Title of the dialogs, with the name of the export.</summary>
+    /// <param name="name">Default file name of the export; empty if it is not known.</param>
+    public static string DialogTitle(IRosetta rosetta, string name) =>
+        string.Format(rosetta.GetText(RbFile.RadixAnalysis, "analysis.export.title"), name).Trim();
 }

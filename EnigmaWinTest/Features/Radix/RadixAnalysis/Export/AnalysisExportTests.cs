@@ -104,6 +104,17 @@ public class AnalysisExportTests
         });
     }
 
+    [TestCase("nl", "Exporteer Harmonic orbs - Aspecten")]
+    [TestCase("en", "Export Harmonic orbs - Aspecten")]
+    [TestCase("de", "Harmonic orbs - Aspecten exportieren")]
+    [TestCase("fr", "Exporter Harmonic orbs - Aspecten")]
+    public void DialogTitle_ShowsNameOfExport(string language, string expected)
+    {
+        var rosetta = new Rosetta();
+        rosetta.SetLanguage(language);
+        Assert.That(AnalysisExporter.DialogTitle(rosetta, "Harmonic orbs - Aspecten"), Is.EqualTo(expected));
+    }
+
     // ── Pages ───────────────────────────────────────────────────────────────
 
     [TestCase(10, 1)]
@@ -160,8 +171,8 @@ public class AnalysisExportTests
     {
         string[] withDrawing =
         [
-            "Aspecten", "Harmonic orbs", "Middelpunten - Bezette middelpunten", "Harmonics - Harmonic tekening",
-            "Declinaties - Alle Declinaties", "Declinaties - Equivalenten", "Declinaties - Diagram", "Declinaties - Middelpunten",
+            "Aspecten", "Harmonic orbs - Aspecten", "Middelpunten - Bezette middelpunten", "Harmonics - Harmonic tekening",
+            "Declinaties - Alle declinaties", "Declinaties - Equivalenten", "Declinaties - Diagram", "Declinaties - Middelpunten",
             "Zodiacale Verdelingen", "Alternatief startpunt dierenriem", "Enneagram - Overzicht", "Venus Sterpunt", "Tellingen"
         ];
         var documents = CreateDocuments().ToDictionary(d => d.BaseName);
@@ -174,6 +185,29 @@ public class AnalysisExportTests
                 Assert.That(document.Sections.OfType<ExportFigure>(), Is.Not.Empty, name);
                 Assert.That(document.Sections.OfType<ExportTable>(), Is.Not.Empty, name);
             }
+        });
+    }
+
+    /// <summary>The chart and the aspects are exported separately, the aspects with the grid and the columns of the screen.</summary>
+    [Test]
+    [Category(SeTestSetup.Integration)]
+    public void HarmonicOrbs_HasSeparateExportsForChartAndAspects()
+    {
+        var documents = CreateDocuments().ToDictionary(d => d.BaseName);
+        var chart     = documents["Harmonic orbs - Horoscoop"];
+        var aspects   = documents["Harmonic orbs - Aspecten"];
+        Assert.Multiple(() =>
+        {
+            Assert.That(chart.Sections, Has.Count.EqualTo(1));
+            Assert.That(chart.Sections[0], Is.InstanceOf<ExportFigure>());
+
+            Assert.That(aspects.Sections, Has.Count.EqualTo(2));
+            var grid = (AspectGridControl)((ExportFigure)aspects.Sections[0]).Create();
+            Assert.That(((System.Windows.Controls.Canvas)grid.Content).Children, Is.Not.Empty);
+            var table = (ExportTable)aspects.Sections[1];
+            Assert.That(table.Rows, Is.Not.Empty);
+            Assert.That(table.Columns.Select(c => c.Header),
+                Is.EqualTo(new[] { "Factor 1", "Aspect", "Factor 2", "Orb", "Nauwkeurigheid" }));
         });
     }
 
@@ -215,11 +249,10 @@ public class AnalysisExportTests
         aspects.LoadChart(chart);
         result.Add(documents.Aspects(aspects, aspectGrid.CreateCopy));
 
-        var orbGrid = new AspectGridControl();
-        var orbs    = new HarmonicOrbsViewModel(rosetta, config, session);
-        orbs.GridDataReady += orbGrid.SetData;
-        orbs.OrbDegrees++;
-        result.Add(documents.HarmonicOrbs(orbs, orbGrid.CreateCopy));
+        var orbs = new HarmonicOrbsViewModel(rosetta, config, session);
+        result.Add(documents.HarmonicOrbs(orbs));
+        orbs.ShowAspectsCommand.Execute(null);
+        result.Add(documents.HarmonicOrbs(orbs));
 
         var exact = new HarmonicExactAspectsViewModel(rosetta, config);
         exact.LoadChart(selected);

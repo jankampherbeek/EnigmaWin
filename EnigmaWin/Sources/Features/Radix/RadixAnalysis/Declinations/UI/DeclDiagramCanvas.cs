@@ -316,49 +316,27 @@ public sealed class DeclDiagramCanvas : FrameworkElement
         double declLeftX, double declRightX,
         double celGlyphSize, Typeface glyphFont, Color[] lineColors)
     {
-        var items  = Items;
-        var sorted = items.OrderBy(p => p.Longitude).ToList();
-        var columns = new List<List<DeclDiagramItem>>(72);
-        for (var col = 0; col < 72; col++)
-            columns.Add([]);
-        foreach (var item in sorted)
-        {
-            var colIdx = (int)(item.Longitude / (360.0 / 72)) % 72;
-            columns[colIdx].Add(item);
-        }
-
-        var plottable = new List<(DeclDiagramItem item, double plotDecl)>();
-        const double minSep = 1.5;
-        foreach (var col in columns)
-        {
-            col.Sort((a, b) => Math.Abs(a.Declination).CompareTo(Math.Abs(b.Declination)));
-            var lastPlot = -100.0;
-            foreach (var item in col)
-            {
-                var plotDecl = item.Declination;
-                var delta    = Math.Abs(plotDecl) - Math.Abs(lastPlot);
-                if (Math.Abs(delta) < minSep)
-                {
-                    if (plotDecl >= 0) plotDecl += minSep - Math.Abs(delta);
-                    else               plotDecl -= minSep - Math.Abs(delta);
-                }
-                plottable.Add((item, plotDecl));
-                lastPlot = plotDecl;
-            }
-        }
-
         var declBarH  = h - declTopOff - declBotOff;
         var midY      = declTopOff + declBarH / 2.0;
 
-        var colorIndex = 0;
-        foreach (var (item, plotDecl) in plottable)
+        // The height of a glyph always shows the real declination; glyphs that would overlap move sideways.
+        // The items have the order of the factors, so the Sun always gets its exact position.
+        var items  = Items;
+        var points = items.Select(item =>
         {
-            var col = lineColors[colorIndex++ % lineColors.Length];
+            var longForX = item.Longitude < 180.0 ? item.Longitude : 360.0 - item.Longitude;
+            return new Point(diagramLeft + longForX * longDegW,
+                             midY - item.Declination * (declBarH / (declRangeD * 2.0)));
+        }).ToList();
+        var glyphXs = DeclDiagramGlyphLayout.XPositions(points, celGlyphSize * 1.1,
+            diagramLeft, diagramLeft + LongDegreesCount * longDegW);
 
-            var longForX     = item.Longitude < 180.0 ? item.Longitude : 360.0 - item.Longitude;
-            var xPos         = diagramLeft + longForX * longDegW;
-            var yPos         = midY - item.Declination * (declBarH / (declRangeD * 2.0));
-            var yPlot        = midY - plotDecl         * (declBarH / (declRangeD * 2.0));
+        for (var i = 0; i < items.Count; i++)
+        {
+            var item         = items[i];
+            var col          = lineColors[i % lineColors.Length];
+            var xPos         = points[i].X;
+            var yPos         = points[i].Y;
             var yBorderRuler = item.Longitude < 180.0 ? longTopOff : h - longBotOff;
 
             if (ShowPositionLines)
@@ -371,7 +349,7 @@ public sealed class DeclDiagramCanvas : FrameworkElement
             var ft = new FormattedText(item.Glyph, CultureInfo.InvariantCulture,
                 FlowDirection.LeftToRight, glyphFont, celGlyphSize,
                 new SolidColorBrush(col), 1.0);
-            ctx.DrawText(ft, new Point(xPos - ft.Width / 2.0, yPlot - ft.Height / 2.0));
+            ctx.DrawText(ft, new Point(glyphXs[i] - ft.Width / 2.0, yPos - ft.Height / 2.0));
         }
     }
 
