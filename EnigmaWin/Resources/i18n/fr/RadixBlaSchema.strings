@@ -1,11 +1,11 @@
 /* RadixBlaSchema.strings — Français */
 
-"blaschema.title" = "Schéma ILA";
+"blaschema.title" = "Astrologie des Lumières Invisibles";
 "blaschema.nochart" = "Aucun thème sélectionné.";
 "blaschema.help.tooltip" = "Ouvrir l'aide pour cet écran.";
 "blaschema.help.close" = "Fermer";
 "blaschema.factsheet.title" = "Fiche technique";
-"blaschema.factsheet.tooltip" = "Ouvrir la fiche technique du schéma ILA.";
+"blaschema.factsheet.tooltip" = "Ouvrir la fiche technique de l'Astrologie des Lumières Invisibles.";
 "blaschema.explanation" = "Ce schéma a été développé à l'origine par le chercheur et astrologue néerlandais Cees Jansen. Il repose sur l'« Astrologie des Lumières Invisibles » telle que définie par l'astrologue néerlandais George Bode. Une bonne connaissance de cette technique est nécessaire pour utiliser ce schéma.";
 
 "blaschema.help.configpositions" = "L'Astrologie des Lumières Invisibles (ILA) est une forme spécialisée d'astrologie, développée par l'astrologue néerlandais George Bode. L'ILA utilise plusieurs points célestes dans le thème qui sont inconnus dans d'autres formes d'astrologie. Il est important de savoir que la maîtrise des signes diffère considérablement de ce qui est habituel. La fiche technique contient un bref résumé de l'ILA.\n\nCe schéma contient des comptages de différents facteurs dans le thème.\n\nL'écran est divisé en plusieurs onglets. Sous l'onglet actuel « Réglages & positions », vous voyez un aperçu de toutes les positions ainsi que quelques réglages. Vous pouvez y choisir un système de maisons ; Placidus est le réglage par défaut. Les facteurs correspondent par défaut à l'ILA, mais vous pouvez ajouter Chiron et/ou Cérès. Vous pouvez également indiquer si vous souhaitez tenir compte des décans et si vous souhaitez utiliser le nœud lunaire vrai au lieu du nœud moyen.\n\nSous « Type de correction Lune Noire / Priape », vous choisissez la méthode de correction que vous souhaitez utiliser.\n\nLes calculs sont toujours tropicaux, même si vous avez choisi un zodiaque sidéral dans la configuration.";
@@ -16,11 +16,11 @@
 "blaschema.help.receptions" = "Il existe trois types de réceptions : en signes, en maisons et en maisons mondaines.\n\nUne réception en signe s'applique lorsque deux points se trouvent chacun dans un signe gouverné par l'autre point. Pour les maisons, cela s'applique lorsque deux points se trouvent chacun dans une maison gouvernée par l'autre point. Les réceptions en maisons mondaines se produisent lorsque deux planètes se trouvent chacune dans une maison gouvernée mondainement par l'autre point.";
 
 "blaschema.section.configpositions" = "Réglages & positions";
-"blaschema.section.counts" = "Counts";
-"blaschema.section.dispositors" = "Dispositors";
+"blaschema.section.counts" = "Comptages";
+"blaschema.section.dispositors" = "Maîtres";
 "blaschema.section.detailscycles" = "Détails & cycles";
-"blaschema.section.reinforcements" = "Reinforcements";
-"blaschema.section.receptions" = "Receptions";
+"blaschema.section.reinforcements" = "Renforcements";
+"blaschema.section.receptions" = "Réceptions";
 
 "blaschema.label.housesystem" = "Système de maisons";
 "blaschema.label.correctiontype" = "Type de correction Lune Noire / Priape";
@@ -30,57 +30,58 @@
 "blaschema.label.usedecanates" = "Utiliser les décans pour les maîtres";
 
 "blaschema.label.positions" = "Positions";
-"blaschema.label.housepositions" = "House positions";
+"blaschema.label.housepositions" = "Maisons";
 "blaschema.col.factor" = "Facteur";
 "blaschema.col.position" = "Position";
-"blaschema.col.sign" = "Sign";
-"blaschema.col.house" = "House";
+"blaschema.col.sign" = "Signe";
+"blaschema.col.house" = "Maison";
 "blaschema.col.decanate" = "Dec.";
-"blaschema.col.cusp" = "Cusp";
+"blaschema.col.cusp" = "Cuspide";
 
-"blaschema.label.elements" = "Elements";
-"blaschema.label.crosses" = "Crosses";
+"blaschema.label.elements" = "Éléments";
+"blaschema.label.crosses" = "Croix";
 "blaschema.label.quadrants" = "Quadrants";
 "blaschema.label.decanates" = "Décans";
-"blaschema.col.sum" = "Sum";
+"blaschema.col.sum" = "Somme";
 "blaschema.col.hcusp" = "Hcusp";
 "blaschema.col.total" = "Total";
-"blaschema.col.count" = "Count";
-"blaschema.label.fire" = "Fire";
-"blaschema.label.earth" = "Earth";
+"blaschema.col.count" = "Nombre";
+"blaschema.label.fire" = "Feu";
+"blaschema.label.earth" = "Terre";
 "blaschema.label.air" = "Air";
-"blaschema.label.water" = "Water";
+"blaschema.label.water" = "Eau";
 "blaschema.label.cardinal" = "Cardinal";
-"blaschema.label.fixed" = "Fixed";
+"blaschema.label.fixed" = "Fixe";
 "blaschema.label.mutable" = "Mutable";
-"blaschema.label.quadrant1" = "1st quadrant";
-"blaschema.label.quadrant2" = "2nd quadrant";
-"blaschema.label.quadrant3" = "3rd quadrant";
-"blaschema.label.quadrant4" = "4th quadrant";
+"blaschema.label.quadrant1" = "Quadrant 1";
+"blaschema.label.quadrant2" = "Quadrant 2";
+"blaschema.label.quadrant3" = "Quadrant 3";
+"blaschema.label.quadrant4" = "Quadrant 4";
 
-"blaschema.label.dispositors" = "Dispositors";
-"blaschema.col.rulers" = "Rulers";
+"blaschema.label.dispositors" = "Maîtres";
+"blaschema.col.rulers" = "Maîtres";
 "blaschema.col.split" = "Répartition";
 "blaschema.col.indirect" = "Ind.";
-"blaschema.col.main" = "Signs";
+"blaschema.col.main" = "Signe";
 "blaschema.col.decanateshort" = "Dec.";
 
-"blaschema.label.details" = "Details";
+"blaschema.label.details" = "Détails";
 "blaschema.label.cycles" = "Cycles";
-"blaschema.label.shortenedcycles" = "Shortened cycles";
-"blaschema.details.sistersignasc" = "Sister sign of ascendant";
-"blaschema.details.clampedhouses" = "Clamped houses";
-"blaschema.details.interceptedsigns" = "Intercepted signs";
-"blaschema.details.groundnote" = "Ground note";
-"blaschema.details.lordascinhouses" = "Lords of ascendant in houses";
-"blaschema.details.mooninhouse" = "Moon in house";
+"blaschema.label.shortenedcycles" = "Cycles raccourcis";
+"blaschema.details.sistersignasc" = "Signe sœur Asc.";
+"blaschema.details.clampedhouses" = "Maisons bloquées";
+"blaschema.details.interceptedsigns" = "Signes interceptés";
+"blaschema.details.groundnote" = "Note de fond";
+"blaschema.details.lordascinhouses" = "Maîtres Asc. dans les maisons";
+"blaschema.details.mooninhouse" = "Lune en maison";
 
-"blaschema.label.inownsign" = "In own sign";
-"blaschema.label.inownhouse" = "In own house";
-"blaschema.label.inownmundanehouse" = "In own mundane house";
-"blaschema.label.lordinanalogsign" = "Lord in own analog sign";
-"blaschema.label.pairsanalog" = "Pairs: analog sign/house";
+"blaschema.label.inownsign" = "Dans son propre signe";
+"blaschema.label.inownhouse" = "Dans sa propre maison";
+"blaschema.label.inownmundanehouse" = "Dans sa propre maison mondaine";
+"blaschema.label.lordinanalogsign" = "Maître dans le signe analogue";
+"blaschema.label.connectorin" = "en";
+"blaschema.label.pairsanalog" = "Paires : signe/maison analogue";
 
-"blaschema.label.receptionsinsigns" = "In signs";
-"blaschema.label.receptionsinhouses" = "In houses";
-"blaschema.label.receptionsinmundanehouses" = "In mundane houses";
+"blaschema.label.receptionsinsigns" = "En signes";
+"blaschema.label.receptionsinhouses" = "En maisons";
+"blaschema.label.receptionsinmundanehouses" = "En maisons mondaines";

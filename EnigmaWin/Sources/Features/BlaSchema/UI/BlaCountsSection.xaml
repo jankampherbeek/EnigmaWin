@@ -8,27 +8,28 @@
 
     <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
         <!-- Legends have a MaxWidth, so they wrap over several lines below the donut instead of one long line, as in EnigmaApl. -->
+        <!-- Columns are at least as wide as their header, so headers in all languages fit; the header and the rows share the widths. -->
         <StackPanel>
 
             <!-- Elements -->
             <TextBlock Text="{Binding LabelElementsTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
-                <StackPanel>
+                <StackPanel Grid.IsSharedSizeScope="True">
                     <Grid Margin="0,0,0,4">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="90"/>
-                            <ColumnDefinition Width="50"/>
-                            <ColumnDefinition Width="50"/>
-                            <ColumnDefinition Width="50"/>
-                            <ColumnDefinition Width="50"/>
-                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="Auto" MinWidth="90" SharedSizeGroup="Column0"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column1"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column2"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column3"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column4"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column5"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="" FontWeight="SemiBold"/>
-                        <TextBlock Grid.Column="1" Text="{Binding LabelColSign}" FontWeight="SemiBold" TextAlignment="Right"/>
-                        <TextBlock Grid.Column="2" Text="{Binding LabelColHouse}" FontWeight="SemiBold" TextAlignment="Right"/>
-                        <TextBlock Grid.Column="3" Text="{Binding LabelColSum}" FontWeight="SemiBold" TextAlignment="Right"/>
-                        <TextBlock Grid.Column="4" Text="{Binding LabelColHCusp}" FontWeight="SemiBold" TextAlignment="Right"/>
-                        <TextBlock Grid.Column="5" Text="{Binding LabelColTotal}" FontWeight="SemiBold" TextAlignment="Right"/>
+                        <TextBlock Grid.Column="1" Text="{Binding LabelColSign}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="2" Text="{Binding LabelColHouse}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="3" Text="{Binding LabelColSum}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="4" Text="{Binding LabelColHCusp}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="5" Text="{Binding LabelColTotal}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
                     </Grid>
                     <Separator Margin="0,0,0,2"/>
                     <ItemsControl ItemsSource="{Binding ElementsCounts}">
@@ -37,12 +38,12 @@
                                 <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
                                     <Grid Margin="0,2">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="90"/>
-                                            <ColumnDefinition Width="50"/>
-                                            <ColumnDefinition Width="50"/>
-                                            <ColumnDefinition Width="50"/>
-                                            <ColumnDefinition Width="50"/>
-                                            <ColumnDefinition Width="50"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="90" SharedSizeGroup="Column0"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column1"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column2"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column3"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column4"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column5"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding Name}"/>
                                         <TextBlock Grid.Column="1" Text="{Binding Sign}" TextAlignment="Right"/>
@@ -63,22 +64,22 @@
             <!-- Crosses -->
             <TextBlock Text="{Binding LabelCrossesTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
-                <StackPanel>
+                <StackPanel Grid.IsSharedSizeScope="True">
                     <Grid Margin="0,0,0,4">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="90"/>
-                            <ColumnDefinition Width="50"/>
-                            <ColumnDefinition Width="50"/>
-                            <ColumnDefinition Width="50"/>
-                            <ColumnDefinition Width="50"/>
-                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="Auto" MinWidth="90" SharedSizeGroup="Column0"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column1"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column2"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column3"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column4"/>
+                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column5"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="" FontWeight="SemiBold"/>
-                        <TextBlock Grid.Column="1" Text="{Binding LabelColSign}" FontWeight="SemiBold" TextAlignment="Right"/>
-                        <TextBlock Grid.Column="2" Text="{Binding LabelColHouse}" FontWeight="SemiBold" TextAlignment="Right"/>
-                        <TextBlock Grid.Column="3" Text="{Binding LabelColSum}" FontWeight="SemiBold" TextAlignment="Right"/>
-                        <TextBlock Grid.Column="4" Text="{Binding LabelColHCusp}" FontWeight="SemiBold" TextAlignment="Right"/>
-                        <TextBlock Grid.Column="5" Text="{Binding LabelColTotal}" FontWeight="SemiBold" TextAlignment="Right"/>
+                        <TextBlock Grid.Column="1" Text="{Binding LabelColSign}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="2" Text="{Binding LabelColHouse}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="3" Text="{Binding LabelColSum}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="4" Text="{Binding LabelColHCusp}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="5" Text="{Binding LabelColTotal}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
                     </Grid>
                     <Separator Margin="0,0,0,2"/>
                     <ItemsControl ItemsSource="{Binding CrossesCounts}">
@@ -87,12 +88,12 @@
                                 <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
                                     <Grid Margin="0,2">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="90"/>
-                                            <ColumnDefinition Width="50"/>
-                                            <ColumnDefinition Width="50"/>
-                                            <ColumnDefinition Width="50"/>
-                                            <ColumnDefinition Width="50"/>
-                                            <ColumnDefinition Width="50"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="90" SharedSizeGroup="Column0"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column1"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column2"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column3"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column4"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="50" SharedSizeGroup="Column5"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding Name}"/>
                                         <TextBlock Grid.Column="1" Text="{Binding Sign}" TextAlignment="Right"/>
@@ -113,14 +114,14 @@
             <!-- Quadrants -->
             <TextBlock Text="{Binding LabelQuadrantsTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10">
-                <StackPanel>
+                <StackPanel Grid.IsSharedSizeScope="True">
                     <Grid Margin="0,0,0,4">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="120"/>
-                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="Auto" MinWidth="120" SharedSizeGroup="Column0"/>
+                            <ColumnDefinition Width="Auto" MinWidth="60" SharedSizeGroup="Column1"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="" FontWeight="SemiBold"/>
-                        <TextBlock Grid.Column="1" Text="{Binding LabelColCount}" FontWeight="SemiBold" TextAlignment="Right"/>
+                        <TextBlock Grid.Column="1" Text="{Binding LabelColCount}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
                     </Grid>
                     <Separator Margin="0,0,0,2"/>
                     <ItemsControl ItemsSource="{Binding QuadrantCounts}">
@@ -129,8 +130,8 @@
                                 <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
                                     <Grid Margin="0,2">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="120"/>
-                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="120" SharedSizeGroup="Column0"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="60" SharedSizeGroup="Column1"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding Name}"/>
                                         <TextBlock Grid.Column="1" Text="{Binding Count}" TextAlignment="Right"/>
@@ -148,14 +149,14 @@
             <StackPanel Margin="0,12,0,0" Visibility="{Binding UseDecanates, Converter={StaticResource BoolToVisibility}}">
                 <TextBlock Text="{Binding LabelDecanatesTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
                 <Border BorderThickness="1" CornerRadius="4" Padding="10">
-                    <StackPanel>
+                    <StackPanel Grid.IsSharedSizeScope="True">
                         <Grid Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="120"/>
-                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="Auto" MinWidth="120" SharedSizeGroup="Column0"/>
+                                <ColumnDefinition Width="Auto" MinWidth="60" SharedSizeGroup="Column1"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="" FontWeight="SemiBold"/>
-                            <TextBlock Grid.Column="1" Text="{Binding LabelColCount}" FontWeight="SemiBold" TextAlignment="Right"/>
+                            <TextBlock Grid.Column="1" Text="{Binding LabelColCount}" FontWeight="SemiBold" TextAlignment="Right" Margin="8,0,0,0"/>
                         </Grid>
                         <Separator Margin="0,0,0,2"/>
                         <ItemsControl ItemsSource="{Binding DecanateCounts}">
@@ -164,8 +165,8 @@
                                     <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
                                         <Grid Margin="0,2">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="120"/>
-                                                <ColumnDefinition Width="60"/>
+                                                <ColumnDefinition Width="Auto" MinWidth="120" SharedSizeGroup="Column0"/>
+                                                <ColumnDefinition Width="Auto" MinWidth="60" SharedSizeGroup="Column1"/>
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Grid.Column="0" Text="{Binding RulerGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
                                             <TextBlock Grid.Column="1" Text="{Binding Count}" TextAlignment="Right" VerticalAlignment="Center"/>

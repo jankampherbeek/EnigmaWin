@@ -9,12 +9,11 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using ScottPlot.WPF;
 using WpfColor = System.Windows.Media.Color;
-using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Shared.Charts;
 
 /// <summary>Renders a donut chart for a set of (label, value) counts, with a plain-WPF colored legend
-/// underneath it (ScottPlot's own legend can't be verified visually in this environment, so the legend
+/// underneath it that shows the labels only, as the tables already show the values (ScottPlot's own legend can't be verified visually in this environment, so the legend
 /// is built from ordinary WPF elements instead). Shared by every screen that shows count breakdowns
 /// (BLA schema, Countings, ...). Zero-value entries are dropped so an empty slice never claims a color.</summary>
 public static class PieChartHelper
@@ -57,7 +56,7 @@ public static class PieChartHelper
                     FillColor = ScottPlot.Color.FromHex(ToHex(entry.Color))
                     // No on-chart Label: labels are rendered as a WPF legend underneath instead.
                 });
-                legendPanel.Children.Add(BuildLegendItem(entry.Label, entry.Value, entry.Color));
+                legendPanel.Children.Add(BuildLegendItem(entry.Label, entry.Color));
             }
 
             var pie = plot.Plot.Add.Pie(slices);
@@ -79,7 +78,7 @@ public static class PieChartHelper
 
     private static string ToHex(WpfColor color) => $"#{color.R:X2}{color.G:X2}{color.B:X2}";
 
-    private static UIElement BuildLegendItem(string label, double value, WpfColor color)
+    private static UIElement BuildLegendItem(string label, WpfColor color)
     {
         var swatch = new Border
         {
@@ -91,7 +90,7 @@ public static class PieChartHelper
         };
         var text = new TextBlock
         {
-            Text = $"{label} ({DecimalFormat.Trimmed(value, 1)})",
+            Text = label,
             VerticalAlignment = VerticalAlignment.Center
         };
         var row = new StackPanel

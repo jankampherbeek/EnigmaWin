@@ -6,15 +6,31 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d">
     <UserControl.Resources>
-        <DataTemplate x:Key="ReinforcementRowTemplate">
+        <DataTemplate x:Key="SignReinforcementRowTemplate">
             <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
                 <Grid Margin="0,2">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="30"/>
                         <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="40"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="{Binding FactorGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16"/>
-                    <TextBlock Grid.Column="1" Text="{Binding PositionText}" FontFamily="{StaticResource GlyphFont}" TextAlignment="Right"/>
+                    <TextBlock Grid.Column="1" Text="{Binding DataContext.LabelConnectorIn, RelativeSource={RelativeSource AncestorType=UserControl}}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding PositionText}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+        <DataTemplate x:Key="HouseReinforcementRowTemplate">
+            <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
+                <Grid Margin="0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding FactorGlyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16"/>
+                    <TextBlock Grid.Column="1" Text="{Binding DataContext.LabelConnectorIn, RelativeSource={RelativeSource AncestorType=UserControl}}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding PositionText}" VerticalAlignment="Center"/>
                 </Grid>
             </Border>
         </DataTemplate>
@@ -25,22 +41,22 @@
 
             <TextBlock Text="{Binding LabelInOwnSignTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
-                <ItemsControl ItemsSource="{Binding FactorsInOwnSigns}" ItemTemplate="{StaticResource ReinforcementRowTemplate}"/>
+                <ItemsControl ItemsSource="{Binding FactorsInOwnSigns}" ItemTemplate="{StaticResource SignReinforcementRowTemplate}"/>
             </Border>
 
             <TextBlock Text="{Binding LabelInOwnHouseTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
-                <ItemsControl ItemsSource="{Binding FactorsInOwnHouses}" ItemTemplate="{StaticResource ReinforcementRowTemplate}"/>
+                <ItemsControl ItemsSource="{Binding FactorsInOwnHouses}" ItemTemplate="{StaticResource HouseReinforcementRowTemplate}"/>
             </Border>
 
             <TextBlock Text="{Binding LabelInOwnMundaneHouseTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
-                <ItemsControl ItemsSource="{Binding FactorsInOwnMundaneHouses}" ItemTemplate="{StaticResource ReinforcementRowTemplate}"/>
+                <ItemsControl ItemsSource="{Binding FactorsInOwnMundaneHouses}" ItemTemplate="{StaticResource HouseReinforcementRowTemplate}"/>
             </Border>
 
             <TextBlock Text="{Binding LabelLordInAnalogSignTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
-                <ItemsControl ItemsSource="{Binding HouseLordsInAnalogSigns}" ItemTemplate="{StaticResource ReinforcementRowTemplate}"/>
+                <ItemsControl ItemsSource="{Binding HouseLordsInAnalogSigns}" ItemTemplate="{StaticResource SignReinforcementRowTemplate}"/>
             </Border>
 
             <TextBlock Text="{Binding LabelPairsAnalogTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>

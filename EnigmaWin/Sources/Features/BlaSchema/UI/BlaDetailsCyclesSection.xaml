@@ -19,10 +19,12 @@
                                 <Grid Margin="0,2">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="220"/>
+                                        <ColumnDefinition Width="140"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="SemiBold"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding Text}" FontFamily="{StaticResource GlyphFont}" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Glyphs}" FontFamily="{StaticResource GlyphFont}" FontSize="16" TextWrapping="Wrap"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>

@@ -1,11 +1,11 @@
 /* RadixBlaSchema.strings — English */
 
-"blaschema.title" = "ILA schema";
+"blaschema.title" = "Invisible Luminaries Astrology";
 "blaschema.nochart" = "No chart selected.";
 "blaschema.help.tooltip" = "Open help for this screen.";
 "blaschema.help.close" = "Close";
 "blaschema.factsheet.title" = "Factsheet";
-"blaschema.factsheet.tooltip" = "Open the factsheet for the ILA schema.";
+"blaschema.factsheet.tooltip" = "Open the factsheet for Invisible Luminaries Astrology.";
 "blaschema.explanation" = "This schema was originally developed by the Dutch researcher/astrologer Cees Jansen. It is based on the 'Invisible Luminaries Astrology' as defined by the Dutch astrologer George Bode. Familiarity with this technique is required to use this schema.";
 
 "blaschema.help.configpositions" = "Invisible Luminaries Astrology (ILA) is a specialized form of astrology, developed by the Dutch astrologer George Bode. ILA uses several celestial points in the chart that are unknown in other forms of astrology. It is important to know that the rulership of the signs deviates considerably from what is customary. The factsheet contains a brief summary of ILA.\n\nThis schema contains counts of various factors in the chart.\n\nThe screen is divided into several tabs. Under the current tab 'Settings & Positions' you see an overview of all positions, as well as some settings. Here you can choose a house system; Placidus is the default. The factors follow the ILA default set, but you can add Chiron and/or Ceres. You can also indicate whether you want to take decanates into account and whether you want to use the true lunar node instead of the mean node.\n\nAt 'Correction type Black Moon / Priapus' you choose which correction method you want to use.\n\nThe calculations are always tropical, even if you have selected a sidereal zodiac in the configuration.";
@@ -68,17 +68,18 @@
 "blaschema.label.details" = "Details";
 "blaschema.label.cycles" = "Cycles";
 "blaschema.label.shortenedcycles" = "Shortened cycles";
-"blaschema.details.sistersignasc" = "Sister sign of ascendant";
-"blaschema.details.clampedhouses" = "Clamped houses";
-"blaschema.details.interceptedsigns" = "Intercepted signs";
+"blaschema.details.sistersignasc" = "Sister Sign Asc.";
+"blaschema.details.clampedhouses" = "Clamped Houses";
+"blaschema.details.interceptedsigns" = "Intercepted Signs";
 "blaschema.details.groundnote" = "Ground note";
-"blaschema.details.lordascinhouses" = "Lords of ascendant in houses";
+"blaschema.details.lordascinhouses" = "Lords Asc. in houses";
 "blaschema.details.mooninhouse" = "Moon in house";
 
 "blaschema.label.inownsign" = "In own sign";
 "blaschema.label.inownhouse" = "In own house";
 "blaschema.label.inownmundanehouse" = "In own mundane house";
 "blaschema.label.lordinanalogsign" = "Lord in own analog sign";
+"blaschema.label.connectorin" = "in";
 "blaschema.label.pairsanalog" = "Pairs: analog sign/house";
 
 "blaschema.label.receptionsinsigns" = "In signs";

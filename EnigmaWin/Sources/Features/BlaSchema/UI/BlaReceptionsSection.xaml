@@ -6,17 +6,49 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d">
     <UserControl.Resources>
-        <DataTemplate x:Key="ReceptionRowTemplate">
+        <!-- Both factors, followed by both positions, as in EnigmaApl. Signs are shown as glyphs, houses as numbers. -->
+        <DataTemplate x:Key="SignReceptionRowTemplate">
             <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
-                <StackPanel Orientation="Horizontal" Margin="0,2">
-                    <TextBlock Text="{Binding Factor1Glyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16"/>
-                    <TextBlock Text=" + "/>
-                    <TextBlock Text="{Binding Position1Text}" FontFamily="{StaticResource GlyphFont}"/>
-                    <TextBlock Text="   ="/>
-                    <TextBlock Text="{Binding Factor2Glyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" Margin="8,0,0,0"/>
-                    <TextBlock Text=" + "/>
-                    <TextBlock Text="{Binding Position2Text}" FontFamily="{StaticResource GlyphFont}"/>
-                </StackPanel>
+                <Grid Margin="0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="38"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="38"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="38"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="38"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding Factor1Glyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="+" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding Factor2Glyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="3" Text="=" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="4" Text="{Binding Position1Text}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="5" Text="+" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="6" Text="{Binding Position2Text}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+        <DataTemplate x:Key="HouseReceptionRowTemplate">
+            <Border Background="{Binding IsEvenRow, Converter={StaticResource BoolToRowBgConverter}}">
+                <Grid Margin="0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="38"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="38"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="38"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="38"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding Factor1Glyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="+" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding Factor2Glyph}" FontFamily="{StaticResource GlyphFont}" FontSize="16" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="3" Text="=" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="4" Text="{Binding Position1Text}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="5" Text="+" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="6" Text="{Binding Position2Text}" VerticalAlignment="Center"/>
+                </Grid>
             </Border>
         </DataTemplate>
     </UserControl.Resources>
@@ -24,21 +56,19 @@
     <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto">
         <StackPanel>
 
-            <TextBlock Text="{Binding LabelSectionReceptions}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-
             <TextBlock Text="{Binding LabelReceptionsInSignsTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
-                <ItemsControl ItemsSource="{Binding ReceptionsInSigns}" ItemTemplate="{StaticResource ReceptionRowTemplate}"/>
+                <ItemsControl ItemsSource="{Binding ReceptionsInSigns}" ItemTemplate="{StaticResource SignReceptionRowTemplate}"/>
             </Border>
 
             <TextBlock Text="{Binding LabelReceptionsInHousesTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
-                <ItemsControl ItemsSource="{Binding ReceptionsInHouses}" ItemTemplate="{StaticResource ReceptionRowTemplate}"/>
+                <ItemsControl ItemsSource="{Binding ReceptionsInHouses}" ItemTemplate="{StaticResource HouseReceptionRowTemplate}"/>
             </Border>
 
             <TextBlock Text="{Binding LabelReceptionsInMundaneHousesTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <Border BorderThickness="1" CornerRadius="4" Padding="10">
-                <ItemsControl ItemsSource="{Binding ReceptionsInMundaneHouses}" ItemTemplate="{StaticResource ReceptionRowTemplate}"/>
+                <ItemsControl ItemsSource="{Binding ReceptionsInMundaneHouses}" ItemTemplate="{StaticResource HouseReceptionRowTemplate}"/>
             </Border>
 
         </StackPanel>

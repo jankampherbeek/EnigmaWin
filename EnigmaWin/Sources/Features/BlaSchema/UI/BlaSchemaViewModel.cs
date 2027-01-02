@@ -317,6 +317,8 @@ public sealed class BlaSchemaViewModel : INotifyPropertyChanged
     public string LabelInOwnHouseTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.inownhouse");
     public string LabelInOwnMundaneHouseTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.inownmundanehouse");
     public string LabelLordInAnalogSignTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.lordinanalogsign");
+    /// <summary>The word between a factor and its sign or house, e.g. "in".</summary>
+    public string LabelConnectorIn => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.connectorin");
     public string LabelPairsAnalogTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.pairsanalog");
 
     public string LabelReceptionsInSignsTitle => _rosetta.GetText(RbFile.RadixBlaSchema, "blaschema.label.receptionsinsigns");

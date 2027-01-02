@@ -1,11 +1,11 @@
 /* RadixBlaSchema.strings — Nederlands */
 
-"blaschema.title" = "ZLA schema";
+"blaschema.title" = "Zwarte Lichten Schema";
 "blaschema.nochart" = "Geen horoscoop geselecteerd.";
 "blaschema.help.tooltip" = "Open hulp voor dit scherm.";
 "blaschema.help.close" = "Sluiten";
 "blaschema.factsheet.title" = "Factsheet";
-"blaschema.factsheet.tooltip" = "Open het factsheet voor het ZLA schema.";
+"blaschema.factsheet.tooltip" = "Open het factsheet voor het Zwarte Lichten Schema.";
 "blaschema.explanation" = "Dit schema is oorspronkelijk ontwikkeld door de Nederlandse onderzoeker/astroloog Cees Jansen. Het is gebaseerd op de 'Zwarte Lichten Astrologie' zoals gedefinieerd door de Nederlandse astroloog George Bode. Voor het gebruik van dit schema is kennis van deze techniek noodzakelijk.";
 
 "blaschema.help.configpositions" = "Zwarte Lichten Astrologie (ZLA) is een gespecialiseerde vorm van astrologie, ontwikkeld door de Nederlandse astroloog George Bode. ZLA gebruikt meerdere hemelpunten in de horoscoop die in andere vormen van astrologie onbekend zijn. Het is belangrijk om te weten dat de heerschappij over de tekens aanzienlijk afwijkt van wat gebruikelijk is. In de factsheet vind je een korte samenvatting van ZLA.\n\nDit schema bevat tellingen van verschillende factoren in de horoscoop.\n\nHet scherm is verdeeld in enkele tabbladen. Onder de huidige tab 'Instellingen en posities' zie je een overzicht van alle standen evenals enkele instelmogelijkheden. Je kunt hier een huizensysteem kiezen, Placidus is standaard. De factoren zijn standaard volgens de ZLA maar je kunt Chiron en/of Ceres toevoegen. Je kunt ook aangeven of je rekening wilt houden met decanaten en of je de ware maansknoop wilt gebruiken in plaats van de gemiddelde.\n\nBij 'Correctietype Zwarte Maan / Priapus' kies je welke correctiemethode je wilt gebruiken.\n\nDe berekeningen zijn altijd tropisch, ook als je in de configuratie een siderische zodiak hebt gekozen.";
@@ -68,17 +68,18 @@
 "blaschema.label.details" = "Details";
 "blaschema.label.cycles" = "Cycli";
 "blaschema.label.shortenedcycles" = "Verkorte cycli";
-"blaschema.details.sistersignasc" = "Zusterteken van de ascendant";
+"blaschema.details.sistersignasc" = "Zusterteken Asc.";
 "blaschema.details.clampedhouses" = "Ingeklemde huizen";
 "blaschema.details.interceptedsigns" = "Ingesloten tekens";
 "blaschema.details.groundnote" = "Grondtoon";
-"blaschema.details.lordascinhouses" = "Heersers ascendant in huizen";
+"blaschema.details.lordascinhouses" = "Heersers Asc. in huizen";
 "blaschema.details.mooninhouse" = "Maan in huis";
 
 "blaschema.label.inownsign" = "In eigen teken";
 "blaschema.label.inownhouse" = "In eigen huis";
 "blaschema.label.inownmundanehouse" = "In eigen mundaan huis";
 "blaschema.label.lordinanalogsign" = "Heerser in eigen analoog teken";
+"blaschema.label.connectorin" = "in";
 "blaschema.label.pairsanalog" = "Paren: analoog teken/huis";
 
 "blaschema.label.receptionsinsigns" = "In tekens";

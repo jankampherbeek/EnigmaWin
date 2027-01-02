@@ -35,7 +35,8 @@ public sealed class BlaSchemaModel
         int HouseMain, int HouseIndirect, int HouseSum,
         int DecanateDirect, int Total, bool IsEvenRow);
 
-    public sealed record DetailRow(string Name, string Text, bool IsEvenRow);
+    /// <summary>Text contains numbers of signs or houses, Glyphs the matching sign glyphs (empty if there are none), as in EnigmaApl.</summary>
+    public sealed record DetailRow(string Name, string Text, string Glyphs, bool IsEvenRow);
 
     public sealed record CycleRow(string ElemCross, string Description, bool IsEvenRow);
 
@@ -269,12 +270,13 @@ public sealed class BlaSchemaModel
         string T(string key) => rosetta.GetText(RbFile.RadixBlaSchema, key);
         var rows = new List<DetailRow>
         {
-            new(T("blaschema.details.sistersignasc"), SignGlyph(details.SisterSignAsc), true),
-            new(T("blaschema.details.clampedhouses"), string.Join(" - ", details.ClampedHouses), false),
-            new(T("blaschema.details.interceptedsigns"), string.Join(" ", details.InterceptedSigns.ConvertAll(s => SignGlyph(s))), true),
-            new(T("blaschema.details.groundnote"), string.Join(" - ", details.GroundNote), false),
-            new(T("blaschema.details.lordascinhouses"), string.Join(" - ", details.LordAscInHouses), true),
-            new(T("blaschema.details.mooninhouse"), details.MoonInHouse.ToString(), false)
+            new(T("blaschema.details.sistersignasc"), details.SisterSignAsc.ToString(), SignGlyph(details.SisterSignAsc), true),
+            new(T("blaschema.details.clampedhouses"), string.Join(" - ", details.ClampedHouses), "", false),
+            new(T("blaschema.details.interceptedsigns"), string.Join(" - ", details.InterceptedSigns),
+                string.Join(" ", details.InterceptedSigns.ConvertAll(s => SignGlyph(s))), true),
+            new(T("blaschema.details.groundnote"), string.Join(" - ", details.GroundNote), "", false),
+            new(T("blaschema.details.lordascinhouses"), string.Join(" - ", details.LordAscInHouses), "", true),
+            new(T("blaschema.details.mooninhouse"), details.MoonInHouse.ToString(), "", false)
         };
         return rows;
     }

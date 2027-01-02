@@ -9,7 +9,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 using EnigmaWin.Sources.Features.Shared.Charts;
-using EnigmaWin.Sources.Features.Shared.Conversion;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.Export;
 
@@ -35,7 +34,7 @@ public sealed class DonutChart : FrameworkElement
     protected override Size MeasureOverride(Size availableSize)
     {
         if (_slices.Count == 0) return new Size();
-        var legendWidth = _slices.Max(s => Legend(s.Label, s.Value).Width);
+        var legendWidth = _slices.Max(s => Legend(s.Label).Width);
         return new Size(LegendX + Swatch + 6 + legendWidth, Math.Max(Diameter, _slices.Count * LegendLine));
     }
 
@@ -53,7 +52,7 @@ public sealed class DonutChart : FrameworkElement
             context.DrawGeometry(brush, new Pen(Brushes.White, 1), Slice(center, angle, sweep));
             angle += sweep;
 
-            var text = Legend(label, value);
+            var text = Legend(label);
             context.DrawRectangle(brush, null, new Rect(LegendX, line + (LegendLine - Swatch) / 2, Swatch, Swatch));
             context.DrawText(text, new Point(LegendX + Swatch + 6, line + (LegendLine - text.Height) / 2));
             line += LegendLine;
@@ -83,7 +82,7 @@ public sealed class DonutChart : FrameworkElement
         return new PathGeometry([figure]);
     }
 
-    private static FormattedText Legend(string label, double value) => new(
-        $"{label} ({DecimalFormat.Trimmed(value, 1)})", CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+    private static FormattedText Legend(string label) => new(
+        label, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
         new Typeface("Segoe UI"), 13, Brushes.Black, 1.0);
 }

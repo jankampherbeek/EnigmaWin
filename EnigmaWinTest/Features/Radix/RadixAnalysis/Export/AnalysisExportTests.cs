@@ -8,6 +8,8 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Windows;
+using EnigmaWin.Sources.Features.Shared.Glyphs;
+using EnigmaWin.Sources.Domain;
 using EnigmaWin.Sources.AppShell.State;
 using EnigmaWin.Sources.Features.AstronCalc;
 using EnigmaWin.Sources.Features.BlaSchema.UI;
@@ -231,6 +233,59 @@ public class AnalysisExportTests
         {
             Assert.That(vm.SelectionsText, Is.EqualTo("Decanen: Planeten · Dodecatemoria: Paulus · Grenzen: Ptolemeus"));
             Assert.That(changes, Is.EqualTo(3));
+        });
+    }
+
+    /// <summary>The details of the BLA schema show numbers and, for signs, also the glyphs, as in EnigmaApl.</summary>
+    [Test]
+    [Category(SeTestSetup.Integration)]
+    public void BlaSchemaDetails_ShowNumbersAndGlyphs()
+    {
+        var table = CreateDocuments().SelectMany(d => d.Sections).OfType<ExportTable>()
+            .Single(t => t.Rows.Any(r => r[0] == "Zusterteken Asc."));
+        Assert.That(table.Rows.Select(r => r[0]), Is.EqualTo(new[]
+        {
+            "Zusterteken Asc.", "Ingeklemde huizen", "Ingesloten tekens", "Grondtoon", "Heersers Asc. in huizen", "Maan in huis"
+        }));
+        Assert.Multiple(() =>
+        {
+            foreach (var index in new[] { 0, 2 })
+            {
+                var numbers = table.Rows[index][1].Split(" - ", System.StringSplitOptions.RemoveEmptyEntries);
+                Assert.That(table.Rows[index][2],
+                    Is.EqualTo(string.Join(" ", numbers.Select(n => GlyphSelector.GetGlyphForSign((Signs)int.Parse(n))))));
+            }
+            Assert.That(table.Rows[0][1], Is.Not.Empty);
+            foreach (var index in new[] { 1, 3, 4, 5 }) Assert.That(table.Rows[index][2], Is.Empty);
+        });
+    }
+
+    /// <summary>The reinforcements of the BLA schema show the word "in" between factor and position, as in EnigmaApl.</summary>
+    [Test]
+    [Category(SeTestSetup.Integration)]
+    public void BlaSchemaReinforcements_ShowConnector()
+    {
+        var tables = CreateDocuments().Single(d => d.BaseName.EndsWith("Versterkingen"))
+            .Sections.OfType<ExportTable>().Where(t => t.Columns.Count == 3).ToList();
+        Assert.That(tables, Has.Count.EqualTo(4));
+        var rows = tables.SelectMany(t => t.Rows).ToList();
+        Assert.That(rows, Is.Not.Empty);
+        Assert.That(rows.Select(r => r[1]), Is.All.EqualTo("in"));
+    }
+
+    /// <summary>A reception shows both factors, followed by both positions, as in EnigmaApl.</summary>
+    [Test]
+    [Category(SeTestSetup.Integration)]
+    public void BlaSchemaReceptions_ShowFactorsBeforePositions()
+    {
+        var tables = CreateDocuments().Single(d => d.BaseName.EndsWith("Recepties")).Sections.OfType<ExportTable>().ToList();
+        Assert.That(tables, Has.Count.EqualTo(3));
+        Assert.That(tables.SelectMany(t => t.Rows), Is.Not.Empty);
+        const string glyph = "[\uE000-\uF8FF]";
+        Assert.Multiple(() =>
+        {
+            Assert.That(tables[0].Rows.Select(r => r[0]), Is.All.Match($@"^{glyph} \+ {glyph} = {glyph} \+ {glyph}$"));
+            Assert.That(tables.Skip(1).SelectMany(t => t.Rows).Select(r => r[0]), Is.All.Match($@"^{glyph} \+ {glyph} = \d+ \+ \d+$"));
         });
     }
 

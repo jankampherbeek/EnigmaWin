@@ -95,7 +95,7 @@ public sealed partial class AnalysisExportDocuments
 
         return
         [
-            Table(vm.LabelDetailsTitle, [NoHeader, NoHeader], vm.Details.Select(r => Row(r.Name, r.Text))),
+            Table(vm.LabelDetailsTitle, [NoHeader, NoHeader, NoHeader], vm.Details.Select(r => Row(r.Name, r.Text, r.Glyphs))),
             Cycles(vm.LabelCyclesTitle, vm.Cycles),
             Cycles(vm.LabelShortenedCyclesTitle, vm.ShortenedCycles)
         ];
@@ -103,8 +103,8 @@ public sealed partial class AnalysisExportDocuments
 
     private static List<ExportSection> BlaReinforcements(BlaSchemaViewModel vm)
     {
-        static ExportTable Reinforcements(string title, IEnumerable<BlaSchemaModel.ReinforcementRow> rows) =>
-            Table(title, [NoHeader, NoHeader], rows.Select(r => Row(r.FactorGlyph, r.PositionText)));
+        ExportTable Reinforcements(string title, IEnumerable<BlaSchemaModel.ReinforcementRow> rows) =>
+            Table(title, [NoHeader, NoHeader, NoHeader], rows.Select(r => Row(r.FactorGlyph, vm.LabelConnectorIn, r.PositionText)));
 
         return
         [
@@ -120,7 +120,7 @@ public sealed partial class AnalysisExportDocuments
     private static List<ExportSection> BlaReceptions(BlaSchemaViewModel vm)
     {
         static ExportTable Receptions(string title, IEnumerable<BlaSchemaModel.ReceptionRow> rows) => Table(title, [NoHeader],
-            rows.Select(r => Row($"{r.Factor1Glyph} + {r.Position1Text} = {r.Factor2Glyph} + {r.Position2Text}")));
+            rows.Select(r => Row($"{r.Factor1Glyph} + {r.Factor2Glyph} = {r.Position1Text} + {r.Position2Text}")));
 
         return
         [
