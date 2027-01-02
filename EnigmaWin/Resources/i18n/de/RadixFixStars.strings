@@ -2,7 +2,7 @@
 
 "view.fixstar.title"            = "Fixsterne";
 "view.fixstar.orbsection"       = "Orb";
-"view.fixstar.orblabel"         = "Konjunktions-Orb (°)";
+"view.fixstar.orblabel"         = "Orb für Fixsterne";
 "view.fixstar.calculate"        = "Berechnen";
 "view.fixstar.nochart"          = "Kein Horoskop ausgewählt.";
 "view.fixstar.noresults"        = "Keine Ergebnisse.";

@@ -2,7 +2,7 @@
 
 "view.fixstar.title"            = "Vaste Sterren";
 "view.fixstar.orbsection"       = "Orb";
-"view.fixstar.orblabel"         = "Conjunctie-orb (°)";
+"view.fixstar.orblabel"         = "Orb voor vaste sterren";
 "view.fixstar.calculate"        = "Bereken";
 "view.fixstar.nochart"          = "Geen horoscoop geselecteerd.";
 "view.fixstar.noresults"        = "Geen resultaten.";

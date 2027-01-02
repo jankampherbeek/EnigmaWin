@@ -2,7 +2,7 @@
 
 "view.fixstar.title"            = "Étoiles Fixes";
 "view.fixstar.orbsection"       = "Orbe";
-"view.fixstar.orblabel"         = "Orbe de conjonction (°)";
+"view.fixstar.orblabel"         = "Orbe pour les étoiles fixes";
 "view.fixstar.calculate"        = "Calculer";
 "view.fixstar.nochart"          = "Aucun horoscope sélectionné.";
 "view.fixstar.noresults"        = "Aucun résultat.";

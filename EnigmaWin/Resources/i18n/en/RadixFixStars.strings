@@ -2,7 +2,7 @@
 
 "view.fixstar.title"            = "Fixed Stars";
 "view.fixstar.orbsection"       = "Orb";
-"view.fixstar.orblabel"         = "Conjunction orb (°)";
+"view.fixstar.orblabel"         = "Orb for fixed stars";
 "view.fixstar.calculate"        = "Calculate";
 "view.fixstar.nochart"          = "No chart selected.";
 "view.fixstar.noresults"        = "No results.";
