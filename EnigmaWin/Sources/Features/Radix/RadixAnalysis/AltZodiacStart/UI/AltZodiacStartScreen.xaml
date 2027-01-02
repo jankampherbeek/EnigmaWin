@@ -36,10 +36,13 @@
                             Command="{Binding ShowWheelCommand}"/>
                 </layout:ButtonWrapPanel>
                 <layout:ButtonWrapPanel Grid.Column="1" VerticalAlignment="Center">
+                    <!-- The buttons for the drawing are only shown together with the wheel -->
                     <Button Style="{StaticResource BlackWhiteButton}"
+                            Visibility="{Binding ShowWheel, Converter={StaticResource BoolToVisibility}}"
                             Command="{Binding ToggleBlackWhiteCommand}"
                             ToolTip="{Binding LabelBtnBlackWhite}" Margin="0,0,4,0" Tag="{Binding IsBlackWhite}"/>
                     <Button Style="{StaticResource AspectsButton}"
+                            Visibility="{Binding ShowWheel, Converter={StaticResource BoolToVisibility}}"
                             Command="{Binding ToggleAspectsCommand}"
                             ToolTip="{Binding LabelBtnAspects}" Margin="0,0,4,0" Tag="{Binding AspectsHidden}"/>
                     <export:AnalysisExportButton Click="OnExportClicked" IsEnabled="{Binding HasRows}" Margin="0,0,4,0"/>

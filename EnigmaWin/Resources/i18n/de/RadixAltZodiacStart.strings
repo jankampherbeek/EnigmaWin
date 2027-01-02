@@ -17,7 +17,7 @@
 "altzodiacstart.startfactorlabel"   = "Startfaktor:";
 "altzodiacstart.btn.blackwhite"     = "Zwischen Farbe und Schwarzweiß wechseln";
 "altzodiacstart.btn.aspects"        = "Aspekte anzeigen oder ausblenden";
-"altzodiacstart.help"               = "Dieser Bildschirm zeigt zwei Registerkarten. Die Registerkarte 'Positionen' listet für jeden Punkt im Horoskop seine ursprüngliche Position und seine Position im alternativen Tierkreis auf, der beim links gewählten Faktor beginnt. Die Zeile dieses Faktors ist hervorgehoben.\n\nDie Registerkarte 'Figur' zeigt die Horoskopfigur mit verschobenem Zeichenring, sodass Zeichen 1 (Widder) beim gewählten Faktor beginnt. Ein zusätzlicher Strich markiert die genaue Position dieses Faktors. Häuser, Aszendent, MC und die Positionen der Faktoren bleiben unverändert.\n\nMit den Schaltflächen oben rechts können Sie auf Schwarzweiß umschalten, die Aspekte ausblenden und die Figur als PNG- oder PDF-Datei exportieren.";
+"altzodiacstart.help"               = "Dieser Bildschirm zeigt zwei Registerkarten. Die Registerkarte 'Positionen' listet für jeden Punkt im Horoskop seine ursprüngliche Position und seine Position im alternativen Tierkreis auf, der beim links gewählten Faktor beginnt.\n\nDie Registerkarte 'Figur' zeigt die Horoskopfigur mit verschobenem Zeichenring, sodass Zeichen 1 (Widder) beim gewählten Faktor beginnt. Ein zusätzlicher Strich markiert die genaue Position dieses Faktors. Häuser, Aszendent, MC und die Positionen der Faktoren bleiben unverändert.";
 
 // Hilfe und Merkblatt
 "altzodiacstart.help.title"         = "Hilfe";

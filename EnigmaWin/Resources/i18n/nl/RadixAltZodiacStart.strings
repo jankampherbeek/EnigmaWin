@@ -17,7 +17,7 @@
 "altzodiacstart.startfactorlabel"   = "Startpunt:";
 "altzodiacstart.btn.blackwhite"     = "Wissel tussen kleur en zwart-wit";
 "altzodiacstart.btn.aspects"        = "Aspecten tonen of verbergen";
-"altzodiacstart.help"               = "In dit scherm zie je twee tabs. De tab 'Standen' geeft een tabel met voor elk punt in de horoscoop de oorspronkelijke stand en de stand in de alternatieve dierenriem, die begint bij de factor die je links hebt gekozen. De regel van die factor is gemarkeerd.\n\nDe tab 'Figuur' laat de horoscooptekening zien met de tekenring verschoven zodat teken 1 (Ram) begint bij de gekozen factor. Een extra streep markeert de exacte positie van die factor. Huizen, Ascendant, MC en de standen van de factoren blijven ongewijzigd.\n\nMet de knoppen rechtsboven kun je wisselen naar zwart-wit, de aspecten verbergen en de figuur exporteren als PNG- of PDF-bestand.";
+"altzodiacstart.help"               = "In dit scherm zie je twee tabs. De tab 'Standen' geeft een tabel met voor elk punt in de horoscoop de oorspronkelijke stand en de stand in de alternatieve dierenriem, die begint bij de factor die je links hebt gekozen.\n\nDe tab 'Figuur' laat de horoscooptekening zien met de tekenring verschoven zodat teken 1 (Ram) begint bij de gekozen factor. Een extra streep markeert de exacte positie van die factor. Huizen, Ascendant, MC en de standen van de factoren blijven ongewijzigd.";
 
 // Help en factsheet
 "altzodiacstart.help.title"         = "Help";

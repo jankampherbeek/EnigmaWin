@@ -211,6 +211,29 @@ public class AnalysisExportTests
         });
     }
 
+    /// <summary>The selected variants of the zodiacal divisions are mentioned in the export and follow the selection.</summary>
+    [Test]
+    [Category(SeTestSetup.Integration)]
+    public void ZodiacDivisions_MentionsSelections()
+    {
+        var document = CreateDocuments().Single(d => d.BaseName == "Zodiacale Verdelingen");
+        Assert.That(document.Details, Is.EqualTo(new[] { "Decanen: Tekens · Dodecatemoria: Origineel · Grenzen: Egyptisch" }));
+
+        var rosetta = new Rosetta();
+        rosetta.SetLanguage("nl");
+        var vm = new ZodiacDivisionsViewModel(rosetta, new ConfigContext(), new ChartSession());
+        var changes = 0;
+        vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(vm.SelectionsText)) changes++; };
+        vm.UseDecansPlanet     = true;
+        vm.UseDodecatsOriginal = false;
+        vm.UseBoundsEgyptian   = false;
+        Assert.Multiple(() =>
+        {
+            Assert.That(vm.SelectionsText, Is.EqualTo("Decanen: Planeten · Dodecatemoria: Paulus · Grenzen: Ptolemeus"));
+            Assert.That(changes, Is.EqualTo(3));
+        });
+    }
+
     private static int PageCount(byte[] pdf)
     {
         using var stream   = new MemoryStream(pdf);

@@ -14,9 +14,10 @@ public partial class ZodiacDivisionsHelpWindow : Window
     public IReadOnlyList<string> HelpParagraphs { get; }
     public string LabelClose { get; }
 
-    public ZodiacDivisionsHelpWindow(IRosetta rosetta)
+    /// <param name="helpKey">Key of the help text: for the results or for the input.</param>
+    public ZodiacDivisionsHelpWindow(IRosetta rosetta, string helpKey = "zodiacdivisions.help")
     {
-        var raw = rosetta.GetText(RbFile.RadixZodiacDivisions, "zodiacdivisions.help");
+        var raw = rosetta.GetText(RbFile.RadixZodiacDivisions, helpKey);
         HelpParagraphs = raw.Split(["\n\n"], StringSplitOptions.RemoveEmptyEntries);
         LabelClose     = rosetta.GetText(RbFile.RadixZodiacDivisions, "zodiacdivisions.help.close");
         Title          = rosetta.GetText(RbFile.RadixZodiacDivisions, "zodiacdivisions.help.title");

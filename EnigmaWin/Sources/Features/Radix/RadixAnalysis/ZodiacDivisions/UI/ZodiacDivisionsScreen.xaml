@@ -13,6 +13,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -41,8 +42,12 @@
             </Grid>
         </Border>
 
+        <!-- Selected variants -->
+        <TextBlock Grid.Row="1" Text="{Binding SelectionsText}" TextWrapping="Wrap" Opacity="0.7" Margin="8,8,8,0"
+                   Visibility="{Binding HasData, Converter={StaticResource BoolToVisibility}}"/>
+
         <!-- Tab content -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="2">
 
             <!-- Positions tab -->
             <Grid Visibility="{Binding ShowPositions, Converter={StaticResource BoolToVisibility}}"

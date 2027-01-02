@@ -179,7 +179,7 @@ public sealed partial class AnalysisExportDocuments(IRosetta rosetta)
             Table("",
                 [NoHeader, new(vm.LabelColPosition), Center(vm.LabelColSign), Center(vm.LabelColDecan), Center(vm.LabelColDodecat), Center(vm.LabelColBound)],
                 vm.Rows.Select(r => Row(r.FactorGlyph, r.PositionDms, r.SignGlyph, r.DecanGlyph, r.DodecatGlyph, r.BoundGlyph)))
-        ]);
+        ], details: [vm.SelectionsText]);
 
     public AnalysisExportDocument AltZodiacStart(AltZodiacStartViewModel vm) =>
         Document("altzodiacstart", vm.LabelTitle,

@@ -16,6 +16,7 @@ using EnigmaWin.Sources.Features.Config;
 using EnigmaWin.Sources.Features.Shared.Conversion;
 using EnigmaWin.Sources.Features.Shared.Glyphs;
 using EnigmaWin.Sources.Features.Shared.I18n.Rosetta;
+using EnigmaWin.Sources.Features.Shared.UI;
 using EnigmaWin.Sources.Features.ChartDrawing;
 
 namespace EnigmaWin.Sources.Features.Radix.RadixAnalysis.ZodiacDivisions.UI;
@@ -69,19 +70,19 @@ public sealed class ZodiacDivisionsViewModel : INotifyPropertyChanged
     public bool UseDecansPlanet
     {
         get => _useDecansPlanet;
-        set { if (_useDecansPlanet == value) return; _useDecansPlanet = value; OnPropertyChanged(); Recalculate(); }
+        set { if (_useDecansPlanet == value) return; _useDecansPlanet = value; OnPropertyChanged(); OnPropertyChanged(nameof(SelectionsText)); Recalculate(); }
     }
 
     public bool UseDodecatsOriginal
     {
         get => _useDodecatsOriginal;
-        set { if (_useDodecatsOriginal == value) return; _useDodecatsOriginal = value; OnPropertyChanged(); Recalculate(); }
+        set { if (_useDodecatsOriginal == value) return; _useDodecatsOriginal = value; OnPropertyChanged(); OnPropertyChanged(nameof(SelectionsText)); Recalculate(); }
     }
 
     public bool UseBoundsEgyptian
     {
         get => _useBoundsEgyptian;
-        set { if (_useBoundsEgyptian == value) return; _useBoundsEgyptian = value; OnPropertyChanged(); Recalculate(); }
+        set { if (_useBoundsEgyptian == value) return; _useBoundsEgyptian = value; OnPropertyChanged(); OnPropertyChanged(nameof(SelectionsText)); Recalculate(); }
     }
 
     public bool ShowAspects
@@ -90,6 +91,12 @@ public sealed class ZodiacDivisionsViewModel : INotifyPropertyChanged
         private set { if (_showAspects == value) return; _showAspects = value; OnPropertyChanged(); OnPropertyChanged(nameof(AspectsHidden)); }
     }
     public bool AspectsHidden => !_showAspects;
+
+    /// <summary>The selected variants, for the results and the export: "Decans: Signs · Dodecatemoria: Original · Bounds: Egyptian".</summary>
+    public string SelectionsText => string.Join(ChartConfigSummary.Separator,
+        $"{LabelDecansHeader}: {(UseDecansPlanet ? LabelDecansPlanets : LabelDecansSigns)}",
+        $"{LabelDodecatsHeader}: {(UseDodecatsOriginal ? LabelDodecatsOriginal : LabelDodecatsPaulus)}",
+        $"{LabelBoundsHeader}: {(UseBoundsEgyptian ? LabelBoundsEgyptian : LabelBoundsPtolemy)}");
 
     public IRelayCommand ShowPositionsCommand    { get; }
     public IRelayCommand ShowFigureCommand       { get; }

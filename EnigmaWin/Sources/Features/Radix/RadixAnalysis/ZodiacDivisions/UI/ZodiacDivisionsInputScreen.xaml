@@ -11,8 +11,10 @@
     <ScrollViewer layout:AdaptiveScroll.IsEnabled="True" VerticalScrollBarVisibility="Auto" Margin="12">
         <StackPanel>
 
-            <TextBlock Text="{Binding LabelDecansHeader}"
-                       FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <DockPanel Margin="0,0,0,6">
+                <Button Style="{StaticResource HelpButton}" DockPanel.Dock="Right" ToolTip="{Binding TooltipHelp}" Click="OnHelpClicked"/>
+                <TextBlock Text="{Binding LabelDecansHeader}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
             <RadioButton Content="{Binding LabelDecansSigns}"
                          IsChecked="{Binding UseDecansPlanet, Mode=TwoWay, Converter={StaticResource BoolNegation}}"
                          Margin="0,0,0,3" GroupName="ZdDecans"/>
