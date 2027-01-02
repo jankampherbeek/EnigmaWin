@@ -54,10 +54,14 @@ public sealed class EnneagramCanvas : Canvas
 
         var w  = ActualWidth  > 0 ? ActualWidth  : 400;
         var h  = ActualHeight > 0 ? ActualHeight : 400;
-        var cr = Math.Min(w, h) * 0.08;
+        // The figure is drawn in the largest centred square, so it stays circular for each size of the window.
+        var size = Math.Min(w, h);
+        var left = (w - size) / 2;
+        var top  = (h - size) / 2;
+        var cr   = size * 0.08;
 
         // Map type -> pixel position using the unit coordinates stored in CircleData
-        var pos = circles.ToDictionary(c => c.Type, c => new Point(c.X * w, c.Y * h));
+        var pos = circles.ToDictionary(c => c.Type, c => new Point(left + c.X * size, top + c.Y * size));
 
         // Draw lines first (beneath circles)
         foreach (var ld in lines)
